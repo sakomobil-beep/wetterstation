@@ -98,6 +98,16 @@
    "text": "Heute 0 bis 5 Grad, meist trocken.",
    "url": "./",
    "zeit": "2026-11-30T07:14:55+01:00"
+  },
+  {
+   "id": "wissen-2026-11-30",
+   "themen": [
+    "video"
+   ],
+   "titel": "💡 Neue Folge Wetterwissen",
+   "text": "Max erklärt das Wetter – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-11-30T15:04:35+01:00"
   }
  ]
 }
