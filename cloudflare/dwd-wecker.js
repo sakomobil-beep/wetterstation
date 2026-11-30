@@ -4,6 +4,7 @@
 // ob gepostet wird, entscheidet allein der Ablauf bei GitHub (Gedächtnis in fb/gepostet.json, gegen Doppelposts).
 //   - neue Warnung (vom DWD in den letzten 3 Minuten herausgegeben) -> sofort wecken
 //   - solange eine Warnung ab Stufe 2 gilt -> zusätzlich alle 10 Minuten wecken (zweiter Versuch, falls etwas scheiterte)
+//   - 30.11.2026: außerdem jede Stunde zur Minute 7 (Lebenszeichen, damit „zuletzt geprüft“ nie älter als 1 Std. ist; 24 kurze Läufe/Tag)
 // Einstellungen: Cron-Trigger „* * * * *“, geheimer Wert GH_TOKEN (GitHub-Schlüssel nur für sakomobil-beep/wetterstation,
 // Recht „Actions: Read and write“).
 const ORTE = [[49.741, 9.008], [49.823, 9.046], [49.773, 8.884], [49.733, 8.945], [49.657, 8.994], [49.746, 8.858],
@@ -26,7 +27,7 @@ async function pruefen(env) {
     }
   }
   const minute = new Date(jetzt).getUTCMinutes();
-  const wecken = neu > 0 || (aktiv > 0 && minute % 10 === 0);
+  const wecken = neu > 0 || (aktiv > 0 && minute % 10 === 0) || minute === 7;   // 30.11.2026: zusätzlich stündlich (Minute 7) als Lebenszeichen
   if (wecken) {
     const r = await fetch('https://api.github.com/repos/sakomobil-beep/wetterstation/actions/workflows/dwd-warnung.yml/dispatches', {
       method: 'POST',
