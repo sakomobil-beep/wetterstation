@@ -23,7 +23,7 @@ plugins {
 def twaManifest = [
     applicationId: 'de.wetterbadkoenig.odenwetter',
     hostName: 'wetter-badkoenig.de', // The domain being opened in the TWA.
-    launchUrl: '/app/?apk=1.0.5', // The start path for the TWA. Must be relative to the domain.
+    launchUrl: '/app/?apk=1.0.6', // The start path for the TWA. Must be relative to the domain.
     name: 'Odenwald-Wetter mit Max', // The application name.
     launcherName: 'Odenwetter', // The name shown on the Android Launcher.
     themeColor: '#123A63', // The color used for the status bar.
@@ -57,8 +57,8 @@ android {
         applicationId "de.wetterbadkoenig.odenwetter"
         minSdkVersion 24
         targetSdkVersion 36
-        versionCode 6
-        versionName "1.0.5"
+        versionCode 7
+        versionName "1.0.6"
 
         // The name for the application
         resValue "string", "appName", twaManifest.name

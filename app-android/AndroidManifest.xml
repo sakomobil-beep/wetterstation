@@ -32,6 +32,8 @@
 
     
 
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:name="Application"
         android:allowBackup="true"
@@ -188,5 +190,22 @@
         
 
         
+            <receiver android:name=".KleinWidget" android:exported="false" android:label="@string/wn_klein">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_klein" />
+        </receiver>
+        <receiver android:name=".MittelWidget" android:exported="false" android:label="@string/wn_mittel">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_mittel" />
+        </receiver>
+        <receiver android:name=".BreitAWidget" android:exported="false" android:label="@string/wn_breit_a">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_breit_a" />
+        </receiver>
+        <receiver android:name=".BreitBWidget" android:exported="false" android:label="@string/wn_breit_b">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_breit_b" />
+        </receiver>
+        <receiver android:name=".WidgetWecker" android:exported="false" />
     </application>
 </manifest>

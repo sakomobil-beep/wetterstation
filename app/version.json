@@ -1,8 +1,8 @@
 {
- "version": "0.3.2",
- "datum": "2026-11-29",
- "apk": "app/odenwetter-105.apk",
- "apk_version": "1.0.5",
+ "version": "0.4",
+ "datum": "2026-11-30",
+ "apk": "app/odenwetter-106.apk",
+ "apk_version": "1.0.6",
  "neu": [
   {
    "version": "0.1",
@@ -40,6 +40,14 @@
    "datum": "29.11.2026",
    "punkte": [
     "Oben steht jetzt „Family and Friends Version“"
+   ]
+  },
+  {
+   "version": "0.4",
+   "datum": "30.11.2026",
+   "punkte": [
+    "Android-App 1.0.6: Widgets für den Startbildschirm – klein, mittel und zwei breite (mit 24-Stunden-Kurve oder mit Infos)",
+    "Widgets zeigen die Live-Werte der eigenen Station, 3 Tage Vorhersage und DWD-Warnungen; Aktualisierung etwa alle 15 Minuten"
    ]
   }
  ]

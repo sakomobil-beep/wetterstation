@@ -15,3 +15,9 @@ Wichtig (29.11.2026, Android 17 / Galaxy S26 Ultra):
 - ManageDataLauncherActivity MUSS im Manifest stehen (siehe AndroidManifest.xml hier), sonst Absturz beim Start, weil die Bibliothek sie bei jedem Start schaltet.
 - Jede neue APK unter neuem Dateinamen veröffentlichen (z. B. odenwetter-105.apk), sonst nimmt das Handy die alte zwischengespeicherte Datei. odenwetter.apk zeigt immer auf die neueste.
 - build.gradle und AndroidManifest.xml hier sind die Stände von 1.0.5.
+
+## Widgets (ab APK 1.0.6, 30.11.2026)
+Vier Startbildschirm-Widgets (nur Android): klein (2×1), mittel (4×2), breit A mit 24-h-Kurve (4×1), breit B mit Infos (4×1).
+Code in `widgets/` (WidgetBasis.java zeichnet per Canvas, Daten: Worker = Live-Werte eigene Station, data/widget.json = 3 Tage, Warnung, Verlauf).
+Aktualisierung: AlarmManager etwa alle 15 Min. (WidgetWecker) + updatePeriodMillis 30 Min. Antippen öffnet die App.
+Beim Bauen: Dateien aus widgets/ nach app/src/main/java/de/wetterbadkoenig/odenwetter/ bzw. res/xml, res/layout; Vorschaubilder res/drawable-nodpi/vorschau_*.png; Receiver im Manifest.
