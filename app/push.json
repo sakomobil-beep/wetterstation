@@ -1,0 +1,83 @@
+{
+ "nachrichten": [
+  {
+   "id": "test-1795948617",
+   "themen": [
+    "unwetter",
+    "warn",
+    "video",
+    "morgen"
+   ],
+   "titel": "📲 Odenwald-Wetter mit Max",
+   "text": "Test von Claude: Benachrichtigungen funktionieren 👍",
+   "url": "./",
+   "zeit": "2026-11-29T11:36:57+01:00"
+  },
+  {
+   "id": "test-1795951831",
+   "themen": [
+    "unwetter",
+    "warn",
+    "video",
+    "morgen"
+   ],
+   "titel": "📲 Odenwald-Wetter mit Max",
+   "text": "Hallo Kingman! Die Odenwetter-App ist startklar 🎉",
+   "url": "./",
+   "zeit": "2026-11-29T12:30:31+01:00"
+  },
+  {
+   "id": "test-1795952039",
+   "themen": [
+    "unwetter",
+    "warn",
+    "video",
+    "morgen"
+   ],
+   "titel": "📲 Odenwald-Wetter mit Max",
+   "text": "Test 2: Kommt das in der Odenwetter-App an?",
+   "url": "./",
+   "zeit": "2026-11-29T12:33:59+01:00"
+  },
+  {
+   "id": "dwd-000.4e8f4647-e1ee-495a-b87b-a9b34c7ac4e8",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Wetterwarnung: Frost",
+   "text": "Gültig heute 16:00 Uhr bis morgen 08:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-11-29T12:41:10+01:00"
+  },
+  {
+   "id": "dwd-000.960680cf-d16d-4a63-8813-3b6a75f326cc",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Markante Wetterwarnung: Markante Glätte",
+   "text": "Gültig heute 18:00 Uhr bis morgen 06:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-11-29T16:06:52+01:00"
+  },
+  {
+   "id": "dwd-000.ba42be78-71da-4f83-9473-21bb8f17f940",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Markante Wetterwarnung: Markante Glätte",
+   "text": "Gültig heute 18:00 Uhr bis morgen 06:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-11-29T19:40:11+01:00"
+  },
+  {
+   "id": "woche-2026-11-29",
+   "themen": [
+    "video"
+   ],
+   "titel": "🗓️ Wochenausblick mit Max",
+   "text": "So wird die neue Woche im Odenwald.",
+   "url": "./#heute",
+   "zeit": "2026-11-29T20:12:16+01:00"
+  }
+ ]
+}

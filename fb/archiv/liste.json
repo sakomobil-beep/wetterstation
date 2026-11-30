@@ -1,0 +1,161 @@
+[
+ {
+  "datum": "2026-11-29",
+  "datei": "2026-11-29-woche.mp4",
+  "art": "woche",
+  "erstellt": "2026-11-29T19:06+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Markanter Glätte",
+   "Amtliche Warnung vor Frost"
+  ],
+  "dauer": 120.0
+ },
+ {
+  "datum": "2026-11-29",
+  "datei": "2026-11-29.mp4",
+  "art": "morgen",
+  "erstellt": "2026-11-29T07:10+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Frost"
+  ],
+  "dauer": 151.6
+ },
+ {
+  "datum": "2026-11-28",
+  "datei": "2026-11-28-abend.mp4",
+  "art": "abend",
+  "erstellt": "2026-11-28T18:09+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Frost"
+  ],
+  "dauer": 134.7
+ },
+ {
+  "datum": "2026-11-28",
+  "datei": "2026-11-28.mp4",
+  "art": "morgen",
+  "erstellt": "2026-11-28T07:09+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Frost"
+  ],
+  "dauer": 127.7
+ },
+ {
+  "datum": "2026-11-27",
+  "datei": "2026-11-27-abend.mp4",
+  "art": "abend",
+  "erstellt": "2026-11-27T18:21+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Frost"
+  ],
+  "dauer": 105.6
+ },
+ {
+  "datum": "2026-11-27",
+  "datei": "2026-11-27.mp4",
+  "art": "morgen",
+  "erstellt": "2026-11-27T06:09+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Frost"
+  ],
+  "dauer": 138.4
+ },
+ {
+  "datum": "2026-11-26",
+  "datei": "2026-11-26-abend.mp4",
+  "art": "abend",
+  "erstellt": "2026-11-26T18:22+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Frost"
+  ],
+  "dauer": 113.4
+ },
+ {
+  "datum": "2026-11-26",
+  "datei": "2026-11-26.mp4",
+  "art": "morgen",
+  "erstellt": "2026-11-26T06:08+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Frost"
+  ],
+  "dauer": 131.9
+ },
+ {
+  "datum": "2026-11-25",
+  "datei": "2026-11-25-abend.mp4",
+  "art": "abend",
+  "erstellt": "2026-11-25T18:08+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Frost"
+  ],
+  "dauer": 97.4
+ },
+ {
+  "datum": "2026-11-25",
+  "datei": "2026-11-25.mp4",
+  "art": "morgen",
+  "erstellt": "2026-11-25T06:06+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Frost"
+  ],
+  "dauer": 134.3
+ },
+ {
+  "datum": "2026-11-24",
+  "datei": "2026-11-24-abend.mp4",
+  "art": "abend",
+  "erstellt": "2026-11-24T18:20+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Frost"
+  ],
+  "dauer": 104.1
+ },
+ {
+  "datum": "2026-11-24",
+  "datei": "2026-11-24.mp4",
+  "art": "morgen",
+  "erstellt": "2026-11-24T06:06+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Frost",
+   "Amtliche Warnung vor Glätte"
+  ],
+  "dauer": 130.5
+ },
+ {
+  "datum": "2026-11-23",
+  "datei": "2026-11-23-abend.mp4",
+  "art": "abend",
+  "erstellt": "2026-11-23T18:20+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Frost",
+   "Amtliche Warnung vor Glätte"
+  ],
+  "dauer": 115.5
+ },
+ {
+  "datum": "2026-11-23",
+  "datei": "2026-11-23.mp4",
+  "art": "morgen",
+  "erstellt": "2026-11-23T06:09+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Frost",
+   "Amtliche Warnung vor Glätte für Bad König, Breuberg, Brensbach, Brombachtal, Fränkisch-Crumbach, Höchst, Lützelbach, Michelstadt, Mossautal, Reichelsheim",
+   "Amtliche Warnung vor Nebel für Bad König, Breuberg, Brensbach, Brombachtal, Fränkisch-Crumbach, Höchst, Lützelbach, Michelstadt, Mossautal, Reichelsheim"
+  ],
+  "dauer": 156.0
+ }
+]

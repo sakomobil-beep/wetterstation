@@ -1,0 +1,2002 @@
+[
+{
+"d": "2026-11-24",
+"g": "tag",
+"k": "Morgen, am Mittwoch, ist viele Wolken an"
+},
+{
+"d": "2026-11-24",
+"g": "frost",
+"k": "In der Nacht zum Mittwoch friert es, bis"
+},
+{
+"d": "2026-11-24",
+"g": "frage",
+"k": "Wie sieht es bei euch heute früh aus – N"
+},
+{
+"d": "2026-11-24",
+"g": "folgen",
+"k": "Folgt ihr uns eigentlich schon? Dann ver"
+},
+{
+"d": "2026-11-24",
+"g": "schluss_nebel",
+"k": "Kommt gut durch die graue Suppe – oben a"
+},
+{
+"d": "2026-11-24",
+"g": "dwd",
+"k": "Ein Hinweis vorab: Für unsere Gegend gil"
+},
+{
+"d": "2026-11-24",
+"g": "ueberg_heute2",
+"k": "Kommen wir zum Wetter für heute. "
+},
+{
+"d": "2026-11-24",
+"g": "tag",
+"k": "Heute: Nach Nebel am Morgen auch Sonne, "
+},
+{
+"d": "2026-11-24",
+"g": "kaltluft",
+"k": "In der klaren Nacht sammelt sich die kal"
+},
+{
+"d": "2026-11-24",
+"g": "seit_kalt",
+"k": "So kalt war es tagsüber zuletzt am 3. Fe"
+},
+{
+"d": "2026-11-24",
+"g": "ueberg_tipp",
+"k": "Bevor ich’s vergesse – mein Tipp: "
+},
+{
+"d": "2026-11-24",
+"g": "ueberg_morgen2",
+"k": "Schauen wir auf morgen. "
+},
+{
+"d": "2026-11-24",
+"g": "tag",
+"k": "Morgen, am Mittwoch, ist viele Wolken an"
+},
+{
+"d": "2026-11-24",
+"g": "frost",
+"k": "In der Nacht zum Mittwoch friert es, bis"
+},
+{
+"d": "2026-11-24",
+"g": "frage",
+"k": "Wie sieht es bei euch heute früh aus – N"
+},
+{
+"d": "2026-11-24",
+"g": "folgen",
+"k": "Folgt ihr uns eigentlich schon? Dann ver"
+},
+{
+"d": "2026-11-24",
+"g": "schluss_nebel",
+"k": "Kommt gut durch die graue Suppe – oben a"
+},
+{
+"d": "2026-11-24",
+"g": "wissen_intro",
+"k": "Wetterwissen mit Max – schön, dass ihr d"
+},
+{
+"d": "2026-11-24",
+"g": "wissen_ende",
+"k": "Welches Wetter-Rätsel soll ich als Nächs"
+},
+{
+"d": "2026-11-24",
+"g": "wissen_thema",
+"k": "Heute geht es um die Frage: %s"
+},
+{
+"d": "2026-11-24",
+"g": "abend_gruss",
+"k": "Ei gude wie, Odenwald – hier ist euer Ab"
+},
+{
+"d": "2026-11-24",
+"g": "dwd",
+"k": "Ein Hinweis vorab: Für unsere Gegend gil"
+},
+{
+"d": "2026-11-24",
+"g": "abend_ueberg_nacht",
+"k": "Und was bringt die Nacht? "
+},
+{
+"d": "2026-11-24",
+"g": "abend_ueberg_morgen",
+"k": "Schauen wir auf morgen. "
+},
+{
+"d": "2026-11-24",
+"g": "tag",
+"k": "Morgen wird es ziemlich grau, und mehr a"
+},
+{
+"d": "2026-11-24",
+"g": "tag",
+"k": "Dann wird es ziemlich grau, und mehr als"
+},
+{
+"d": "2026-11-24",
+"g": "frost2",
+"k": "Frostig wird es in der Nacht zum Donners"
+},
+{
+"d": "2026-11-24",
+"g": "folgen_abend",
+"k": "Kennt ihr jemanden im Odenwald, der wiss"
+},
+{
+"d": "2026-11-24",
+"g": "abend_ende",
+"k": "Das war euer Odenwald-Wetter am Abend."
+},
+{
+"d": "2026-11-24",
+"g": "abend_gute_nacht",
+"k": "Habt einen schönen Abend – morgen früh g"
+},
+{
+"d": "2026-11-24",
+"g": "abend_live",
+"k": "Alle Live-Werte gibt es auf wetter-badko"
+},
+{
+"d": "2026-11-24",
+"g": "dwd",
+"k": "Ein Hinweis vorab: Für unsere Gegend gil"
+},
+{
+"d": "2026-11-24",
+"g": "ueberg_heute2",
+"k": "Kommen wir zum Wetter für heute. "
+},
+{
+"d": "2026-11-24",
+"g": "tag",
+"k": "Heute: Nach Nebel am Morgen auch Sonne, "
+},
+{
+"d": "2026-11-24",
+"g": "kaltluft",
+"k": "In der klaren Nacht sammelt sich die kal"
+},
+{
+"d": "2026-11-24",
+"g": "seit_kalt",
+"k": "So kalt war es tagsüber zuletzt am 3. Fe"
+},
+{
+"d": "2026-11-24",
+"g": "ueberg_tipp",
+"k": "Bevor ich’s vergesse – mein Tipp: "
+},
+{
+"d": "2026-11-24",
+"g": "ueberg_morgen2",
+"k": "Schauen wir auf morgen. "
+},
+{
+"d": "2026-11-24",
+"g": "tag",
+"k": "Morgen, am Mittwoch, ist viele Wolken an"
+},
+{
+"d": "2026-11-24",
+"g": "frost2",
+"k": "In der Nacht zum Mittwoch gibt es Frost:"
+},
+{
+"d": "2026-11-24",
+"g": "frage",
+"k": "Wie sieht es bei euch heute früh aus – N"
+},
+{
+"d": "2026-11-24",
+"g": "folgen",
+"k": "Folgt ihr uns eigentlich schon? Dann ver"
+},
+{
+"d": "2026-11-24",
+"g": "schluss_nebel",
+"k": "Kommt gut durch die graue Suppe – oben a"
+},
+{
+"d": "2026-11-25",
+"g": "dwd",
+"k": "Kurz vorweg: Vom Deutschen Wetterdienst "
+},
+{
+"d": "2026-11-25",
+"g": "r_kalt",
+"k": "Puh, das wird frisch. "
+},
+{
+"d": "2026-11-25",
+"g": "ueberg_heute2",
+"k": "Was erwartet uns heute? "
+},
+{
+"d": "2026-11-25",
+"g": "tag",
+"k": "Und wie wird es heute? Viele Wolken, bei"
+},
+{
+"d": "2026-11-25",
+"g": "seit_kalt",
+"k": "Damit wird das der kälteste Tag seit dem"
+},
+{
+"d": "2026-11-25",
+"g": "mundart",
+"k": "Do brauchd mer die dick Jack!"
+},
+{
+"d": "2026-11-25",
+"g": "ueberg_tipp",
+"k": "Max-Tipp des Tages: "
+},
+{
+"d": "2026-11-25",
+"g": "ueberg_morgen2",
+"k": "Werfen wir noch einen Blick auf morgen. "
+},
+{
+"d": "2026-11-25",
+"g": "tag",
+"k": "Morgen, am Donnerstag, gibt es viele Wol"
+},
+{
+"d": "2026-11-25",
+"g": "frost2",
+"k": "In der Nacht zum Donnerstag gibt es Fros"
+},
+{
+"d": "2026-11-25",
+"g": "frage",
+"k": "Wie sieht’s gerade bei euch draußen aus?"
+},
+{
+"d": "2026-11-25",
+"g": "folgen",
+"k": "Helft mir, den ganzen Odenwald zu erreic"
+},
+{
+"d": "2026-11-25",
+"g": "dwd",
+"k": "Kurz vorweg: Vom Deutschen Wetterdienst "
+},
+{
+"d": "2026-11-25",
+"g": "r_kalt",
+"k": "Puh, das wird frisch. "
+},
+{
+"d": "2026-11-25",
+"g": "ueberg_heute2",
+"k": "Was erwartet uns heute? "
+},
+{
+"d": "2026-11-25",
+"g": "tag",
+"k": "Und wie wird es heute? Viele Wolken, bei"
+},
+{
+"d": "2026-11-25",
+"g": "seit_kalt",
+"k": "Damit wird das der kälteste Tag seit dem"
+},
+{
+"d": "2026-11-25",
+"g": "mundart",
+"k": "Do brauchd mer die dick Jack!"
+},
+{
+"d": "2026-11-25",
+"g": "ueberg_tipp",
+"k": "Max-Tipp des Tages: "
+},
+{
+"d": "2026-11-25",
+"g": "ueberg_morgen2",
+"k": "Werfen wir noch einen Blick auf morgen. "
+},
+{
+"d": "2026-11-25",
+"g": "tag",
+"k": "Morgen, am Donnerstag, gibt es viele Wol"
+},
+{
+"d": "2026-11-25",
+"g": "frost",
+"k": "Achtung, in der Nacht zum Donnerstag gib"
+},
+{
+"d": "2026-11-25",
+"g": "frage",
+"k": "Wie sieht’s gerade bei euch draußen aus?"
+},
+{
+"d": "2026-11-25",
+"g": "folgen",
+"k": "Helft mir, den ganzen Odenwald zu erreic"
+},
+{
+"d": "2026-11-25",
+"g": "wissen_intro",
+"k": "Willkommen zu Wetterwissen mit Max!"
+},
+{
+"d": "2026-11-25",
+"g": "wissen_ende",
+"k": "Wieder was gelernt? Dann folgt uns für m"
+},
+{
+"d": "2026-11-25",
+"g": "wissen_thema",
+"k": "Die Frage des Tages: %s"
+},
+{
+"d": "2026-11-25",
+"g": "abend_gruss",
+"k": "N’Abend, Odenwald! Kaffee steht bereit –"
+},
+{
+"d": "2026-11-25",
+"g": "dwd",
+"k": "Ein Hinweis vorab: Für unsere Gegend gil"
+},
+{
+"d": "2026-11-25",
+"g": "seit_kalt",
+"k": "So kalt war es tagsüber seit dem 25. Jan"
+},
+{
+"d": "2026-11-25",
+"g": "abend_ueberg_nacht",
+"k": "Kommen wir zur Nacht. "
+},
+{
+"d": "2026-11-25",
+"g": "abend_ueberg_morgen",
+"k": "Was bringt der nächste Tag? "
+},
+{
+"d": "2026-11-25",
+"g": "tag",
+"k": "Morgen wird es ziemlich grau, bei rund 2"
+},
+{
+"d": "2026-11-25",
+"g": "tag",
+"k": "Dann bekommen wir viele Wolken – und um "
+},
+{
+"d": "2026-11-25",
+"g": "frost",
+"k": "In der Nacht zum Freitag wird es frostig"
+},
+{
+"d": "2026-11-25",
+"g": "folgen_abend",
+"k": "Folgt ihr uns eigentlich schon? Dann ver"
+},
+{
+"d": "2026-11-25",
+"g": "abend_ende",
+"k": "Das war der Tag in Zahlen."
+},
+{
+"d": "2026-11-25",
+"g": "abend_gute_nacht",
+"k": "Schlaft gut – morgen früh bin ich mit de"
+},
+{
+"d": "2026-11-25",
+"g": "abend_live",
+"k": "Live dabei seid ihr auf wetter-badkoenig"
+},
+{
+"d": "2026-11-26",
+"g": "dwd",
+"k": "Bevor es losgeht – vom Deutschen Wetterd"
+},
+{
+"d": "2026-11-26",
+"g": "ueberg_heute2",
+"k": "Dann mal zum Wetter für heute. "
+},
+{
+"d": "2026-11-26",
+"g": "tag",
+"k": "Heute wird es ziemlich grau, und das The"
+},
+{
+"d": "2026-11-26",
+"g": "mundart",
+"k": "Do brauchd mer die dick Jack!"
+},
+{
+"d": "2026-11-26",
+"g": "ueberg_tipp",
+"k": "Übrigens, mein Tipp für heute: "
+},
+{
+"d": "2026-11-26",
+"g": "ueberg_morgen2",
+"k": "Kurzer Blick nach vorn. "
+},
+{
+"d": "2026-11-26",
+"g": "tag",
+"k": "Am Freitag bekommen wir viele Wolken – u"
+},
+{
+"d": "2026-11-26",
+"g": "frost2",
+"k": "Frostig wird es in der Nacht zum Freitag"
+},
+{
+"d": "2026-11-26",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-11-26",
+"g": "frage",
+"k": "Passt meine Vorhersage bei euch? Sagt’s "
+},
+{
+"d": "2026-11-26",
+"g": "folgen",
+"k": "Bei Warnungen melden wir uns sofort – fo"
+},
+{
+"d": "2026-11-26",
+"g": "dwd",
+"k": "Bevor es losgeht – vom Deutschen Wetterd"
+},
+{
+"d": "2026-11-26",
+"g": "ueberg_heute2",
+"k": "Dann mal zum Wetter für heute. "
+},
+{
+"d": "2026-11-26",
+"g": "tag",
+"k": "Heute wird es ziemlich grau, und das The"
+},
+{
+"d": "2026-11-26",
+"g": "mundart",
+"k": "Do brauchd mer die dick Jack!"
+},
+{
+"d": "2026-11-26",
+"g": "ueberg_tipp",
+"k": "Übrigens, mein Tipp für heute: "
+},
+{
+"d": "2026-11-26",
+"g": "ueberg_morgen2",
+"k": "Kurzer Blick nach vorn. "
+},
+{
+"d": "2026-11-26",
+"g": "tag",
+"k": "Am Freitag bekommen wir viele Wolken – u"
+},
+{
+"d": "2026-11-26",
+"g": "frost2",
+"k": "Frostig wird es in der Nacht zum Freitag"
+},
+{
+"d": "2026-11-26",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-11-26",
+"g": "frage",
+"k": "Passt meine Vorhersage bei euch? Sagt’s "
+},
+{
+"d": "2026-11-26",
+"g": "folgen",
+"k": "Bei Warnungen melden wir uns sofort – fo"
+},
+{
+"d": "2026-11-26",
+"g": "wissen_intro",
+"k": "Hallo Odenwald! Hier ist euer Max mit ei"
+},
+{
+"d": "2026-11-26",
+"g": "wissen_ende",
+"k": "Morgen gibt’s das nächste Wetterwissen –"
+},
+{
+"d": "2026-11-26",
+"g": "wissen_thema",
+"k": "Unser Thema heute: %s"
+},
+{
+"d": "2026-11-26",
+"g": "abend_gruss",
+"k": "Guten Abend, Odenwald! Euer Max meldet s"
+},
+{
+"d": "2026-11-26",
+"g": "dwd",
+"k": "Bevor es losgeht – vom Deutschen Wetterd"
+},
+{
+"d": "2026-11-26",
+"g": "abend_ueberg_nacht",
+"k": "Dann zur kommenden Nacht. "
+},
+{
+"d": "2026-11-26",
+"g": "abend_ueberg_morgen",
+"k": "Und wie geht’s morgen weiter? "
+},
+{
+"d": "2026-11-26",
+"g": "tag",
+"k": "Morgen ist viele Wolken angesagt, bei bi"
+},
+{
+"d": "2026-11-26",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-11-26",
+"g": "tag",
+"k": "Dann wird es freundlich mit ein paar Wol"
+},
+{
+"d": "2026-11-26",
+"g": "frost2",
+"k": "Frostig wird es in der Nacht zum Samstag"
+},
+{
+"d": "2026-11-26",
+"g": "folgen_abend",
+"k": "Bei Warnungen melden wir uns sofort – au"
+},
+{
+"d": "2026-11-26",
+"g": "abend_ende",
+"k": "Und damit Feierabend hier im Studio."
+},
+{
+"d": "2026-11-26",
+"g": "abend_gute_nacht",
+"k": "Kommt gut durch die Nacht – bis morgen f"
+},
+{
+"d": "2026-11-26",
+"g": "abend_live",
+"k": "Wer nachts mal nachschauen will: wetter-"
+},
+{
+"d": "2026-11-27",
+"g": "dwd",
+"k": "Wichtig zuerst: Der Deutsche Wetterdiens"
+},
+{
+"d": "2026-11-27",
+"g": "ueberg_heute2",
+"k": "Kommen wir zum Wetter für heute. "
+},
+{
+"d": "2026-11-27",
+"g": "tag",
+"k": "Was bringt der Tag heute? Viele Wolken, "
+},
+{
+"d": "2026-11-27",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-11-27",
+"g": "gestern_gleich",
+"k": "Kaum anders als gestern."
+},
+{
+"d": "2026-11-27",
+"g": "klima_kalt",
+"k": "Das ist deutlich kälter, als es um diese"
+},
+{
+"d": "2026-11-27",
+"g": "seit_kalt",
+"k": "So kalt war es tagsüber zuletzt am 25. J"
+},
+{
+"d": "2026-11-27",
+"g": "ueberg_tipp",
+"k": "Mein Tipp für heute: "
+},
+{
+"d": "2026-11-27",
+"g": "ueberg_morgen2",
+"k": "Und wie geht’s morgen weiter? "
+},
+{
+"d": "2026-11-27",
+"g": "tag",
+"k": "Morgen, am Samstag, wird es ungemütlich:"
+},
+{
+"d": "2026-11-27",
+"g": "frost2",
+"k": "In der Nacht zum Samstag gibt es Frost: "
+},
+{
+"d": "2026-11-27",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-11-27",
+"g": "kaltluft",
+"k": "In der klaren Nacht sammelt sich die kal"
+},
+{
+"d": "2026-11-27",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-11-27",
+"g": "frage",
+"k": "Was habt ihr am Wochenende vor? Schreibt"
+},
+{
+"d": "2026-11-27",
+"g": "folgen",
+"k": "Kennt ihr jemanden im Odenwald, der imme"
+},
+{
+"d": "2026-11-27",
+"g": "dwd",
+"k": "Wichtig zuerst: Der Deutsche Wetterdiens"
+},
+{
+"d": "2026-11-27",
+"g": "ueberg_heute2",
+"k": "Kommen wir zum Wetter für heute. "
+},
+{
+"d": "2026-11-27",
+"g": "tag",
+"k": "Was bringt der Tag heute? Viele Wolken, "
+},
+{
+"d": "2026-11-27",
+"g": "gestern_gleich",
+"k": "Kaum anders als gestern."
+},
+{
+"d": "2026-11-27",
+"g": "klima_kalt",
+"k": "Das ist deutlich kälter, als es um diese"
+},
+{
+"d": "2026-11-27",
+"g": "seit_kalt",
+"k": "So kalt war es tagsüber zuletzt am 25. J"
+},
+{
+"d": "2026-11-27",
+"g": "ueberg_tipp",
+"k": "Kleiner Tipp am Rande: "
+},
+{
+"d": "2026-11-27",
+"g": "ueberg_morgen2",
+"k": "Und wie geht’s morgen weiter? "
+},
+{
+"d": "2026-11-27",
+"g": "tag",
+"k": "Morgen, am Samstag, wird es ungemütlich:"
+},
+{
+"d": "2026-11-27",
+"g": "frost2",
+"k": "In der Nacht zum Samstag gibt es Frost: "
+},
+{
+"d": "2026-11-27",
+"g": "kaltluft",
+"k": "Typisch Odenwald: In der klaren Nacht sa"
+},
+{
+"d": "2026-11-27",
+"g": "frage",
+"k": "Was habt ihr am Wochenende vor? Schreibt"
+},
+{
+"d": "2026-11-27",
+"g": "folgen",
+"k": "Kennt ihr jemanden im Odenwald, der imme"
+},
+{
+"d": "2026-11-27",
+"g": "dwd",
+"k": "Wichtig zuerst: Der Deutsche Wetterdiens"
+},
+{
+"d": "2026-11-27",
+"g": "ueberg_heute2",
+"k": "Kommen wir zum Wetter für heute. "
+},
+{
+"d": "2026-11-27",
+"g": "tag",
+"k": "Heute gibt es viele Wolken bei Höchstwer"
+},
+{
+"d": "2026-11-27",
+"g": "gestern_gleich",
+"k": "Kaum anders als gestern."
+},
+{
+"d": "2026-11-27",
+"g": "klima_kalt",
+"k": "Das ist deutlich kälter, als es um diese"
+},
+{
+"d": "2026-11-27",
+"g": "seit_kalt",
+"k": "So kalt war es tagsüber zuletzt am 25. J"
+},
+{
+"d": "2026-11-27",
+"g": "ueberg_tipp",
+"k": "Kleiner Tipp am Rande: "
+},
+{
+"d": "2026-11-27",
+"g": "ueberg_morgen2",
+"k": "Und wie geht’s morgen weiter? "
+},
+{
+"d": "2026-11-27",
+"g": "tag",
+"k": "Morgen, am Samstag, bleibt es kühl: eine"
+},
+{
+"d": "2026-11-27",
+"g": "frost2",
+"k": "In der Nacht zum Samstag geht es in den "
+},
+{
+"d": "2026-11-27",
+"g": "kaltluft",
+"k": "In der klaren Nacht sammelt sich die kal"
+},
+{
+"d": "2026-11-27",
+"g": "alltag",
+"k": "Für den Spaziergang: Mütze und Handschuh"
+},
+{
+"d": "2026-11-27",
+"g": "frage",
+"k": "Was habt ihr am Wochenende vor? Schreibt"
+},
+{
+"d": "2026-11-27",
+"g": "folgen",
+"k": "Noch kein Follower? Ein Klick auf Folgen"
+},
+{
+"d": "2026-11-27",
+"g": "wissen_intro",
+"k": "Willkommen zu Wetterwissen mit Max!"
+},
+{
+"d": "2026-11-27",
+"g": "wissen_ende",
+"k": "Am Montag gibt’s das nächste Wetterwisse"
+},
+{
+"d": "2026-11-27",
+"g": "wissen_thema",
+"k": "Die Frage des Tages: %s"
+},
+{
+"d": "2026-11-27",
+"g": "abend_gruss",
+"k": "Hallo zusammen und guten Abend! Hier ist"
+},
+{
+"d": "2026-11-27",
+"g": "dwd",
+"k": "Wichtig zuerst: Der Deutsche Wetterdiens"
+},
+{
+"d": "2026-11-27",
+"g": "abend_ueberg_nacht",
+"k": "Werfen wir einen Blick auf die Nacht. "
+},
+{
+"d": "2026-11-27",
+"g": "tag",
+"k": "Samstag bleibt es kühl: einen Mix aus So"
+},
+{
+"d": "2026-11-27",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-11-27",
+"g": "kaltluft",
+"k": "Typisch Odenwald: In der klaren Nacht sa"
+},
+{
+"d": "2026-11-27",
+"g": "alltag",
+"k": "Für den Spaziergang: Mütze und Handschuh"
+},
+{
+"d": "2026-11-27",
+"g": "tag",
+"k": "Sonntag kommen die Temperaturen kaum aus"
+},
+{
+"d": "2026-11-27",
+"g": "frost",
+"k": "In der Nacht zum Sonntag wird es frostig"
+},
+{
+"d": "2026-11-27",
+"g": "alltag",
+"k": "Den Regenschirm also besser griffbereit "
+},
+{
+"d": "2026-11-27",
+"g": "folgen_abend",
+"k": "Fürs Wochenende bestens informiert: Folg"
+},
+{
+"d": "2026-11-27",
+"g": "abend_ende",
+"k": "So viel für heute aus dem Studio."
+},
+{
+"d": "2026-11-27",
+"g": "abend_gute_nacht",
+"k": "Macht’s gut und gute Nacht – wir sehen u"
+},
+{
+"d": "2026-11-27",
+"g": "abend_live",
+"k": "Die aktuellen Messwerte findet ihr jeder"
+},
+{
+"d": "2026-11-28",
+"g": "dwd",
+"k": "Erst das Wichtige: Der Deutsche Wetterdi"
+},
+{
+"d": "2026-11-28",
+"g": "r_kalt",
+"k": "Tja, der Winter klopft an. "
+},
+{
+"d": "2026-11-28",
+"g": "ueberg_heute2",
+"k": "Und nun zum Tag. "
+},
+{
+"d": "2026-11-28",
+"g": "tag",
+"k": "Heute erwartet uns viele Wolken – die Te"
+},
+{
+"d": "2026-11-28",
+"g": "ueberg_tipp",
+"k": "Und jetzt mein Tipp: "
+},
+{
+"d": "2026-11-28",
+"g": "ueberg_morgen2",
+"k": "Was bringt der nächste Tag? "
+},
+{
+"d": "2026-11-28",
+"g": "tag",
+"k": "Morgen, am Sonntag, wird es nass, und da"
+},
+{
+"d": "2026-11-28",
+"g": "frost2",
+"k": "In der Nacht zum Sonntag gibt es Frost: "
+},
+{
+"d": "2026-11-28",
+"g": "alltag",
+"k": "Wer viel unterwegs ist: Regenjacke einpa"
+},
+{
+"d": "2026-11-28",
+"g": "unsicher_m",
+"k": "Beim genauen Zeitpunkt sind sich die Mod"
+},
+{
+"d": "2026-11-28",
+"g": "frage",
+"k": "Wer musste heute früh schon Scheiben kra"
+},
+{
+"d": "2026-11-28",
+"g": "folgen",
+"k": "Damit ihr die nächste Unwetterwarnung ni"
+},
+{
+"d": "2026-11-28",
+"g": "dwd",
+"k": "Erst das Wichtige: Der Deutsche Wetterdi"
+},
+{
+"d": "2026-11-28",
+"g": "r_kalt",
+"k": "Tja, der Winter klopft an. "
+},
+{
+"d": "2026-11-28",
+"g": "ueberg_heute2",
+"k": "So, jetzt zum Wetter. "
+},
+{
+"d": "2026-11-28",
+"g": "tag",
+"k": "Heute erwartet uns viele Wolken – die Te"
+},
+{
+"d": "2026-11-28",
+"g": "ueberg_tipp",
+"k": "Und jetzt mein Tipp: "
+},
+{
+"d": "2026-11-28",
+"g": "ueberg_morgen2",
+"k": "Und dann? "
+},
+{
+"d": "2026-11-28",
+"g": "tag",
+"k": "Morgen, am Sonntag, wird es nass, und da"
+},
+{
+"d": "2026-11-28",
+"g": "frost2",
+"k": "In der Nacht zum Sonntag gibt es Frost: "
+},
+{
+"d": "2026-11-28",
+"g": "alltag",
+"k": "Wer viel unterwegs ist: Regenjacke einpa"
+},
+{
+"d": "2026-11-28",
+"g": "frage",
+"k": "Aus welchem Ort im Odenwald schaut ihr z"
+},
+{
+"d": "2026-11-28",
+"g": "folgen",
+"k": "Ein Daumen hoch und ein Follow – damit h"
+},
+{
+"d": "2026-11-28",
+"g": "abend_gruss",
+"k": "Schön, dass ihr einschaltet: Max hier mi"
+},
+{
+"d": "2026-11-28",
+"g": "dwd",
+"k": "Erst das Wichtige: Der Deutsche Wetterdi"
+},
+{
+"d": "2026-11-28",
+"g": "abend_ueberg_nacht",
+"k": "Kommen wir zur Nacht. "
+},
+{
+"d": "2026-11-28",
+"g": "abend_ueberg_morgen",
+"k": "Jetzt der Blick nach vorn. "
+},
+{
+"d": "2026-11-28",
+"g": "tag",
+"k": "Morgen bleibt es frisch: Regen, mit höch"
+},
+{
+"d": "2026-11-28",
+"g": "schauerzeit",
+"k": "Ein Schirm schadet nicht, am Abend kann "
+},
+{
+"d": "2026-11-28",
+"g": "alltag",
+"k": "Wer viel unterwegs ist: Regenjacke einpa"
+},
+{
+"d": "2026-11-28",
+"g": "tag",
+"k": "Dann bleibt es kühl: Nieselregen, höchst"
+},
+{
+"d": "2026-11-28",
+"g": "schauerzeit",
+"k": "Örtlich sind am Vormittag Schauer möglic"
+},
+{
+"d": "2026-11-28",
+"g": "frost",
+"k": "In der Nacht zum Montag wird es frostig,"
+},
+{
+"d": "2026-11-28",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-11-28",
+"g": "nebel_w",
+"k": "Im Mümlingtal hängt morgens der Nebel bi"
+},
+{
+"d": "2026-11-28",
+"g": "folgen_abend",
+"k": "Das Wetter kommt direkt von unserer eige"
+},
+{
+"d": "2026-11-28",
+"g": "abend_ende",
+"k": "Das war es für heute von mir."
+},
+{
+"d": "2026-11-28",
+"g": "abend_gute_nacht",
+"k": "Gute Nacht, Odenwald – bis morgen früh!"
+},
+{
+"d": "2026-11-28",
+"g": "abend_live",
+"k": "Alle Live-Werte gibt es auf wetter-badko"
+},
+{
+"d": "2026-11-28",
+"g": "abend_gruss",
+"k": "Schön, dass ihr einschaltet: Max hier mi"
+},
+{
+"d": "2026-11-28",
+"g": "dwd",
+"k": "Erst das Wichtige: Der Deutsche Wetterdi"
+},
+{
+"d": "2026-11-28",
+"g": "abend_ueberg_nacht",
+"k": "Kommen wir zur Nacht. "
+},
+{
+"d": "2026-11-28",
+"g": "abend_ueberg_morgen",
+"k": "Jetzt der Blick nach vorn. "
+},
+{
+"d": "2026-11-28",
+"g": "tag",
+"k": "Morgen bleibt es frisch: Regen, mit höch"
+},
+{
+"d": "2026-11-28",
+"g": "tag",
+"k": "Dann lässt sich die Sonne kaum blicken –"
+},
+{
+"d": "2026-11-28",
+"g": "frost",
+"k": "In der Nacht zum Montag geht es runter a"
+},
+{
+"d": "2026-11-28",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-11-28",
+"g": "nebel_w",
+"k": "Morgens gibt es in den Tälern Nebel bis "
+},
+{
+"d": "2026-11-28",
+"g": "folgen_abend",
+"k": "Das Wetter kommt direkt von unserer eige"
+},
+{
+"d": "2026-11-28",
+"g": "abend_ende",
+"k": "Das war es für heute von mir."
+},
+{
+"d": "2026-11-28",
+"g": "abend_gute_nacht",
+"k": "Gute Nacht, Odenwald – bis morgen früh!"
+},
+{
+"d": "2026-11-28",
+"g": "abend_live",
+"k": "Alle Live-Werte gibt es auf wetter-badko"
+},
+{
+"d": "2026-11-28",
+"g": "dwd",
+"k": "Erst das Wichtige: Der Deutsche Wetterdi"
+},
+{
+"d": "2026-11-28",
+"g": "r_kalt",
+"k": "Tja, der Winter klopft an. "
+},
+{
+"d": "2026-11-28",
+"g": "ueberg_heute2",
+"k": "So, jetzt zum Wetter. "
+},
+{
+"d": "2026-11-28",
+"g": "tag",
+"k": "Heute erwartet uns viele Wolken – die Te"
+},
+{
+"d": "2026-11-28",
+"g": "ueberg_tipp",
+"k": "Und jetzt mein Tipp: "
+},
+{
+"d": "2026-11-28",
+"g": "ueberg_morgen2",
+"k": "So, und jetzt der Blick nach vorn. "
+},
+{
+"d": "2026-11-28",
+"g": "tag",
+"k": "Morgen, am Sonntag, wird es nass, und da"
+},
+{
+"d": "2026-11-28",
+"g": "frost2",
+"k": "In der Nacht zum Sonntag gibt es Frost: "
+},
+{
+"d": "2026-11-28",
+"g": "alltag",
+"k": "Wer viel unterwegs ist: Regenjacke einpa"
+},
+{
+"d": "2026-11-28",
+"g": "frage",
+"k": "Wer musste heute früh schon Scheiben kra"
+},
+{
+"d": "2026-11-28",
+"g": "folgen",
+"k": "Wer uns folgt, weiß morgens als Erster B"
+},
+{
+"d": "2026-11-28",
+"g": "dwd",
+"k": "Erst das Wichtige: Der Deutsche Wetterdi"
+},
+{
+"d": "2026-11-28",
+"g": "r_kalt",
+"k": "Tja, der Winter klopft an. "
+},
+{
+"d": "2026-11-28",
+"g": "ueberg_heute2",
+"k": "So, jetzt zum Wetter. "
+},
+{
+"d": "2026-11-28",
+"g": "tag",
+"k": "Heute erwartet uns viele Wolken – die Te"
+},
+{
+"d": "2026-11-28",
+"g": "ueberg_tipp",
+"k": "Und jetzt mein Tipp: "
+},
+{
+"d": "2026-11-28",
+"g": "ueberg_morgen2",
+"k": "So, und jetzt der Blick nach vorn. "
+},
+{
+"d": "2026-11-28",
+"g": "tag",
+"k": "Morgen, am Sonntag, wird es nass, und da"
+},
+{
+"d": "2026-11-28",
+"g": "frost2",
+"k": "In der Nacht zum Sonntag gibt es Frost: "
+},
+{
+"d": "2026-11-28",
+"g": "alltag",
+"k": "Wer viel unterwegs ist: Regenjacke einpa"
+},
+{
+"d": "2026-11-28",
+"g": "frage",
+"k": "Wer musste heute früh schon Scheiben kra"
+},
+{
+"d": "2026-11-28",
+"g": "folgen",
+"k": "Wer uns folgt, weiß morgens als Erster B"
+},
+{
+"d": "2026-11-28",
+"g": "dwd",
+"k": "Erst das Wichtige: Der Deutsche Wetterdi"
+},
+{
+"d": "2026-11-28",
+"g": "ueberg_heute2",
+"k": "So, jetzt zum Wetter. "
+},
+{
+"d": "2026-11-28",
+"g": "tag",
+"k": "Heute: Regen, und das Thermometer klette"
+},
+{
+"d": "2026-11-28",
+"g": "gestern_nass",
+"k": "Nach dem trockenen Tag gestern kommt heu"
+},
+{
+"d": "2026-11-28",
+"g": "klima_normal",
+"k": "Das ist ganz normal für die Jahreszeit."
+},
+{
+"d": "2026-11-28",
+"g": "ueberg_tipp",
+"k": "Und wenn ihr noch nichts vorhabt: "
+},
+{
+"d": "2026-11-28",
+"g": "ueberg_morgen2",
+"k": "So, und jetzt der Blick nach vorn. "
+},
+{
+"d": "2026-11-28",
+"g": "tag",
+"k": "Morgen, am Montag, gibt es viele Wolken "
+},
+{
+"d": "2026-11-28",
+"g": "frost",
+"k": "In der Nacht zum Montag friert es, bis 0"
+},
+{
+"d": "2026-11-28",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-11-28",
+"g": "frage",
+"k": "Wer musste heute früh schon Scheiben kra"
+},
+{
+"d": "2026-11-28",
+"g": "folgen",
+"k": "Wer uns folgt, weiß morgens als Erster B"
+},
+{
+"d": "2026-11-28",
+"g": "dwd",
+"k": "Erst das Wichtige: Der Deutsche Wetterdi"
+},
+{
+"d": "2026-11-28",
+"g": "ueberg_heute2",
+"k": "So, jetzt zum Wetter. "
+},
+{
+"d": "2026-11-28",
+"g": "tag",
+"k": "Heute: Regen, und das Thermometer klette"
+},
+{
+"d": "2026-11-28",
+"g": "gestern_nass",
+"k": "Nach dem trockenen Tag gestern kommt heu"
+},
+{
+"d": "2026-11-28",
+"g": "klima_normal",
+"k": "Das ist ganz normal für die Jahreszeit."
+},
+{
+"d": "2026-11-28",
+"g": "ueberg_tipp",
+"k": "Was könnt ihr heute machen? "
+},
+{
+"d": "2026-11-28",
+"g": "ueberg_morgen2",
+"k": "So, und jetzt der Blick nach vorn. "
+},
+{
+"d": "2026-11-28",
+"g": "tag",
+"k": "Morgen, am Montag, gibt es viele Wolken "
+},
+{
+"d": "2026-11-28",
+"g": "frost",
+"k": "In der Nacht zum Montag friert es, bis 0"
+},
+{
+"d": "2026-11-28",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-11-28",
+"g": "frage",
+"k": "Wer musste heute früh schon Scheiben kra"
+},
+{
+"d": "2026-11-28",
+"g": "folgen",
+"k": "Wer uns folgt, weiß morgens als Erster B"
+},
+{
+"d": "2026-11-28",
+"g": "dwd",
+"k": "Erst das Wichtige: Der Deutsche Wetterdi"
+},
+{
+"d": "2026-11-28",
+"g": "ueberg_heute2",
+"k": "So, jetzt zum Wetter. "
+},
+{
+"d": "2026-11-28",
+"g": "tag",
+"k": "Heute: Regen, und das Thermometer klette"
+},
+{
+"d": "2026-11-28",
+"g": "gestern_nass",
+"k": "Nach dem trockenen Tag gestern kommt heu"
+},
+{
+"d": "2026-11-28",
+"g": "klima_normal",
+"k": "Das ist ganz normal für die Jahreszeit."
+},
+{
+"d": "2026-11-28",
+"g": "ueberg_tipp",
+"k": "Was könnt ihr heute machen? "
+},
+{
+"d": "2026-11-28",
+"g": "ueberg_morgen2",
+"k": "So, und jetzt der Blick nach vorn. "
+},
+{
+"d": "2026-11-28",
+"g": "tag",
+"k": "Morgen, am Montag, gibt es viele Wolken "
+},
+{
+"d": "2026-11-28",
+"g": "frost",
+"k": "In der Nacht zum Montag friert es, bis 0"
+},
+{
+"d": "2026-11-28",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-11-28",
+"g": "frage",
+"k": "Wer musste heute früh schon Scheiben kra"
+},
+{
+"d": "2026-11-28",
+"g": "folgen",
+"k": "Ein Daumen hoch und ein Follow – damit h"
+},
+{
+"d": "2026-11-29",
+"g": "dwd",
+"k": "Wichtig zuerst: Der Deutsche Wetterdiens"
+},
+{
+"d": "2026-11-29",
+"g": "ueberg_heute2",
+"k": "Kommen wir zum Wetter für heute. "
+},
+{
+"d": "2026-11-29",
+"g": "tag",
+"k": "Heute zeigt sich das Wetter nass, die Hö"
+},
+{
+"d": "2026-11-29",
+"g": "schauerzeit",
+"k": "Schauer gibt es am ehesten am Abend – ni"
+},
+{
+"d": "2026-11-29",
+"g": "gestern_nass",
+"k": "Nach dem trockenen Tag gestern kann es h"
+},
+{
+"d": "2026-11-29",
+"g": "ueberg_tipp",
+"k": "Und jetzt mein Tipp: "
+},
+{
+"d": "2026-11-29",
+"g": "ueberg_morgen2",
+"k": "Und wie geht’s morgen weiter? "
+},
+{
+"d": "2026-11-29",
+"g": "tag",
+"k": "Morgen, am Montag, wird es ziemlich grau"
+},
+{
+"d": "2026-11-29",
+"g": "frost",
+"k": "Achtung, in der Nacht zum Montag gibt es"
+},
+{
+"d": "2026-11-29",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-11-29",
+"g": "nebel_m",
+"k": "Hier und da kann sich morgens in den Täl"
+},
+{
+"d": "2026-11-29",
+"g": "frage",
+"k": "Regnet es bei euch schon? Schreibt mir e"
+},
+{
+"d": "2026-11-29",
+"g": "folgen",
+"k": "Das Wetter kommt hier direkt von unserer"
+},
+{
+"d": "2026-11-29",
+"g": "dwd",
+"k": "Wichtig zuerst: Der Deutsche Wetterdiens"
+},
+{
+"d": "2026-11-29",
+"g": "ueberg_heute2",
+"k": "Kommen wir zum Wetter für heute. "
+},
+{
+"d": "2026-11-29",
+"g": "tag",
+"k": "Heute zeigt sich das Wetter nass, die Hö"
+},
+{
+"d": "2026-11-29",
+"g": "gestern_nass",
+"k": "Anders als gestern wird es heute nass."
+},
+{
+"d": "2026-11-29",
+"g": "ueberg_tipp",
+"k": "Ihr sucht noch was für heute? "
+},
+{
+"d": "2026-11-29",
+"g": "ueberg_morgen2",
+"k": "Und wie geht’s morgen weiter? "
+},
+{
+"d": "2026-11-29",
+"g": "tag",
+"k": "Morgen, am Montag, wird es ziemlich grau"
+},
+{
+"d": "2026-11-29",
+"g": "frost",
+"k": "Achtung, in der Nacht zum Montag gibt es"
+},
+{
+"d": "2026-11-29",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-11-29",
+"g": "nebel_m",
+"k": "Hier und da kann sich morgens in den Täl"
+},
+{
+"d": "2026-11-29",
+"g": "frage",
+"k": "Regnet es bei euch schon? Schreibt mir e"
+},
+{
+"d": "2026-11-29",
+"g": "folgen",
+"k": "Das Wetter kommt hier direkt von unserer"
+},
+{
+"d": "2026-11-29",
+"g": "dwd",
+"k": "Wichtig zuerst: Der Deutsche Wetterdiens"
+},
+{
+"d": "2026-11-29",
+"g": "ueberg_heute2",
+"k": "Kommen wir zum Wetter für heute. "
+},
+{
+"d": "2026-11-29",
+"g": "tag",
+"k": "Heute zeigt sich das Wetter nass, die Hö"
+},
+{
+"d": "2026-11-29",
+"g": "gestern_nass",
+"k": "Anders als gestern wird es heute nass."
+},
+{
+"d": "2026-11-29",
+"g": "ueberg_tipp",
+"k": "Ihr sucht noch was für heute? "
+},
+{
+"d": "2026-11-29",
+"g": "ueberg_morgen2",
+"k": "Und wie geht’s morgen weiter? "
+},
+{
+"d": "2026-11-29",
+"g": "tag",
+"k": "Morgen, am Montag, wird es ziemlich grau"
+},
+{
+"d": "2026-11-29",
+"g": "frost",
+"k": "Achtung, in der Nacht zum Montag gibt es"
+},
+{
+"d": "2026-11-29",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-11-29",
+"g": "nebel_w",
+"k": "Morgens liegt in den Tälern Nebel bis et"
+},
+{
+"d": "2026-11-29",
+"g": "frage",
+"k": "Regnet es bei euch schon? Schreibt mir e"
+},
+{
+"d": "2026-11-29",
+"g": "folgen",
+"k": "Das Wetter kommt hier direkt von unserer"
+},
+{
+"d": "2026-11-29",
+"g": "dwd",
+"k": "Ein Hinweis vorab: Für unsere Gegend gel"
+},
+{
+"d": "2026-11-29",
+"g": "ueberg_heute2",
+"k": "So, jetzt zum Wetter. "
+},
+{
+"d": "2026-11-29",
+"g": "tag",
+"k": "Heute zeigt sich das Wetter nass, die Hö"
+},
+{
+"d": "2026-11-29",
+"g": "gestern_nass",
+"k": "Anders als gestern wird es heute nass."
+},
+{
+"d": "2026-11-29",
+"g": "mundart",
+"k": "Des werd e nass Sach!"
+},
+{
+"d": "2026-11-29",
+"g": "kein_ausflug",
+"k": "Heute ist jeder Weg ein kleines Abenteue"
+},
+{
+"d": "2026-11-29",
+"g": "ueberg_morgen2",
+"k": "Und morgen? "
+},
+{
+"d": "2026-11-29",
+"g": "tag",
+"k": "Am Montag gibt es viele Wolken, und bei "
+},
+{
+"d": "2026-11-29",
+"g": "frost",
+"k": "Achtung, in der Nacht zum Montag gibt es"
+},
+{
+"d": "2026-11-29",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-11-29",
+"g": "nebel_w",
+"k": "Morgens liegt in den Tälern Nebel bis et"
+},
+{
+"d": "2026-11-29",
+"g": "frage",
+"k": "Regnet es bei euch schon? Schreibt mir e"
+},
+{
+"d": "2026-11-29",
+"g": "folgen",
+"k": "Das Wetter kommt hier direkt von unserer"
+},
+{
+"d": "2026-11-29",
+"g": "dwd",
+"k": "Ein Hinweis vorab: Für unsere Gegend gel"
+},
+{
+"d": "2026-11-29",
+"g": "ueberg_heute2",
+"k": "So, jetzt zum Wetter. "
+},
+{
+"d": "2026-11-29",
+"g": "tag",
+"k": "Heute zeigt sich das Wetter nass, die Hö"
+},
+{
+"d": "2026-11-29",
+"g": "gestern_nass",
+"k": "Anders als gestern wird es heute nass."
+},
+{
+"d": "2026-11-29",
+"g": "mundart",
+"k": "Des werd e nass Sach!"
+},
+{
+"d": "2026-11-29",
+"g": "kein_ausflug",
+"k": "Heute ist jeder Weg ein kleines Abenteue"
+},
+{
+"d": "2026-11-29",
+"g": "ueberg_morgen2",
+"k": "Und morgen? "
+},
+{
+"d": "2026-11-29",
+"g": "tag",
+"k": "Am Montag gibt es viele Wolken, und bei "
+},
+{
+"d": "2026-11-29",
+"g": "frost",
+"k": "Achtung, in der Nacht zum Montag gibt es"
+},
+{
+"d": "2026-11-29",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-11-29",
+"g": "nebel_w",
+"k": "Morgens liegt in den Tälern Nebel bis et"
+},
+{
+"d": "2026-11-29",
+"g": "frage",
+"k": "Regnet es bei euch schon? Schreibt mir e"
+},
+{
+"d": "2026-11-29",
+"g": "folgen",
+"k": "Das Wetter kommt hier direkt von unserer"
+},
+{
+"d": "2026-11-29",
+"g": "dwd",
+"k": "Wichtig zuerst: Der Deutsche Wetterdiens"
+},
+{
+"d": "2026-11-29",
+"g": "ueberg_heute2",
+"k": "Kommen wir zum Wetter für heute. "
+},
+{
+"d": "2026-11-29",
+"g": "tag",
+"k": "Heute zeigt sich das Wetter nass, die Hö"
+},
+{
+"d": "2026-11-29",
+"g": "gestern_nass",
+"k": "Anders als gestern wird es heute nass."
+},
+{
+"d": "2026-11-29",
+"g": "kein_ausflug",
+"k": "Heute ist jeder Weg ein kleines Abenteue"
+},
+{
+"d": "2026-11-29",
+"g": "ueberg_morgen2",
+"k": "Und dann? "
+},
+{
+"d": "2026-11-29",
+"g": "tag",
+"k": "Morgen, am Montag, wird es ziemlich grau"
+},
+{
+"d": "2026-11-29",
+"g": "frost",
+"k": "Achtung, in der Nacht zum Montag gibt es"
+},
+{
+"d": "2026-11-29",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-11-29",
+"g": "nebel_w",
+"k": "Morgens liegt in den Tälern Nebel bis et"
+},
+{
+"d": "2026-11-29",
+"g": "frage",
+"k": "Was macht ihr an so einem Regentag? Verr"
+},
+{
+"d": "2026-11-29",
+"g": "folgen",
+"k": "Das Wetter kommt hier direkt von unserer"
+},
+{
+"d": "2026-11-29",
+"g": "dwd",
+"k": "Ein Hinweis vorab: Für unsere Gegend gel"
+},
+{
+"d": "2026-11-29",
+"g": "tag",
+"k": "Am Montag gibt es viele Wolken, und bei "
+},
+{
+"d": "2026-11-29",
+"g": "frost",
+"k": "Achtung, in der Nacht zum Montag gibt es"
+},
+{
+"d": "2026-11-29",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-11-29",
+"g": "tag",
+"k": "Am Dienstag heißt es Jacke an – viele Wo"
+},
+{
+"d": "2026-11-29",
+"g": "frost2",
+"k": "In der Nacht zum Dienstag geht es in den"
+},
+{
+"d": "2026-11-29",
+"g": "tag",
+"k": "Am Mittwoch: Regen, und das Thermometer "
+},
+{
+"d": "2026-11-29",
+"g": "schauerzeit",
+"k": "Örtlich sind am Nachmittag und am Abend "
+},
+{
+"d": "2026-11-29",
+"g": "frost2",
+"k": "In der Nacht zum Mittwoch geht es in den"
+},
+{
+"d": "2026-11-29",
+"g": "nebel_m",
+"k": "Hier und da kann sich morgens in den Täl"
+},
+{
+"d": "2026-11-29",
+"g": "alltag",
+"k": "Den Regenschirm also besser griffbereit "
+},
+{
+"d": "2026-11-29",
+"g": "dwd",
+"k": "Ein Hinweis vorab: Für unsere Gegend gel"
+},
+{
+"d": "2026-11-29",
+"g": "ueberg_heute2",
+"k": "Schauen wir, was der Tag bringt. "
+},
+{
+"d": "2026-11-29",
+"g": "tag",
+"k": "Heute zeigt sich das Wetter nass, die Hö"
+},
+{
+"d": "2026-11-29",
+"g": "schauerzeit",
+"k": "Schauer gibt es am ehesten am Abend – ni"
+},
+{
+"d": "2026-11-29",
+"g": "gestern_nass",
+"k": "Anders als gestern sind heute Schauer mö"
+},
+{
+"d": "2026-11-29",
+"g": "mundart",
+"k": "Do bleibt mer liewer drinne."
+},
+{
+"d": "2026-11-29",
+"g": "kein_ausflug",
+"k": "Heute ist jeder Weg ein kleines Abenteue"
+},
+{
+"d": "2026-11-29",
+"g": "ueberg_morgen2",
+"k": "Und morgen? "
+},
+{
+"d": "2026-11-29",
+"g": "tag",
+"k": "Morgen, am Montag, wird es ziemlich grau"
+},
+{
+"d": "2026-11-29",
+"g": "frost",
+"k": "Achtung, in der Nacht zum Montag gibt es"
+},
+{
+"d": "2026-11-29",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-11-29",
+"g": "frage",
+"k": "Wie kalt war es heute Morgen bei euch? S"
+},
+{
+"d": "2026-11-29",
+"g": "folgen",
+"k": "Ihr schaut gerade zum ersten Mal zu? Dan"
+},
+{
+"d": "2026-11-29",
+"g": "dwd",
+"k": "Ein Hinweis vorab: Für unsere Gegend gel"
+},
+{
+"d": "2026-11-29",
+"g": "ueberg_heute2",
+"k": "Schauen wir, was der Tag bringt. "
+},
+{
+"d": "2026-11-29",
+"g": "tag",
+"k": "Heute: Viele Wolken, und das Thermometer"
+},
+{
+"d": "2026-11-29",
+"g": "vereinzelt",
+"k": "Ganz ausschließen lässt sich ein einzeln"
+},
+{
+"d": "2026-11-29",
+"g": "gestern_gleich",
+"k": "Temperaturmäßig also ähnlich wie gestern"
+},
+{
+"d": "2026-11-29",
+"g": "kein_ausflug",
+"k": "Heute ist jeder Weg ein kleines Abenteue"
+},
+{
+"d": "2026-11-29",
+"g": "ueberg_morgen2",
+"k": "Und morgen? "
+},
+{
+"d": "2026-11-29",
+"g": "tag",
+"k": "Morgen, am Montag, wird es ziemlich grau"
+},
+{
+"d": "2026-11-29",
+"g": "frost",
+"k": "Achtung, in der Nacht zum Montag gibt es"
+},
+{
+"d": "2026-11-29",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-11-29",
+"g": "frage",
+"k": "Wie kalt war es heute Morgen bei euch? S"
+},
+{
+"d": "2026-11-29",
+"g": "folgen",
+"k": "Ihr schaut gerade zum ersten Mal zu? Dan"
+}
+]

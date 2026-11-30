@@ -1,0 +1,46 @@
+{
+ "version": "0.3.2",
+ "datum": "2026-11-29",
+ "apk": "app/odenwetter-105.apk",
+ "apk_version": "1.0.5",
+ "neu": [
+  {
+   "version": "0.1",
+   "datum": "29.11.2026",
+   "punkte": [
+    "Erste Vorschau: Jetzt, Heute, Videos, Odenwald und Mehr",
+    "DWD-Warnungen für den ganzen Odenwaldkreis",
+    "Storys im Vollbild wie bei Instagram"
+   ]
+  },
+  {
+   "version": "0.2",
+   "datum": "29.11.2026",
+   "punkte": [
+    "Push-Benachrichtigungen: Unwetter, alle DWD-Warnungen, neue Videos, Wetter am Morgen",
+    "Schalter reagieren sofort und zuverlässig"
+   ]
+  },
+  {
+   "version": "0.3",
+   "datum": "29.11.2026",
+   "punkte": [
+    "Live-Werte der eigenen Station kommen jetzt direkt – jede Minute neu"
+   ]
+  },
+  {
+   "version": "0.3.1",
+   "datum": "29.11.2026",
+   "punkte": [
+    "Die rote Zahl bei „Heute“ zeigt nur noch neue Beiträge seit deinem letzten Blick"
+   ]
+  },
+  {
+   "version": "0.3.2",
+   "datum": "29.11.2026",
+   "punkte": [
+    "Oben steht jetzt „Family and Friends Version“"
+   ]
+  }
+ ]
+}
