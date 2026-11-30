@@ -108,6 +108,16 @@
    "text": "Max erklärt das Wetter – jetzt ansehen!",
    "url": "./#heute",
    "zeit": "2026-11-30T15:04:35+01:00"
+  },
+  {
+   "id": "dwd-000.08a0dc91-7cf2-4803-bee9-b62b8c83d1eb",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Wetterwarnung: Frost",
+   "text": "Gültig heute 20:00 Uhr bis morgen 10:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-11-30T16:48:43+01:00"
   }
  ]
 }
