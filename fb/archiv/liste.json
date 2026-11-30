@@ -1,5 +1,16 @@
 [
  {
+  "datum": "2026-11-30",
+  "datei": "2026-11-30.mp4",
+  "art": "morgen",
+  "erstellt": "2026-11-30T06:09+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Frost"
+  ],
+  "dauer": 139.1
+ },
+ {
   "datum": "2026-11-29",
   "datei": "2026-11-29-woche.mp4",
   "art": "woche",
@@ -132,30 +143,5 @@
    "Amtliche Warnung vor Glätte"
   ],
   "dauer": 130.5
- },
- {
-  "datum": "2026-11-23",
-  "datei": "2026-11-23-abend.mp4",
-  "art": "abend",
-  "erstellt": "2026-11-23T18:20+00:00",
-  "special": false,
-  "warn": [
-   "Amtliche Warnung vor Frost",
-   "Amtliche Warnung vor Glätte"
-  ],
-  "dauer": 115.5
- },
- {
-  "datum": "2026-11-23",
-  "datei": "2026-11-23.mp4",
-  "art": "morgen",
-  "erstellt": "2026-11-23T06:09+00:00",
-  "special": false,
-  "warn": [
-   "Amtliche Warnung vor Frost",
-   "Amtliche Warnung vor Glätte für Bad König, Breuberg, Brensbach, Brombachtal, Fränkisch-Crumbach, Höchst, Lützelbach, Michelstadt, Mossautal, Reichelsheim",
-   "Amtliche Warnung vor Nebel für Bad König, Breuberg, Brensbach, Brombachtal, Fränkisch-Crumbach, Höchst, Lützelbach, Michelstadt, Mossautal, Reichelsheim"
-  ],
-  "dauer": 156.0
  }
 ]
