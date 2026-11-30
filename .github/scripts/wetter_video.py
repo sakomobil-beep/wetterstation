@@ -1266,6 +1266,11 @@ def skript(days, warn, heute, nur_special=False):
     if not nur_special:   # 19.11.2026: echter Minutenwert der Station direkt vor dem Bau (Cloudflare-Empfänger)
         jetzt_satz = station_jetzt_satz(rnd)
         if jetzt_satz: seg[-1]['text'] += ' ' + jetzt_satz
+        try:   # 30.11.2026 (Kingman): Hitliste – kältester Ort der Nacht aus den Stationen in „Aktuell Odenwald“ (kein Tipp)
+            import hitliste
+            _hl = hitliste.max_satz(rnd)
+            if _hl: seg[-1]['text'] += ' ' + _hl
+        except Exception as e: print('Hitliste nicht möglich:', e)
     if not nur_special and a.get('gestern'):
         seg.append(dict(art='rueckblick', bg='schloss', tafel_img=tafel_gestern(a['gestern'], heute - dt.timedelta(days=1)),
                         text=gestern_txt(a['gestern'], rnd)))

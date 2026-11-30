@@ -13,6 +13,7 @@ Aufruf:  fb_senden.py video  -> Video-Wetterbericht (fb/wetter.mp4) ab 7 Uhr, 1x
          fb_senden.py story      -> Morgen-Story (fb/story.jpg) auf Facebook + Instagram, ab 7 Uhr (Sa/So 8 Uhr)
          fb_senden.py mittagstory -> Mittags-Story (fb/mittagstory.jpg) auf Facebook + Instagram, ab 12 Uhr
          fb_senden.py abendstory -> Abend-Story mit dem Wetter für morgen (fb/abendstory.jpg) auf Facebook + Instagram, ab 19 Uhr
+         fb_senden.py glaette  -> Glätte-Karte der Gemeinden (fb/glaette.jpg) ab 20:30 Uhr, nur bei Gelb/Rot, 1x pro Tag (30.11.2026)
          fb_senden.py woche    -> Wochenausblick-Video (fb/woche.mp4), sonntags ab 20 Uhr, 1x pro Woche
          fb_senden.py sonder   -> neue Sondermeldungen aus fb/sonder.json, je Lage 1x pro Tag; standardmäßig nur amtliche DWD-Warnungen
                           (Variable FB_SONDER_AUTO: amtlich | alle | aus)
@@ -398,6 +399,20 @@ def main():
         if senden('mittag.jpg', j['text'], 'mittag'):
             M['mittag'] = heute; M['mittag_zeit'] = jetzt.isoformat(timespec='minutes')
             push('Mittagsbeitrag gepostet', 'Die Karte mit dem Rest des Tages ist jetzt auf Facebook und Instagram online.', tags='map,white_check_mark')
+    elif modus == 'glaette':   # 30.11.2026: Glätte-Karte der Gemeinden, ab 20:30 Uhr – nur wenn mindestens eine Gemeinde gelb oder rot ist
+        jetzt = dt.datetime.now(TZ)
+        if (jetzt.hour, jetzt.minute) < (20, 25): print('Glätte-Karte erst ab 20:30 Uhr.'); return
+        if jetzt.hour >= 22: print('Zu spät für die Glätte-Karte (nach 22 Uhr).'); return
+        try: j = json.load(open(os.path.join(FB, 'glaette.json'), encoding='utf-8'))
+        except Exception: print('Keine Glätte-Karte vorhanden.'); return
+        if j.get('datum') != heute or j.get('erstellt', '')[11:13] < '20': print('Glätte-Karte ist nicht von heute Abend.'); return
+        if not j.get('posten'): print('Überall grün – kein Glätte-Post.'); return
+        if M.get('glaette') == heute: print('Glätte-Karte heute schon gepostet.'); return
+        time.sleep(int(os.environ.get('FB_WARTEN', '90')))
+        if frisch_gepostet('glaette', heute): return
+        if senden('glaette.jpg', j['text'], 'glaette'):
+            M['glaette'] = heute; M['glaette_zeit'] = jetzt.isoformat(timespec='minutes')
+            push('Glätte-Karte gepostet', j['text'].split('\n')[2][:200] if len(j['text'].split('\n')) > 2 else 'Die Glätte-Karte ist online.', tags='snowflake,map')
     elif modus == 'abendstory':   # Facebook + Instagram: Story mit dem Wetter von morgen, zusammen mit dem Abendvideo
         jetzt = dt.datetime.now(TZ)
         if jetzt.hour < 19: print('Vor 19 Uhr – Abend-Story kommt später.'); return

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TEST – Glätte-Karte &amp; Hitliste | Private Wetterstation Bad König</title>
+<!-- Testseite (30.11.2026): nirgends verlinkt, für Suchmaschinen gesperrt. Geht erst nach Kingmans OK auf die richtige Seite. -->
+<style>
+:root{--bg:#EAF0F3;--surface:#fff;--ink:#12252E;--muted:#56707C;--line:#D6E0E5;--accent:#1A6BA6;--gruen:#4CAF50;--gelb:#FAC428;--rot:#E53935}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.test{background:#f59e0b;color:#1b1b1b;text-align:center;font-weight:700;font-size:14px;padding:6px}
+.kopf{background:linear-gradient(180deg,#0b1a33 0%,#1d3f6e 55%,#3d6fa3 100%);color:#fff;padding:18px 16px 70px}
+.kopf .in{max-width:900px;margin:0 auto}.kopf a{color:#fff;opacity:.9;text-decoration:none}
+h1{margin:6px 0 2px;font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.15}.unter{opacity:.9;font-size:14px}
+.wrap{max-width:900px;margin:-50px auto 0;padding:0 16px 40px;display:grid;gap:14px}
+.card{background:var(--surface);border-radius:16px;padding:18px 20px}
+h2{margin:0 0 4px;font-size:1.25rem}.klein{font-size:13px;color:var(--muted)}
+.karte{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+svg.gk{width:100%;height:auto;display:block}
+svg.gk path{stroke:#fff;stroke-width:1.6;cursor:pointer;transition:opacity .15s}svg.gk path:hover{opacity:.8}svg.gk path.sel{stroke:#12252E;stroke-width:3}
+svg.gk text{font:700 11px system-ui,sans-serif;fill:#12252E;paint-order:stroke;stroke:#fff;stroke-width:3px;pointer-events:none;text-anchor:middle}
+.info{border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:120px}
+.info b{font-size:1.1rem}.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600;color:#12252E}
+.leg{display:grid;gap:6px;margin-top:12px;font-size:14px}.leg span{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:8px}
+.hit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.hit div{border-radius:12px;padding:10px 12px;background:#f3f7fa;border-top:4px solid}
+.hit small{display:block;color:var(--muted);font-size:12px}.hit b{display:block;font-size:18px}.hit em{font-style:normal;font-weight:700;font-size:20px}
+.fuss{font-size:13px;color:var(--muted);text-align:center}
+@media(max-width:700px){.karte{grid-template-columns:1fr}.hit{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="test">TESTSEITE – nur für Kingman, nicht verlinkt</div>
+<header class="kopf"><div class="in">
+<a href="https://wetter-badkoenig.de/">Private Wetterstation Bad König</a>
+<h1>Glätte-Karte für heute Nacht</h1>
+<div class="unter" id="titel">Odenwaldkreis · wird geladen …</div>
+</div></header>
+<main class="wrap">
+<section class="card">
+<div class="karte">
+<svg class="gk" id="gk" viewBox="0 0 400 420" role="img" aria-label="Karte der Gemeinden im Odenwaldkreis"></svg>
+<div>
+<div class="info" id="info"><b>Gemeinde antippen</b><div class="klein">Dann siehst du, was die Modelle für die Nacht erwarten.</div></div>
+<div class="leg">
+<div><span style="background:var(--gruen)"></span>keine Glätte erwartet</div>
+<div><span style="background:var(--gelb)"></span>Reif / Bodenfrost möglich</div>
+<div><span style="background:var(--rot)"></span>Glätte: überfrierende Nässe, Schnee oder Glatteis</div>
+</div>
+<p class="klein" id="stand"></p>
+</div>
+</div>
+<p class="klein">Berechnet je Gemeinde aus vier Wettermodellen (ICON-D2, AROME, ECMWF, ICON-EU) für 18 bis 10 Uhr – mit derselben Regel, die Max für seine Glätte-Hinweise nutzt. Zahl = erwarteter Tiefstwert.</p>
+</section>
+<section class="card">
+<h2>Hitliste des Tages</h2>
+<div class="klein" id="hstand">wird geladen …</div>
+<div class="hit" id="hit"></div>
+</section>
+<p class="fuss">Gemeindegrenzen: © GeoBasis-DE / BKG (VG250) · <a href="https://wetter-badkoenig.de/impressum.html">Impressum &amp; Datenschutz</a></p>
+</main>
+<script>
+(function(){
+var FARBE={gruen:'#4CAF50',gelb:'#FAC428',rot:'#E53935'},ART={keine:'keine Glätte',reif:'Reif',naesse:'überfrierende Nässe',schnee:'Schnee',glatteis:'Glatteis'};
+var OFF={'Bad König':[14,-6],'Brombachtal':[-10,6],'Fränkisch-Crumbach':[-6,4],'Brensbach':[4,-6],'Höchst i.Odw.':[4,2],'Reichelsheim (Odenwald)':[-4,8]};
+var KURZ={'Höchst i.Odw.':'Höchst','Reichelsheim (Odenwald)':'Reichelsheim','Fränkisch-Crumbach':'Fr.-Crumbach'};
+function z(v){return Math.abs(v)<0.05?'0':v.toFixed(1).replace('.',',').replace('-','−')}
+function j(u){return fetch('https://wetter-badkoenig.de/data/'+u+'?x='+Date.now()).then(function(r){return r.json()})}
+var lo0=8.80,lo1=9.18,la0=49.47,la1=49.86,kx=Math.cos(49.67*Math.PI/180),sc=Math.min(390/((lo1-lo0)*kx),410/(la1-la0)),ox=(400-(lo1-lo0)*kx*sc)/2;
+function P(p){return [(ox+(p[0]-lo0)*kx*sc).toFixed(1),(5+(la1-p[1])*sc).toFixed(1)]}
+Promise.all([j('odenwald-gemeinden.json'),j('glaette-karte.json')]).then(function(r){
+ var G=r[0].gemeinden,K=r[1],svg=document.getElementById('gk'),h='',t='';
+ document.getElementById('titel').textContent='Odenwaldkreis · '+K.nacht.titel;
+ document.getElementById('stand').textContent='Stand: '+K.stand.slice(8,10)+'.'+K.stand.slice(5,7)+'. '+K.stand.slice(11,16)+' Uhr';
+ Object.keys(G).forEach(function(n){var k=K.gemeinden[n];if(!k)return;var d='',big=G[n][0];
+  G[n].forEach(function(poly){if(poly.length>big.length)big=poly;d+='M'+poly.map(function(p){return P(p).join(',')}).join('L')+'Z'});
+  h+='<path data-n="'+n+'" d="'+d+'" fill="'+FARBE[k.farbe]+'"/>';
+  var cx=0,cy=0;big.forEach(function(p){cx+=p[0];cy+=p[1]});var c=P([cx/big.length,cy/big.length]),o=OFF[n]||[0,0];c=[+c[0]+o[0],+c[1]+o[1]];
+  t+='<text x="'+c[0]+'" y="'+(c[1]-2)+'">'+(KURZ[n]||n)+'</text><text x="'+c[0]+'" y="'+(+c[1]+11)+'">'+z(k.tmin)+'°</text>'});
+ svg.innerHTML=h+t;
+ svg.addEventListener('click',function(e){var n=e.target.getAttribute('data-n');if(!n)return;var k=K.gemeinden[n];
+  [].forEach.call(svg.querySelectorAll('path'),function(p){p.classList.toggle('sel',p===e.target)});
+  var a=k.arten,teile=['reif','naesse','schnee','glatteis'].filter(function(x){return a[x]}).map(function(x){return ART[x]+' '+a[x]+' %'});
+  document.getElementById('info').innerHTML='<b>'+(k.name||n)+'</b><div style="margin:6px 0"><span class="pill" style="background:'+FARBE[k.farbe]+'">'+(k.stufe=='keine'?'keine Glätte erwartet':ART[k.stufe]+' möglich')+'</span></div>'+
+   '<div>Tiefstwert der Nacht: <b>'+z(k.tmin)+' °C</b></div><div class="klein">'+(teile.length?'Anteil der Modelle: '+teile.join(', '):'Kein Modell erwartet Glätte.')+'</div>'});
+}).catch(function(){document.getElementById('titel').textContent='Daten noch nicht verfügbar'});
+j('hitliste.json').then(function(H){
+ document.getElementById('hstand').textContent='Heute bis '+H.stand.slice(11,16)+' Uhr · aus '+H.stationen+' Stationen in „Aktuell Odenwald“'+(H.nacht?' · kältester Ort der Nacht: '+H.nacht.ort+' mit '+z(H.nacht.wert)+' °C':'');
+ var L=[['Am wärmsten','waermster','#ef8034',' °C'],['Am kältesten','kaeltester','#56aaf0',' °C'],['Am nassesten','nassester','#46c8aa',' l/m²'],['Am windigsten','windigster','#c8aafa',' km/h']];
+ document.getElementById('hit').innerHTML=L.map(function(x){var e=H[x[1]];return '<div style="border-color:'+x[2]+'"><small>'+x[0]+'</small><b>'+e.ort+'</b><em style="color:'+x[2]+'">'+z(e.wert)+x[3]+'</em></div>'}).join('');
+}).catch(function(){document.getElementById('hstand').textContent='Hitliste noch nicht verfügbar'});
+})();
+</script>
+</body>
+</html>
