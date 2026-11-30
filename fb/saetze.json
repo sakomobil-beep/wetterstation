@@ -1,71 +1,6 @@
 [
 {
 "d": "2026-11-24",
-"g": "wissen_thema",
-"k": "Heute geht es um die Frage: %s"
-},
-{
-"d": "2026-11-24",
-"g": "abend_gruss",
-"k": "Ei gude wie, Odenwald – hier ist euer Ab"
-},
-{
-"d": "2026-11-24",
-"g": "dwd",
-"k": "Ein Hinweis vorab: Für unsere Gegend gil"
-},
-{
-"d": "2026-11-24",
-"g": "abend_ueberg_nacht",
-"k": "Und was bringt die Nacht? "
-},
-{
-"d": "2026-11-24",
-"g": "abend_ueberg_morgen",
-"k": "Schauen wir auf morgen. "
-},
-{
-"d": "2026-11-24",
-"g": "tag",
-"k": "Morgen wird es ziemlich grau, und mehr a"
-},
-{
-"d": "2026-11-24",
-"g": "tag",
-"k": "Dann wird es ziemlich grau, und mehr als"
-},
-{
-"d": "2026-11-24",
-"g": "frost2",
-"k": "Frostig wird es in der Nacht zum Donners"
-},
-{
-"d": "2026-11-24",
-"g": "folgen_abend",
-"k": "Kennt ihr jemanden im Odenwald, der wiss"
-},
-{
-"d": "2026-11-24",
-"g": "abend_ende",
-"k": "Das war euer Odenwald-Wetter am Abend."
-},
-{
-"d": "2026-11-24",
-"g": "abend_gute_nacht",
-"k": "Habt einen schönen Abend – morgen früh g"
-},
-{
-"d": "2026-11-24",
-"g": "abend_live",
-"k": "Alle Live-Werte gibt es auf wetter-badko"
-},
-{
-"d": "2026-11-24",
-"g": "dwd",
-"k": "Ein Hinweis vorab: Für unsere Gegend gil"
-},
-{
-"d": "2026-11-24",
 "g": "ueberg_heute2",
 "k": "Kommen wir zum Wetter für heute. "
 },
@@ -1998,5 +1933,70 @@
 "d": "2026-11-30",
 "g": "wissen_thema",
 "k": "Heute klären wir: %s"
+},
+{
+"d": "2026-11-30",
+"g": "abend_gruss",
+"k": "Guten Abend aus dem Studio in Bad König!"
+},
+{
+"d": "2026-11-30",
+"g": "abend_ueberg_nacht",
+"k": "Und was bringt die Nacht? "
+},
+{
+"d": "2026-11-30",
+"g": "abend_ueberg_morgen",
+"k": "Schauen wir auf morgen. "
+},
+{
+"d": "2026-11-30",
+"g": "tag",
+"k": "Morgen erwartet uns Nebel – die Temperat"
+},
+{
+"d": "2026-11-30",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-11-30",
+"g": "nebel_w",
+"k": "Morgen früh liegt in den Tälern Nebel bi"
+},
+{
+"d": "2026-11-30",
+"g": "tag",
+"k": "Dann bekommen wir Nieselregen – und um d"
+},
+{
+"d": "2026-11-30",
+"g": "schauerzeit",
+"k": "Örtlich sind am Abend Schauer möglich."
+},
+{
+"d": "2026-11-30",
+"g": "frost2",
+"k": "Frostig wird es in der Nacht zum Mittwoc"
+},
+{
+"d": "2026-11-30",
+"g": "folgen_abend",
+"k": "Noch kein Follower? Ein Klick auf Folgen"
+},
+{
+"d": "2026-11-30",
+"g": "abend_ende",
+"k": "Das war euer Odenwald-Wetter am Abend."
+},
+{
+"d": "2026-11-30",
+"g": "abend_gute_nacht",
+"k": "Schlaft gut – morgen früh bin ich mit de"
+},
+{
+"d": "2026-11-30",
+"g": "abend_live",
+"k": "Live dabei seid ihr auf wetter-badkoenig"
 }
 ]
