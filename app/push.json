@@ -131,6 +131,16 @@
    "text": "Test: Benachrichtigungen funktionieren 👍",
    "url": "./",
    "zeit": "2026-11-30T18:30:29+01:00"
+  },
+  {
+   "id": "abend-2026-11-30",
+   "themen": [
+    "video"
+   ],
+   "titel": "🌙 Abendvideo: So wird morgen",
+   "text": "Max mit dem Wetter für morgen im Odenwald.",
+   "url": "./#heute",
+   "zeit": "2026-11-30T19:16:59+01:00"
   }
  ]
 }
