@@ -4,7 +4,7 @@ wärmster, kältester, nassester und windigster Ort im Odenwald – aus den eige
 (data/odenwald-archiv/JJJJ-MM.json, je Messung [Temperatur, Feuchte, Wind, Böe, Regen seit Mitternacht]).
 
 Genutzt von:  wetter_video.py  -> Max' Satz im Morgenvideo („Kältester Ort heute Nacht war …“)
-              glaette_karte.py -> data/hitliste.json für die Website (Testseite test-glaette.html)"""
+              glaette_karte.py -> data/hitliste.json für die Website (Reiter „Glätte-Karte“)"""
 import json, os, datetime as dt
 from zoneinfo import ZoneInfo
 

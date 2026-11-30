@@ -2,7 +2,7 @@
 import sys, re, json, datetime as dt, urllib.request
 KEY = '7563e24b17ace6c0005b4ab183bd635d'
 HOST = 'wetter-badkoenig.de'
-SKIP = {'facebook.html', 'test-glaette.html'}   # Testseiten nie melden (30.11.2026)
+SKIP = {'facebook.html'}   # Testseiten nie melden (30.11.2026)
 dateien = [d for d in sys.argv[1:] if d.endswith('.html') and '/' not in d and d not in SKIP]
 alle = '--alle' in sys.argv
 sm = open('sitemap.xml', encoding='utf-8').read()

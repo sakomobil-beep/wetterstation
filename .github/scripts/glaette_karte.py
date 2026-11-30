@@ -6,7 +6,7 @@ Jede der 12 Gemeinden des Odenwaldkreises bekommt eine Farbe – mit GENAU der G
 je Ort×Modell die schwerste Art (Glatteis > Schnee > überfrierende Nässe > Reif), Stufe ab 30 % Anteil (Glatteis ab 20 %).
   Grün = keine Glätte · Gelb = Reif möglich · Rot = überfrierende Nässe, Schnee oder Glatteis
 
-Schreibt:  data/glaette-karte.json  (Website, Testseite test-glaette.html)
+Schreibt:  data/glaette-karte.json  (Website, Reiter „Glätte-Karte“)
            data/hitliste.json       (Hitliste des Tages, Website)
            fb/glaette.jpg + fb/glaette.json  (Abendpost um 20:30 Uhr – nur wenn mindestens eine Gemeinde gelb oder rot ist)"""
 import json, os, sys, time, math, urllib.request, datetime as dt
