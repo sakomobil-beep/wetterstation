@@ -70,7 +70,7 @@ def _ig_id(tok, page):
 IG_TAGS = '#odenwald #odenwaldwetter #badkönig #wetter #odenwaldkreis #michelstadt #erbach #höchst #breuberg #wetterbericht #hessen #wettervorhersage'
 
 
-def ist_live(datei, max_warten=240):
+def ist_live(datei, max_warten=480):   # 01.12.2026: 8 statt 4 Minuten (Mittagskarte verpasste es um 34 s)
     """Facebook/Instagram holen Bilder/Videos selbst von wetter-badkoenig.de. Erst posten, wenn dort GENAU die
     neue Datei veröffentlicht ist (sonst wird z. B. noch das alte Warnbild gepostet – Fehler vom 16.11.2026).
     Vergleich mit der lokalen Datei: Bilder per Prüfsumme, Videos per Dateigröße."""

@@ -37,7 +37,7 @@ jobs:
     env:
       NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
       CHECK: ${{ github.event.schedule == '5,20,35,50 * * * *' && '1' || '' }}
-    timeout-minutes: 25
+    timeout-minutes: 35   # 01.12.2026: mehr Luft, weil ist_live jetzt bis 8 Min. wartet
     steps:
       - uses: actions/checkout@v4
       - name: Open-Meteo-Reserve laden
