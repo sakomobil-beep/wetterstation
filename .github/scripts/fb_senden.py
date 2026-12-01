@@ -408,6 +408,12 @@ def main():
         try: alter = (jetzt - dt.datetime.fromisoformat(j.get('erstellt'))).total_seconds() / 60
         except Exception: alter = 9999
         if alter > 30: print('Glätte-Karte ist nicht frisch (%d Min. alt) – nicht gepostet.' % alter); return
+        if os.environ.get('GLAETTE_ART') == 'story':   # 01.12.2026: Kingman wählt Bildbeitrag oder Story
+            if M.get('glaettestory') == heute and M.get('fb_glaettestory') == heute: print('Glätte-Story heute schon gepostet.'); return
+            time.sleep(int(os.environ.get('FB_WARTEN', '90')))
+            if not ist_live('glaette-story.jpg'): return
+            story_beide(M, 'glaettestory', 'glaette-story.jpg', heute, jetzt, 'Glätte-Story gepostet', 'Die Glätte-Karte als Story.', 'snowflake,map')
+            return
         if M.get('glaette') == heute: print('Glätte-Karte heute schon gepostet.'); return
         time.sleep(int(os.environ.get('FB_WARTEN', '90')))
         if frisch_gepostet('glaette', heute): return

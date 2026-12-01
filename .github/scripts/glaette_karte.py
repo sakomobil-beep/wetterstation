@@ -90,16 +90,18 @@ def font(n, w='Medium'):
     return ImageFont.load_default()
 
 
-def bild(G, karte, titel_nacht, ziel):
-    W, H = 1080, 1350
+def bild(G, karte, titel_nacht, ziel, story=False):
+    # story=True: 1080×1920 für Facebook-/Instagram-Story (01.12.2026), sonst 1080×1350 Bildbeitrag
+    W, H = (1080, 1920) if story else (1080, 1350)
+    T0 = 170 if story else 55   # Titel tiefer, damit die Story-Leiste oben nichts verdeckt
     im = Image.new('RGB', (W, H)); d = ImageDraw.Draw(im)
     for y in range(H):
         a = y / H; d.line([(0, y), (W, y)], fill=(int(16 + 10 * a), int(36 + 20 * a), int(72 + 30 * a)))
     def mitte(y, t, ft, c=(255, 255, 255)): d.text(((W - d.textlength(t, font=ft)) / 2, y), t, font=ft, fill=c)
-    mitte(55, 'GLÄTTE-KARTE FÜR HEUTE NACHT', font(52, 'Bold'))
-    mitte(125, 'Odenwaldkreis · ' + titel_nacht, font(32), (190, 210, 235))
+    mitte(T0, 'GLÄTTE-KARTE FÜR HEUTE NACHT', font(52, 'Bold'))
+    mitte(T0 + 70, 'Odenwaldkreis · ' + titel_nacht, font(32), (190, 210, 235))
     lo0, lo1, la0, la1 = 8.80, 9.18, 49.47, 49.86
-    kx = math.cos(math.radians(49.67)); sc = min(900 / ((lo1 - lo0) * kx), 860 / (la1 - la0)); ox = (W - (lo1 - lo0) * kx * sc) / 2; oy = 215
+    kx = math.cos(math.radians(49.67)); hk = 1080 if story else 860; sc = min(900 / ((lo1 - lo0) * kx), hk / (la1 - la0)); ox = (W - (lo1 - lo0) * kx * sc) / 2; oy = T0 + 170 if story else 215
     P = lambda lo, la: (ox + (lo - lo0) * kx * sc, oy + (la1 - la) * sc)
     for n, polys in G.items():
         if n not in karte: continue
@@ -117,10 +119,10 @@ def bild(G, karte, titel_nacht, ziel):
         zeilen = LBL.get(n, n).split('\n') + [fz(karte[n]['tmin']) + '°']; yy = Y - 13 * len(zeilen)
         for z in zeilen:
             d.text((X - d.textlength(z, font=ft) / 2, yy), z, font=ft, fill=(25, 35, 60), stroke_width=3, stroke_fill=(255, 255, 255)); yy += 26
-    y = 1125
+    y = 1500 if story else 1125
     for c, t in (('gruen', 'Grün: keine Glätte erwartet'), ('gelb', 'Gelb: Reif / Bodenfrost möglich'), ('rot', 'Rot: Glätte (überfrierende Nässe, Schnee, Glatteis)')):
         d.rounded_rectangle([90, y, 130, y + 40], 8, fill=FARBE[c]); d.text((150, y - 2), t, font=font(30), fill=(255, 255, 255)); y += 52
-    mitte(1290, 'Zahl = Tiefstwert der Nacht · wetter-badkoenig.de', font(26), (190, 210, 235))
+    mitte(1700 if story else 1290, 'Zahl = Tiefstwert der Nacht · wetter-badkoenig.de', font(26), (190, 210, 235))
     im.save(ziel, quality=92)
 
 
@@ -172,6 +174,7 @@ def main():
     G = json.load(open(os.path.join(ROOT, 'data', 'odenwald-gemeinden.json'), encoding='utf-8'))['gemeinden']
     posten = any(k['farbe'] != 'gruen' for k in karte.values())
     bild(G, karte, titel_nacht, os.path.join(ROOT, 'fb', 'glaette.jpg'))
+    bild(G, karte, titel_nacht, os.path.join(ROOT, 'fb', 'glaette-story.jpg'), story=True)
     json.dump(dict(datum=jetzt.date().isoformat(), erstellt=jetzt.isoformat(timespec='minutes'), posten=posten,
                    text=post_text(karte, 'Nacht auf ' + TAGE[tag_d.weekday()])),
               open(os.path.join(ROOT, 'fb', 'glaette.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

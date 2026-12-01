@@ -84,18 +84,16 @@ jobs:
           git pull --rebase -X theirs -q || true
           python .github/scripts/fb_senden.py special || echo "Unwetter-Special nicht gepostet"
           bash .github/scripts/merk_speichern.sh
-      - name: Glätte-Karte + Hitliste berechnen (stündlich 7–22 Uhr; gepostet wird nur von Hand im Control Center)
+      - name: Glätte-Karte + Hitliste berechnen (stündlich rund um die Uhr; gepostet wird nur von Hand im Control Center)
         # 01.12.2026: GitHubs eigener Zeitplan für glaette-karte.yml sprang nicht an – jetzt hier am zuverlässigen Wecker (Minute 7).
         # Läuft nach den Warnungen, damit diese nie warten müssen.
         continue-on-error: true
         timeout-minutes: 14
         run: |
-          H=$(TZ=Europe/Berlin date +%-H)
-          if [ "$H" -lt 7 ] || [ "$H" -gt 22 ]; then echo "Glätte-Karte nur von 7 bis 22 Uhr."; exit 0; fi
           git pull --rebase -X theirs -q || true
           python .github/scripts/glaette_karte.py || { echo "Glätte-Karte: Daten nicht abrufbar – nächster Lauf versucht es erneut."; exit 0; }
           git config user.name "wetter-bot"; git config user.email "actions@users.noreply.github.com"
-          git add data/glaette-karte.json data/hitliste.json fb/glaette.jpg fb/glaette.json 2>/dev/null || true
+          git add data/glaette-karte.json data/hitliste.json fb/glaette.jpg fb/glaette-story.jpg fb/glaette.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -q -m "Glätte-Karte $(TZ=Europe/Berlin date +'%d.%m.%Y %H:%M')"
             for i in 1 2 3 4 5 6; do git pull --rebase -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null || true; sleep $((i*4)); done

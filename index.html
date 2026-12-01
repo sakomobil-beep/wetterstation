@@ -8885,7 +8885,7 @@ window.gkLaden=function(){
   document.getElementById('gkNacht').textContent='Glätte-Karte für die Nacht auf '+TG[db.getDay()];
   document.getElementById('gkGilt').textContent='Gilt von '+f(dv)+' bis '+f(db);
   var alt=Date.now()>db.getTime();document.getElementById('gkAlt').hidden=!alt;svg.classList.toggle('gk-alt',alt);
-  document.getElementById('gkStand').textContent='Stand: '+K.stand.slice(8,10)+'.'+K.stand.slice(5,7)+'. '+K.stand.slice(11,16)+' Uhr · wird von 7 bis 22 Uhr stündlich neu berechnet';
+  document.getElementById('gkStand').textContent='Stand: '+K.stand.slice(8,10)+'.'+K.stand.slice(5,7)+'. '+K.stand.slice(11,16)+' Uhr · wird stündlich neu berechnet';
   Object.keys(G).forEach(function(n){var k=K.gemeinden[n];if(!k)return;n_[k.farbe]++;var d='',big=G[n][0];
    G[n].forEach(function(poly){if(poly.length>big.length)big=poly;d+='M'+poly.map(function(p){return P(p).join(',')}).join('L')+'Z'});
    h+='<path data-n="'+n+'" d="'+d+'" fill="'+FARBE[k.farbe]+'"><title>'+(k.name||n)+'</title></path>';

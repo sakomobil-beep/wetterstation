@@ -1,14 +1,17 @@
 name: Glätte-Karte + Hitliste
 
 # 30.11.2026 (Kingman): Glätte-Karte der 12 Gemeinden für die kommende Nacht + Hitliste des Tages.
-# Läuft stündlich von 7:30 bis 22:30 Uhr (Winterzeit; Sommerzeit 8:30–23:30) und aktualisiert die Daten der Website.
-# Ab 10 Uhr rechnet sie immer die kommende Nacht (18 bis 10 Uhr), vorher die laufende (1.12.2026).
-# Gepostet wird nur der Lauf ab 20:30 Uhr – und nur, wenn mindestens eine Gemeinde gelb oder rot ist (fb_senden.py glaette).
 # 01.12.2026: Zeitplan entfernt – GitHub startete ihn nicht zuverlässig. Die Karte läuft jetzt im stündlichen Ablauf
 # „DWD-Warnung (schnell)“ (Cloudflare-Wecker, Minute 7) – dort wird nur gerechnet.
 # Dieser Ablauf = Knopf „Glätte-Karte jetzt posten“ im Control Center: frisch berechnen und sofort posten (01.12.2026).
 on:
   workflow_dispatch:
+    inputs:
+      art:
+        description: 'Bildbeitrag (post) oder Story (story)'
+        type: choice
+        options: [post, story]
+        default: post
 
 permissions:
   contents: write
@@ -32,13 +35,14 @@ jobs:
         run: |
           git config user.name "wetter-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/glaette-karte.json $(ls data/hitliste.json 2>/dev/null) fb/glaette.jpg fb/glaette.json
+          git add data/glaette-karte.json $(ls data/hitliste.json 2>/dev/null) fb/glaette.jpg fb/glaette-story.jpg fb/glaette.json
           git diff --cached --quiet && exit 0
           git commit -q -m "Glätte-Karte $(TZ=Europe/Berlin date +'%d.%m.%Y %H:%M')"
           for i in 1 2 3 4 5 6; do git pull --rebase -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null || true; sleep $((i*6)); done
       - name: Glätte-Karte posten (von Hand angestoßen)
         env:
           GLAETTE_HAND: '1'
+          GLAETTE_ART: ${{ inputs.art || 'post' }}
           FB_WARTEN: '20'
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
