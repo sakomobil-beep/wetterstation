@@ -1,86 +1,6 @@
 [
 {
 "d": "2026-11-25",
-"g": "mundart",
-"k": "Do brauchd mer die dick Jack!"
-},
-{
-"d": "2026-11-25",
-"g": "ueberg_tipp",
-"k": "Max-Tipp des Tages: "
-},
-{
-"d": "2026-11-25",
-"g": "ueberg_morgen2",
-"k": "Werfen wir noch einen Blick auf morgen. "
-},
-{
-"d": "2026-11-25",
-"g": "tag",
-"k": "Morgen, am Donnerstag, gibt es viele Wol"
-},
-{
-"d": "2026-11-25",
-"g": "frost",
-"k": "Achtung, in der Nacht zum Donnerstag gib"
-},
-{
-"d": "2026-11-25",
-"g": "frage",
-"k": "Wie sieht’s gerade bei euch draußen aus?"
-},
-{
-"d": "2026-11-25",
-"g": "folgen",
-"k": "Helft mir, den ganzen Odenwald zu erreic"
-},
-{
-"d": "2026-11-25",
-"g": "wissen_intro",
-"k": "Willkommen zu Wetterwissen mit Max!"
-},
-{
-"d": "2026-11-25",
-"g": "wissen_ende",
-"k": "Wieder was gelernt? Dann folgt uns für m"
-},
-{
-"d": "2026-11-25",
-"g": "wissen_thema",
-"k": "Die Frage des Tages: %s"
-},
-{
-"d": "2026-11-25",
-"g": "abend_gruss",
-"k": "N’Abend, Odenwald! Kaffee steht bereit –"
-},
-{
-"d": "2026-11-25",
-"g": "dwd",
-"k": "Ein Hinweis vorab: Für unsere Gegend gil"
-},
-{
-"d": "2026-11-25",
-"g": "seit_kalt",
-"k": "So kalt war es tagsüber seit dem 25. Jan"
-},
-{
-"d": "2026-11-25",
-"g": "abend_ueberg_nacht",
-"k": "Kommen wir zur Nacht. "
-},
-{
-"d": "2026-11-25",
-"g": "abend_ueberg_morgen",
-"k": "Was bringt der nächste Tag? "
-},
-{
-"d": "2026-11-25",
-"g": "tag",
-"k": "Morgen wird es ziemlich grau, bei rund 2"
-},
-{
-"d": "2026-11-25",
 "g": "tag",
 "k": "Dann bekommen wir viele Wolken – und um "
 },
@@ -1998,5 +1918,85 @@
 "d": "2026-11-30",
 "g": "folgen",
 "k": "Neue Woche, neue Follower? Wenn ihr uns "
+},
+{
+"d": "2026-12-01",
+"g": "dwd",
+"k": "Bevor es losgeht – vom Deutschen Wetterd"
+},
+{
+"d": "2026-12-01",
+"g": "r_neutral",
+"k": "Also, "
+},
+{
+"d": "2026-12-01",
+"g": "ueberg_heute2",
+"k": "Was erwartet uns heute? "
+},
+{
+"d": "2026-12-01",
+"g": "tag",
+"k": "Heute erwartet uns Nebel – die Temperatu"
+},
+{
+"d": "2026-12-01",
+"g": "nebel_w",
+"k": "Im Mümlingtal hängt heute früh der Nebel"
+},
+{
+"d": "2026-12-01",
+"g": "klima_normal",
+"k": "Für Anfang Dezember also genau im Durchs"
+},
+{
+"d": "2026-12-01",
+"g": "ueberg_tipp",
+"k": "Noch was für eure Freizeit: "
+},
+{
+"d": "2026-12-01",
+"g": "ueberg_morgen2",
+"k": "Und dann? "
+},
+{
+"d": "2026-12-01",
+"g": "tag",
+"k": "Morgen, am Mittwoch: Regen, und das Ther"
+},
+{
+"d": "2026-12-01",
+"g": "schauerzeit",
+"k": "Örtlich sind am Abend Schauer möglich."
+},
+{
+"d": "2026-12-01",
+"g": "frost2",
+"k": "In der Nacht zum Mittwoch gibt es Frost:"
+},
+{
+"d": "2026-12-01",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-12-01",
+"g": "nebel_m",
+"k": "Morgens ist in den Tälern stellenweise N"
+},
+{
+"d": "2026-12-01",
+"g": "frage",
+"k": "Wie sieht es bei euch heute früh aus – N"
+},
+{
+"d": "2026-12-01",
+"g": "folgen",
+"k": "Folgt ihr uns eigentlich schon? Dann ver"
+},
+{
+"d": "2026-12-01",
+"g": "schluss_nebel",
+"k": "Warm einpacken und vorsichtig fahren – b"
 }
 ]
