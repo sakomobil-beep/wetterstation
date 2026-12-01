@@ -1,0 +1,31 @@
+name: ntfy-Thema an Wetter Control übergeben
+
+# 01.12.2026 (Kingman, ausdrücklich freigegeben): „die Nachrichten sollen automatisch zur App kommen“ – ohne Eintippen.
+# Die App „Wetter Control“ öffnet einen zufälligen Einmal-Kanal auf ntfy.sh, hört dort zu und startet über das WC
+# (mit Kingmans GitHub-Schlüssel) diesen Ablauf. Er schickt den Namen des Push-Themas (Secret NTFY_TOPIC) genau
+# einmal an diesen Einmal-Kanal (zufällig, 40 Zeichen – nicht zu erraten), ohne Ausgabe im Protokoll.
+# Speichert nichts im Repo. Gleicher Ablauf in wetterstation und zentrale (die App fragt beide).
+on:
+  workflow_dispatch:
+    inputs:
+      kanal:
+        description: 'Einmal-Kanal der App (zufällig)'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  senden:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Thema übergeben
+        env:
+          KANAL: ${{ inputs.kanal }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          [[ "$KANAL" =~ ^wc[A-Za-z0-9]{30,62}$ ]] || { echo "Ungültiger Kanal"; exit 1; }
+          [ -n "$NTFY_TOPIC" ] || { echo "Kein NTFY_TOPIC hinterlegt"; exit 1; }
+          curl -s -o /dev/null -H "Title: wc-thema" -d "$NTFY_TOPIC" "https://ntfy.sh/$KANAL"
+          echo "Übergeben."
