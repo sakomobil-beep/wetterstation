@@ -161,6 +161,16 @@
    "text": "Heute 0 bis 4 Grad, meist trocken.",
    "url": "./",
    "zeit": "2026-12-01T07:16:39+01:00"
+  },
+  {
+   "id": "wissen-2026-12-01",
+   "themen": [
+    "video"
+   ],
+   "titel": "💡 Neue Folge Wetterwissen",
+   "text": "Max erklärt das Wetter – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-01T17:04:57+01:00"
   }
  ]
 }
