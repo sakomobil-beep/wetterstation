@@ -1,66 +1,6 @@
 [
 {
 "d": "2026-11-26",
-"g": "wissen_ende",
-"k": "Morgen gibt’s das nächste Wetterwissen –"
-},
-{
-"d": "2026-11-26",
-"g": "wissen_thema",
-"k": "Unser Thema heute: %s"
-},
-{
-"d": "2026-11-26",
-"g": "abend_gruss",
-"k": "Guten Abend, Odenwald! Euer Max meldet s"
-},
-{
-"d": "2026-11-26",
-"g": "dwd",
-"k": "Bevor es losgeht – vom Deutschen Wetterd"
-},
-{
-"d": "2026-11-26",
-"g": "abend_ueberg_nacht",
-"k": "Dann zur kommenden Nacht. "
-},
-{
-"d": "2026-11-26",
-"g": "abend_ueberg_morgen",
-"k": "Und wie geht’s morgen weiter? "
-},
-{
-"d": "2026-11-26",
-"g": "tag",
-"k": "Morgen ist viele Wolken angesagt, bei bi"
-},
-{
-"d": "2026-11-26",
-"g": "glaette_h",
-"k": "Oben auf den Höhen, Richtung Beerfelden,"
-},
-{
-"d": "2026-11-26",
-"g": "tag",
-"k": "Dann wird es freundlich mit ein paar Wol"
-},
-{
-"d": "2026-11-26",
-"g": "frost2",
-"k": "Frostig wird es in der Nacht zum Samstag"
-},
-{
-"d": "2026-11-26",
-"g": "folgen_abend",
-"k": "Bei Warnungen melden wir uns sofort – au"
-},
-{
-"d": "2026-11-26",
-"g": "abend_ende",
-"k": "Und damit Feierabend hier im Studio."
-},
-{
-"d": "2026-11-26",
 "g": "abend_gute_nacht",
 "k": "Kommt gut durch die Nacht – bis morgen f"
 },
@@ -1988,6 +1928,66 @@
 "d": "2026-12-01",
 "g": "frage",
 "k": "Wie sieht es bei euch heute früh aus – N"
+},
+{
+"d": "2026-12-01",
+"g": "folgen",
+"k": "Folgt ihr uns eigentlich schon? Dann ver"
+},
+{
+"d": "2026-12-01",
+"g": "schluss_nebel",
+"k": "Warm einpacken und vorsichtig fahren – b"
+},
+{
+"d": "2026-12-01",
+"g": "r_neutral",
+"k": "Also, "
+},
+{
+"d": "2026-12-01",
+"g": "ueberg_heute2",
+"k": "Was erwartet uns heute? "
+},
+{
+"d": "2026-12-01",
+"g": "tag",
+"k": "Heute erwartet uns Nebel – die Temperatu"
+},
+{
+"d": "2026-12-01",
+"g": "nebel_w",
+"k": "Im Mümlingtal hängt heute früh der Nebel"
+},
+{
+"d": "2026-12-01",
+"g": "gestern_gleich",
+"k": "Temperaturmäßig also ähnlich wie gestern"
+},
+{
+"d": "2026-12-01",
+"g": "ueberg_tipp",
+"k": "Übrigens, mein Tipp für heute: "
+},
+{
+"d": "2026-12-01",
+"g": "ueberg_morgen2",
+"k": "Werfen wir noch einen Blick auf morgen. "
+},
+{
+"d": "2026-12-01",
+"g": "tag",
+"k": "Morgen, am Mittwoch, bekommen wir nach N"
+},
+{
+"d": "2026-12-01",
+"g": "frost2",
+"k": "In der Nacht zum Mittwoch gibt es Frost:"
+},
+{
+"d": "2026-12-01",
+"g": "frage",
+"k": "Passt meine Vorhersage bei euch? Sagt’s "
 },
 {
 "d": "2026-12-01",
