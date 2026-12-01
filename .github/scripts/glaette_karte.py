@@ -150,7 +150,8 @@ def post_text(karte, nacht_wort):
 
 def main():
     jetzt = dt.datetime.now(TZ)
-    vt_d = jetzt.date() if jetzt.hour >= 12 else jetzt.date() - dt.timedelta(days=1)
+    # ab 10 Uhr (Ende der vergangenen Nacht) immer die kommende Nacht (1.12.2026)
+    vt_d = jetzt.date() if jetzt.hour >= 10 else jetzt.date() - dt.timedelta(days=1)
     tag_d = vt_d + dt.timedelta(days=1)
     A = abrufen()
     karte = {}

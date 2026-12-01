@@ -1,9 +1,9 @@
 {
- "stand": "2026-12-01T11:06+01:00",
+ "stand": "2026-12-01T11:54+01:00",
  "nacht": {
-  "von": "2026-11-30T18:00",
-  "bis": "2026-12-01T10:00",
-  "titel": "Nacht auf Dienstag, 1. Dezember"
+  "von": "2026-12-01T18:00",
+  "bis": "2026-12-02T10:00",
+  "titel": "Nacht auf Mittwoch, 2. Dezember"
  },
  "regel": "Gemeinsame Einstufung: 4 Modelle, 18–10 Uhr, Stufe ab 30 % (Glatteis ab 20 %)",
  "gemeinden": {
@@ -11,7 +11,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 0.8,
+   "tmin": 1.0,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -22,13 +22,13 @@
    "name": "Bad König"
   },
   "Breuberg": {
-   "stufe": "keine",
-   "farbe": "gruen",
-   "anteil": 0,
-   "tmin": 0.9,
+   "stufe": "reif",
+   "farbe": "gelb",
+   "anteil": 30,
+   "tmin": 0.4,
    "arten": {
-    "keine": 100,
-    "reif": 0,
+    "keine": 70,
+    "reif": 30,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -39,7 +39,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 30,
-   "tmin": 0.9,
+   "tmin": 1.1,
    "arten": {
     "keine": 70,
     "reif": 30,
@@ -53,7 +53,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.0,
+   "tmin": 1.4,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -67,7 +67,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 0.9,
+   "tmin": 1.1,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -81,7 +81,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 30,
-   "tmin": -0.5,
+   "tmin": 0.2,
    "arten": {
     "keine": 70,
     "reif": 30,
@@ -92,13 +92,13 @@
    "name": "Mossautal"
   },
   "Oberzent": {
-   "stufe": "keine",
-   "farbe": "gruen",
-   "anteil": 0,
-   "tmin": 0.3,
+   "stufe": "reif",
+   "farbe": "gelb",
+   "anteil": 30,
+   "tmin": 0.6,
    "arten": {
-    "keine": 100,
-    "reif": 0,
+    "keine": 70,
+    "reif": 30,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -109,7 +109,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 30,
-   "tmin": 0.1,
+   "tmin": 0.8,
    "arten": {
     "keine": 70,
     "reif": 30,
@@ -123,7 +123,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 0.9,
+   "tmin": 1.5,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -137,7 +137,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 0.8,
+   "tmin": 1.5,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -148,13 +148,13 @@
    "name": "Fränkisch-Crumbach"
   },
   "Brensbach": {
-   "stufe": "reif",
-   "farbe": "gelb",
-   "anteil": 30,
-   "tmin": 0.5,
+   "stufe": "keine",
+   "farbe": "gruen",
+   "anteil": 0,
+   "tmin": 1.2,
    "arten": {
-    "keine": 70,
-    "reif": 30,
+    "keine": 100,
+    "reif": 0,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -162,13 +162,13 @@
    "name": "Brensbach"
   },
   "Lützelbach": {
-   "stufe": "keine",
-   "farbe": "gruen",
-   "anteil": 0,
-   "tmin": 0.8,
+   "stufe": "reif",
+   "farbe": "gelb",
+   "anteil": 30,
+   "tmin": 0.7,
    "arten": {
-    "keine": 100,
-    "reif": 0,
+    "keine": 70,
+    "reif": 30,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0

@@ -1,11 +1,12 @@
 name: Glätte-Karte + Hitliste
 
 # 30.11.2026 (Kingman): Glätte-Karte der 12 Gemeinden für die kommende Nacht + Hitliste des Tages.
-# Läuft stündlich von 15:30 bis 22:30 Uhr (Winterzeit; Sommerzeit 16:30–23:30) und aktualisiert die Daten der Website.
+# Läuft stündlich von 7:30 bis 22:30 Uhr (Winterzeit; Sommerzeit 8:30–23:30) und aktualisiert die Daten der Website.
+# Ab 10 Uhr rechnet sie immer die kommende Nacht (18 bis 10 Uhr), vorher die laufende (1.12.2026).
 # Gepostet wird nur der Lauf ab 20:30 Uhr – und nur, wenn mindestens eine Gemeinde gelb oder rot ist (fb_senden.py glaette).
 on:
   schedule:
-    - cron: '30 14-21 * * *'
+    - cron: '30 6-21 * * *'
   workflow_dispatch:
 
 permissions:
