@@ -1,6 +1,15 @@
 [
  {
   "datum": "2026-12-01",
+  "datei": "2026-12-01-monat.mp4",
+  "art": "monat",
+  "erstellt": "2026-12-01T16:30+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 137.0
+ },
+ {
+  "datum": "2026-12-01",
   "datei": "2026-12-01.mp4",
   "art": "morgen",
   "erstellt": "2026-12-01T06:09+00:00",
