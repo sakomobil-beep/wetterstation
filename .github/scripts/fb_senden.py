@@ -14,6 +14,7 @@ Aufruf:  fb_senden.py video  -> Video-Wetterbericht (fb/wetter.mp4) ab 7 Uhr, 1x
          fb_senden.py mittagstory -> Mittags-Story (fb/mittagstory.jpg) auf Facebook + Instagram, ab 12 Uhr
          fb_senden.py abendstory -> Abend-Story mit dem Wetter für morgen (fb/abendstory.jpg) auf Facebook + Instagram, ab 19 Uhr
          fb_senden.py glaette  -> Glätte-Karte der Gemeinden (fb/glaette.jpg) – nur von Hand über das Control Center (GLAETTE_HAND=1), 1x pro Tag
+         fb_senden.py hand     -> Frost-Hinweis/Sondermeldung von Hand (fb/hand.json, hand-post.yml), Bildbeitrag oder Story (01.12.2026)
          fb_senden.py woche    -> Wochenausblick-Video (fb/woche.mp4), sonntags ab 20 Uhr, 1x pro Woche
          fb_senden.py sonder   -> neue Sondermeldungen aus fb/sonder.json, je Lage 1x pro Tag; standardmäßig nur amtliche DWD-Warnungen
                           (Variable FB_SONDER_AUTO: amtlich | alle | aus)
@@ -420,6 +421,27 @@ def main():
         if senden('glaette.jpg', j['text'], 'glaette'):
             M['glaette'] = heute; M['glaette_zeit'] = jetzt.isoformat(timespec='minutes')
             push('Glätte-Karte gepostet', j['text'].split('\n')[2][:200] if len(j['text'].split('\n')) > 2 else 'Die Glätte-Karte ist online.', tags='snowflake,map')
+    elif modus == 'hand':   # 01.12.2026: Frost-Hinweis / Sondermeldung von Hand aus dem Control Center (hand_post.py → fb/hand.json)
+        jetzt = dt.datetime.now(TZ)
+        try: j = json.load(open(os.path.join(FB, 'hand.json'), encoding='utf-8'))
+        except Exception: print('Kein Hand-Beitrag vorhanden.'); return
+        if j.get('abgelehnt'): print(j['abgelehnt']); push('Nicht gepostet', j['abgelehnt'], tags='information_source'); return
+        try: alter = (jetzt - dt.datetime.fromisoformat(j.get('erstellt'))).total_seconds() / 60
+        except Exception: alter = 9999
+        if alter > 30: print('Hand-Beitrag ist nicht frisch – nicht gepostet.'); return
+        key = j['key']
+        if j.get('art') == 'story':
+            if M.get(key + 'story') == heute and M.get('fb_' + key + 'story') == heute: print('Diese Story heute schon gepostet.'); return
+            time.sleep(int(os.environ.get('FB_WARTEN', '20')))
+            if not ist_live(j['story']): return
+            story_beide(M, key + 'story', j['story'], heute, jetzt, j['titel'] + ' als Story gepostet', 'Von Hand aus dem Control Center.', 'camera')
+            return
+        if M.get(key) == heute: print('Heute schon gepostet:', j['titel']); return
+        time.sleep(int(os.environ.get('FB_WARTEN', '20')))
+        if frisch_gepostet(key, heute): return
+        if senden(j['bild'], j['text'], 'hand'):
+            M[key] = heute; M[key + '_zeit'] = jetzt.isoformat(timespec='minutes'); M[key + '_titel'] = j['titel']
+            push(j['titel'] + ' gepostet', j['text'].split('\n')[0][:200] + '\nVon Hand aus dem Control Center.', tags='white_check_mark')
     elif modus == 'abendstory':   # Facebook + Instagram: Story mit dem Wetter von morgen, zusammen mit dem Abendvideo
         jetzt = dt.datetime.now(TZ)
         if jetzt.hour < 19: print('Vor 19 Uhr – Abend-Story kommt später.'); return
