@@ -451,6 +451,11 @@ def main():
         vm = (jetzt.date().replace(day=1) - dt.timedelta(days=1)).strftime('%Y-%m')
         if j.get('monat') != vm or j.get('datum') != heute: print('Monatsrückblick ist nicht aktuell.'); return
         if M.get('monat') == vm: print('Monatsrückblick schon gepostet.'); return
+        try:   # 01.12.2026: Kingman kann einen späteren Postzeitpunkt festlegen (fb/halt.json, z. B. {"monat": "2026-12-01T21:00"})
+            ab = json.load(open(os.path.join(FB, 'halt.json'), encoding='utf-8')).get('monat')
+            if ab and jetzt.strftime('%Y-%m-%dT%H:%M') < ab: print('Monatsrückblick wird erst ab %s Uhr gepostet (Kingmans Wunsch).' % ab[11:16]); return
+        except FileNotFoundError: pass
+        except Exception as e: print('halt.json nicht lesbar:', e)
         time.sleep(int(os.environ.get('FB_WARTEN', '90')))
         if frisch_gepostet('monat', vm): return
         if video_senden('monat.mp4', j['text']):
