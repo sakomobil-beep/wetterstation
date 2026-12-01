@@ -1,70 +1,5 @@
 [
 {
-"d": "2026-11-27",
-"g": "dwd",
-"k": "Wichtig zuerst: Der Deutsche Wetterdiens"
-},
-{
-"d": "2026-11-27",
-"g": "abend_ueberg_nacht",
-"k": "Werfen wir einen Blick auf die Nacht. "
-},
-{
-"d": "2026-11-27",
-"g": "tag",
-"k": "Samstag bleibt es kühl: einen Mix aus So"
-},
-{
-"d": "2026-11-27",
-"g": "glaette_h",
-"k": "Oben auf den Höhen, Richtung Beerfelden,"
-},
-{
-"d": "2026-11-27",
-"g": "kaltluft",
-"k": "Typisch Odenwald: In der klaren Nacht sa"
-},
-{
-"d": "2026-11-27",
-"g": "alltag",
-"k": "Für den Spaziergang: Mütze und Handschuh"
-},
-{
-"d": "2026-11-27",
-"g": "tag",
-"k": "Sonntag kommen die Temperaturen kaum aus"
-},
-{
-"d": "2026-11-27",
-"g": "frost",
-"k": "In der Nacht zum Sonntag wird es frostig"
-},
-{
-"d": "2026-11-27",
-"g": "alltag",
-"k": "Den Regenschirm also besser griffbereit "
-},
-{
-"d": "2026-11-27",
-"g": "folgen_abend",
-"k": "Fürs Wochenende bestens informiert: Folg"
-},
-{
-"d": "2026-11-27",
-"g": "abend_ende",
-"k": "So viel für heute aus dem Studio."
-},
-{
-"d": "2026-11-27",
-"g": "abend_gute_nacht",
-"k": "Macht’s gut und gute Nacht – wir sehen u"
-},
-{
-"d": "2026-11-27",
-"g": "abend_live",
-"k": "Die aktuellen Messwerte findet ihr jeder"
-},
-{
 "d": "2026-11-28",
 "g": "dwd",
 "k": "Erst das Wichtige: Der Deutsche Wetterdi"
@@ -1998,5 +1933,70 @@
 "d": "2026-12-01",
 "g": "schluss_nebel",
 "k": "Nebel hin oder her – macht was Schönes a"
+},
+{
+"d": "2026-12-01",
+"g": "r_kalt",
+"k": "Brrr! "
+},
+{
+"d": "2026-12-01",
+"g": "ueberg_heute2",
+"k": "Was erwartet uns heute? "
+},
+{
+"d": "2026-12-01",
+"g": "tag",
+"k": "Heute erwartet uns Nebel – die Temperatu"
+},
+{
+"d": "2026-12-01",
+"g": "nebel_w",
+"k": "Im Mümlingtal hängt heute früh der Nebel"
+},
+{
+"d": "2026-12-01",
+"g": "gestern_gleich",
+"k": "Kaum anders als gestern."
+},
+{
+"d": "2026-12-01",
+"g": "ueberg_tipp",
+"k": "Max-Tipp des Tages: "
+},
+{
+"d": "2026-12-01",
+"g": "ueberg_morgen2",
+"k": "Werfen wir noch einen Blick auf morgen. "
+},
+{
+"d": "2026-12-01",
+"g": "tag",
+"k": "Am Mittwoch: Viele Wolken, und das Therm"
+},
+{
+"d": "2026-12-01",
+"g": "frost",
+"k": "In der Nacht zum Mittwoch wird es frosti"
+},
+{
+"d": "2026-12-01",
+"g": "nebel_m",
+"k": "Morgens ist in den Tälern stellenweise N"
+},
+{
+"d": "2026-12-01",
+"g": "frage",
+"k": "Passt meine Vorhersage bei euch? Sagt’s "
+},
+{
+"d": "2026-12-01",
+"g": "folgen",
+"k": "Helft mir, den ganzen Odenwald zu erreic"
+},
+{
+"d": "2026-12-01",
+"g": "schluss_nebel",
+"k": "Licht an im Nebel, fahrt vorsichtig – un"
 }
 ]
