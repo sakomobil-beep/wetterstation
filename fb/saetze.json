@@ -1,66 +1,6 @@
 [
 {
 "d": "2026-11-27",
-"g": "tag",
-"k": "Morgen, am Samstag, wird es ungemütlich:"
-},
-{
-"d": "2026-11-27",
-"g": "frost2",
-"k": "In der Nacht zum Samstag gibt es Frost: "
-},
-{
-"d": "2026-11-27",
-"g": "glaette_h",
-"k": "Oben auf den Höhen, Richtung Beerfelden,"
-},
-{
-"d": "2026-11-27",
-"g": "kaltluft",
-"k": "In der klaren Nacht sammelt sich die kal"
-},
-{
-"d": "2026-11-27",
-"g": "glaette_h",
-"k": "Oben auf den Höhen, Richtung Beerfelden,"
-},
-{
-"d": "2026-11-27",
-"g": "frage",
-"k": "Was habt ihr am Wochenende vor? Schreibt"
-},
-{
-"d": "2026-11-27",
-"g": "folgen",
-"k": "Kennt ihr jemanden im Odenwald, der imme"
-},
-{
-"d": "2026-11-27",
-"g": "dwd",
-"k": "Wichtig zuerst: Der Deutsche Wetterdiens"
-},
-{
-"d": "2026-11-27",
-"g": "ueberg_heute2",
-"k": "Kommen wir zum Wetter für heute. "
-},
-{
-"d": "2026-11-27",
-"g": "tag",
-"k": "Was bringt der Tag heute? Viele Wolken, "
-},
-{
-"d": "2026-11-27",
-"g": "gestern_gleich",
-"k": "Kaum anders als gestern."
-},
-{
-"d": "2026-11-27",
-"g": "klima_kalt",
-"k": "Das ist deutlich kälter, als es um diese"
-},
-{
-"d": "2026-11-27",
 "g": "seit_kalt",
 "k": "So kalt war es tagsüber zuletzt am 25. J"
 },
@@ -1998,5 +1938,65 @@
 "d": "2026-12-01",
 "g": "abend_live",
 "k": "Wer nachts mal nachschauen will: wetter-"
+},
+{
+"d": "2026-12-01",
+"g": "r_neutral",
+"k": "Also, "
+},
+{
+"d": "2026-12-01",
+"g": "ueberg_heute2",
+"k": "Was erwartet uns heute? "
+},
+{
+"d": "2026-12-01",
+"g": "tag",
+"k": "Heute erwartet uns Nebel – die Temperatu"
+},
+{
+"d": "2026-12-01",
+"g": "nebel_w",
+"k": "Im Mümlingtal hängt heute früh der Nebel"
+},
+{
+"d": "2026-12-01",
+"g": "gestern_gleich",
+"k": "Temperaturmäßig also ähnlich wie gestern"
+},
+{
+"d": "2026-12-01",
+"g": "ueberg_tipp",
+"k": "Max-Tipp des Tages: "
+},
+{
+"d": "2026-12-01",
+"g": "ueberg_morgen2",
+"k": "Werfen wir noch einen Blick auf morgen. "
+},
+{
+"d": "2026-12-01",
+"g": "tag",
+"k": "Morgen, am Mittwoch: Viele Wolken, und d"
+},
+{
+"d": "2026-12-01",
+"g": "frost2",
+"k": "In der Nacht zum Mittwoch gibt es Frost:"
+},
+{
+"d": "2026-12-01",
+"g": "frage",
+"k": "Passt meine Vorhersage bei euch? Sagt’s "
+},
+{
+"d": "2026-12-01",
+"g": "folgen",
+"k": "Folgt ihr uns eigentlich schon? Dann ver"
+},
+{
+"d": "2026-12-01",
+"g": "schluss_nebel",
+"k": "Warm einpacken und vorsichtig fahren – b"
 }
 ]
