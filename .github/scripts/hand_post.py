@@ -144,7 +144,8 @@ def main():
     jetzt = dt.datetime.now(TZ)
     if not e:
         print(grund)
-        json.dump(dict(datum=jetzt.date().isoformat(), erstellt=jetzt.isoformat(timespec='minutes'), abgelehnt=grund),
+        key = 'frost' if typ == 'frost' else 'sonder-' + (sys.argv[4] if len(sys.argv) > 4 else '')   # für die Rückmeldung im WC (01.12.2026)
+        json.dump(dict(datum=jetzt.date().isoformat(), erstellt=jetzt.isoformat(timespec='minutes'), abgelehnt=grund, key=key, art=art),
                   open(os.path.join(FB, 'hand.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         return
     if text: e['text'] = text   # Kingmans angepasster Text aus dem Control Center

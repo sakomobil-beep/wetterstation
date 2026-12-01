@@ -201,6 +201,26 @@ def video_senden(datei, text):
     return False
 
 
+def ergebnis(typ, art, ok, grund='', wo=None):
+    """Rückmeldung für die Selbst-Post-Knöpfe im Control Center (01.12.2026): fb/hand-ergebnis.json."""
+    try:
+        json.dump(dict(typ=typ, art=art, ok=bool(ok), grund=grund, wo=wo or [], zeit=dt.datetime.now(TZ).isoformat(timespec='seconds')),
+                  open(os.path.join(FB, 'hand-ergebnis.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    except Exception as e: print('Ergebnis nicht gespeichert:', e)
+
+
+def feed_wo():
+    return [p_ for p_, v in (('Facebook', FB_LETZT), ('Instagram', IG_LETZT), ('Threads', TH_LETZT)) if v]
+
+
+def story_wo(M, key, jetzt):
+    z = jetzt.isoformat(timespec='minutes')
+    return [p_ for p_, k in (('Facebook', 'fb_' + key), ('Instagram', key)) if M.get(k + '_zeit') == z]
+
+
+NICHT_ONLINE = 'Das Bild war auf der Website noch nicht online – bitte in ein paar Minuten nochmal drücken.'
+
+
 def senden(bild, text, art):
     """bild = Dateiname in fb/, text = Beitragstext. Gibt True zurück, wenn gepostet."""
     if not ist_live(bild): return False
@@ -404,44 +424,53 @@ def main():
         # (Knopf „Glätte-Karte jetzt posten“ → glaette-karte.yml mit GLAETTE_HAND=1). Der stündliche DWD-Lauf rechnet nur noch.
         jetzt = dt.datetime.now(TZ)
         if os.environ.get('GLAETTE_HAND') != '1': print('Glätte-Karte wird nur von Hand gepostet (Control Center).'); return
+        art = 'story' if os.environ.get('GLAETTE_ART') == 'story' else 'post'
         try: j = json.load(open(os.path.join(FB, 'glaette.json'), encoding='utf-8'))
-        except Exception: print('Keine Glätte-Karte vorhanden.'); return
+        except Exception: print('Keine Glätte-Karte vorhanden.'); ergebnis('glaette', art, False, 'Keine Glätte-Karte vorhanden.'); return
         try: alter = (jetzt - dt.datetime.fromisoformat(j.get('erstellt'))).total_seconds() / 60
         except Exception: alter = 9999
-        if alter > 30: print('Glätte-Karte ist nicht frisch (%d Min. alt) – nicht gepostet.' % alter); return
-        if os.environ.get('GLAETTE_ART') == 'story':   # 01.12.2026: Kingman wählt Bildbeitrag oder Story
-            if M.get('glaettestory') == heute and M.get('fb_glaettestory') == heute: print('Glätte-Story heute schon gepostet.'); return
+        if alter > 30: print('Glätte-Karte ist nicht frisch (%d Min. alt) – nicht gepostet.' % alter); ergebnis('glaette', art, False, 'Die Karte ließ sich nicht frisch berechnen – nicht gepostet.'); return
+        if art == 'story':   # 01.12.2026: Kingman wählt Bildbeitrag oder Story
+            if M.get('glaettestory') == heute and M.get('fb_glaettestory') == heute: print('Glätte-Story heute schon gepostet.'); ergebnis('glaette', art, False, 'Heute schon als Story gepostet.'); return
             time.sleep(int(os.environ.get('FB_WARTEN', '90')))
-            if not ist_live('glaette-story.jpg'): return
+            if not ist_live('glaette-story.jpg'): ergebnis('glaette', art, False, NICHT_ONLINE); return
             story_beide(M, 'glaettestory', 'glaette-story.jpg', heute, jetzt, 'Glätte-Story gepostet', 'Die Glätte-Karte als Story.', 'snowflake,map')
+            wo = story_wo(M, 'glaettestory', jetzt); ergebnis('glaette', art, bool(wo), '' if wo else 'Die Story ging nirgends raus.', wo)
+            json.dump(M, open(MERK, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
             return
-        if M.get('glaette') == heute: print('Glätte-Karte heute schon gepostet.'); return
+        if M.get('glaette') == heute: print('Glätte-Karte heute schon gepostet.'); ergebnis('glaette', art, False, 'Heute schon als Bildbeitrag gepostet.'); return
         time.sleep(int(os.environ.get('FB_WARTEN', '90')))
-        if frisch_gepostet('glaette', heute): return
+        if frisch_gepostet('glaette', heute): ergebnis('glaette', art, False, 'War gerade eben schon gepostet.'); return
         if senden('glaette.jpg', j['text'], 'glaette'):
             M['glaette'] = heute; M['glaette_zeit'] = jetzt.isoformat(timespec='minutes')
+            ergebnis('glaette', art, True, '', feed_wo())
             push('Glätte-Karte gepostet', j['text'].split('\n')[2][:200] if len(j['text'].split('\n')) > 2 else 'Die Glätte-Karte ist online.', tags='snowflake,map')
+        else: ergebnis('glaette', art, False, NICHT_ONLINE)
     elif modus == 'hand':   # 01.12.2026: Frost-Hinweis / Sondermeldung von Hand aus dem Control Center (hand_post.py → fb/hand.json)
         jetzt = dt.datetime.now(TZ)
         try: j = json.load(open(os.path.join(FB, 'hand.json'), encoding='utf-8'))
         except Exception: print('Kein Hand-Beitrag vorhanden.'); return
-        if j.get('abgelehnt'): print(j['abgelehnt']); push('Nicht gepostet', j['abgelehnt'], tags='information_source'); return
+        key, art = j.get('key', ''), j.get('art', 'post')
+        if j.get('abgelehnt'): print(j['abgelehnt']); ergebnis(key, art, False, j['abgelehnt']); push('Nicht gepostet', j['abgelehnt'], tags='information_source'); return
         try: alter = (jetzt - dt.datetime.fromisoformat(j.get('erstellt'))).total_seconds() / 60
         except Exception: alter = 9999
-        if alter > 30: print('Hand-Beitrag ist nicht frisch – nicht gepostet.'); return
-        key = j['key']
-        if j.get('art') == 'story':
-            if M.get(key + 'story') == heute and M.get('fb_' + key + 'story') == heute: print('Diese Story heute schon gepostet.'); return
+        if alter > 30: print('Hand-Beitrag ist nicht frisch – nicht gepostet.'); ergebnis(key, art, False, 'Beitrag war nicht frisch – nicht gepostet.'); return
+        if art == 'story':
+            if M.get(key + 'story') == heute and M.get('fb_' + key + 'story') == heute: print('Diese Story heute schon gepostet.'); ergebnis(key, art, False, 'Heute schon als Story gepostet.'); return
             time.sleep(int(os.environ.get('FB_WARTEN', '20')))
-            if not ist_live(j['story']): return
+            if not ist_live(j['story']): ergebnis(key, art, False, NICHT_ONLINE); return
             story_beide(M, key + 'story', j['story'], heute, jetzt, j['titel'] + ' als Story gepostet', 'Von Hand aus dem Control Center.', 'camera')
+            wo = story_wo(M, key + 'story', jetzt); ergebnis(key, art, bool(wo), '' if wo else 'Die Story ging nirgends raus.', wo)
+            json.dump(M, open(MERK, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
             return
-        if M.get(key) == heute: print('Heute schon gepostet:', j['titel']); return
+        if M.get(key) == heute: print('Heute schon gepostet:', j['titel']); ergebnis(key, art, False, 'Heute schon als Bildbeitrag gepostet.'); return
         time.sleep(int(os.environ.get('FB_WARTEN', '20')))
-        if frisch_gepostet(key, heute): return
+        if frisch_gepostet(key, heute): ergebnis(key, art, False, 'War gerade eben schon gepostet.'); return
         if senden(j['bild'], j['text'], 'hand'):
             M[key] = heute; M[key + '_zeit'] = jetzt.isoformat(timespec='minutes'); M[key + '_titel'] = j['titel']
+            ergebnis(key, art, True, '', feed_wo())
             push(j['titel'] + ' gepostet', j['text'].split('\n')[0][:200] + '\nVon Hand aus dem Control Center.', tags='white_check_mark')
+        else: ergebnis(key, art, False, NICHT_ONLINE)
     elif modus == 'abendstory':   # Facebook + Instagram: Story mit dem Wetter von morgen, zusammen mit dem Abendvideo
         jetzt = dt.datetime.now(TZ)
         if jetzt.hour < 19: print('Vor 19 Uhr – Abend-Story kommt später.'); return

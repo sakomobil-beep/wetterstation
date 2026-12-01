@@ -56,7 +56,7 @@ jobs:
           if [ -z "$FB_PAGE_TOKEN" ]; then echo "Kein Auto-Posting eingerichtet."; exit 0; fi
           git pull --rebase -X theirs -q || true
           python .github/scripts/fb_senden.py glaette || echo "Glätte-Karte nicht gepostet"
-          git add fb/gepostet.json 2>/dev/null || true
+          git add fb/gepostet.json $(ls fb/hand-ergebnis.json 2>/dev/null) 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -q -m "Facebook: gepostet $(TZ=Europe/Berlin date +'%d.%m. %H:%M')"
           ok=0; for i in 1 2 3 4 5 6; do git pull --rebase -X theirs -q && git push && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
