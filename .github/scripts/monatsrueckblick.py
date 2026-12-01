@@ -11,6 +11,16 @@ import jahresrueckblick as JR
 from jahresrueckblick import k, ks, dat, karte, MON, MONL, KL_TMAX, KL_TMIN, KL_RAIN, KORR
 from wetter_video import F
 
+# 01.12.2026 (Kingman): Datumsangaben klangen komisch („am 17. November“ wurde holprig vorgelesen).
+# Für die Sprache jetzt ausgeschrieben und gebeugt: „am siebzehnten November“, „der siebzehnte November“.
+_ORD = ['', 'erst', 'zweit', 'dritt', 'viert', 'fünft', 'sechst', 'siebt', 'acht', 'neunt', 'zehnt', 'elft', 'zwölft', 'dreizehnt', 'vierzehnt',
+        'fünfzehnt', 'sechzehnt', 'siebzehnt', 'achtzehnt', 'neunzehnt', 'zwanzigst', 'einundzwanzigst', 'zweiundzwanzigst', 'dreiundzwanzigst',
+        'vierundzwanzigst', 'fünfundzwanzigst', 'sechsundzwanzigst', 'siebenundzwanzigst', 'achtundzwanzigst', 'neunundzwanzigst', 'dreißigst', 'einunddreißigst']
+def dat(d, endung='en'):   # Dativ („am …ten“) – für „der …te“ endung='e'
+    return '%s%s %s' % (_ORD[d.day], endung, MONL[d.month - 1])
+def zahl_sp(w):   # „-8,2 °C“ -> „minus 8,2 Grad“
+    return w.replace('-', 'minus ').replace('−', 'minus ').replace('°C', 'Grad').replace('l/m²', 'Litern pro Quadratmeter').replace('km/h', 'Kilometern pro Stunde')
+
 ROOT = WV.ROOT; FB = WV.FB
 VORJAHR_STATION = 'IBADKN32'   # Vergleichsstation für den Vorjahresmonat, bis eigene Daten vorliegen (Messbeginn 20.01.2026)
 
@@ -121,7 +131,7 @@ def skript(T, S, jahr, monat, V):
                     text='So lief die Temperatur durch den Monat: oben die Höchstwerte, unten die Tiefstwerte. Die beiden Punkte zeigen den wärmsten und den kältesten Moment.'
                          + (' Unter der hellblauen Linie wurde es frostig.' if S['cold']['lo'] < 0 < S['hot']['hi'] else '')))
     seg.append(dict(art='rueck', bg='studio', tafel_img=grafik_regen(T, S, 'REGEN JE TAG (l/m²)'),
-                    text=('Und der Regen, Tag für Tag. Der nasseste Tag war der %s mit %s Litern pro Quadratmeter.' % (dat(S['wet']['d']), k(S['wet']['r'])))
+                    text=('Und der Regen, Tag für Tag. Der nasseste Tag war der %s mit %s Litern pro Quadratmeter.' % (dat(S['wet']['d'], 'e'), k(S['wet']['r'])))
                     if S['wet']['r'] >= 1 else 'Und der Regen, Tag für Tag – da war nicht viel los, der Monat blieb fast trocken.'))
     d = S['kl_diff']; rg = S['kl_regen']
     vgl = ('%s Grad wärmer als im langjährigen Mittel' % k(d)) if d >= 0.3 else ('%s Grad kühler als im langjährigen Mittel' % k(-d)) if d <= -0.3 else 'ziemlich genau so warm wie im langjährigen Mittel'
@@ -138,7 +148,7 @@ def skript(T, S, jahr, monat, V):
     seg.append(dict(art='rueck', bg='studio', tafel_img=tafel('IM VERGLEICH', zz, (90, 100, 120)), text=txt))
     hl, ht = [], []
     for name, tag, wert in S['rek'][:2]:
-        hl.append('Rekord: %s – %s (%s)' % (name, wert, tag.strftime('%d.%m.'))); ht.append('Neuer Jahresrekord am %s: %s, mit %s.' % (dat(tag), name, wert.replace('°C', 'Grad').replace('l/m²', 'Litern pro Quadratmeter').replace('km/h', 'Kilometern pro Stunde')))
+        hl.append('Rekord: %s – %s (%s)' % (name, wert, tag.strftime('%d.%m.'))); ht.append('Neuer Jahresrekord am %s: %s, mit %s.' % (dat(tag), name, zahl_sp(wert)))
     if S['erster_frost'] and len(hl) < 2:
         hl.append('Erster Frost des Herbstes: %s' % S['erster_frost']['d'].strftime('%d.%m.')); ht.append('Der erste Frost des Herbstes kam am %s.' % dat(S['erster_frost']['d']))
     if S['frostserie'][0] >= 3 and len(hl) < 2:
