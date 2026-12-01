@@ -1,10 +1,11 @@
 name: Monatsrückblick-Video
 # Am 1. des Monats: Max blickt aus dem Studio auf den Vormonat zurück (Daten aus dem eigenen Wetterarchiv).
-# Gebaut wird vor 17 Uhr, gepostet ab 17 Uhr vom 15-Minuten-Lauf in „Facebook-Vorhersage + Video“ (fb_senden.py monat).
+# Gebaut wird am Nachmittag, gepostet um 21 Uhr (seit 01.12.2026) vom stündlichen Lauf „DWD-Warnung (schnell)“ (fb_senden.py monat, Minute 7).
 on:
   schedule:
     - cron: '30 14 1 * *'   # 15:30 Uhr Winterzeit / 16:30 Uhr Sommerzeit
     - cron: '15 15 1 * *'   # 16:15 Uhr Winterzeit – zweiter Versuch, falls GitHub den ersten auslässt
+    - cron: '30 17 1 * *'   # 18:30 Uhr Winterzeit – dritter Versuch (01.12.2026: GitHub startete den ersten 2 Std. zu spät)
   workflow_dispatch:
 permissions:
   contents: write

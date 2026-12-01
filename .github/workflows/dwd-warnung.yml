@@ -55,6 +55,8 @@ jobs:
           python .github/scripts/fb_senden.py uw3story || echo "Unwetter-Story nicht gepostet"
           python .github/scripts/fb_senden.py warnstory || echo "Warn-Story nicht gepostet"
           python .github/scripts/fb_senden.py special || echo "Unwetter-Special nicht gepostet"
+          # 01.12.2026: Monatsrückblick am 1. um 21 Uhr – dieser Ablauf wird stündlich zur Minute 7 zuverlässig geweckt
+          python .github/scripts/fb_senden.py monat || echo "Monatsrückblick nicht gepostet"
           bash .github/scripts/merk_speichern.sh
       - uses: FedericoCarboni/setup-ffmpeg@v3
         if: steps.uw.outputs.neu == '1'

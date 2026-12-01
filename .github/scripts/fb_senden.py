@@ -443,9 +443,9 @@ def main():
         if frisch_gepostet('jahr', heute) or frisch_gepostet('jahr', str(jetzt.year) + '-12-30'): return
         if video_senden('jahr.mp4', j['text']):
             M['jahr'] = heute; M['jahr_zeit'] = jetzt.isoformat(timespec='minutes'); push('Jahresrückblick gepostet', 'Max mit dem Wetterjahr %d ist jetzt auf Facebook und Instagram online.' % j['jahr'], tags='fireworks,white_check_mark')
-    elif modus == 'monat':   # Monatsrückblick aus dem Studio: am 1. des Monats ab 17 Uhr (seit 15.11.2026, vorher 15 Uhr – kollidierte mit Wetterwissen), einmal je Monat
+    elif modus == 'monat':   # Monatsrückblick aus dem Studio: am 1. des Monats ab 21 Uhr (seit 01.12.2026 auf Kingmans Wunsch; vorher 17 Uhr), einmal je Monat
         jetzt = dt.datetime.now(TZ)
-        if jetzt.day != 1 or jetzt.hour < 17: print('Monatsrückblick nur am 1. ab 17 Uhr.'); return
+        if jetzt.day != 1 or jetzt.hour < 21: print('Monatsrückblick nur am 1. ab 21 Uhr.'); return
         try: j = json.load(open(os.path.join(FB, 'monat.json'), encoding='utf-8'))
         except Exception: print('Kein Monatsrückblick vorhanden.'); return
         vm = (jetzt.date().replace(day=1) - dt.timedelta(days=1)).strftime('%Y-%m')
