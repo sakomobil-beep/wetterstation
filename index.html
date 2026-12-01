@@ -1146,6 +1146,9 @@ html[data-saison="weihnachten"] .tvbtn .tvbtn-ic { background: #F2C14E; color: #
 /* Glätte-Karte (30.11.2026) */
 .gk-hero { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 18px 26px; align-items: start; }
 .gk-hero h2 { margin: 2px 0 4px; }
+.gk-gilt { display: inline-block; margin: 2px 0 8px; padding: 4px 12px; border-radius: 10px; background: rgba(26,107,166,.10); font-size: 14px; font-weight: 600; }
+.gk-alt { opacity: .4; filter: grayscale(.7); }
+.gk-abgelaufen { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: rgba(229,57,53,.12); font-size: 14px; font-weight: 600; }
 .gk-sub { font-size: 15px; color: var(--muted); margin: 0; max-width: 60ch; }
 .gk-map { width: 100%; height: auto; display: block; max-width: 520px; margin: 0 auto; }
 .gk-map path { stroke: var(--surface); stroke-width: 1.6; cursor: pointer; transition: opacity .15s; }
@@ -2196,9 +2199,11 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
       <div class="gk-hero">
         <svg class="gk-map dm-keep" id="gkMap" viewBox="0 0 400 420" role="img" aria-label="Karte der Gemeinden im Odenwaldkreis"></svg>
         <div>
-          <div class="label">Odenwaldkreis · <span id="gkNacht">–</span></div>
-          <h2>Glätte-Karte für heute Nacht</h2>
-          <p class="gk-sub">Nacht von 18 bis 10 Uhr – berechnet für jede Gemeinde aus vier Wettermodellen. Zahl = erwarteter Tiefstwert.</p>
+          <div class="label">Odenwaldkreis · Glätte-Karte</div>
+          <h2 id="gkNacht">Glätte-Karte für die kommende Nacht</h2>
+          <div class="gk-abgelaufen" id="gkAlt" hidden>Diese Karte ist abgelaufen – die neue kommt in Kürze.</div>
+          <div class="gk-gilt" id="gkGilt">Gültigkeit wird geladen …</div>
+          <p class="gk-sub">Berechnet für jede Gemeinde aus vier Wettermodellen. Zahl = erwarteter Tiefstwert der Nacht.</p>
           <div class="gk-sum dm-keep" id="gkSum"></div>
           <div class="gk-leg dm-keep">
             <div><i style="background:#4CAF50"></i>keine Glätte erwartet</div>
@@ -8876,8 +8881,11 @@ window.gkLaden=function(){
  if(Date.now()-zuletzt<5*60000)return; zuletzt=Date.now();
  Promise.all([j('odenwald-gemeinden.json'),j('glaette-karte.json')]).then(function(r){
   var G=r[0].gemeinden,K=r[1],svg=document.getElementById('gkMap'),h='',t='',n_={gruen:0,gelb:0,rot:0};
-  document.getElementById('gkNacht').textContent=K.nacht.titel;
-  document.getElementById('gkStand').textContent='Stand: '+K.stand.slice(8,10)+'.'+K.stand.slice(5,7)+'. '+K.stand.slice(11,16)+' Uhr · wird nachmittags und abends stündlich neu berechnet';
+  var TG=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],dv=new Date(K.nacht.von),db=new Date(K.nacht.bis),f=function(d){return TG[d.getDay()]+', '+d.getDate()+'.'+(d.getMonth()+1)+'., '+d.getHours()+' Uhr'};
+  document.getElementById('gkNacht').textContent='Glätte-Karte für die Nacht auf '+TG[db.getDay()];
+  document.getElementById('gkGilt').textContent='Gilt von '+f(dv)+' bis '+f(db);
+  var alt=Date.now()>db.getTime();document.getElementById('gkAlt').hidden=!alt;svg.classList.toggle('gk-alt',alt);
+  document.getElementById('gkStand').textContent='Stand: '+K.stand.slice(8,10)+'.'+K.stand.slice(5,7)+'. '+K.stand.slice(11,16)+' Uhr · wird von 7:30 bis 22:30 Uhr stündlich neu berechnet';
   Object.keys(G).forEach(function(n){var k=K.gemeinden[n];if(!k)return;n_[k.farbe]++;var d='',big=G[n][0];
    G[n].forEach(function(poly){if(poly.length>big.length)big=poly;d+='M'+poly.map(function(p){return P(p).join(',')}).join('L')+'Z'});
    h+='<path data-n="'+n+'" d="'+d+'" fill="'+FARBE[k.farbe]+'"><title>'+(k.name||n)+'</title></path>';
