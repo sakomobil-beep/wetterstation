@@ -8,7 +8,7 @@ je Ort×Modell die schwerste Art (Glatteis > Schnee > überfrierende Nässe > Re
 
 Schreibt:  data/glaette-karte.json  (Website, Reiter „Glätte-Karte“)
            data/hitliste.json       (Hitliste des Tages, Website)
-           fb/glaette.jpg + fb/glaette.json  (Abendpost um 20:30 Uhr – nur wenn mindestens eine Gemeinde gelb oder rot ist)"""
+           fb/glaette.jpg + fb/glaette.json  (Abendpost ab 21 Uhr über den stündlichen DWD-Lauf – nur wenn mindestens eine Gemeinde gelb oder rot ist)"""
 import json, os, sys, time, math, urllib.request, datetime as dt
 from zoneinfo import ZoneInfo
 from PIL import Image, ImageDraw, ImageFont
