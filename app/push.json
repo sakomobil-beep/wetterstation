@@ -141,6 +141,26 @@
    "text": "Max mit dem Wetter für morgen im Odenwald.",
    "url": "./#heute",
    "zeit": "2026-11-30T19:16:59+01:00"
+  },
+  {
+   "id": "video-2026-12-01",
+   "themen": [
+    "video"
+   ],
+   "titel": "🎬 Max ist da: Das Wetter für heute",
+   "text": "Das neue Morgenvideo für den ganzen Odenwald – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-01T07:16:39+01:00"
+  },
+  {
+   "id": "morgen-2026-12-01",
+   "themen": [
+    "morgen"
+   ],
+   "titel": "☀️ Guten Morgen, Odenwald!",
+   "text": "Heute 0 bis 4 Grad, meist trocken.",
+   "url": "./",
+   "zeit": "2026-12-01T07:16:39+01:00"
   }
  ]
 }
