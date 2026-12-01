@@ -13,7 +13,7 @@ Aufruf:  fb_senden.py video  -> Video-Wetterbericht (fb/wetter.mp4) ab 7 Uhr, 1x
          fb_senden.py story      -> Morgen-Story (fb/story.jpg) auf Facebook + Instagram, ab 7 Uhr (Sa/So 8 Uhr)
          fb_senden.py mittagstory -> Mittags-Story (fb/mittagstory.jpg) auf Facebook + Instagram, ab 12 Uhr
          fb_senden.py abendstory -> Abend-Story mit dem Wetter für morgen (fb/abendstory.jpg) auf Facebook + Instagram, ab 19 Uhr
-         fb_senden.py glaette  -> Glätte-Karte der Gemeinden (fb/glaette.jpg) ab 21 Uhr (stündlicher DWD-Lauf, seit 01.12.2026), nur bei Gelb/Rot, 1x pro Tag
+         fb_senden.py glaette  -> Glätte-Karte der Gemeinden (fb/glaette.jpg) – nur von Hand über das Control Center (GLAETTE_HAND=1), 1x pro Tag
          fb_senden.py woche    -> Wochenausblick-Video (fb/woche.mp4), sonntags ab 20 Uhr, 1x pro Woche
          fb_senden.py sonder   -> neue Sondermeldungen aus fb/sonder.json, je Lage 1x pro Tag; standardmäßig nur amtliche DWD-Warnungen
                           (Variable FB_SONDER_AUTO: amtlich | alle | aus)
@@ -399,20 +399,15 @@ def main():
         if senden('mittag.jpg', j['text'], 'mittag'):
             M['mittag'] = heute; M['mittag_zeit'] = jetzt.isoformat(timespec='minutes')
             push('Mittagsbeitrag gepostet', 'Die Karte mit dem Rest des Tages ist jetzt auf Facebook und Instagram online.', tags='map,white_check_mark')
-    elif modus == 'glaette':   # Glätte-Karte der Gemeinden – nur wenn mindestens eine Gemeinde gelb oder rot ist.
-        # Seit 01.12.2026 gepostet vom stündlichen Lauf „DWD-Warnung (schnell)“ (Minute 7) → ab 21 Uhr (21:07), Ersatz 22:07; vorher 20:30 Uhr
+    elif modus == 'glaette':   # Glätte-Karte der Gemeinden – seit 01.12.2026 (21:30) NUR von Hand: Kingman stößt den Post im Control Center an
+        # (Knopf „Glätte-Karte jetzt posten“ → glaette-karte.yml mit GLAETTE_HAND=1). Der stündliche DWD-Lauf rechnet nur noch.
         jetzt = dt.datetime.now(TZ)
-        if jetzt.hour < 21: print('Glätte-Karte erst ab 21 Uhr.'); return
-        if jetzt.hour >= 23: print('Zu spät für die Glätte-Karte (nach 23 Uhr).'); return
+        if os.environ.get('GLAETTE_HAND') != '1': print('Glätte-Karte wird nur von Hand gepostet (Control Center).'); return
         try: j = json.load(open(os.path.join(FB, 'glaette.json'), encoding='utf-8'))
         except Exception: print('Keine Glätte-Karte vorhanden.'); return
-        if j.get('datum') != heute or j.get('erstellt', '')[11:13] < '21': print('Glätte-Karte ist nicht frisch (ab 21 Uhr berechnet).'); return
-        if not j.get('posten'): print('Überall grün – kein Glätte-Post.'); return
-        try:   # fb/halt.json: Post erst ab einem Zeitpunkt (z. B. {"glaette": "2026-12-02T00:00"} = heute nicht mehr)
-            ab = json.load(open(os.path.join(FB, 'halt.json'), encoding='utf-8')).get('glaette')
-            if ab and jetzt.strftime('%Y-%m-%dT%H:%M') < ab: print('Glätte-Karte angehalten bis %s (Kingmans Wunsch).' % ab); return
-        except FileNotFoundError: pass
-        except Exception as e: print('halt.json nicht lesbar:', e)
+        try: alter = (jetzt - dt.datetime.fromisoformat(j.get('erstellt'))).total_seconds() / 60
+        except Exception: alter = 9999
+        if alter > 30: print('Glätte-Karte ist nicht frisch (%d Min. alt) – nicht gepostet.' % alter); return
         if M.get('glaette') == heute: print('Glätte-Karte heute schon gepostet.'); return
         time.sleep(int(os.environ.get('FB_WARTEN', '90')))
         if frisch_gepostet('glaette', heute): return
