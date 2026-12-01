@@ -468,6 +468,21 @@ async function station() {
 alles().then(station); setInterval(alles, 5 * 60 * 1000); setInterval(() => { if (!document.hidden) station(); }, 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) station(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) alles(); });
+/* 01.12.2026 (Kingman): neue Version der App-Seite automatisch laden – kommt man nach mind. 20 s in die App zurück und wurde
+   app/index.html inzwischen neu veröffentlicht (Kennung von GitHub Pages), lädt die Seite still neu; nicht, solange ein Eingabefeld aktiv ist. */
+const kennung = () => fetch('index.html?frisch=' + Date.now(), { method: 'HEAD', cache: 'no-store' }).then(r => r.ok ? (r.headers.get('ETag') || r.headers.get('Last-Modified')) : null).catch(() => null);
+let STAND = null, WEG = 0;
+kennung().then(k => { STAND = k; });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { WEG = Date.now(); return; }
+  if (!STAND || !WEG || Date.now() - WEG < 20000) return;
+  kennung().then(k => {
+    if (!k || k === STAND) return;
+    const a = document.activeElement;
+    if (a && (/INPUT|TEXTAREA|SELECT/.test(a.tagName) || a.isContentEditable)) return;
+    STAND = k; location.reload();
+  });
+});
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { scope: './' }).catch(() => {});
 </script>
 </body>
