@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Testseite – Aktuell Odenwald (Entwurf)</title>
+<style>
+  :root { --tinte:#12252e; --grau:#5f6b76; --linie:#dfe5ec; --blau:#1955a0; --gold:#f5af28; --bg:#eef2f7; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--tinte); -webkit-tap-highlight-color: transparent; }
+  header { background:linear-gradient(#16467f,#265ca0); color:#fff; padding:12px 16px 10px; border-bottom:5px solid var(--gold); }
+  header h1 { margin:0; font-size:20px; letter-spacing:.3px; }
+  header p { margin:2px 0 0; font-size:12.5px; opacity:.85; }
+  .wrap { max-width:1060px; margin:0 auto; padding:10px 10px 150px; }
+  .gitter { display:grid; grid-template-columns:1fr; gap:12px; }
+  .karte { background:#fff; border-radius:18px; padding:10px 10px 12px; box-shadow:0 1px 4px rgba(18,37,46,.08); }
+  .status { display:flex; align-items:center; gap:8px; font-weight:700; font-size:15px; padding:8px 12px; border-radius:12px; margin-bottom:8px; }
+  .status small { font-weight:500; opacity:.85; }
+  .status.live { background:#e6f6ea; color:#1d7a35; }
+  .status.rueck { background:#eceff3; color:#3d4a57; }
+  .status.vor { background:#e4eefb; color:#1955a0; }
+  .punkt { width:10px; height:10px; border-radius:50%; background:currentColor; flex:none; }
+  .status.live .punkt { animation: puls 1.6s infinite; }
+  @keyframes puls { 0%{box-shadow:0 0 0 0 rgba(29,122,53,.5)} 100%{box-shadow:0 0 0 9px rgba(29,122,53,0)} }
+  .pillen { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px; }
+  .pillen button { flex:1 1 0; min-width:70px; border:1.5px solid var(--linie); background:#fff; border-radius:999px; padding:8px 6px; font:600 13.5px/1 inherit; color:var(--grau); cursor:pointer; }
+  .pillen button.an { background:var(--blau); border-color:var(--blau); color:#fff; }
+  #map svg { display:block; width:100%; height:auto; max-height:76vh; }
+  #map g[data-o] { cursor:pointer; }
+  .zeit { margin-top:6px; }
+  .zeit .reihe { display:flex; align-items:center; gap:8px; }
+  .zeit button { border:0; border-radius:12px; padding:10px 12px; font:700 14px/1 inherit; cursor:pointer; background:var(--blau); color:#fff; flex:none; }
+  .zeit button.zweit { background:#e8edf3; color:var(--tinte); }
+  .zeit button[disabled] { opacity:.4; }
+  input[type=range] { -webkit-appearance:none; appearance:none; width:100%; height:34px; background:transparent; margin:0; }
+  input[type=range]::-webkit-slider-runnable-track { height:10px; border-radius:6px; background:linear-gradient(90deg,#aeb9c5 0 50%,#7fb0ea 50% 100%); }
+  input[type=range]::-moz-range-track { height:10px; border-radius:6px; background:linear-gradient(90deg,#aeb9c5 0 50%,#7fb0ea 50% 100%); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:28px; height:28px; border-radius:50%; background:#fff; border:4px solid var(--blau); margin-top:-9px; box-shadow:0 1px 4px rgba(0,0,0,.3); }
+  input[type=range]::-moz-range-thumb { width:22px; height:22px; border-radius:50%; background:#fff; border:4px solid var(--blau); box-shadow:0 1px 4px rgba(0,0,0,.3); }
+  .skala { display:flex; justify-content:space-between; font-size:11.5px; color:var(--grau); margin-top:-2px; }
+  .skala b { color:var(--tinte); }
+  .legende { display:flex; gap:14px; font-size:11.5px; color:var(--grau); margin-top:6px; flex-wrap:wrap; }
+  .legende i { display:inline-block; width:18px; height:8px; border-radius:4px; vertical-align:middle; margin-right:4px; }
+  h2 { font-size:15px; margin:0 0 8px; }
+  .rang .z { display:grid; grid-template-columns:118px 1fr 62px; align-items:center; gap:8px; padding:5px 2px; cursor:pointer; border-radius:8px; }
+  .rang .z.sel { background:#fff6d6; }
+  .rang .n { font-size:13.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .rang .n small { font-weight:400; color:var(--grau); }
+  .rang .b { height:12px; border-radius:6px; background:#edf1f5; overflow:hidden; }
+  .rang .b i { display:block; height:100%; border-radius:6px; }
+  .rang .v { text-align:right; font-weight:700; font-size:14px; }
+  details > summary { cursor:pointer; font-weight:700; font-size:15px; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  details > summary::-webkit-details-marker { display:none; }
+  details > summary::after { content:"▾"; color:var(--grau); }
+  details[open] > summary::after { content:"▴"; }
+  details[open] > summary { margin-bottom:8px; }
+  /* Orts-Karte (Handy: fährt von unten hoch) */
+  #blatt { position:fixed; left:0; right:0; bottom:0; z-index:20; background:#fff; border-radius:20px 20px 0 0; box-shadow:0 -6px 24px rgba(18,37,46,.25); padding:8px 14px 16px; transform:translateY(105%); visibility:hidden; transition:transform .28s ease, visibility 0s .28s; max-height:82vh; overflow:auto; }
+  #blatt.auf { transform:none; visibility:visible; transition:transform .28s ease; }
+  #blatt .griff { width:44px; height:5px; border-radius:3px; background:#cfd6de; margin:0 auto 8px; }
+  #blatt .kopf { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+  #blatt h3 { margin:0; font-size:20px; }
+  #blatt .unter { font-size:12.5px; color:var(--grau); margin-top:2px; }
+  #blatt .zu { border:0; background:#eef1f5; width:36px; height:36px; border-radius:50%; font-size:18px; cursor:pointer; flex:none; }
+  .gross { display:flex; align-items:baseline; gap:10px; margin:8px 0 2px; }
+  .gross b { font-size:44px; line-height:1; }
+  .gross span { font-size:14px; color:var(--grau); }
+  .werte { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:8px 0; }
+  .werte div { background:#f4f6f9; border-radius:10px; padding:7px 4px; text-align:center; }
+  .werte small { display:block; font-size:10.5px; color:var(--grau); }
+  .werte b { font-size:14.5px; }
+  .kurve { margin-top:6px; }
+  .kurve svg { width:100%; height:auto; display:block; }
+  .aus { display:flex; gap:6px; margin-top:8px; }
+  .aus div { flex:1; background:#eef4fc; border-radius:10px; padding:7px 8px; font-size:12.5px; }
+  .aus b { display:block; font-size:15px; }
+  .link { display:block; text-align:center; margin-top:10px; padding:11px; border-radius:12px; background:var(--blau); color:#fff; font-weight:700; text-decoration:none; font-size:14.5px; }
+  .hinweis { font-size:11.5px; color:var(--grau); margin-top:10px; line-height:1.45; }
+  @media (min-width: 920px) {
+    .gitter { grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); align-items:start; }
+    .wrap { padding-bottom:30px; }
+    #blatt { position:static; transform:none; visibility:visible; box-shadow:0 1px 4px rgba(18,37,46,.08); border-radius:18px; max-height:none; display:none; padding:14px; }
+    #blatt.auf { display:block; }
+    #blatt .griff { display:none; }
+    #map svg { max-height:calc(100vh - 330px); min-height:420px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Aktuell Odenwald</h1>
+  <p>Testseite · Entwurf „Karte als Bühne“ mit Zeitreise – noch nicht live</p>
+</header>
+<div class="wrap">
+  <div class="gitter">
+    <div class="karte">
+      <div id="status" class="status live"><span class="punkt"></span><span id="statusTxt">Lädt …</span></div>
+      <div class="pillen" id="pillen"></div>
+      <div id="map"></div>
+      <div class="zeit">
+        <input type="range" id="regler" min="-24" max="24" step="1" value="0" aria-label="Zeitreise: 24 Stunden zurück bis 24 Stunden voraus">
+        <div class="skala"><span id="skL">−24 Std.</span><b>Jetzt</b><span id="skR">+24 Std.</span></div>
+        <div class="reihe" style="margin-top:8px">
+          <button id="play">▶ Abspielen</button>
+          <button id="jetzt" class="zweit">● Jetzt</button>
+          <span style="font-size:12px;color:var(--grau)">Regler ziehen: links gemessen, rechts Vorhersage</span>
+        </div>
+        <div class="legende"><span><i style="background:#aeb9c5"></i>gemessen (Stationen)</span><span><i style="background:#7fb0ea"></i>Vorhersage (Modellmischung)</span><span>Ort antippen für Details</span></div>
+      </div>
+    </div>
+    <div>
+      <div id="blatt" aria-live="polite"></div>
+      <div class="karte" style="margin-top:0" id="rangKarte">
+        <details id="rangDet">
+          <summary><span id="rangTitel">Rangliste</span></summary>
+          <div class="rang" id="rang"></div>
+        </details>
+      </div>
+      <p class="hinweis">Gemessene Werte: Stationen im Odenwaldkreis (alle 20 Minuten). Vorhersage: Mischung aus vier Wettermodellen, Stand <span id="vStand">–</span>. In dieser Testseite ist die Vorhersage eine Momentaufnahme; live würde sie stündlich erneuert.</p>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var BASIS = '../';
+  var EBENEN = { t: ['Temperatur', '°', 1], g: ['Wind', ' km/h', 0], r: ['Regen', ' mm', 1], rh: ['Feuchte', ' %', 0] };
+  var POS = { 'Breuberg': [10, -30], 'Höchst i. Odw.': [-72, -10], 'Bad König': [10, -16], 'Michelstadt': [10, -16], 'Mossautal': [-90, -6], 'Oberzent': [10, -16],
+              'Reichelsheim': [-22, 9], 'Brombachtal': [-62, -38], 'Lützelbach': [12, -6] };
+  var SEITE = { 'Breuberg': 'breuberg.html', 'Höchst i. Odw.': 'hoechst.html', 'Bad König': 'index.html', 'Michelstadt': 'michelstadt.html', 'Mossautal': 'mossautal.html',
+                'Oberzent': 'oberzent.html', 'Reichelsheim': 'reichelsheim.html', 'Brombachtal': 'brombachtal.html', 'Lützelbach': 'luetzelbach.html' };
+  var MUEMLING = [[8.976, 49.566], [8.986, 49.586], [8.992, 49.610], [8.990, 49.638], [8.995, 49.660], [9.004, 49.679], [9.006, 49.700], [9.000, 49.721], [8.996, 49.742], [8.995, 49.766], [8.992, 49.790], [9.006, 49.806], [9.030, 49.816], [9.060, 49.830], [9.100, 49.842]];
+  var WXE = { regen: '🌧️', schauer: '🌦️', nass: '💧', schnee: '🌨️', nebel: '🌫️', nacht: '🌙', klar: '☀️', sonne: '☀️', wolkig: '⛅', bedeckt: '☁️', gewitter: '⛈️' };
+  var Z = { k: 't', h: 0, sel: null, live: null, grenze: [], arch: {}, vor: null, tage: null, spielt: null };
+  function $(i) { return document.getElementById(i); }
+  function xy(lon, lat) { return [20 + (lon - 8.80) / 0.38 * 300, 15 + (49.87 - lat) * 1222]; }
+  function nf(v, d) { return v === null || v === undefined || isNaN(v) ? '–' : Number(v).toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function kurz(n) { return n.replace(' i. Odw.', ''); }
+  function farbe(k, v) {
+    if (v === null || v === undefined) return '#9aa5ab';
+    if (k === 't') return v < 0 ? '#3b5bdb' : v < 3 ? '#2b7bd6' : v < 6 ? '#1f8fc0' : v < 9 ? '#2f9e44' : v < 15 ? '#d9a010' : v < 25 ? '#e8590c' : '#c92a2a';
+    if (k === 'g') return v < 15 ? '#7a8a99' : v < 30 ? '#2f9e44' : v < 45 ? '#d9a010' : v < 65 ? '#e8590c' : '#c92a2a';
+    if (k === 'r') return v < 0.1 ? '#aab4bf' : v < 1 ? '#74b3f0' : v < 3 ? '#2b7bd6' : '#1b3fa8';
+    return v < 50 ? '#d9a010' : v < 75 ? '#2f9e44' : v < 90 ? '#1f8fc0' : '#2b5fd6';
+  }
+  function lade(u) { return fetch(BASIS + u + (u.indexOf('?') < 0 ? '?v=' + Date.now() : ''), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
+  function monat(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); }
+  function orte() { return Z.live ? Z.live.orte.concat(Z.live.extra || []) : []; }
+
+  /* ---- Werte zu einem Zeitpunkt ---- */
+  function archivNah(name, ms, spanne) {   // nächster Archivwert innerhalb der Spanne
+    var a = Z.arch[name]; if (!a || !a.length) return null;
+    var lo = 0, hi = a.length - 1;
+    while (hi - lo > 1) { var m = (lo + hi) >> 1; if (a[m][0] < ms) lo = m; else hi = m; }
+    var b = Math.abs(a[lo][0] - ms) <= Math.abs(a[hi][0] - ms) ? a[lo] : a[hi];
+    return Math.abs(b[0] - ms) <= (spanne || 50 * 60000) ? b : null;
+  }
+  function regenStunde(name, ms) {   // Regen in der Stunde vor ms (Tagessumme der Station, Sprung um Mitternacht abgefangen)
+    var a = archivNah(name, ms), b = archivNah(name, ms - 3600000);
+    if (!a || a[1][4] === null || a[1][4] === undefined) return null;
+    if (!b || b[1][4] === null || b[1][4] === undefined) return 0;
+    var d = a[1][4] - b[1][4]; return d < 0 ? a[1][4] : Math.round(d * 10) / 10;
+  }
+  function jetztMs() { return Z.live ? new Date(Z.live.stand).getTime() : Date.now(); }
+  function vorIdx(h) {   // Index in der Stundenvorhersage für jetzt + h Stunden
+    if (!Z.vor) return -1;
+    var d = new Date(jetztMs()); d.setMinutes(0, 0, 0); d = new Date(d.getTime() + h * 3600000);
+    var s = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + 'T' + ('0' + d.getHours()).slice(-2) + ':00';
+    return Z.vor.zeiten.indexOf(s);
+  }
+  function wert(o, k, h) {
+    if (h === 0) {
+      if (k === 'r') { var r = regenStunde(o.name, jetztMs()); return r === null ? (o.rr !== undefined && o.rr !== null ? 0 : null) : r; }
+      return o[k];
+    }
+    if (h < 0) {
+      var ms = jetztMs() + h * 3600000;
+      if (k === 'r') return regenStunde(o.name, ms);
+      var a = archivNah(o.name, ms); if (!a) return null;
+      return a[1][{ t: 0, rh: 1, g: 3 }[k]];
+    }
+    var V = Z.vor && Z.vor.orte[o.name], i = vorIdx(h); if (!V || i < 0) return null;
+    var v = V[{ t: 't', rh: 'rh', g: 'w', r: 'r' }[k]][i];
+    if ((k === 't' || k === 'rh') && v !== null && h < 6) {   // Anschluss an die Messung: Abweichung von jetzt klingt in 6 Stunden ab
+      var i0 = vorIdx(0), v0 = i0 >= 0 ? V[k][i0] : null, m = o[k];
+      if (v0 !== null && m !== null && m !== undefined) { v = v + (m - v0) * (1 - h / 6); v = k === 't' ? Math.round(v * 10) / 10 : Math.max(0, Math.min(100, Math.round(v))); }
+    }
+    return v;
+  }
+  function wx(o, h) {
+    if (h === 0) return o.wx && WXE[o.wx] ? o.wx : null;
+    if (h < 0) return null;
+    var V = Z.vor && Z.vor.orte[o.name], i = vorIdx(h); if (!V || i < 0) return null;
+    var w = V.wx[i], st = new Date(jetztMs() + h * 3600000).getHours();
+    return w === 'klar' && (st >= 17 || st < 8) ? 'nacht' : w;
+  }
+  function zeitText(h) {
+    var d = new Date(jetztMs() + h * 3600000), n = new Date(jetztMs());
+    if (h !== 0) d.setMinutes(0, 0, 0);
+    var tg = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5);
+    return ({ '-1': 'gestern', '0': 'heute', '1': 'morgen' }[tg] || '') + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ' Uhr';
+  }
+
+  /* ---- Karte ---- */
+  function karte() {
+    var k = Z.k, E = EBENEN[k], poly = Z.grenze.map(function (p) { var q = xy(p[0], p[1]); return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ');
+    var fl = 'M' + MUEMLING.map(function (p) { var q = xy(p[0], p[1]); return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' L');
+    var marks = orte().map(function (o) {
+      var p = xy(o.lon, o.lat), off = POS[o.name] || [10, -16], v = wert(o, k, Z.h), w = wx(o, Z.h), sel = Z.sel === o.name;
+      var wt = nf(v, E[2]) + (v === null || v === undefined ? '' : E[1]), nm = kurz(o.name), tx = w ? 30 : 13;
+      var bw = Math.round(tx + Math.max(wt.length * 7.4, nm.length * 4.5) + 9), bh = 30, bx = p[0] + off[0] - (w && off[0] < 0 ? 16 : 0), by = p[1] + off[1];
+      var ax = Math.max(bx, Math.min(bx + bw, p[0])), ay = Math.max(by, Math.min(by + bh, p[1]));
+      return '<g data-o="' + esc(o.name) + '"><circle cx="' + p[0].toFixed(0) + '" cy="' + p[1].toFixed(0) + '" r="4.2" fill="#12252E" stroke="#fff" stroke-width="1.6"/>' +
+        '<line x1="' + p[0].toFixed(1) + '" y1="' + p[1].toFixed(1) + '" x2="' + ax.toFixed(1) + '" y2="' + ay.toFixed(1) + '" stroke="#12252E" stroke-width="1.2" opacity=".55"/>' +
+        '<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw + '" height="' + bh + '" rx="8" fill="#fff" fill-opacity=".96" stroke="' + (sel ? '#ffc400' : 'rgba(18,37,46,.2)') + '" stroke-width="' + (sel ? 3.2 : 1) + '"/>' +
+        '<rect x="' + (bx + 4).toFixed(1) + '" y="' + (by + 4).toFixed(1) + '" width="4.5" height="' + (bh - 8) + '" rx="2" fill="' + farbe(k, v) + '"/>' +
+        (w ? '<text x="' + (bx + 11).toFixed(1) + '" y="' + (by + 19).toFixed(1) + '" font-size="13">' + WXE[w] + '</text>' : '') +
+        '<text x="' + (bx + tx).toFixed(1) + '" y="' + (by + 15).toFixed(1) + '" font-size="13.5" font-weight="800" fill="#12252E">' + wt + '</text>' +
+        '<text x="' + (bx + tx).toFixed(1) + '" y="' + (by + 25).toFixed(1) + '" font-size="7.8" fill="#55606b">' + esc(nm) + '</text></g>';
+    }).join('');
+    $('map').innerHTML = '<svg viewBox="-24 14 370 490" role="img" aria-label="Reliefkarte des Odenwaldkreises"><defs><clipPath id="cl"><polygon points="' + poly + '"/></clipPath></defs>' +
+      '<image href="' + BASIS + 'data/odenwald-relief.png" x="20" y="30.9" width="300" height="469.2" preserveAspectRatio="none" clip-path="url(#cl)"' + (Z.h > 0 ? ' opacity=".9"' : '') + '/>' +
+      '<g clip-path="url(#cl)" pointer-events="none"><path d="' + fl + '" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/><path d="' + fl + '" fill="none" stroke="#2f7fc1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+      '<polygon points="' + poly + '" fill="none" stroke="#12252E" stroke-width="2.2" stroke-dasharray="6 4" stroke-linejoin="round"/>' + marks + '</svg>';
+    Array.prototype.forEach.call(document.querySelectorAll('#map g[data-o]'), function (g) { g.onclick = function () { waehle(g.getAttribute('data-o')); }; });
+  }
+  function status() {
+    var s = $('status'), h = Z.h;
+    s.className = 'status ' + (h === 0 ? 'live' : h < 0 ? 'rueck' : 'vor');
+    $('statusTxt').innerHTML = h === 0 ? 'LIVE <small>· gemessen ' + zeitText(0).replace('heute ', '') + '</small>'
+      : h < 0 ? 'Rückblick <small>· gemessen ' + zeitText(h) + ' (vor ' + (-h) + ' Std.)</small>'
+      : 'Vorhersage <small>· ' + zeitText(h) + ' (in ' + h + ' Std.)</small>';
+    $('jetzt').disabled = h === 0;
+  }
+  function rang() {
+    var k = Z.k, E = EBENEN[k], L = orte().map(function (o) { return { o: o, v: wert(o, k, Z.h) }; }).filter(function (x) { return x.v !== null && x.v !== undefined; });
+    L.sort(function (a, b) { return b.v - a.v; });
+    var mn = Math.min.apply(null, L.map(function (x) { return x.v; })), mx = Math.max.apply(null, L.map(function (x) { return x.v; })), sp = (mx - mn) || 1;
+    $('rangTitel').textContent = 'Rangliste ' + E[0] + (k === 'r' ? ' (letzte Stunde)' : '') + ' · ' + (Z.h === 0 ? 'jetzt' : zeitText(Z.h));
+    $('rang').innerHTML = L.map(function (x) {
+      var br = k === 'r' || k === 'g' ? (mx > 0 ? x.v / mx * 100 : 0) : 12 + (x.v - mn) / sp * 88;
+      return '<div class="z' + (Z.sel === x.o.name ? ' sel' : '') + '" data-o="' + esc(x.o.name) + '"><span class="n">' + esc(kurz(x.o.name)) + ' <small>' + x.o.el + ' m</small></span><span class="b"><i style="width:' + br.toFixed(0) + '%;background:' + farbe(k, x.v) + '"></i></span><span class="v">' + nf(x.v, E[2]) + E[1] + '</span></div>';
+    }).join('') || '<p class="hinweis">Für diesen Zeitpunkt liegen keine Werte vor.</p>';
+    Array.prototype.forEach.call(document.querySelectorAll('#rang .z'), function (z) { z.onclick = function () { waehle(z.getAttribute('data-o')); }; });
+  }
+
+  /* ---- Orts-Karte ---- */
+  function kurve(o) {
+    var k = Z.k, P = [], h;
+    for (h = -24; h <= 24; h++) { var v = wert(o, k, h); if (v !== null && v !== undefined) P.push([h, v]); }
+    if (P.length < 3) return '';
+    var mn = Math.min.apply(null, P.map(function (p) { return p[1]; })), mx = Math.max.apply(null, P.map(function (p) { return p[1]; }));
+    if (k === 'r' || k === 'g') mn = 0; if (mx - mn < (k === 't' ? 2 : 1)) mx = mn + (k === 't' ? 2 : 1);
+    var W = 340, H = 96, l = 30, r = 8, t = 10, b = 20;
+    function X(h) { return l + (h + 24) / 48 * (W - l - r); } function Y(v) { return t + (mx - v) / (mx - mn) * (H - t - b); }
+    function pfad(L) { return L.map(function (p, i) { return (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' '); }
+    var A = P.filter(function (p) { return p[0] <= 0; }), B = P.filter(function (p) { return p[0] >= 0; }), cur = wert(o, k, Z.h), E = EBENEN[k];
+    return '<div class="kurve"><svg viewBox="0 0 ' + W + ' ' + H + '"><rect x="' + X(0) + '" y="' + t + '" width="' + (X(24) - X(0)) + '" height="' + (H - t - b) + '" fill="#eef4fc"/>' +
+      '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(mn) + '" y2="' + Y(mn) + '" stroke="#dfe5ec"/><line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(mx) + '" y2="' + Y(mx) + '" stroke="#dfe5ec"/>' +
+      (k === 't' && mn < 0 && mx > 0 ? '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(0) + '" y2="' + Y(0) + '" stroke="#3b5bdb" stroke-dasharray="3 3" opacity=".6"/>' : '') +
+      '<text x="' + (l - 4) + '" y="' + (Y(mx) + 4) + '" font-size="10" text-anchor="end" fill="#5f6b76">' + nf(mx, 0) + '</text><text x="' + (l - 4) + '" y="' + (Y(mn) + 4) + '" font-size="10" text-anchor="end" fill="#5f6b76">' + nf(mn, 0) + '</text>' +
+      '<line x1="' + X(0) + '" x2="' + X(0) + '" y1="' + t + '" y2="' + (H - b) + '" stroke="#12252e" stroke-width="1" opacity=".5"/>' +
+      (A.length > 1 ? '<path d="' + pfad(A) + '" fill="none" stroke="#3d4a57" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>' : '') +
+      (B.length > 1 ? '<path d="' + pfad(B) + '" fill="none" stroke="#1955a0" stroke-width="2.4" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>' : '') +
+      (cur !== null && cur !== undefined ? '<circle cx="' + X(Z.h) + '" cy="' + Y(cur) + '" r="5" fill="#ffc400" stroke="#12252e" stroke-width="1.5"/>' : '') +
+      '<text x="' + X(-24) + '" y="' + (H - 5) + '" font-size="10" fill="#5f6b76">−24 Std.</text><text x="' + X(0) + '" y="' + (H - 5) + '" font-size="10" text-anchor="middle" font-weight="700" fill="#12252e">Jetzt</text><text x="' + X(24) + '" y="' + (H - 5) + '" font-size="10" text-anchor="end" fill="#1955a0">+24 Std.</text>' +
+      '</svg><div style="font-size:11.5px;color:#5f6b76">' + E[0] + (k === 'r' ? ' je Stunde' : '') + ' – durchgezogen gemessen, gestrichelt Vorhersage</div></div>';
+  }
+  function wort(c) { return c >= 95 ? 'Gewitter' : c >= 71 && c <= 77 || c === 85 || c === 86 ? 'Schnee' : c >= 80 ? 'Schauer' : c >= 51 ? 'Regen' : c === 45 || c === 48 ? 'Nebel' : c <= 1 ? 'sonnig' : c === 2 ? 'wolkig' : 'bedeckt'; }
+  function blatt() {
+    var B = $('blatt'), o = orte().filter(function (x) { return x.name === Z.sel; })[0];
+    if (!o) { B.className = ''; B.innerHTML = ''; return; }
+    var h = Z.h, E = EBENEN[Z.k], w = wx(o, h), T = wert(o, 't', h), W = [];
+    if (h === 0) W = [['Gefühlt', nf(o.gf, 1) + '°'], ['Feuchte', nf(o.rh, 0) + ' %'], ['Taupunkt', nf(o.td, 1) + '°'], ['Luftdruck', nf(o.p, 0) + ' hPa'], ['Wind', nf(o.w, 0) + ' km/h'], ['Böen', nf(o.g, 0) + ' km/h'], ['Regen heute', nf(o.r, 1) + ' mm'], ['Regen 7 Tage', nf(o.r7, 1) + ' mm']];
+    else if (h < 0) W = [['Feuchte', nf(wert(o, 'rh', h), 0) + ' %'], ['Böen', nf(wert(o, 'g', h), 0) + ' km/h'], ['Regen/Std.', nf(wert(o, 'r', h), 1) + ' mm']];
+    else { var V = Z.vor && Z.vor.orte[o.name], i = vorIdx(h); W = [['Feuchte', nf(wert(o, 'rh', h), 0) + ' %'], ['Wind', nf(wert(o, 'g', h), 0) + ' km/h'], ['Regen/Std.', nf(wert(o, 'r', h), 1) + ' mm'], ['Regenrisiko', V && i >= 0 && V.rp[i] !== null ? V.rp[i] + ' %' : '–']]; }
+    var tg = Z.tage && Z.tage[kurz(o.name)], aus = '';
+    if (tg && tg[1]) aus = '<div class="aus"><div>Heute Nacht<b>bis ' + nf(tg[1].tmin, 0) + '°</b></div><div>Morgen<b>' + nf(tg[1].tmax, 0) + '° · ' + wort(tg[1].code) + '</b></div>' + (tg[2] ? '<div>Übermorgen<b>' + nf(tg[2].tmax, 0) + '° · ' + wort(tg[2].code) + '</b></div>' : '') + '</div>';
+    B.innerHTML = '<div class="griff"></div><div class="kopf"><div><h3>' + esc(kurz(o.name)) + '</h3><div class="unter">' + o.el + ' m · ' + (h === 0 ? 'gemessen ' + (o.zeit ? o.zeit.slice(11, 16) + ' Uhr' : '') + ' · ' + esc(o.quelle || '') : h < 0 ? 'Rückblick · ' + zeitText(h) : 'Vorhersage · ' + zeitText(h)) + '</div></div><button class="zu" aria-label="Schließen">✕</button></div>' +
+      '<div class="gross"><b style="color:' + farbe('t', T) + '">' + nf(T, 1) + '°</b><span>' + (w ? WXE[w] + ' ' : '') + (h === 0 ? 'jetzt' : h < 0 ? 'vor ' + (-h) + ' Std.' : 'in ' + h + ' Std.') + '</span></div>' +
+      '<div class="werte">' + W.map(function (x) { return '<div><small>' + x[0] + '</small><b>' + x[1] + '</b></div>'; }).join('') + '</div>' + kurve(o) + aus +
+      '<a class="link" href="' + BASIS + SEITE[o.name] + '">' + (o.name === 'Bad König' ? 'Zur Startseite Bad König ›' : 'Ortsseite ' + esc(kurz(o.name)) + ' öffnen ›') + '</a>';
+    B.className = 'auf';
+    B.querySelector('.zu').onclick = function () { waehle(null); };
+  }
+  function waehle(n) { Z.sel = Z.sel === n ? null : n; zeichne(); }
+  function zeichne() { karte(); status(); rang(); blatt(); }
+  function setze(h) { Z.h = h; $('regler').value = h; zeichne(); }
+
+  /* ---- Bedienung ---- */
+  $('pillen').innerHTML = Object.keys(EBENEN).map(function (k) { return '<button data-k="' + k + '"' + (k === Z.k ? ' class="an"' : '') + '>' + EBENEN[k][0] + '</button>'; }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('#pillen button'), function (b) {
+    b.onclick = function () { Z.k = b.getAttribute('data-k'); Array.prototype.forEach.call(document.querySelectorAll('#pillen button'), function (x) { x.className = x === b ? 'an' : ''; }); zeichne(); };
+  });
+  $('regler').oninput = function () { stopp(); setze(parseInt(this.value, 10)); };
+  $('jetzt').onclick = function () { stopp(); setze(0); };
+  function stopp() { if (Z.spielt) { clearInterval(Z.spielt); Z.spielt = null; $('play').textContent = '▶ Abspielen'; } }
+  $('play').onclick = function () {
+    if (Z.spielt) { stopp(); return; }
+    if (Z.h >= 24 || Z.h === 0) setze(-24);
+    $('play').textContent = '⏸ Anhalten';
+    Z.spielt = setInterval(function () { if (Z.h >= 24) { stopp(); return; } setze(Z.h + 1); }, 420);
+  };
+
+  /* ---- Daten ---- */
+  function archivRein(d) {
+    Object.keys(d).forEach(function (n) {
+      var a = Z.arch[n] = Z.arch[n] || [];
+      Object.keys(d[n]).forEach(function (t) { a.push([new Date(t).getTime(), d[n][t]]); });
+      a.sort(function (x, y) { return x[0] - y[0]; });
+    });
+  }
+  Promise.all([lade('data/odenwald-live.json'), lade('data/odenwald-grenze.json')]).then(function (r) {
+    Z.live = r[0]; Z.grenze = r[1].punkte; zeichne();
+    var n = new Date(jetztMs()), g = new Date(jetztMs() - 26 * 3600000), M = [monat(n)];
+    if (monat(g) !== monat(n)) M.push(monat(g));
+    M.forEach(function (m) { lade('data/odenwald-archiv/' + m + '.json').then(function (d) { archivRein(d); zeichne(); }).catch(function () {}); });
+    lade('test/odw-stunden.json').then(function (d) { Z.vor = d; $('vStand').textContent = d.erstellt.slice(8, 10) + '.' + d.erstellt.slice(5, 7) + '., ' + d.erstellt.slice(11, 16) + ' Uhr'; zeichne(); }).catch(function () {});
+    lade('fb/daten.json').then(function (d) { Z.tage = d.orte; zeichne(); }).catch(function () {});
+  }).catch(function () { $('statusTxt').textContent = 'Die Daten konnten nicht geladen werden.'; });
+})();
+</script>
+</body>
+</html>
