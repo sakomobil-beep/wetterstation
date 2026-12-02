@@ -8944,6 +8944,166 @@ window.gkLaden=function(){
 if (typeof currentTab !== 'undefined' && currentTab === 'glaette') window.gkLaden();
 })();
 </script>
+<script>
+/* TEST 02.12.2026 (Kingman): „Jetzt im Odenwald“ unverändert + Zeitreise unter der Karte + Ortskarte beim Antippen.
+   Nur sichtbar mit ?test=zeitreise – ohne diesen Zusatz läuft hier nichts. */
+(function () {
+  if (!/[?&]test=zeitreise/.test(location.search)) return;
+  if (!document.getElementById('owMap')) return;
+  var Z = { h: 0, arch: {}, vor: null, tage: null, spielt: null, lade: 0, letzter: null };
+  var ZK = { t: 1, g: 1, r: 1, rh: 1 };
+  var SEITE = { 'Breuberg': 'breuberg.html', 'Höchst i. Odw.': 'hoechst.html', 'Michelstadt': 'michelstadt.html', 'Mossautal': 'mossautal.html', 'Oberzent': 'oberzent.html', 'Reichelsheim': 'reichelsheim.html', 'Brombachtal': 'brombachtal.html', 'Lützelbach': 'luetzelbach.html' };
+  var EINH = { t: [' °C', 1, 'Temperatur'], g: [' km/h', 0, 'Böen'], r: [' mm', 1, 'Regen seit Mitternacht'], rh: [' %', 0, 'Feuchte'] };
+  function kurz(n) { return n.replace(' i. Odw.', ''); }
+  function jetztMs() { return OW.d ? new Date(OW.d.stand).getTime() : Date.now(); }
+  function monat(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); }
+  function holen(u) { return fetch(u + '?v=' + Math.floor(Date.now() / 300000), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
+
+  /* ---- Daten: Archiv (gemessen), Stundenvorhersage je Ort, Tagesausblick ---- */
+  function laden() {
+    if (Z.lade || !OW.d) return; Z.lade = 1;
+    var n = new Date(jetztMs()), g = new Date(jetztMs() - 26 * 36e5), M = [monat(n)]; if (monat(g) !== M[0]) M.push(monat(g));
+    M.forEach(function (m) { holen('data/odenwald-archiv/' + m + '.json').then(function (d) {
+      Object.keys(d).forEach(function (o) { var a = Z.arch[o] = Z.arch[o] || []; Object.keys(d[o]).forEach(function (t) { a.push([new Date(t).getTime(), d[o][t]]); }); a.sort(function (x, y) { return x[0] - y[0]; }); });
+      owKarte(); }).catch(function () {}); });
+    holen('test/odw-stunden.json').then(function (d) { Z.vor = d; owKarte(); }).catch(function () {});
+    holen('fb/daten.json').then(function (d) { Z.tage = d.orte; ort(); }).catch(function () {});
+  }
+  function nah(name, ms) {
+    var a = Z.arch[name]; if (!a || !a.length) return null;
+    var lo = 0, hi = a.length - 1; while (hi - lo > 1) { var m = (lo + hi) >> 1; if (a[m][0] < ms) lo = m; else hi = m; }
+    var b = Math.abs(a[lo][0] - ms) <= Math.abs(a[hi][0] - ms) ? a[lo] : a[hi];
+    return Math.abs(b[0] - ms) <= 50 * 60000 ? b[1] : null;
+  }
+  function vIdx(h) {
+    if (!Z.vor) return -1; var d = new Date(jetztMs()); d.setMinutes(0, 0, 0); d = new Date(d.getTime() + h * 36e5);
+    return Z.vor.zeiten.indexOf(d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) + 'T' + ('0' + d.getHours()).slice(-2) + ':00');
+  }
+  /* Werte eines Ortes zum Zeitpunkt jetzt + h Stunden: {t, rh, g, r, rp, wx} oder null */
+  function werte(o, h) {
+    if (h === 0) return { t: o.t, rh: o.rh, g: o.g, r: o.r, wx: o.wx, rp: null };
+    if (h < 0) { var a = nah(o.name, jetztMs() + h * 36e5); return a ? { t: a[0], rh: a[1], g: a[3], r: a[4], wx: null, rp: null } : null; }
+    var V = Z.vor && Z.vor.orte[o.name], i = vIdx(h), i0 = vIdx(0); if (!V || i < 0 || V.t[i] === null) return null;
+    var an = function (k) {   // Anschluss an die Messung: die Abweichung von jetzt klingt in 6 Stunden ab
+      var v = V[k][i]; if (h < 6 && i0 >= 0 && V[k][i0] !== null && o[k] !== null && o[k] !== undefined) v += (o[k] - V[k][i0]) * (1 - h / 6); return v; };
+    var r = o.r || 0, st0 = new Date(jetztMs()); st0.setMinutes(0, 0, 0);
+    for (var j = 1; j <= h; j++) { var ix = vIdx(j); if (new Date(st0.getTime() + j * 36e5).getHours() === 1 && j > 1) r = 0; if (new Date(st0.getTime() + j * 36e5).getHours() === 0) r = 0; if (ix >= 0 && V.r[ix]) r += V.r[ix]; }
+    var std = new Date(st0.getTime() + h * 36e5).getHours(), nacht = std >= 17 || std < 8, w = V.wx[i];
+    return { t: Math.round(an('t') * 10) / 10, rh: Math.max(0, Math.min(100, Math.round(an('rh')))), g: V.g ? V.g[i] : null, r: Math.round(r * 10) / 10, rp: V.rp[i],
+             wx: w === 'klar' ? (nacht ? 'nacht' : 'sonne') : w };
+  }
+  function verschoben(d, h) {
+    var c = {}; for (var k in d) c[k] = d[k];
+    var jetzt = new Date().toISOString();
+    c.orte = d.orte.map(function (o) { var n = {}, w = werte(o, h); for (var k in o) n[k] = o[k];
+      if (w) { n.t = w.t; n.rh = w.rh; n.g = w.g; n.r = w.r; n.wx = w.wx; n.zeit = jetzt; }
+      else { n.t = n.rh = n.g = n.r = null; n.wx = null; n.zeit = '2000-01-01T00:00+01:00'; }
+      n.wd = null; n.rr = 0; n.r_stoerung = 0; n.g_ersatz = null; return n; });
+    return c;
+  }
+  function zeitText(h) {
+    var d = new Date(jetztMs() + h * 36e5), n = new Date(jetztMs()); if (h !== 0) d.setMinutes(0, 0, 0);
+    var tg = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5);
+    return ({ '-1': 'gestern ', '0': 'heute ', '1': 'morgen ' }[tg] || '') + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ' Uhr';
+  }
+
+  /* ---- Leiste unter der Karte ---- */
+  var css = document.createElement('style');
+  css.textContent = '#owzZeit{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}.owz-st{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;border-radius:10px;padding:7px 11px;margin-bottom:6px}' +
+    '.owz-st small{font-weight:500;opacity:.9}.owz-st i{width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}.owz-live{background:rgba(47,158,68,.16);color:#2f9e44}.owz-rueck{background:rgba(127,127,127,.2)}.owz-vor{background:rgba(31,143,192,.2);color:#1f8fc0}' +
+    '#owzR{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;margin:0}#owzR::-webkit-slider-runnable-track{height:9px;border-radius:6px;background:linear-gradient(90deg,#9aa5ab 0 50%,#1f8fc0 50% 100%)}' +
+    '#owzR::-moz-range-track{height:9px;border-radius:6px;background:linear-gradient(90deg,#9aa5ab 0 50%,#1f8fc0 50% 100%)}#owzR::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--accent);margin-top:-9px;box-shadow:0 1px 4px rgba(0,0,0,.35)}' +
+    '#owzR::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--accent)}#owzR:disabled{opacity:.35}.owz-sk{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:-3px}' +
+    '.owz-kn{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.owz-kn button{border:0;border-radius:10px;padding:8px 12px;font:700 13.5px/1 inherit;cursor:pointer;background:var(--accent);color:#fff}.owz-kn button.z{background:rgba(127,127,127,.2);color:inherit}.owz-kn button:disabled{opacity:.4}' +
+    '.owz-kn span{font-size:12px;color:var(--muted)}.owz-test{font-size:11px;color:var(--muted);margin-top:8px}' +
+    '#owzOrt{margin-top:0;margin-bottom:14px;border-left:5px solid #ffd400}.owz-kopf{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.owz-kopf b{font-size:18px}.owz-kopf button{border:0;background:rgba(127,127,127,.2);color:inherit;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:15px;flex:none}' +
+    '.owz-gr{display:flex;align-items:baseline;gap:10px;margin:6px 0 2px}.owz-gr b{font-size:34px;line-height:1.1}.owz-w{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.owz-w div{background:rgba(127,127,127,.12);border-radius:9px;padding:6px 3px;text-align:center}' +
+    '.owz-w small{display:block;font-size:10.5px;color:var(--muted)}.owz-w b{font-size:13.5px}.owz-aus{display:flex;gap:6px;margin-top:8px}.owz-aus div{flex:1;background:rgba(31,143,192,.14);border-radius:9px;padding:6px 8px;font-size:12px}.owz-aus b{display:block;font-size:14px}' +
+    '.owz-link{display:block;text-align:center;margin-top:10px;padding:9px;border-radius:10px;background:var(--accent);color:#fff!important;font-weight:700;text-decoration:none;font-size:14px}@media(max-width:760px){.owz-w{grid-template-columns:repeat(2,1fr)}}';
+  document.head.appendChild(css);
+  var kc = document.getElementById('owMap').closest('.ow-mapc') || document.getElementById('owMap').parentNode;
+  var zeit = document.createElement('div'); zeit.id = 'owzZeit';
+  zeit.innerHTML = '<div class="owz-st owz-live" id="owzSt"><i></i><span id="owzTx">LIVE</span></div>' +
+    '<input type="range" id="owzR" min="-24" max="24" step="1" value="0" aria-label="Zeitreise: 24 Stunden zurück bis 24 Stunden voraus">' +
+    '<div class="owz-sk"><span>−24 Std. gemessen</span><b>Jetzt</b><span>Vorhersage +24 Std.</span></div>' +
+    '<div class="owz-kn"><button id="owzP">▶ Abspielen</button><button id="owzJ" class="z">● Jetzt</button><span id="owzH">Regler ziehen: Karte und Rangliste folgen der Zeit.</span></div>' +
+    '<p class="owz-test">Testansicht „Zeitreise“ – nur über diesen Link sichtbar. Vorhersage: Momentaufnahme der Modellmischung<span id="owzV"></span>.</p>';
+  kc.appendChild(zeit);
+  var rechts = document.querySelector('.owa-rechts'), ok = document.createElement('div'); ok.className = 'ow-card'; ok.id = 'owzOrt'; ok.hidden = true;
+  if (rechts) rechts.insertBefore(ok, rechts.firstChild);
+  var R = document.getElementById('owzR');
+  function stopp() { if (Z.spielt) { clearInterval(Z.spielt); Z.spielt = null; document.getElementById('owzP').textContent = '▶ Abspielen'; } }
+  function setze(h) { Z.h = h; R.value = h; owKarte(); }
+  R.oninput = function () { stopp(); setze(parseInt(R.value, 10)); };
+  document.getElementById('owzJ').onclick = function () { stopp(); setze(0); };
+  document.getElementById('owzP').onclick = function () {
+    if (Z.spielt) { stopp(); return; }
+    if (Z.h >= 24 || Z.h === 0) setze(-24);
+    document.getElementById('owzP').textContent = '⏸ Anhalten';
+    Z.spielt = setInterval(function () { if (Z.h >= 24) { stopp(); return; } setze(Z.h + 1); }, 450);
+  };
+  function leiste() {
+    var geht = !!ZK[OW.k || 't'], h = Z.h, st = document.getElementById('owzSt');
+    R.disabled = !geht; document.getElementById('owzP').disabled = !geht; document.getElementById('owzJ').disabled = h === 0;
+    document.getElementById('owzH').textContent = geht ? 'Regler ziehen: Karte und Rangliste folgen der Zeit.' : 'Die Zeitreise gibt es für Temperatur, Wind, Regen heute und Feuchte.';
+    st.className = 'owz-st ' + (h === 0 ? 'owz-live' : h < 0 ? 'owz-rueck' : 'owz-vor');
+    document.getElementById('owzTx').innerHTML = h === 0 ? 'LIVE <small>· gemessen ' + zeitText(0).replace('heute ', '') + '</small>' : h < 0 ? 'Rückblick <small>· gemessen ' + zeitText(h) + ' (vor ' + (-h) + ' Std.)</small>' : 'Vorhersage <small>· ' + zeitText(h) + ' (in ' + h + ' Std.)</small>';
+    if (Z.vor) document.getElementById('owzV').textContent = ' von ' + Z.vor.erstellt.slice(11, 16) + ' Uhr';
+    if (h !== 0 && geht) { var s = document.getElementById('owaSub'); if (s) s.textContent = '· ' + (h < 0 ? 'gemessen ' : 'Vorhersage ') + zeitText(h); }
+  }
+
+  /* ---- Ortskarte ---- */
+  function kurve(o, k) {
+    var P = [], h; for (h = -24; h <= 24; h++) { var w = werte(o, h); if (w && w[k] !== null && w[k] !== undefined) P.push([h, w[k]]); }
+    if (P.length < 3) return '';
+    var mn = Math.min.apply(null, P.map(function (p) { return p[1]; })), mx = Math.max.apply(null, P.map(function (p) { return p[1]; }));
+    if (k === 'r' || k === 'g') mn = 0; if (mx - mn < (k === 't' ? 2 : 1)) mx = mn + (k === 't' ? 2 : 1);
+    var W = 340, H = 92, l = 30, r = 8, t = 8, b = 18, X = function (h) { return l + (h + 24) / 48 * (W - l - r); }, Y = function (v) { return t + (mx - v) / (mx - mn) * (H - t - b); };
+    var pf = function (L) { return L.map(function (p, i) { return (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' '); };
+    var A = P.filter(function (p) { return p[0] <= 0; }), B = P.filter(function (p) { return p[0] >= 0; }), c = werte(o, Z.h), cv = c ? c[k] : null, mu = 'style="fill:var(--muted)"';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Verlauf 48 Stunden"><rect x="' + X(0) + '" y="' + t + '" width="' + (X(24) - X(0)) + '" height="' + (H - t - b) + '" fill="rgba(31,143,192,.12)"/>' +
+      '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(mn) + '" y2="' + Y(mn) + '" stroke="rgba(127,127,127,.35)"/><line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(mx) + '" y2="' + Y(mx) + '" stroke="rgba(127,127,127,.35)"/>' +
+      (k === 't' && mn < 0 && mx > 0 ? '<line x1="' + l + '" x2="' + (W - r) + '" y1="' + Y(0) + '" y2="' + Y(0) + '" stroke="#3b5bdb" stroke-dasharray="3 3"/>' : '') +
+      '<text x="' + (l - 4) + '" y="' + (Y(mx) + 4) + '" font-size="10" text-anchor="end" ' + mu + '>' + owNf(mx, 0) + '</text><text x="' + (l - 4) + '" y="' + (Y(mn) + 4) + '" font-size="10" text-anchor="end" ' + mu + '>' + owNf(mn, 0) + '</text>' +
+      '<line x1="' + X(0) + '" x2="' + X(0) + '" y1="' + t + '" y2="' + (H - b) + '" stroke="currentColor" opacity=".45"/>' +
+      (A.length > 1 ? '<path d="' + pf(A) + '" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>' : '') +
+      (B.length > 1 ? '<path d="' + pf(B) + '" fill="none" stroke="#1f8fc0" stroke-width="2.3" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>' : '') +
+      (cv !== null && cv !== undefined ? '<circle cx="' + X(Z.h) + '" cy="' + Y(cv) + '" r="5" fill="#ffd400" stroke="#12252E" stroke-width="1.5"/>' : '') +
+      '<text x="' + X(-24) + '" y="' + (H - 4) + '" font-size="10" ' + mu + '>−24 Std.</text><text x="' + X(0) + '" y="' + (H - 4) + '" font-size="10" text-anchor="middle" font-weight="700" style="fill:currentColor">Jetzt</text><text x="' + X(24) + '" y="' + (H - 4) + '" font-size="10" text-anchor="end" fill="#1f8fc0">+24 Std.</text></svg>' +
+      '<p class="ow-hint" style="margin:0">' + EINH[k][2] + ' – durchgezogen gemessen, gestrichelt Vorhersage</p>';
+  }
+  function wort(c) { return c >= 95 ? 'Gewitter' : (c >= 71 && c <= 77) || c === 85 || c === 86 ? 'Schnee' : c >= 80 ? 'Schauer' : c >= 51 ? 'Regen' : c === 45 || c === 48 ? 'Nebel' : c <= 1 ? 'sonnig' : c === 2 ? 'wolkig' : 'bedeckt'; }
+  function ort() {
+    var d = OW.d, o = d && OW.sel ? d.orte.filter(function (x) { return x.name === OW.sel; })[0] : null;
+    if (!o) { ok.hidden = true; Z.letzter = null; return; }
+    var h = ZK[OW.k || 't'] ? Z.h : 0, w = werte(o, h) || {}, k = ZK[OW.k] ? OW.k : 't', W;
+    if (h === 0) W = [['Gefühlt', owNf(o.gf, 1) + ' °C'], ['Feuchte', owNf(o.rh, 0) + ' %'], ['Taupunkt', owNf(o.td, 1) + ' °C'], ['Luftdruck', owNf(o.p, 0) + ' hPa'], ['Wind', owNf(o.w, 0) + ' km/h'], ['Böen', owNf(o.g, 0) + ' km/h'], ['Regen heute', owNf(o.r, 1) + ' mm'], ['Regen 7 Tage', owNf(o.r7, 1) + ' mm']];
+    else W = [['Feuchte', owNf(w.rh, 0) + ' %'], ['Böen', owNf(w.g, 0) + ' km/h'], ['Regen seit 0 Uhr', owNf(w.r, 1) + ' mm']].concat(h > 0 ? [['Regenrisiko', w.rp === null || w.rp === undefined ? '–' : w.rp + ' %']] : []);
+    var tg = Z.tage && Z.tage[kurz(o.name)], aus = '';
+    if (tg && tg[1]) aus = '<div class="owz-aus"><div>Heute Nacht<b>bis ' + owNf(tg[1].tmin, 0) + '°</b></div><div>Morgen<b>' + owNf(tg[1].tmax, 0) + '° · ' + wort(tg[1].code) + '</b></div>' + (tg[2] ? '<div>Übermorgen<b>' + owNf(tg[2].tmax, 0) + '° · ' + wort(tg[2].code) + '</b></div>' : '') + '</div>';
+    ok.innerHTML = '<div class="owz-kopf"><div><b>' + esc(kurz(o.name)) + '</b> <small class="ow-mut">' + o.el + ' m</small><div class="ow-hint" style="margin:2px 0 0">' +
+        (h === 0 ? 'gemessen ' + (o.zeit ? o.zeit.slice(11, 16) + ' Uhr' : '') + ' · ' + esc(o.quelle || '') : h < 0 ? 'Rückblick · gemessen ' + zeitText(h) : 'Vorhersage · ' + zeitText(h)) + '</div></div><button aria-label="Schließen" id="owzZu">✕</button></div>' +
+      '<div class="owz-gr"><b style="color:' + owFarbe('t', w.t) + '">' + owNf(w.t, 1) + ' °C</b><span class="ow-mut">' + (h === 0 ? 'jetzt' : h < 0 ? 'vor ' + (-h) + ' Std.' : 'in ' + h + ' Std.') + '</span></div>' +
+      '<div class="owz-w">' + W.map(function (x) { return '<div><small>' + x[0] + '</small><b>' + x[1] + '</b></div>'; }).join('') + '</div>' + kurve(o, k) + aus +
+      (SEITE[o.name] ? '<a class="owz-link" href="' + SEITE[o.name] + '">Ortsseite ' + esc(kurz(o.name)) + ' öffnen ›</a>' : '');
+    ok.hidden = false;
+    document.getElementById('owzZu').onclick = function () { OW.sel = null; owZeichnen(); };
+    if (Z.letzter !== o.name) { Z.letzter = o.name; if (window.innerWidth <= 760 && ok.scrollIntoView) setTimeout(function () { ok.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 60); }
+  }
+
+  /* ---- Einhängen: Karte + Rangliste bekommen bei verschobener Zeit die Werte des Zeitpunkts ---- */
+  var altK = window.owKarte;
+  window.owKarte = owKarte = function () {
+    var live = OW.d; if (!live) return altK();
+    laden();
+    if (!ZK[OW.k || 't'] && Z.h !== 0) { stopp(); Z.h = 0; R.value = 0; }
+    if (Z.h !== 0) { OW.d = verschoben(live, Z.h); try { altK(); } finally { OW.d = live; } }
+    else altK();
+    leiste(); ort();
+  };
+  if (OW.d) owKarte();
+})();
+</script>
 </body>
 
 </html>
