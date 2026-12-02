@@ -3308,6 +3308,9 @@ def sprechtext(t):
     # 28.11.2026: Betonung/Pausen wie ein Wettersprecher – kurze Atempause vor Warnungen, „Kurz gesagt“ und der Wetterlage,
     # „Achtung“ mit Nachdruck (edge-tts kennt kein SSML-Betonen, daher über Satzzeichen)
     import re as _re
+    # 02.12.2026 (Kingman): nach der Web-Adresse am Satzende eine Atempause – „… punkt d e.“ las die Stimme wie eine Abkürzung
+    # und hängte den Abschied ohne Pause an
+    t = _re.sub(r'punkt d e[.!]\s+(?=\S)', 'punkt d e ... ', t)
     t = _re.sub(r'(^|[.!?]\s+)(Und )?Achtung,', lambda m: m.group(1) + '... ' + (m.group(2) or '') + 'Achtung! ', t)
     t = _re.sub(r'(^|[.!?]\s+)Kurz gesagt( für [^:]+)?:', lambda m: m.group(1) + '... Kurz gesagt' + (m.group(2) or '') + ' ... ', t)
     t = _re.sub(r'(^|[.!?]\s+)Zur Wetterlage:', lambda m: m.group(1) + '... Zur Wetterlage ... ', t)
