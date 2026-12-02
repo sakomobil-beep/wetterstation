@@ -193,6 +193,14 @@ def vergleich_gestern(d, rnd):
     return ''
 
 
+def ueberg_sauber(r, u):
+    """Reaktion + Überleitung ohne Holperer: kein „So, Was erwartet uns heute?“ und kein „So, So, jetzt …“ (02.12.2026)."""
+    if r.endswith(', '):
+        if u.startswith(r) or u.startswith('So, ') or u.startswith('Und '): return u
+        return r + u[0].lower() + u[1:]
+    return r + u
+
+
 def reaktion(d, rnd):
     """Kurze, menschliche Reaktion vorneweg – sparsam (etwa jedes dritte Mal, wenn es passt)."""
     if rnd.random() > 0.33: return ''
@@ -1262,6 +1270,30 @@ def heute_vergleich(d, heute, rnd):
     return ''
 
 
+def tag_extras(d, rnd):
+    """02.12.2026 (Kingman: „alle Infos für den Tag drin?“): Ergänzungen im Teil HEUTE des Morgenvideos –
+    Temperaturverlauf (morgens/mittags/abends aus den Stundenwerten, nie über dem Höchstwert), Regenmenge an nassen Tagen
+    (gemeinsame Einstufung) und spürbarer Wind unterhalb der Windgrafik (Böen 30–44 km/h)."""
+    s = ''
+    st = {x['h']: x for x in d.get('stunden') or []}
+    if all(h in st for h in (7, 13, 19)):
+        cap = lambda v: min(int(round(v)), int(round(d['tmax'])))
+        mo, mi, ab = cap(st[7]['t']), cap(st[13]['t']), cap(st[19]['t'])
+        if d.get('frost_min', d['tmin']) <= 0: mo = min(mo, int(round(d['tmin'])))
+        if max(mo, mi, ab) - min(mo, mi, ab) <= 1:
+            s += ' ' + frisch(rnd, 'verlauf_gleich', ['Die Temperatur ändert sich über den Tag kaum.', 'Viel tut sich bei der Temperatur heute nicht.'], tage=3)
+        else:
+            s += ' ' + frisch(rnd, 'verlauf', ['Der Verlauf: am Morgen %s Grad, mittags %s, am Abend %s.', 'Am Morgen sind es %s Grad, mittags %s, am Abend noch %s.',
+                                               'Zum Anziehen: morgens %s Grad, mittags %s, abends %s.'], tage=3) % (zahl(mo), zahl(mi), zahl(ab))
+    N = d.get('nied') or {}; mm = int(round(N.get('mm', d.get('regen', 0)) or 0))
+    if nass_tag(d) and mm >= 1 and not N.get('schnee_tal'):
+        s += ' Insgesamt kommen etwa %s Liter Regen pro Quadratmeter zusammen' % zahl(mm) + (' – das ist nicht viel.' if mm < 3 else ' – das ist eine ordentliche Menge.' if mm >= 10 else '.')
+    b = d.get('boe') or 0
+    if 30 <= b < 45:
+        s += ' ' + frisch(rnd, 'wind_leicht', ['Dazu weht ein spürbarer Wind, mit Böen um %d Kilometer pro Stunde.', 'Der Wind ist heute zu spüren, in Böen um %d Kilometer pro Stunde.'], tage=3) % round(b)
+    return s
+
+
 def kurz_gesagt(d, wann='heute'):
     """Idee 7: Merksatz zum Schluss – „Kurz gesagt: morgens frostig, nachmittags freundlich bei 4 Grad, abends klar und kalt.“
     Nur aus der gemeinsamen Einstufung (d['nied'], d['lage']) und den Tageswerten – sagt nichts, was dem übrigen Video widerspricht."""
@@ -1341,8 +1373,8 @@ def skript(days, warn, heute, nur_special=False):
         seg.append(dict(art='rueckblick', bg='schloss', tafel_img=tafel_gestern(a['gestern'], heute - dt.timedelta(days=1)),
                         text=gestern_txt(a['gestern'], rnd)))
     seg.append(dict(art='tag', tag=a, titel='HEUTE', bg='auto', grafiken=(['regen'] if a['rp'] >= 30 else []) + (['wind'] if a.get('boe', 0) >= 45 else []),
-                    text=reaktion(a, rnd) + frisch(rnd, 'ueberg_heute2', ['Kommen wir zum Wetter für heute. ', 'So, jetzt zum Wetter. ', 'Und nun zum Tag. ', 'Schauen wir, was der Tag bringt. ', 'Was erwartet uns heute? ', 'Dann mal zum Wetter für heute. '])
-                         + (wetterlage_text(a, rnd) + ' ' if not nur_special else '') + tagtext(a, 'Heute', nachtfrost=False) + vergleich_gestern(a, rnd) + einordnung(a, rnd) + heute_vergleich(a, heute, rnd) + mundart(a, rnd) + fenster_txt(a, rnd) + grafik_saetze(a, (['regen'] if a['rp'] >= 30 else []) + (['wind'] if a.get('boe', 0) >= 45 else []), rnd)))
+                    text=ueberg_sauber(reaktion(a, rnd), frisch(rnd, 'ueberg_heute2', ['Kommen wir zum Wetter für heute. ', 'So, jetzt zum Wetter. ', 'Und nun zum Tag. ', 'Schauen wir, was der Tag bringt. ', 'Was erwartet uns heute? ', 'Dann mal zum Wetter für heute. ']))
+                         + ((wetterlage_text(a, rnd) + ' ').lstrip() if not nur_special else '') + tagtext(a, 'Heute', nachtfrost=False) + (tag_extras(a, rnd) if not nur_special else '') + vergleich_gestern(a, rnd) + einordnung(a, rnd) + heute_vergleich(a, heute, rnd) + mundart(a, rnd) + fenster_txt(a, rnd) + grafik_saetze(a, (['regen'] if a['rp'] >= 30 else []) + (['wind'] if a.get('boe', 0) >= 45 else []), rnd)))
     # 17.11.2026 (Kingmans Wunsch): Ist eine DWD-Warnung ab Stufe 2 aktiv, gibt Max keinen Ausflugstipp.
     warnstufe = max(list((WARN_DATEN[0][1] or {}).get(r, 0) for r in (WARN_DATEN[0][0] or [])) or [0]) if WARN_DATEN[0] else 0
     if warnstufe >= 2:
