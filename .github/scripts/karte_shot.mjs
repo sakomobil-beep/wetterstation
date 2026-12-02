@@ -3,7 +3,7 @@
 import { spawn } from 'node:child_process';
 import { writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os'; import { join } from 'node:path';
-const [url, werte, out, gross] = process.argv.slice(2);   // gross: Faktor für die Ortsfelder (z. B. 1.5 für Stories)
+const [url, werte, out, gross, modus] = process.argv.slice(2);   // modus 'nacht': Nachtsymbole (02.12.2026, Abend-Story)   // gross: Faktor für die Ortsfelder (z. B. 1.5 für Stories)
 const bin = process.env.CHROME_BIN || 'google-chrome', port = 9300 + Math.floor(Math.random() * 500);
 const ch = spawn(bin, ['--headless=new', '--no-sandbox', '--disable-gpu', '--remote-debugging-port=' + port, '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'ks-')),
   '--window-size=1400,2400', '--force-device-scale-factor=2', 'about:blank'], { stdio: 'ignore' });
@@ -21,7 +21,7 @@ await send('Page.navigate', { url: url.includes('#') ? url : url + '#odenwald' }
 for (let i = 0; i < 60; i++) { if (await ev("typeof OW!=='undefined'&&!!OW.d&&typeof owKarte==='function'")) break; if (i % 10 === 9) await ev("try{owLaden(true)}catch(e){}"); await sleep(500); }
 await sleep(1500);
 const r = await ev(`(function(){try{var W=${werte};
- OW.k='t'; OW.sel=null; window.owNacht=function(){return false};
+ OW.k='t'; OW.sel=null; window.owNacht=function(){return ${modus === 'nacht' ? 'true' : 'false'}};
  var F=function(L){return (L||[]).filter(function(o){return W[o.name]}).map(function(o){var w=W[o.name];o.t=w.t;o.wx=w.wx;o.zeit=new Date().toISOString();return o})};
  OW.d.orte=F(OW.d.orte); OW.d.extra=F(OW.d.extra);
  if(parseFloat('${gross || 1}')>1){OW_POS['Höchst i. Odw.']=[-72,-34];OW_POS['Brombachtal']=[-34,8];OW_POS['Bad König']=[12,-14];OW_POS['Michelstadt']=[10,-2];}   // Stories: größere Felder ohne Überlappung

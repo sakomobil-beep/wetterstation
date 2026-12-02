@@ -601,6 +601,8 @@ def hoehen(days):
     except Exception as e: print('Niederschlags-Einstufung nicht möglich:', e)
     try: lage_winter(days)
     except Exception as e: print('Nebel-/Glätte-Einstufung nicht möglich:', e)
+    try: nacht_kratzen(days)
+    except Exception as e: print('Nacht-/Kratz-Einstufung nicht möglich:', e)
 
 
 GLAETTE_REIHE = ('keine', 'reif', 'naesse', 'schnee', 'glatteis')
@@ -693,6 +695,88 @@ def lage_winter(days):
         d['lage'] = tal
         print('Lage %s: Nebel %s (%d %%, bis %s Uhr), Glätte Tal %s / Höhen %s, Kaltluft %s (%+d)' % (
             tag, tal['nebel'], tal['nebel_p'], tal['nebel_bis'], tal['glaette'], tal['glaette_hoch'], tal['kaltluft'], diff))
+
+
+def nacht_kratzen(days):
+    """02.12.2026 (Kingman): EINE Grundlage für die Nacht und das Scheibenkratzen (Abend-Story, Max, Facebook).
+    Für jeden Tag die Nacht DAVOR, je Ort der Kreiskarte (Täler, Höhen, Reichelsheim, Brombachtal, Lützelbach), Stundenwerte × Modelle,
+    gleiche Gewichtung und gelernte Korrektur (früher Morgen) wie die Vorhersage:
+      Tiefstwert  – tiefste Stunde von 20 Uhr (Vortag) bis 8 Uhr, Bewölkung = Mittel in dieser Zeit
+      Kratzen     – zwischen 3 und 8 Uhr: <= 0 °C und Feuchte (in den 6 Std. davor nass oder Taupunkt höchstens 1,5 Grad darunter)
+                    ODER <= 2 °C in klarer (<= 30 % Wolken), windstiller (<= 8 km/h) Nacht mit Taupunkt höchstens 3 Grad darunter
+                    (die Autoscheibe kühlt dann stärker aus als die Luft). Ein Ort kratzt, wenn >= 50 % der Modelle (gewichtet) das ergeben
+                    und sein Tiefstwert auf der Karte passt (<= 0 Grad, oder <= 2 Grad bei höchstens 40 % Wolken).
+    Stufe: mindestens die Hälfte der Talorte -> 'ueberall'; sonst einzelne Orte -> 'stellenweise' (mit Ortsnamen); sonst 'keins'.
+    Ergebnis: d['nacht'] = {orte: {Name: {tmin, wolken, kratzen_p}}, kratzen, kratzen_orte, nur_hoehen, tal_min, tal_max, hoch_min, wolken}."""
+    global LERN
+    if LERN is None: LERN = lern_kreis()
+    liste = list(TAELER + HOEHEN) + [x for x in MITTAG_EXTRA if x[0] not in [t[0] for t in TAELER]]
+    hoehen_n = [h[0] for h in HOEHEN]
+    for n, d in enumerate(days):
+        tag = d['datum'].isoformat(); vt = (d['datum'] - dt.timedelta(days=1)).isoformat(); orte = {}
+        for o in liste:
+            O = ort_daten(*o)
+            if not O or not O.get('hourly'): continue
+            H = O['hourly']; T = H['time']; L = LERN.get(ORT_KEY.get(o[0]), {})
+            idx = [k for k, t in enumerate(T) if (t[:10] == vt and int(t[11:13]) >= 20) or (t[:10] == tag and int(t[11:13]) <= 8)]
+            if not idx: continue
+            sw = tn = 0.0; cw = cc = 0.0; ja = 0.0
+            for m in MODELLE:
+                w = gewicht(m, n); tt = H.get('temperature_2m_' + m)
+                if not w or not tt: continue
+                g = lambda k_, key: (H.get(key + '_' + m) or [None] * len(T))[k_]
+                b = (L.get('bias') or {}).get(m); kor = b[1] if b else 0.0
+                vals = [tt[k] + kor for k in idx if tt[k] is not None]
+                if not vals: continue
+                sw += w; tn += w * min(vals)
+                c = [g(k, 'cloud_cover') for k in idx if g(k, 'cloud_cover') is not None]
+                if c: cw += w; cc += w * sum(c) / len(c)
+                eis = False
+                for k in idx:
+                    if T[k][:10] != tag or int(T[k][11:13]) < 3 or tt[k] is None: continue
+                    t_ = tt[k] + kor; td = g(k, 'dew_point_2m'); wo = g(k, 'cloud_cover'); wi = g(k, 'wind_speed_10m') or 0
+                    td = None if td is None else td + kor
+                    nass = any((g(j, 'precipitation') or 0) >= 0.1 for j in range(max(0, k - 6), k + 1))
+                    if t_ <= 0 and (nass or (td is not None and td >= t_ - 1.5)): eis = True
+                    elif t_ <= 2 and wo is not None and wo <= 30 and wi <= 8 and td is not None and td >= t_ - 3: eis = True
+                ja += w if eis else 0
+            if sw: orte[o[0]] = dict(tmin=round(tn / sw), wolken=round(cc / cw) if cw else None, kratzen_p=round(100 * ja / sw))
+        if len(orte) < 4: continue
+        tal = {k: v for k, v in orte.items() if k not in hoehen_n}; hoch = {k: v for k, v in orte.items() if k in hoehen_n}
+        # Ort kratzt nur, wenn auch sein Tiefstwert auf der Karte dazu passt (<= 0 Grad, oder <= 2 Grad in klarer Nacht)
+        kr = [k for k, v in orte.items() if v['kratzen_p'] >= 50 and (v['tmin'] <= 0 or (v['tmin'] <= 2 and (v['wolken'] if v['wolken'] is not None else 100) <= 40))]
+        kr_tal = [k for k in kr if k not in hoehen_n]
+        stufe = 'ueberall' if tal and len(kr_tal) * 2 >= len(tal) else 'stellenweise' if kr else 'keins'
+        wl = [v['wolken'] for v in orte.values() if v['wolken'] is not None]
+        # Regen in der Nacht aus den Stundenwerten der Grafik (an die gemeinsame Einstufung angeglichen): 20–4 Uhr und gegen Morgen 5–7 Uhr
+        vor = days[n - 1].get('stunden') if n > 0 else []
+        h1 = [x for x in (vor or []) if x['h'] >= 20] + [x for x in (d.get('stunden') or []) if x['h'] <= 4]
+        h2 = [x for x in (d.get('stunden') or []) if 5 <= x['h'] <= 7]
+        rg = lambda hs: stufe_aus(max(x['rp'] for x in hs), sum(x['mm'] for x in hs), 0) if hs else 'trocken'
+        sn = bool(((days[n - 1].get('nied') or {}) if n > 0 else {}).get('schnee_tal') or (d.get('nied') or {}).get('schnee_tal'))
+        d['nacht'] = dict(regen=rg(h1), regen_morgen=rg(h2), schnee=sn, orte=orte, kratzen=stufe, kratzen_orte=kr, nur_hoehen=bool(kr) and not kr_tal,
+                          tal_min=min(v['tmin'] for v in tal.values()) if tal else None, tal_max=max(v['tmin'] for v in tal.values()) if tal else None,
+                          hoch_min=min(v['tmin'] for v in hoch.values()) if hoch else None, wolken=round(sum(wl) / len(wl)) if wl else None)
+        print('Nacht vor %s: Kratzen %s %s, Täler %s bis %s Grad, Höhen %s Grad, Wolken %s %%' % (
+            tag, stufe, kr, d['nacht']['tal_min'], d['nacht']['tal_max'], d['nacht']['hoch_min'], d['nacht']['wolken']))
+
+
+def kratzen_stufe(d):
+    """Kratz-Stufe der Nacht vor Tag d ('ueberall' / 'stellenweise' / 'keins'); ohne neue Einstufung die alte Frost-Regel."""
+    N = d.get('nacht')
+    if N: return N['kratzen']
+    return 'ueberall' if d.get('frost_min', d['tmin']) <= 0 else 'keins'
+
+
+def kratzen_text(d):
+    """Kurzer Hinweis zum Scheibenkratzen aus der Einstufung oder None."""
+    st = kratzen_stufe(d); N = d.get('nacht') or {}
+    if st == 'ueberall': return 'Morgens Scheiben kratzen!'
+    if st == 'stellenweise':
+        o = N.get('kratzen_orte') or []
+        ort = ' und '.join(o) if len(o) <= 2 else ', '.join(o[:-1]) + ' und ' + o[-1]
+        return ('Auf den Höhen Scheiben kratzen (%s)' if N.get('nur_hoehen') else 'Stellenweise Scheiben kratzen (%s)') % ort
+    return None
 
 
 NASS_CODES = (51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 71, 73, 75, 77, 80, 81, 82, 85, 86, 95, 96, 99)
@@ -948,7 +1032,10 @@ def hinweise(d):
     if L.get('glaette') == 'glatteis': h.insert(0, 'Glatteis möglich')
     elif L.get('glaette') in ('naesse', 'reif'): h.append('Glätte möglich')
     if L.get('nebel') == 'wahrscheinlich': h.append('morgens Nebel in den Tälern')
-    if fm <= 0: h.append('Frost bis %d °C – Scheiben kratzen!' % fm)
+    kt = kratzen_text(d)   # 02.12.2026: Kratzen nach der eigenen Einstufung, nicht mehr nach dem kältesten Ort
+    if fm <= 0: h.append('Frost bis %d °C' % fm + (' – Scheiben kratzen!' if kratzen_stufe(d) == 'ueberall' else ''))
+    if kt and kratzen_stufe(d) == 'stellenweise': h.append(kt)
+    elif kt and fm > 0: h.append(kt)
     elif fm <= 3 and d.get('nacht_klar'): h.append('Bodenfrost möglich')   # nur klare, windstille Nacht
     if d['boe'] >= 65: h.append('Sturmböen bis %d km/h' % round(d['boe']))   # DWD: Sturmböen ab 65 km/h
     elif d['boe'] >= 45: h.append('Windböen bis %d km/h' % round(d['boe']))
@@ -1124,7 +1211,8 @@ def tipp(d):
     gl = (d.get('lage') or {}).get('glaette', 'keine')
     if gl == 'glatteis': return 'Achtung, Glatteis möglich – morgens langsam fahren und vorsichtig gehen! 🧊'
     if gl in ('naesse', 'schnee', 'reif'): return 'Morgens Scheiben kratzen einplanen und auf Glätte achten! 🧊'
-    if d.get('frost_min', d['tmin']) <= 0: return 'Morgens Scheiben kratzen einplanen! 🧊'
+    if kratzen_stufe(d) == 'ueberall': return 'Morgens Scheiben kratzen einplanen! 🧊'
+    if kratzen_stufe(d) == 'stellenweise': return kratzen_text(d).replace('Scheiben kratzen', 'morgens Scheiben kratzen einplanen') + ' 🧊'
     if d.get('nied', {}).get('stufe') == 'regen' or d['rp'] >= 70: return 'Ein guter Tag für drinnen – oder mit Regenjacke raus. ☔'
     if d['sonne'] >= 5 and d['rp'] < 30: return 'Ideales Wetter für eine Runde im Odenwald – raus an die frische Luft! 🥾'
     if d['rp'] < 30: return 'Für einen Spaziergang passt es, eine Jacke sollte aber mit.'
@@ -1225,16 +1313,16 @@ def wx_schluessel(c):
     return 'sonne' if c <= 1 else 'wolkig' if c == 2 else 'bedeckt'
 
 
-def web_karte(rest, d, codef=None, gross=1):
+def web_karte(rest, d, codef=None, gross=1, nacht=False, werte=None):
     """Die echte Karte von wetter-badkoenig.de/#odenwald mit den Vorhersagewerten bis 19 Uhr und den Symbolen nach
     Variante B (Chrome ohne Bildschirm, karte_shot.mjs). Gibt ein RGBA-Bild zurück oder None (dann zeichnet Python selbst)."""
     try:
-        W = {WEB_NAMEN.get(n, n): dict(t=r['tmax'], wx=wx_schluessel((codef or ort_code)(r, d))) for n, r in rest.items()}
+        W = werte or {WEB_NAMEN.get(n, n): dict(t=r['tmax'], wx=wx_schluessel((codef or ort_code)(r, d))) for n, r in rest.items()}
         if not W: return None
         import tempfile; ziel = os.path.join(tempfile.gettempdir(), 'mittag-karte.png')
         url = os.environ.get('KARTE_URL', 'https://wetter-badkoenig.de/') + '?karte=%d#odenwald' % int(time.time())
         subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'karte_shot.mjs'), url,
-                        json.dumps(W, ensure_ascii=False), ziel, str(gross)], check=True, timeout=120)
+                        json.dumps(W, ensure_ascii=False), ziel, str(gross)] + (['nacht'] if nacht else []), check=True, timeout=120)
         k = Image.open(ziel).convert('RGBA'); bb = k.getbbox()
         return k.crop(bb) if bb else None
     except Exception as e:
@@ -1369,6 +1457,28 @@ def story_orte(days, n):
     return out
 
 
+def nacht_wx(name, v, days):
+    """Kartensymbol je Ort für die kommende Nacht – aus der gemeinsamen Einstufung (Regen am Abend, Nebel/Glätte der Nacht)."""
+    N = days[1].get('nacht') or {}; st = N.get('regen', 'trocken'); L = days[1].get('lage') or {}
+    if st in ('regen', 'gewitter', 'schauer'): return 'schnee' if N.get('schnee') else st
+    if L.get('nebel') == 'wahrscheinlich' and name not in [h[0] for h in HOEHEN]: return 'nebel'
+    return 'nacht' if (v.get('wolken') or 100) < 50 else 'bedeckt'
+
+
+def nacht_zeile(days):
+    """Eine Zeile zur kommenden Nacht aus den gemeinsamen Einstufungen: Regen, Nebel, Glätte."""
+    N = days[1].get('nacht') or {}; st, sm = N.get('regen', 'trocken'), N.get('regen_morgen', 'trocken'); L = days[1].get('lage') or {}
+    nw = 'Schnee' if N.get('schnee') else 'Regen'
+    t = ['Nacht ' + {'trocken': 'trocken', 'vereinzelt': 'meist trocken', 'schauer': 'mit Schauern', 'regen': 'mit ' + nw, 'gewitter': 'mit Gewittern'}.get(st, 'trocken')]
+    if st in ('trocken', 'vereinzelt') and sm in ('schauer', 'regen', 'gewitter'): t[0] += ', früh ' + nw
+    t.append({'wahrscheinlich': 'Nebel', 'moeglich': 'stellenweise Nebel'}.get(L.get('nebel'), 'kein Nebel'))
+    gl = {'reif': 'Reifglätte', 'naesse': 'überfrierende Nässe', 'schnee': 'Schneeglätte', 'glatteis': 'Glatteis'}
+    if L.get('glaette', 'keine') != 'keine': t.append(gl[L['glaette']])
+    elif L.get('glaette_hoch', 'keine') != 'keine': t.append(gl[L['glaette_hoch']] + ' auf den Höhen')
+    else: t.append('keine Glätte')
+    return '  ·  '.join(t)
+
+
 def story(days, warn, path, abends=False):
     """Instagram-Story (1080x1920). morgens: das Wetter von heute (fb/story.jpg),
     abends: der Ausblick auf morgen in Abendfarben (fb/abendstory.jpg).
@@ -1382,8 +1492,10 @@ def story(days, warn, path, abends=False):
                 else (int(40 + 90 * t), int(110 + 80 * t), int(200 + 30 * t)))
     def mitte(y, txt, f, col=(255, 255, 255)):
         w = dr.textlength(txt, font=f); dr.text(((W - w) / 2, y), txt, font=f, fill=col)
-    k = None
-    try: k = web_karte(story_orte(days, n), d, codef=ort_code_tag, gross=1.35)
+    k = None; NA = d.get('nacht') if abends else None
+    try:
+        if NA: k = web_karte({}, d, gross=1.35, nacht=True, werte={WEB_NAMEN.get(o, o): dict(t=v['tmin'], wx=nacht_wx(o, v, days)) for o, v in NA['orte'].items()})
+        else: k = web_karte(story_orte(days, n), d, codef=ort_code_tag, gross=1.35)
     except Exception as e: print('Story-Karte nicht möglich:', e)
     wt = wort_d(d)[0].upper() + wort_d(d)[1:]
     z = ['Regen %d %%' % d['rp'] if d['rp'] >= 20 else 'meist trocken', 'Böen bis %d km/h' % round(d['boe']) if d.get('boe') else '',
@@ -1405,14 +1517,32 @@ def story(days, warn, path, abends=False):
         dr.text((440, 270), wt, font=font(58, True), fill=(255, 255, 255))
         dr.text((440, 335), '%d° / %d°' % (d['tmax'], d['tmin']), font=font(120, True), fill=(255, 255, 255))
         dr.text((446, 470), 'Täler Höchst / Tiefst', font=font(34), fill=(225, 235, 250))
-        sk = min(1000 / k.width, 960 / k.height); k = k.resize((int(k.width * sk), int(k.height * sk)), Image.LANCZOS)
-        y0 = 560; dr.rounded_rectangle([40, y0, W - 40, y0 + 990], radius=40, fill=(238, 243, 248))
-        im.paste(k, ((W - k.width) // 2, y0 + 15), k); dr = ImageDraw.Draw(im)
-        if len(z) >= 2: mitte(1572, z[0] + '  ·  ' + z[1], font(44, True))
-        if len(z) >= 3: mitte(1630, z[2], font(44, True))
-        elif len(z) == 1: mitte(1600, z[0], font(44, True))
+        y0 = 560
+        if NA:   # 02.12.2026 (Kingman): abends zeigt die Karte die kommende Nacht (Tiefstwerte je Ort, 20–8 Uhr)
+            dr.rounded_rectangle([40, y0, W - 40, y0 + 990], radius=40, fill=(225, 232, 245))
+            dr.rounded_rectangle([40, y0, W - 40, y0 + 86], radius=40, fill=(40, 50, 105)); dr.rectangle([40, y0 + 50, W - 40, y0 + 86], fill=(40, 50, 105))
+            mitte(y0 + 18, 'HEUTE NACHT · TIEFSTWERTE', font(44, True), (255, 230, 150))
+            sk = min(1000 / k.width, 880 / k.height); k = k.resize((int(k.width * sk), int(k.height * sk)), Image.LANCZOS)
+            im.paste(k, ((W - k.width) // 2, y0 + 98), k); dr = ImageDraw.Draw(im)
+            zeile = nacht_zeile(days)
+            fz = 42
+            while fz > 30 and dr.textlength(zeile, font=font(fz, True)) > W - 50: fz -= 2
+            mitte(1572, zeile, font(fz, True))
+            m2 = 'Morgen: ' + ('Regen %d %%' % d['rp'] if d['rp'] >= 20 else 'meist trocken') + (('  ·  Höhen %d° / %d°' % (d['hoch']['tmax'], d['hoch']['tmin'])) if d.get('hoch') else '')
+            mitte(1630, m2, font(40), (230, 240, 255))
+        else:
+            sk = min(1000 / k.width, 960 / k.height); k = k.resize((int(k.width * sk), int(k.height * sk)), Image.LANCZOS)
+            dr.rounded_rectangle([40, y0, W - 40, y0 + 990], radius=40, fill=(238, 243, 248))
+            im.paste(k, ((W - k.width) // 2, y0 + 15), k); dr = ImageDraw.Draw(im)
+            if len(z) >= 2: mitte(1572, z[0] + '  ·  ' + z[1], font(44, True))
+            if len(z) >= 3: mitte(1630, z[2], font(44, True))
+            elif len(z) == 1: mitte(1600, z[0], font(44, True))
         yw = 1690
-    if d.get('frost_min', d['tmin']) <= 0: mitte(yw, 'Morgens Scheiben kratzen!', font(50, True), (255, 245, 200))
+    kt = kratzen_text(d)   # 02.12.2026: eigene Kratz-Einstufung statt „irgendein Ort <= 0 Grad“
+    if kt:
+        fk = 50
+        while fk > 34 and dr.textlength(kt, font=font(fk, True)) > W - 60: fk -= 2
+        mitte(yw, kt, font(fk, True), (255, 245, 200))
     elif warn: mitte(yw, 'DWD-Warnung beachten!', font(50, True), (255, 220, 200))
     mitte(1762, 'Live-Werte & Vorhersage', font(40), (230, 240, 255))
     mitte(1812, 'wetter-badkoenig.de', font(56, True))
@@ -1649,6 +1779,12 @@ def abend(now):
         json.dump({'erstellt': now.isoformat(timespec='minutes'), 'datum': days[0]['datum'].isoformat()},
                   open(os.path.join(OUT, 'abendstory.json'), 'w', encoding='utf-8'))
     except Exception as e: print('Abend-Story nicht erstellt:', e)
+    if not DEMO:   # 02.12.2026: frische Daten fürs Abendvideo – Max spricht dieselbe Nacht wie die Abend-Story
+        try:
+            json.dump({'erstellt': now.isoformat(timespec='minutes'), 'warn': warn, 'warn_stufe': WARN_STUFE, 'warn_info': WARN_INFO,
+                       'tage': [dict(d, datum=d['datum'].isoformat()) for d in days], 'orte': orte_einzeln(days)},
+                      open(os.path.join(OUT, 'daten.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+        except Exception as e: print('Abend-Daten nicht geschrieben:', e)
     print(txt)
 
 

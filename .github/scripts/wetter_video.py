@@ -21,6 +21,7 @@ def F(n, bold=True): return ImageFont.truetype(B if bold else R, n)
 
 sys.path.insert(0, os.path.dirname(__file__))
 from fb_post import wort, icon  # gleiche Wetterwörter und Symbole wie das Facebook-Bild
+from fb_post import kratzen_stufe   # 02.12.2026: eigene Kratz-Einstufung (Nacht vor dem Tag)
 
 
 # =====================================================================
@@ -292,7 +293,7 @@ def kein_ausflug(rnd):
 def frage_fuer(d, heute, rnd):
     """Frage an die Zuschauer zum Schluss – passend zum Wetter, gleiche Frage frühestens nach 10 Tagen."""
     w = wort_tag(d); opt = []
-    if d.get('frost_min', d['tmin']) <= 0: opt += ['Wer musste heute früh schon Scheiben kratzen? Schreibt’s in die Kommentare!',
+    if kratzen_stufe(d) != 'keins': opt += ['Wer musste heute früh schon Scheiben kratzen? Schreibt’s in die Kommentare!',
                                                   'Wie kalt war es heute Morgen bei euch? Schreibt mir eure Temperatur und euren Ort!']
     if w in ('Regen', 'Schauer', 'Nieselregen', 'Gewitter') or nass_tag(d): opt += ['Regnet es bei euch schon? Schreibt mir euren Ort in die Kommentare!',
                                                                                      'Was macht ihr an so einem Regentag? Verratet es mir in den Kommentaren!']
@@ -542,7 +543,56 @@ def winter_saetze(d, wann, rnd):
     return (' ' + ' '.join(out)) if out else ''
 
 
-def tagtext(d, wann, nachtfrost=True, hoch_temp=True):
+def kratz_satz(d, rnd, nacht_abschnitt=False):
+    """02.12.2026 (Kingman): Scheibenkratzen nur nach der eigenen Einstufung (fb_post.nacht_kratzen) – nicht mehr,
+    sobald irgendein Ort 0 Grad hat. Im Nacht-Abschnitt sagt Max bei Frost unter Wolken auch, dass kaum gekratzt werden muss."""
+    st = kratzen_stufe(d); N = d.get('nacht') or {}
+    if st == 'ueberall':
+        return ' ' + frisch(rnd, 'kratzen', ['Also: morgens Scheiben kratzen!', 'Wer früh losmuss: Zeit zum Kratzen einplanen.', 'Eiskratzer also bereitlegen!',
+                                             'Plant morgens ein paar Minuten zum Scheibenkratzen ein.'], tage=3)
+    if st == 'stellenweise':
+        o = (N.get('kratzen_orte') or [])[:2]; ort = ' und '.join(o)
+        if N.get('nur_hoehen'): return ' Auf den Höhen, etwa in %s, müsst ihr morgens die Scheiben freikratzen.' % ort
+        return ' ' + frisch(rnd, 'kratzen_st', ['Stellenweise, etwa in %s, heißt es morgens Scheiben kratzen.' % ort,
+                                                'Wer in %s wohnt, plant morgens besser ein paar Minuten zum Kratzen ein.' % ort], tage=3)
+    if nacht_abschnitt and N and (N.get('tal_min') if N.get('tal_min') is not None else 9) <= 1 and (N.get('wolken') or 0) >= 70:
+        return ' ' + frisch(rnd, 'kratzen_nein', ['Weil die Wolken dicht bleiben, müsst ihr morgen früh aber kaum kratzen.',
+                                                  'Die Wolkendecke schützt aber – Scheibenkratzen dürfte morgen früh kaum nötig sein.'], tage=3)
+    return ''
+
+
+def nacht_text(a, b, rnd):
+    """02.12.2026 (Kingman): eigener Abschnitt „Heute Nacht“ im Abendvideo – Himmel und Regen (gemeinsame Einstufung, Abend),
+    Tiefstwerte je Ort (fb_post.nacht_kratzen, 20–8 Uhr, wie die Abend-Story), Nebel/Glätte/Kaltluft (winter_saetze) und Kratzen."""
+    N = b['nacht']; st, sm, sn = N.get('regen', 'trocken'), N.get('regen_morgen', 'trocken'), N.get('schnee')
+    wo = N.get('wolken') if N.get('wolken') is not None else 80
+    himmel = 'klar' if wo <= 30 else 'meist bedeckt' if wo >= 70 else 'teils klar, teils wolkig'
+    if st in ('regen', 'gewitter'):
+        s = frisch(rnd, 'nacht_nass', ['In der Nacht %s es immer wieder.' % ('schneit' if sn else 'regnet'), 'Die Nacht wird nass, es %s öfter.' % ('schneit' if sn else 'regnet')], tage=3)
+    elif st == 'schauer':
+        s = 'In der Nacht sind ein paar %s möglich.' % ('Schneeschauer' if sn else 'Schauer')
+    elif st == 'vereinzelt':
+        s = 'Die Nacht bleibt meist trocken, nur vereinzelt kann es mal %s.' % ('flocken' if sn else 'tröpfeln')
+    else:
+        s = frisch(rnd, 'nacht_trocken', ['Die Nacht bleibt trocken und %s.' % himmel, 'Es bleibt trocken in der Nacht, der Himmel ist %s.' % himmel], tage=3)
+    if st in ('trocken', 'vereinzelt') and sm in ('schauer', 'regen', 'gewitter'):   # gegen Morgen (5–7 Uhr) wird es nass
+        s = s.replace('Die Nacht bleibt trocken', 'Die Nacht bleibt lange trocken').replace('Es bleibt trocken in der Nacht', 'Es bleibt lange trocken in der Nacht')
+        s += ' Gegen Morgen setzt dann %s ein.' % (('Schneefall' if sn else 'Regen') if sm == 'regen' else ('Schneeschauer' if sn else 'erster Regen'))
+    lo, hi, H = N.get('tal_min'), N.get('tal_max'), N.get('hoch_min')
+    if lo is not None:
+        tw = ('auf rund %s Grad' % zahl(lo)) if lo == hi else ('auf %s bis %s Grad' % (zahl(lo), zahl(hi)))
+        s += ' ' + frisch(rnd, 'nacht_temp', ['In den Tälern geht es runter %s.' % tw, 'In den Tälern sinken die Werte %s.' % tw,
+                                              'In den Tälern kühlt es ab %s.' % tw], tage=3)
+        if H is not None and H != lo: s += ' Auf den Höhen sind es %s Grad.' % zahl(H)
+        if hi is not None and hi < 0: s += ' Es gibt also verbreitet Frost.'
+        elif lo < 0: s += ' Stellenweise gibt es leichten Frost.'
+        elif lo == 0: s += ' Stellenweise geht es bis an den Gefrierpunkt.'
+    s += winter_saetze(b, 'Morgen', rnd)
+    s += kratz_satz(b, rnd, nacht_abschnitt=True)
+    return frisch(rnd, 'abend_ueberg_nacht', ['Kommen wir zur Nacht. ', 'Und was bringt die Nacht? ', 'Werfen wir einen Blick auf die Nacht. ', 'Dann zur kommenden Nacht. '], tage=4) + s
+
+
+def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True):
     """Tagesvorhersage in wechselnden, gesprochen klingenden Formulierungen (pro Tag fest, damit Tests gleich bleiben)."""
     rnd = random.Random('tag' + str(d['datum']) + wann)
     W, w, t = wann, wort_tag(d), zahl(d['tmax'])
@@ -602,21 +652,22 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True):
         # 23.11.2026 (Kingman, Variante 1): Tafel zeigt das Tal-Mittel, Max nennt beide Werte – passt dann zur Tafel
         t_, k_ = zahl(d['tmin']), zahl(d['frost_min']); tg_ = TAGE[d['datum'].weekday()]
         zum = ('in der Nacht zum %s' % tg_) if Wk not in ('Heute',) else 'heute Nacht'
-        s += ' ' + frisch(rnd, 'frost2', ['%s geht es in den Tälern auf %s Grad runter, stellenweise sogar bis %s Grad. Also: morgens Scheiben kratzen!' % (zum[0].upper() + zum[1:], t_, k_),
+        s += ' ' + frisch(rnd, 'frost2', ['%s geht es in den Tälern auf %s Grad runter, stellenweise sogar bis %s Grad.' % (zum[0].upper() + zum[1:], t_, k_),
                                           '%s gibt es Frost: in den Tälern um %s Grad, an den kältesten Stellen bis %s.' % (zum[0].upper() + zum[1:], t_, k_),
-                                          'Frostig wird es %s – in den Tälern %s Grad, stellenweise %s Grad. Wer früh losmuss: Zeit zum Kratzen einplanen.' % (zum, t_, k_)])
+                                          'Frostig wird es %s – in den Tälern %s Grad, stellenweise %s Grad.' % (zum, t_, k_)])
     elif nachtfrost and d.get('frost_min', d['tmin']) <= 0:   # Frost nach dem kältesten Talort (Nacht VOR diesem Tag)
         n = zahl(d.get('frost_min', d['tmin'])); tg_ = TAGE[d['datum'].weekday()]
         s += ' ' + frisch(rnd, 'frost', ['In der Nacht zum %s wird es frostig, bis %s Grad.' % (tg_, n),
-                                         'In der Nacht zum %s geht es runter auf %s Grad. Also: morgens Scheiben kratzen!' % (tg_, n),
+                                         'In der Nacht zum %s geht es runter auf %s Grad.' % (tg_, n),
                                          'Achtung, in der Nacht zum %s gibt es Frost, bis %s Grad.' % (tg_, n),
-                                         'In der Nacht zum %s friert es, bis %s Grad. Wer früh losmuss: Zeit zum Kratzen einplanen.' % (tg_, n)]) if Wk not in ('Heute',) else ' ' + frisch(rnd, 'frost', ['In der Nacht wird es frostig, bis %s Grad.' % n,
-                                         'Nachts geht es runter auf %s Grad. Also: morgens Scheiben kratzen!' % n,
+                                         'In der Nacht zum %s friert es, bis %s Grad.' % (tg_, n)]) if Wk not in ('Heute',) else ' ' + frisch(rnd, 'frost', ['In der Nacht wird es frostig, bis %s Grad.' % n,
+                                         'Nachts geht es runter auf %s Grad.' % n,
                                          'Und Achtung, in der Nacht gibt es Frost, bis %s Grad.' % n,
                                          'Nachts friert es, mit bis zu %s Grad.' % n,
-                                         'In der Nacht rutschen die Werte auf %s Grad – Eiskratzer bereitlegen!' % n,
+                                         'In der Nacht rutschen die Werte auf %s Grad.' % n,
                                          'Nachts wird es mit %s Grad richtig frostig.' % n,
-                                         'Und nachts? Frost, bis %s Grad. Wer früh losmuss: Zeit zum Kratzen einplanen.' % n])
+                                         'Und nachts? Frost, bis %s Grad.' % n])
+    if nachtfrost: s += kratz_satz(d, rnd)   # 02.12.2026: Kratzen nur nach der Kratz-Einstufung
     H = d.get('hoch')   # Höhenlagen des Odenwaldkreises (Oberzent, Mossautal)
     if H:
         if H['schnee']:
@@ -631,7 +682,7 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True):
             s += ' ' + rnd.choice(['Nachts friert es auf den Höhen, bis %s Grad.' % zahl(H['tmin']),
                                     'Auf den Höhen gibt es nachts leichten Frost, bis %s Grad.' % zahl(H['tmin'])])
     # (14.11.2026) alte Regel „Regen auf gefrorenen Boden“ entfernt – Glätte sagt nur noch die gemeinsame Einstufung (winter_saetze)
-    s += winter_saetze(d, wann, rnd)
+    if winter: s += winter_saetze(d, wann, rnd)   # abends sagt das der Nacht-Abschnitt
     s += alltag(d, wann, rnd)   # 27.11.2026 Idee 4
     # 28.11.2026: Hinweise auf uneinige Wettermodelle entfernt (Kingman: „Wir vertrauen darauf, dass die Vorhersage richtig ist“)
     # (18.11.2026) Böen: Tageswert = stärkster Ort im Odenwaldkreis (meist die Höhen) – das sagt Max jetzt dazu,
@@ -743,7 +794,7 @@ def woche(tage, rnd):
     if not nass: t += ' Dabei bleibt es meist trocken.'
     elif len(nass) == 3: t += ' Nass wird es leider an allen drei Tagen.'
     else: t += ' Regen gibt es vor allem am %s.' % liste(nass)
-    if frost: t += ' Frost in der Nacht auf %s – also Kratzer bereitlegen.' % liste(frost)
+    if frost: t += ' Frost in der Nacht auf %s' % liste(frost) + (' – also Kratzer bereitlegen.' if any(kratzen_stufe(d) == 'ueberall' for d in vorn if d['tmin'] <= 0) else '.')
     sn = [d for d in vorn if d.get('hoch') and d['hoch']['schnee']]
     if sn: t += ' Auf den Höhen kann es am %s schneien.' % liste([TAGE[d['datum'].weekday()] for d in sn])
     hx = sum(d['tmax'] for d in hinten) / 2
@@ -847,46 +898,53 @@ def skript_abend(days, warn, heute, orte=None):
         zahlen = [rnd.choice(['Der Tag in Zahlen: Heute ging es in den Tälern bis auf rund %s Grad.',
                               'Kurz zu den Zahlen von heute: Rund %s Grad Höchstwert in den Tälern.']) % zahl(a['tmax'])]
         if a.get('regen', 0) >= 1: zahlen.append('Dazu kamen etwa %s Liter Regen pro Quadratmeter zusammen.' % zahl(round(a['regen'])))
-    # Kommende Nacht = Tiefstwert des Folgetags (wie im Facebook-Abendbeitrag), jeden Abend
     b = days[1] if len(days) > 1 else a
-    fm, tn = b.get('frost_min', b['tmin']), b['tmin']
-    H = b.get('hoch')
-    kaelter = round(fm) <= round(tn) - 1   # „stellenweise“ nur, wenn es irgendwo mind. 1 Grad kälter wird
-    if fm <= 0 and kaelter:
-        satz = rnd.choice(['Heute Nacht wird es frostig: In den Tälern um %s Grad, an den kältesten Stellen bis %s Grad.',
-                           'Und die kommende Nacht: rund %s Grad in den Tälern, stellenweise Frost bis %s Grad.']) % (zahl(tn), zahl(fm))
-        if tn <= 0: satz = 'Heute Nacht gibt es Frost: In den Tälern geht es runter auf %s Grad, stellenweise sogar bis %s Grad.' % (zahl(tn), zahl(fm))
-    elif tn <= 0:
-        satz = rnd.choice(['Heute Nacht gibt es Frost: In den Tälern geht es runter auf %s Grad.',
-                           'Die kommende Nacht wird frostig: Tiefstwerte um %s Grad in den Tälern.']) % zahl(tn)
-    else:
-        satz = rnd.choice(['Heute Nacht sinken die Werte in den Tälern auf etwa %s Grad.',
-                           'Die kommende Nacht: Tiefstwerte um %s Grad in den Tälern.',
-                           'In der Nacht kühlt es in den Tälern auf rund %s Grad ab.']) % zahl(tn)
-    if H and H.get('tmin') is not None and round(H['tmin']) != round(tn):
-        satz += ' Auf den Höhen um %s Grad.' % zahl(H['tmin'])
-    satz = frisch(rnd, 'abend_ueberg_nacht', ['Kommen wir zur Nacht. ', 'Und was bringt die Nacht? ', 'Werfen wir einen Blick auf die Nacht. ', 'Dann zur kommenden Nacht. '], tage=4) + satz
-    zahlen.append(satz)
-    zb, zm = zahlen_folge(a, tn)
-    anker = {'HOECH': zahlen[0][:25], 'NACHT': satz[:25]}
+    neu_nacht = bool(b.get('nacht'))   # 02.12.2026: eigener Abschnitt „Heute Nacht“ (sonst wie bisher ein Satz im Tag in Zahlen)
+    if not neu_nacht:
+        # Kommende Nacht = Tiefstwert des Folgetags (wie im Facebook-Abendbeitrag), jeden Abend
+        b = days[1] if len(days) > 1 else a
+        fm, tn = b.get('frost_min', b['tmin']), b['tmin']
+        H = b.get('hoch')
+        kaelter = round(fm) <= round(tn) - 1   # „stellenweise“ nur, wenn es irgendwo mind. 1 Grad kälter wird
+        if fm <= 0 and kaelter:
+            satz = rnd.choice(['Heute Nacht wird es frostig: In den Tälern um %s Grad, an den kältesten Stellen bis %s Grad.',
+                               'Und die kommende Nacht: rund %s Grad in den Tälern, stellenweise Frost bis %s Grad.']) % (zahl(tn), zahl(fm))
+            if tn <= 0: satz = 'Heute Nacht gibt es Frost: In den Tälern geht es runter auf %s Grad, stellenweise sogar bis %s Grad.' % (zahl(tn), zahl(fm))
+        elif tn <= 0:
+            satz = rnd.choice(['Heute Nacht gibt es Frost: In den Tälern geht es runter auf %s Grad.',
+                               'Die kommende Nacht wird frostig: Tiefstwerte um %s Grad in den Tälern.']) % zahl(tn)
+        else:
+            satz = rnd.choice(['Heute Nacht sinken die Werte in den Tälern auf etwa %s Grad.',
+                               'Die kommende Nacht: Tiefstwerte um %s Grad in den Tälern.',
+                               'In der Nacht kühlt es in den Tälern auf rund %s Grad ab.']) % zahl(tn)
+        if H and H.get('tmin') is not None and round(H['tmin']) != round(tn):
+            satz += ' Auf den Höhen um %s Grad.' % zahl(H['tmin'])
+        satz = frisch(rnd, 'abend_ueberg_nacht', ['Kommen wir zur Nacht. ', 'Und was bringt die Nacht? ', 'Werfen wir einen Blick auf die Nacht. ', 'Dann zur kommenden Nacht. '], tage=4) + satz
+        zahlen.append(satz)
+    zb, zm = zahlen_folge(a, None if neu_nacht else tn)
+    anker = {'HOECH': zahlen[0][:25]}
+    if not neu_nacht: anker['NACHT'] = satz[:25]
     if a.get('regen', 0) >= 1: anker['REGEN'] = 'Dazu kamen etwa'
     seg.append(dict(art='tag', bg='studio', titel='DER TAG IN ZAHLEN',
                     tafel_seq=zb, seq_t=zm, seq_anker=anker,
                     text=' '.join(zahlen)))
+    if neu_nacht:   # Tafel: dieselben Tiefstwerte je Ort wie die Abend-Story
+        on = {o: [None, dict(tmin=v['tmin'], tmin_kalt=v['tmin'])] for o, v in b['nacht']['orte'].items()}
+        seg.append(dict(art='tag', bg='studio', titel='HEUTE NACHT', tafel_seq=karten_folge(on, 1, nacht=True), text=nacht_text(a, b, rnd)))
     if wochenende:
         seg.append(dict(art='wochenende', bg='studio', tage=paar, tafel_img=tafel_wochenende(paar),
-                        text='Und jetzt der Blick aufs Wochenende: ' + tagtext(paar[0], 'Samstag', nachtfrost=False) + ' ' + tagtext(paar[1], 'Sonntag')))
+                        text='Und jetzt der Blick aufs Wochenende: ' + tagtext(paar[0], 'Samstag', nachtfrost=False, winter=not neu_nacht) + ' ' + tagtext(paar[1], 'Sonntag')))
     else:
         kt = karten_txt(orte or {}, 1, rnd)
         seg.append(dict(art='tag', bg='studio', titel='MORGEN', tag=paar[0], grafiken=(['regen'] if paar[0]['rp'] >= 30 else []),
-                        tafel_img=tafel_tag('MORGEN', paar[0]), text=frisch(rnd, 'abend_ueberg_morgen', ['Und wie geht’s morgen weiter? ', 'Schauen wir auf morgen. ', 'Jetzt der Blick nach vorn. ', 'Was bringt der nächste Tag? '], tage=4) + tagtext(paar[0], 'Morgen', nachtfrost=False, hoch_temp=not kt) + grafik_saetze(paar[0], (['regen'] if paar[0]['rp'] >= 30 else []), rnd, 'morgen')))
+                        tafel_img=tafel_tag('MORGEN', paar[0]), text=frisch(rnd, 'abend_ueberg_morgen', ['Und wie geht’s morgen weiter? ', 'Schauen wir auf morgen. ', 'Jetzt der Blick nach vorn. ', 'Was bringt der nächste Tag? '], tage=4) + tagtext(paar[0], 'Morgen', nachtfrost=False, hoch_temp=not kt, winter=not neu_nacht) + grafik_saetze(paar[0], (['regen'] if paar[0]['rp'] >= 30 else []), rnd, 'morgen', nacht=not neu_nacht)))
         if kt:   # Reliefkarte des Kreises: die Orte erscheinen nacheinander, während Max spricht
             seg.append(dict(art='tag', bg='studio', titel='MORGEN IM KREIS',
                             tafel_seq=karten_folge(orte, 1), text=kt))
         seg.append(dict(art='tag', bg='studio', titel='ÜBERMORGEN', tag=paar[1],
                         tafel_img=tafel_tag('ÜBERMORGEN', paar[1]), text='Und übermorgen: ' + tagtext(paar[1], 'Dann')))
     nacht_frost = any((orte or {}).get(n) and len((orte or {})[n]) > 1 and ((orte or {})[n][1] or {}).get('tmin_kalt', 99) <= 0 for n, *_ in ORTE_KARTE)
-    if nacht_frost:   # Nachtkarte nur, wenn irgendwo im Kreis Frost ansteht
+    if nacht_frost and not neu_nacht:   # alte Nachtkarte nur noch ohne neuen Nacht-Abschnitt
         nt = karten_txt(orte or {}, 1, rnd, nacht=True)
         if nt: seg.append(dict(art='tag', bg='studio', titel='HEUTE NACHT', tafel_seq=karten_folge(orte, 1, nacht=True), text=nt))
     if not wochenende and paar: seg[-1]['text'] += ' ' + kurz_gesagt(paar[0], 'morgen')   # 22.11.2026: Merksatz zum Schluss
@@ -2883,7 +2941,7 @@ def zahlen_folge(a, tn):
         bilder.append(zahlen_tafel(K[:1], v, tn)); marken.append(('HOECH', 0.15 * k))
     for j in range(1, len(K)):   # weitere Kacheln nacheinander
         bilder.append(zahlen_tafel(K[:j + 1], tmax, tn, hoch_anz=tmax)); marken.append(('REGEN' if K[j][0] == 'regen' else 'HOECH', 1.6 + 0.9 * j if K[j][0] != 'regen' else 0.0))
-    for k in range(10):   # Thermometer fällt auf die Nacht, Nacht-Kachel erscheint
+    for k in range(10 if tn is not None else 0):   # Thermometer fällt auf die Nacht, Nacht-Kachel erscheint (02.12.2026: entfällt mit Nacht-Abschnitt)
         v = tmax + (tn - tmax) * (k + 1) / 10
         bilder.append(zahlen_tafel(K, v, tn, hoch_anz=tmax, nacht_anz=k >= 6)); marken.append(('NACHT', 0.12 * k))
     return bilder, marken
@@ -3051,7 +3109,7 @@ def tafel_wind(d, titel='HEUTE', von=6, bis=23):
     return _fertig(leer, im, x0 - 4, x1 + 4)
 
 
-def grafik_saetze(d, grafiken, rnd, wann='heute'):
+def grafik_saetze(d, grafiken, rnd, wann='heute', nacht=True):
     """Max erklärt die Grafiken – so bleibt jede Tafel lange genug stehen."""
     st = [x for x in d.get('stunden') or [] if 6 <= x['h'] <= 23]
     if len(st) < 6: return ''
@@ -3066,8 +3124,8 @@ def grafik_saetze(d, grafiken, rnd, wann='heute'):
         if not nass and max(x['rp'] for x in st) < 10:
             out.append('Bei den Regenbalken sieht es gut aus: Es bleibt trocken.')
         elif nass:
-            nacht = [x for x in d.get('stunden') or [] if x['h'] < 6 and x['rp'] >= 30]
-            if wann != 'heute' and nacht:   # (18.11.2026) Regen in der Nacht davor nicht unterschlagen – die Tafel zeigt erst ab 6 Uhr
+            nachtregen = nacht; nacht = [x for x in d.get('stunden') or [] if x['h'] < 6 and x['rp'] >= 30]   # 02.12.2026: nacht=False, wenn der Nacht-Abschnitt das sagt
+            if wann != 'heute' and nacht and nachtregen:   # (18.11.2026) Regen in der Nacht davor nicht unterschlagen – die Tafel zeigt erst ab 6 Uhr
                 out.append('Schon in der Nacht ist Regen wahrscheinlich, mit bis zu %d Prozent.' % max(x['rp'] for x in nacht))
             out.append('Bei den Regenbalken seht ihr: Tagsüber gibt es Niederschlag am ehesten zwischen %d und %d Uhr, da liegt das Risiko bei bis zu %d Prozent.'
                        % (nass[0]['h'], nass[-1]['h'] + 1, max(x['rp'] for x in nass)))
