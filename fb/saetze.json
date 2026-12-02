@@ -1,6 +1,36 @@
 [
 {
 "d": "2026-11-28",
+"g": "nebel_w",
+"k": "Morgens gibt es in den Tälern Nebel bis "
+},
+{
+"d": "2026-11-28",
+"g": "folgen_abend",
+"k": "Das Wetter kommt direkt von unserer eige"
+},
+{
+"d": "2026-11-28",
+"g": "abend_ende",
+"k": "Das war es für heute von mir."
+},
+{
+"d": "2026-11-28",
+"g": "abend_gute_nacht",
+"k": "Gute Nacht, Odenwald – bis morgen früh!"
+},
+{
+"d": "2026-11-28",
+"g": "abend_live",
+"k": "Alle Live-Werte gibt es auf wetter-badko"
+},
+{
+"d": "2026-11-28",
+"g": "dwd",
+"k": "Erst das Wichtige: Der Deutsche Wetterdi"
+},
+{
+"d": "2026-11-28",
 "g": "r_kalt",
 "k": "Tja, der Winter klopft an. "
 },
@@ -1916,43 +1946,43 @@
 },
 {
 "d": "2026-12-02",
-"g": "abend_gruss",
-"k": "Hallo zusammen und guten Abend! Hier ist"
+"g": "ueberg_heute2",
+"k": "Und nun zum Tag. "
+},
+{
+"d": "2026-12-02",
+"g": "tag",
+"k": "Heute bleibt die Sonne hinter den Wolken"
+},
+{
+"d": "2026-12-02",
+"g": "nebel_m",
+"k": "Hier und da kann sich heute früh in den "
 },
 {
 "d": "2026-12-02",
 "g": "seit_warm",
-"k": "Das war der wärmste Tag seit dem 21. Nov"
+"k": "Damit wird das der wärmste Tag seit dem "
 },
 {
 "d": "2026-12-02",
-"g": "nacht_trocken",
-"k": "Es bleibt trocken in der Nacht, der Himm"
+"g": "ueberg_tipp",
+"k": "Kleiner Tipp am Rande: "
 },
 {
 "d": "2026-12-02",
-"g": "nacht_temp",
-"k": "In den Tälern sinken die Werte auf 0 bis"
-},
-{
-"d": "2026-12-02",
-"g": "kratzen_nein",
-"k": "Die Wolkendecke schützt aber – Scheibenk"
-},
-{
-"d": "2026-12-02",
-"g": "abend_ueberg_nacht",
-"k": "Werfen wir einen Blick auf die Nacht. "
-},
-{
-"d": "2026-12-02",
-"g": "abend_ueberg_morgen",
+"g": "ueberg_morgen2",
 "k": "Was bringt der nächste Tag? "
 },
 {
 "d": "2026-12-02",
 "g": "tag",
-"k": "Morgen kommen die Temperaturen kaum aus "
+"k": "Am Donnerstag bleibt die Sonne hinter de"
+},
+{
+"d": "2026-12-02",
+"g": "frost2",
+"k": "In der Nacht zum Donnerstag gibt es Fros"
 },
 {
 "d": "2026-12-02",
@@ -1961,42 +1991,12 @@
 },
 {
 "d": "2026-12-02",
-"g": "tag",
-"k": "Dann bekommen wir viele Wolken – und um "
+"g": "frage",
+"k": "Aus welchem Ort im Odenwald schaut ihr z"
 },
 {
 "d": "2026-12-02",
-"g": "frost",
-"k": "In der Nacht zum Freitag wird es frostig"
-},
-{
-"d": "2026-12-02",
-"g": "kratzen_st",
-"k": "Wer in Breuberg und Höchst wohnt, plant "
-},
-{
-"d": "2026-12-02",
-"g": "nebel_m",
-"k": "Morgens ist in den Tälern stellenweise N"
-},
-{
-"d": "2026-12-02",
-"g": "folgen_abend",
-"k": "Folgt ihr uns eigentlich schon? Dann ver"
-},
-{
-"d": "2026-12-02",
-"g": "abend_ende",
-"k": "So viel für heute aus dem Studio."
-},
-{
-"d": "2026-12-02",
-"g": "abend_gute_nacht",
-"k": "Habt einen schönen Abend – morgen früh g"
-},
-{
-"d": "2026-12-02",
-"g": "abend_live",
-"k": "Alle Live-Werte gibt es auf wetter-badko"
+"g": "folgen",
+"k": "Noch kein Follower? Ein Klick auf Folgen"
 }
 ]
