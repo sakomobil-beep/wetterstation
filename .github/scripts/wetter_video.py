@@ -947,7 +947,8 @@ def skript_abend(days, warn, heute, orte=None):
     if nacht_frost and not neu_nacht:   # alte Nachtkarte nur noch ohne neuen Nacht-Abschnitt
         nt = karten_txt(orte or {}, 1, rnd, nacht=True)
         if nt: seg.append(dict(art='tag', bg='studio', titel='HEUTE NACHT', tafel_seq=karten_folge(orte, 1, nacht=True), text=nt))
-    if not wochenende and paar: seg[-1]['text'] += ' ' + kurz_gesagt(paar[0], 'morgen')   # 22.11.2026: Merksatz zum Schluss
+    if not wochenende and paar:   # 22.11.2026: Merksatz zum Schluss
+        seg[-1]['text'] += ' ' + kurz_gesagt(paar[0], 'morgen'); seg[-1]['kurz_tag'] = paar[0]   # 02.12.2026: Selbstkontrolle prüft ihn gegen morgen, nicht übermorgen
     seg.append(dict(art='cta', bg='studio', text=folgen_fuer(heute, rnd, bool(warn), abend=True)))   # Aufruf zum Folgen (wie im Morgenvideo)
     seg.append(dict(art='outro', bg='studio', text=frisch(rnd, 'abend_ende', ['Das war euer Odenwald-Wetter am Abend.', 'So viel für heute aus dem Studio.', 'Das war es für heute von mir.',
                                                                              'Und damit Feierabend hier im Studio.', 'Das war der Tag in Zahlen.'], tage=4)
@@ -3654,10 +3655,11 @@ def pruefen(segs):
     for sg in segs:
         d = sg.get('tag')
         if not d or sg.get('art') == 'rueckblick': continue
-        sf = stufe(d); schutz = tuple(a for v in GRAFIK_ANFANG.values() for a in v)
-        saetze = re.split(r'(?<=[.!?])\s+', sg['text']); neu = []
+        schutz = tuple(a for v in GRAFIK_ANFANG.values() for a in v)
+        saetze = re.split(r'(?<=[.!?])\s+', sg['text']); neu = []; d0 = d
         for x in saetze:
-            L = lage(d); schnee_ = (d.get('hoch') or {}).get('schnee') or d.get('schnee', 0) >= 0.5 or wort_tag(d) == 'Schnee'
+            d = sg['kurz_tag'] if sg.get('kurz_tag') and x.startswith('Kurz gesagt') else d0   # Merksatz gehört zu morgen (02.12.2026)
+            sf = stufe(d); L = lage(d); schnee_ = (d.get('hoch') or {}).get('schnee') or d.get('schnee', 0) >= 0.5 or wort_tag(d) == 'Schnee'
             falsch_w = ('Nebel' in x and L['nebel'] == 'keiner' and d['code'] not in (45, 48)) \
                        or (any(w_ in x for w_ in ('glatt', 'Glätte', 'Glatteis', 'rutschig')) and L['glaette'] == 'keine' and L['glaette_hoch'] == 'keine' and not schnee_) \
                        or ('Glatteis' in x and L['glaette'] != 'glatteis') \

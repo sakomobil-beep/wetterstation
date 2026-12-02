@@ -84,16 +84,22 @@ def frost():
         d = laden('https://wetter-badkoenig.de/fb/daten.json?v=%d' % time.time())
         tg = [x for x in d.get('tage', []) if x.get('datum') == zt]
         if tg: tmin = max(tmin, tg[0].get('frost_min', tg[0].get('tmin', tmin)))
-    except SystemExit: pass
+    except SystemExit: tg = []
+    NK = (tg[0].get('nacht') if tg else None) or {}   # 02.12.2026: Kratz-Einstufung (fb_post.nacht_kratzen)
     frostig = tmin <= 0 and len(mins) >= 3
+    kst = NK.get('kratzen') or ('ueberall' if frostig else 'keins')
     nebel = nebel and frostig; glatt = glatt and frostig
-    if not frostig:
-        return None, 'Kein sicherer Frost für %s früh (wärmster Modellwert %.1f °C) – nicht gepostet.' % (TAGE[ziel.weekday()], tmin)
+    if kst == 'keins' and not glatt:
+        return None, ('Für %s früh laut Kratz-Einstufung kein Kratzen nötig (z. B. dichte Wolken, trocken) – nicht gepostet.' % TAGE[ziel.weekday()]) if frostig else \
+                     'Kein sicherer Frost für %s früh (wärmster Modellwert %.1f °C) – nicht gepostet.' % (TAGE[ziel.weekday()], tmin)
+    korte = ', '.join((NK.get('kratzen_orte') or [])[:4]) if kst == 'stellenweise' else ''
     tr = round(tmin); tt = ('' if tr <= 0 else '+') + '%d °C' % tr
     tag = TAGE[ziel.weekday()]
     z = ['❄️ Kleiner Hinweis für morgen früh (%s)' % tag, '',
-         '🌡️ Die Temperaturen gehen in der Nacht auf etwa %s zurück – alle Wettermodelle sind sich einig: Es gibt Frost.' % tt,
-         '🧊 Plant am besten ein paar Minuten zum Scheibenkratzen ein, bevor ihr losfahrt.',
+         ('🌡️ Die Temperaturen gehen in der Nacht auf etwa %s zurück – alle Wettermodelle sind sich einig: Es gibt Frost.' % tt) if frostig else
+         ('🌡️ In der klaren Nacht kühlt es auf etwa %s ab – die Autoscheiben werden dabei noch kälter als die Luft.' % tt),
+         ('🧊 Stellenweise%s solltet ihr ein paar Minuten zum Scheibenkratzen einplanen.' % ((', vor allem in ' + korte + ',') if korte else '')) if kst == 'stellenweise' else
+         ('🧊 Plant am besten ein paar Minuten zum Scheibenkratzen ein, bevor ihr losfahrt.' if kst == 'ueberall' else '🧊 Die Scheiben bleiben wohl frei, aber auf den Straßen kann es glatt werden.'),
          '⚠️ Dazu ist etwas Niederschlag möglich – auf Brücken, in Waldstücken und auf Nebenstraßen kann es glatt werden.' if glatt else '🛣️ Auf Brücken, in Senken und im Wald kann es stellenweise glatt sein.']
     if nebel: z.append('🌫️ Auch Nebel ist möglich' + (', teils mit Sichtweiten unter 500 m' if sicht < 500 else '') + ' – Licht an und Abstand halten.')
     z += ['', '🚗 Wer früh zur Arbeit oder zur Schule fährt: etwas mehr Zeit einplanen und vorsichtig fahren!', '',
@@ -114,7 +120,7 @@ def frost():
         def mitte(y, t, f, c=(255, 255, 255)): d.text(((W - d.textlength(t, font=f)) / 2, y + oy), t, font=f, fill=c)
         mitte(55, 'Private Wetterstation Bad König', font(44, 'Bold'))
         schneeflocke(d, W / 2, 225 + oy, 85, (255, 255, 255), 12)
-        mitte(345, 'Morgen früh:', font(80, 'Bold')); mitte(440, 'Kratzen einplanen!', font(80, 'Bold'))
+        mitte(345, 'Morgen früh:', font(80, 'Bold')); mitte(440, {'stellenweise': 'Stellenweise kratzen!', 'keins': 'Vorsicht, Glätte!'}.get(kst, 'Kratzen einplanen!'), font(80, 'Bold'))
         mitte(560, 'Tiefstwert um ' + tt, font(54, 'Bold'))
         mitte(645, '  ·  '.join(['Frost / Glätte möglich'] + (['Nebel möglich'] if nebel else [])), font(42))
         d.rounded_rectangle([70, 735 + oy, W - 70, 935 + oy], 30, fill=(245, 250, 255))
