@@ -201,6 +201,16 @@
    "text": "Heute 1 bis 6 Grad, meist trocken.",
    "url": "./",
    "zeit": "2026-12-02T07:16:21+01:00"
+  },
+  {
+   "id": "wissen-2026-12-02",
+   "themen": [
+    "video"
+   ],
+   "titel": "💡 Neue Folge Wetterwissen",
+   "text": "Max erklärt das Wetter – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-02T15:05:16+01:00"
   }
  ]
 }
