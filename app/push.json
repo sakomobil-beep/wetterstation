@@ -211,6 +211,16 @@
    "text": "Max erklärt das Wetter – jetzt ansehen!",
    "url": "./#heute",
    "zeit": "2026-12-02T15:05:16+01:00"
+  },
+  {
+   "id": "abend-2026-12-02",
+   "themen": [
+    "video"
+   ],
+   "titel": "🌙 Abendvideo: So wird morgen",
+   "text": "Max mit dem Wetter für morgen im Odenwald.",
+   "url": "./#heute",
+   "zeit": "2026-12-02T19:15:06+01:00"
   }
  ]
 }
