@@ -3702,7 +3702,28 @@ def main():
                **({'zeilen': next((x['zeilen'] for x in segs if x['art'] == 'woche'), [])} if wochen else {})},
               open(os.path.join(FB, name + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     if not test: archiv(name, heute, special, warn, gesamt)
+    if name in ('abendvideo', 'woche') and not test and os.environ.get('PROBE') != '1' and len(days) > 1:
+        odw_treffer_merken(days[1], name)   # 02.12.2026: Max' Odenwald-Vorhersage für morgen festhalten (Trefferquote Odenwald)
     print('Video fertig: %s (%.0f s)\n%s' % (ziel, gesamt, text))
+
+
+def odw_treffer_merken(d, name):
+    """Trefferquote Odenwald (02.12.2026, Kingman): genau die Werte, die Max im Abendvideo bzw. Wochenausblick für morgen nennt –
+    Täler (Höchst-/Tiefstwert), Höhen (Oberzent, Mossautal), Niederschlag, Böen -> fb/treffer-odenwald.json.
+    Der letzte gepostete Lauf vor dem Tag zählt (Probe-Videos nicht). Gemessen wird in odw_treffer.py (data/odenwald-ist.json)."""
+    p = os.path.join(FB, 'treffer-odenwald.json')
+    try: T = json.load(open(p, encoding='utf-8'))
+    except Exception: T = {}
+    h = d.get('hoch') or {}
+    rnd = lambda x: None if x is None else round(x)
+    try:
+        T[d['datum'].isoformat()] = {'tal_max': rnd(d['tmax']), 'tal_min': rnd(d['tmin']), 'hoch_max': rnd(h.get('tmax')), 'hoch_min': rnd(h.get('tmin')),
+                                     'regen': round(d.get('regen') or 0, 1), 'rp': d.get('rp'), 'boe': rnd(d.get('boe')), 'video': name,
+                                     'am': dt.datetime.now(ZoneInfo('Europe/Berlin')).isoformat(timespec='minutes')}
+        grenze = (d['datum'] - dt.timedelta(days=90)).isoformat()
+        json.dump({k: T[k] for k in sorted(T) if k >= grenze}, open(p, 'w', encoding='utf-8'), ensure_ascii=False)
+        print('Odenwald-Vorhersage für die Trefferquote gemerkt:', d['datum'])
+    except Exception as e: print('Odenwald-Trefferquote nicht gemerkt:', e)
 
 
 def feed_fassung(quelle):
