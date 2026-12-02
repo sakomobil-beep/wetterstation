@@ -3182,7 +3182,20 @@ def sprechtext(t):
         if n < 20: return EIN[n]
         e, z = n % 10, n - n % 10
         return ZEH[z] if not e else ('ein' if e == 1 else EIN[e]) + 'und' + ZEH[z]
+    # 02.12.2026 (Kingman): Datumsangaben als Ordnungszahl sprechen – „am 21. November“ → „am einundzwanzigsten November“,
+    # „der 27. Juni“ → „der siebenundzwanzigste Juni“ (vorher wurde daraus „am einundzwanzig November“). Auch „21. Jahrhundert“.
+    ORD = {1: 'erst', 3: 'dritt', 7: 'siebt', 8: 'acht'}
+    def _ord(n, endung):
+        if n < 20: return ORD.get(n, _wort(n)) + 't' * (n not in ORD) + endung
+        return _wort(n) + 'st' + endung
+    MON = 'Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|Jahrhundert|Jahrhunderts'
+    def _datum(m):
+        vor = (m.group(1) or '').strip().lower()
+        return (m.group(1) or '') + _ord(int(m.group(2)), 'e' if vor in ('der', 'die') else 'en') + ' '
+    t = _r2.sub(r'(\b\w+\s+)?(?<![\d,.:])(\d{1,2})\.\s+(?=(?:' + MON + r')\b)', _datum, t)
     t = _r2.sub(r'(?<![\d,.:])(\d{1,2})(?=[.!?;:](?!\d)|,(?!\d))', lambda m: _wort(int(m.group(1))), t)
+    # 02.12.2026 (Kingman): alle übrigen ganzen Zahlen bis 99 als Wort („21 Grad“ → „einundzwanzig Grad“) – Kommazahlen, Uhrzeiten und Jahreszahlen bleiben
+    t = _r2.sub(r'(?<![\d,.:])(\d{1,2})(?![\d]|[,.:]\d)(?=(\s+(Grad|Uhr|Liter|Tag|Kilometer|Millimeter|Zentimeter|Meter|Stunde|Minute|Woche|Monat|Jahr|Prozent|Hektopascal)\b)?)', lambda m: 'ein' if m.group(1) == '1' and m.group(2) else _wort(int(m.group(1))), t)
     # 28.11.2026: Betonung/Pausen wie ein Wettersprecher – kurze Atempause vor Warnungen, „Kurz gesagt“ und der Wetterlage,
     # „Achtung“ mit Nachdruck (edge-tts kennt kein SSML-Betonen, daher über Satzzeichen)
     import re as _re
