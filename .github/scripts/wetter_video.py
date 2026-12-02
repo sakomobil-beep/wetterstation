@@ -1289,6 +1289,9 @@ def kurz_gesagt(d, wann='heute'):
         ganz = {'Schauer': 'den ganzen Tag über Schauer möglich', 'Regen': 'den ganzen Tag über Regen', 'Gewitter': 'den ganzen Tag über Gewitter möglich',
                 'Schnee': 'den ganzen Tag über Schnee', 'ein paar Flocken': 'den ganzen Tag über immer wieder ein paar Flocken'}.get(vm)
         if ganz: return '%s: %s, bei %s Grad.' % (kopf, ganz, zahl(d['tmax']))
+    # 02.12.2026 (Kingman): zwei gleiche Abschnitte zusammenziehen – „morgens und nachmittags Regen bei 5 Grad, abends Schauer“
+    if vm and vm == nm: return '%s: morgens und nachmittags %s bei %s Grad, %s.' % (kopf, vm, zahl(d['tmax']), a_)
+    if nm and nm == ab: return '%s: %s, nachmittags und abends %s bei %s Grad.' % (kopf, m, nm, zahl(d['tmax']))
     return '%s: %s, %s, %s.' % (kopf, m, n, a_)
 
 
