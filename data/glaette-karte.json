@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-02T06:08+01:00",
+ "stand": "2026-12-02T08:08+01:00",
  "nacht": {
   "von": "2026-12-01T18:00",
   "bis": "2026-12-02T10:00",
@@ -11,7 +11,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.9,
+   "tmin": 2.0,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -25,7 +25,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.4,
+   "tmin": 1.5,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -67,7 +67,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.0,
+   "tmin": 2.1,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -81,7 +81,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 30,
-   "tmin": 0.5,
+   "tmin": 0.6,
    "arten": {
     "keine": 70,
     "reif": 30,
@@ -95,7 +95,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 0.9,
+   "tmin": 1.0,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -109,7 +109,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.1,
+   "tmin": 1.2,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -137,7 +137,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.1,
+   "tmin": 2.2,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -165,7 +165,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.4,
+   "tmin": 1.5,
    "arten": {
     "keine": 100,
     "reif": 0,
