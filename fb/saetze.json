@@ -1,21 +1,6 @@
 [
 {
 "d": "2026-11-28",
-"g": "tag",
-"k": "Morgen, am Sonntag, wird es nass, und da"
-},
-{
-"d": "2026-11-28",
-"g": "frost2",
-"k": "In der Nacht zum Sonntag gibt es Frost: "
-},
-{
-"d": "2026-11-28",
-"g": "alltag",
-"k": "Wer viel unterwegs ist: Regenjacke einpa"
-},
-{
-"d": "2026-11-28",
 "g": "frage",
 "k": "Wer musste heute früh schon Scheiben kra"
 },
@@ -1998,5 +1983,20 @@
 "d": "2026-12-02",
 "g": "folgen",
 "k": "Noch kein Follower? Ein Klick auf Folgen"
+},
+{
+"d": "2026-12-02",
+"g": "wissen_intro",
+"k": "Willkommen zu Wetterwissen mit Max!"
+},
+{
+"d": "2026-12-02",
+"g": "wissen_ende",
+"k": "Morgen gibt’s das nächste Wetterwissen –"
+},
+{
+"d": "2026-12-02",
+"g": "wissen_thema",
+"k": "Unser Thema heute: %s"
 }
 ]
