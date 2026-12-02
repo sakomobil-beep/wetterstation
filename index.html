@@ -873,6 +873,7 @@ html[data-saison="weihnachten"][data-tab]:not([data-tab="aktuell"]) .top { borde
 @media (max-width: 520px) { .fcsw { gap: 8px; } .fcsw button { padding: 9px 10px; gap: 8px; } .fcsw button .i { font-size: 22px; } .fcsw button b { font-size: .95rem; } .fcsw button small { font-size: 11px; } }
 #fcSection.v-kreis #ncTab, #fcSection.v-kreis #pxNote, #fcSection.v-kreis #fcDays, #fcSection.v-kreis #fcBody, #fcSection.v-kreis .bkonly { display: none !important; }
 #fcSection:not(.v-kreis) #fcKreis { display: none; }
+#fcSection:not(.v-kreis) .kreisonly { display: none !important; }   /* 02.12.2026: Trefferquote Odenwald nur in der Odenwald-Ansicht */
 .fcdsel { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
 .fcdsel button { border: 0; padding: 7px 14px; border-radius: 999px; background: rgba(18,37,46,.08); font: 600 .88rem/1 inherit; font-family: inherit; color: inherit; cursor: pointer; }
 .fcdsel button[aria-pressed="true"] { background: #12252e; color: #fff; }
@@ -1966,6 +1967,7 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
     <div class="fc-fuss">
       <div class="label" id="fcVwKick">Station Bad König · Präzisions-Vorhersage · an die Station angepasst</div>
       <button type="button" class="tq-btn bkonly" onclick="tqOpen()">📊 Wie genau war die Vorhersage?</button>
+      <button type="button" class="tq-btn kreisonly" onclick="odwOpen()">📊 Wie genau war die Vorhersage im Odenwald?</button>
     </div>
     <p id="pxNote" class="note pxnote" hidden></p>
     <p class="src">Quelle: Vorhersagemodelle DWD ICON-D2 und ICON-EU, Météo-France AROME und ECMWF IFS (gemischt und nach eigener Trefferquote gewichtet) über <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> sowie Deutscher Wetterdienst (MOSMIX, Radar RADOLAN, amtliche Warnungen), korrigiert mit den Messwerten der Station IBADKN33, abgerufen über <a href="https://brightsky.dev/" target="_blank" rel="noopener">Bright Sky</a>. Die Texte werden automatisch aus den Vorhersagedaten erstellt.</p>
@@ -8591,12 +8593,46 @@ setInterval(renderSaison, 600000);
 .tq-note{font-size:.78rem;color:#6b7684;margin:8px 0 0}
 </style>
 <div id="tqModal" hidden onclick="if(event.target===this)this.hidden=true"><div class="tq-box">
-  <div class="tq-head"><h3>📊 Wie genau war die Vorhersage?</h3><button class="tq-x" aria-label="Schließen" onclick="document.getElementById('tqModal').hidden=true">×</button></div>
+  <div class="tq-head"><h3 id="tqTitel">📊 Wie genau war die Vorhersage?</h3><button class="tq-x" aria-label="Schließen" onclick="document.getElementById('tqModal').hidden=true">×</button></div>
   <div id="tqBody">Lade …</div>
 </div></div>
 <script>
-function tqOpen(){var m=document.getElementById('tqModal');m.hidden=false;var b=document.getElementById('tqBody');b.textContent='Lade …';
+function tqOpen(){var m=document.getElementById('tqModal');m.hidden=false;document.getElementById('tqTitel').textContent='📊 Wie genau war die Vorhersage?';var b=document.getElementById('tqBody');b.textContent='Lade …';
  fetch('fb/treffer.json?'+Date.now()).then(function(r){return r.json()}).then(function(T){b.innerHTML=tqHtml(T)}).catch(function(){b.textContent='Die Daten konnten gerade nicht geladen werden.'})}
+/* 02.12.2026 (Kingman): „Wie genau war die Vorhersage im Odenwald?“ – Max' Odenwald-Vorhersage aus dem letzten Video vor dem Tag
+   (Abendvideo 19 Uhr bzw. Wochenausblick, fb/treffer-odenwald.json) gegen das Mittel der Odenwald-Stationen (data/odenwald-ist.json), Täler und Höhen getrennt. */
+function odwOpen(){var m=document.getElementById('tqModal');m.hidden=false;document.getElementById('tqTitel').textContent='📊 Wie genau war die Vorhersage im Odenwald?';var b=document.getElementById('tqBody');b.textContent='Lade …';
+ Promise.all([fetch('fb/treffer-odenwald.json?'+Date.now()).then(function(r){return r.ok?r.json():{}}),fetch('data/odenwald-ist.json?'+Date.now()).then(function(r){return r.ok?r.json():{}})])
+ .then(function(a){b.innerHTML=odwHtml(a[0],a[1])}).catch(function(){b.textContent='Die Daten konnten gerade nicht geladen werden.'})}
+function odwHtml(V,I){
+ var TG=['So','Mo','Di','Mi','Do','Fr','Sa'],L=[];
+ Object.keys(V).sort().forEach(function(k){var i=I[k];if(i&&i.tal_max!=null)L.push({d:k,v:V[k],i:i})});
+ if(!L.length)return '<p>Die Auswertung startet gerade. Max\' Vorhersage aus dem Abendvideo wird seit dem 02.12.2026 festgehalten – sobald der erste Tag komplett gemessen ist (ab Freitag, 4.12., früh), steht hier der Vergleich.</p>';
+ function f(x){return x==null?'–':(Math.round(x*10)/10).toString().replace('.',',')}
+ function nass(v){return (v.regen||0)>=1||(v.rp||0)>=50}
+ function nassI(i){return (i.regen||0)>=0.5||(i.regen_max||0)>=1}
+ function ab(a,b){return (a==null||b==null)?null:Math.abs(a-b)}
+ function cls(a){return a==null?'':a<=1?'tq-ok':a<=2.5?'tq-mid':'tq-bad'}
+ function treffer(x){var a=[ab(x.i.tal_max,x.v.tal_max),ab(x.i.tal_min,x.v.tal_min)],h=[ab(x.i.hoch_max,x.v.hoch_max),ab(x.i.hoch_min,x.v.hoch_min)];
+  return a[0]<=2&&a[1]<=2.5&&(h[0]==null||h[0]<=2)&&(h[1]==null||h[1]<=2.5)&&nass(x.v)==nassI(x.i)}
+ var g=L[L.length-1],dd=new Date(g.d+'T12:00'),rok=nass(g.v)==nassI(g.i),gut=treffer(g);
+ function zeile(t,vv,ii,e){var d=ab(ii,vv);return '<span>'+t+'</span><span>'+(vv==null?'–':vv+e)+'</span><b>'+f(ii)+e+'</b><span class="'+cls(d)+'">'+(d==null?'–':f(d)+e)+'</span>'}
+ var h='<div class="tq-card"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><b>'+TG[dd.getDay()]+', '+dd.toLocaleDateString('de-DE')+'</b><span class="tq-badge" style="'+(gut?'':'background:#faeeda;color:#633806')+'">'+(gut?'Treffer':'knapp daneben')+'</span></div>'+
+ '<div class="tq-grid"><span class="h"></span><span class="h">Max\' Vorhersage ('+(g.v.video==='woche'?'Wochenausblick':'Abendvideo')+')</span><span class="h">Gemessen</span><span class="h">Abweichung</span>'+
+ zeile('🏘️ Täler Höchstwert',g.v.tal_max,g.i.tal_max,'°')+zeile('🏘️ Täler Tiefstwert',g.v.tal_min,g.i.tal_min,'°')+
+ zeile('⛰️ Höhen Höchstwert',g.v.hoch_max,g.i.hoch_max,'°')+zeile('⛰️ Höhen Tiefstwert',g.v.hoch_min,g.i.hoch_min,'°')+
+ '<span>☔ Regen</span><span>'+(nass(g.v)?'nass ('+f(g.v.regen||0)+' mm)':'trocken')+'</span><b>'+f(g.i.regen||0)+' mm</b><span class="'+(rok?'tq-ok':'tq-bad')+'">'+(rok?'✔ richtig':'✘ daneben')+'</span>'+
+ '<span>💨 Böen</span><span>'+(g.v.boe==null?'–':g.v.boe+' km/h')+'</span><b>'+(g.i.boe==null?'–':g.i.boe+' km/h')+'</b><span>'+(g.v.boe==null||g.i.boe==null?'–':Math.abs(g.i.boe-g.v.boe)+' km/h')+'</span></div></div>';
+ var R=L.slice(-14),sm=0,sn=0,rr=0,tt=0;
+ R.forEach(function(x){[ab(x.i.tal_max,x.v.tal_max),ab(x.i.tal_min,x.v.tal_min),ab(x.i.hoch_max,x.v.hoch_max),ab(x.i.hoch_min,x.v.hoch_min)].forEach(function(a){if(a!=null){sm+=a;sn++}});rr+=(nass(x.v)==nassI(x.i))?1:0;if(treffer(x))tt++});
+ h+='<div class="tq-stats"><div><small>Temperatur im Schnitt</small><b>± '+f(sn?sm/sn:0)+'°</b></div><div><small>Regen richtig</small><b>'+rr+' von '+R.length+'</b></div><div><small>Trefferquote</small><b>'+Math.round(tt*100/R.length)+' %</b></div></div>';
+ var B=L.slice(-7),mx=Math.max.apply(null,B.map(function(x){return Math.max(x.v.tal_max,x.i.tal_max,1)})),mn=Math.min.apply(null,B.map(function(x){return Math.min(x.v.tal_max,x.i.tal_max,0)}));
+ function ht(t){return Math.max(3,Math.round((t-mn)/(mx-mn||1)*96))}
+ h+='<div class="tq-card"><b style="font-size:.92rem">Täler-Höchstwert der letzten '+B.length+' Tage · Max\' Vorhersage gegen gemessen</b><div class="tq-bars" style="grid-template-columns:repeat('+B.length+',minmax(0,1fr));margin-top:10px">'+
+ B.map(function(x){var d=new Date(x.d+'T12:00'),ok=nass(x.v)==nassI(x.i);return '<div class="tq-bar"><div class="p"><i style="height:'+ht(x.v.tal_max)+'px;background:#b5d4f4" title="vorhergesagt '+x.v.tal_max+'°"></i><i style="height:'+ht(x.i.tal_max)+'px;background:#185fa5" title="gemessen '+f(x.i.tal_max)+'°"></i></div><span class="'+(ok?'tq-ok':'tq-bad')+'">'+(ok?'✔':'✘')+'</span><span>'+TG[d.getDay()]+' '+d.getDate()+'.</span></div>'}).join('')+
+ '</div><div class="tq-leg"><span><i style="background:#b5d4f4"></i>Max\' Vorhersage</span><span><i style="background:#185fa5"></i>gemessen</span><span class="tq-ok">✔ / ✘ Regen richtig</span></div></div>';
+ h+='<p class="tq-note">Verglichen wird, was Max im letzten Video vor dem Tag vorhergesagt hat (Abendvideo um 19 Uhr, sonntags Wochenausblick), mit dem Mittel der Odenwald-Stationen: Täler = '+(g.i.tal_stationen||[]).join(', ')+'; Höhen = '+(g.i.hoch_stationen||[]).join(', ')+'. Regen gilt als gefallen ab 0,5 mm im Mittel oder 1 mm an einer Station. Treffer = Höchst- und Tiefstwert (Täler und Höhen) höchstens 2 bzw. 2,5 Grad daneben und Regen ja/nein richtig. Auswertung seit 03.12.2026, es zählen die letzten 14 Tage.</p>';
+ return h}
 function tqHtml(T){
  var TG=['So','Mo','Di','Mi','Do','Fr','Sa'],L=[];
  Object.keys(T).sort().forEach(function(k){var e=T[k],v=e.abend||e.morgen;if(v&&e.ist&&e.ist.tmax!=null)L.push({d:k,v:v,i:e.ist,wann:e.abend?'Vorabend':'früh'})});
