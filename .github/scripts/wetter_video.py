@@ -314,7 +314,7 @@ def frage_fuer(d, heute, rnd):
 def folgen_fuer(heute, rnd, warn=False, abend=False):
     """Kurzer, wechselnder Aufruf zum Folgen – neue Follower anlocken."""
     if abend:   # Abendvideo aus dem Studio
-        opt = ['Folgt ihr uns eigentlich schon? Dann verpasst ihr kein Wetter mehr – morgens draußen, abends hier im Studio!',
+        opt = ['Folgt ihr uns eigentlich schon? Dann verpasst ihr kein Wetter mehr – morgens und abends frisch aus dem Studio!',
                'Noch kein Follower? Ein Klick auf Folgen, und ich bin morgen früh pünktlich wieder bei euch.',
                'Wenn euch der Abendausblick gefällt: Folgen, liken, teilen – damit helft ihr unserem kleinen Wetterprojekt enorm!',
                'Kennt ihr jemanden im Odenwald, der wissen will, wie das Wetter morgen wird? Schickt ihm das Video – und folgt uns!',
@@ -1285,6 +1285,10 @@ def kurz_gesagt(d, wann='heute'):
     else: a_ = 'abends trocken'
     if m.endswith('freundlich') and n.startswith('nachmittags freundlich'): m, n = 'den ganzen Tag freundlich', n.replace('nachmittags freundlich bei', 'bis')
     kopf = {'heute': 'Kurz gesagt', 'morgen': 'Kurz gesagt für morgen'}[wann]
+    if vm and vm == nm == ab:   # 02.12.2026 (Kingman): dreimal dasselbe -> zusammenfassen statt „morgens Schauer, nachmittags Schauer, abends Schauer“
+        ganz = {'Schauer': 'den ganzen Tag über Schauer möglich', 'Regen': 'den ganzen Tag über Regen', 'Gewitter': 'den ganzen Tag über Gewitter möglich',
+                'Schnee': 'den ganzen Tag über Schnee', 'ein paar Flocken': 'den ganzen Tag über immer wieder ein paar Flocken'}.get(vm)
+        if ganz: return '%s: %s, bei %s Grad.' % (kopf, ganz, zahl(d['tmax']))
     return '%s: %s, %s, %s.' % (kopf, m, n, a_)
 
 
