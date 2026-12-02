@@ -633,8 +633,10 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True):
                 '%s heißt es Jacke an – %s, und nur rund %s Grad.' % (W, art(d), t)]
         if 'sonn' in adj: opt.append('%s wird es %s – mehr als %s Grad schafft die Sonne aber nicht.' % (W, adj, t))
     # 27.11.2026 Idee 5: typische Wettersprecher-Wendungen
-    if d['sonne'] < 1 and d['tmax'] < 15: opt += ['%s lässt sich die Sonne kaum blicken – %s, bei %s Grad.' % (W, art(d), t),
-                                                  '%s bleibt die Sonne hinter den Wolken versteckt, die Höchstwerte liegen bei %s Grad.' % (W, t)]
+    if d['sonne'] < 1 and d['tmax'] < 15:
+        opt += ['%s lässt sich die Sonne kaum blicken – %s, bei %s Grad.' % (W, art(d), t)]
+        if not nass_tag(d):   # 02.12.2026: der Satz nennt das Wetter nicht – an Regentagen fiel der Regen sonst unter den Tisch
+            opt += ['%s bleibt die Sonne hinter den Wolken versteckt, die Höchstwerte liegen bei %s Grad.' % (W, t)]
     if 0 <= d['tmax'] <= 5: opt.append('%s kommen die Temperaturen kaum aus dem Keller: %s, höchstens %s Grad.' % (W, art(d), t))
     if d['sonne'] >= 6 and d['tmax'] < 15: opt.append('%s gibt es eine ordentliche Portion Sonne – %s, bei %s Grad.' % (W, art(d), t))
     if d['tmax'] >= 22: opt += ['%s wird es %s – und mit %s Grad schön warm.' % (W, adj, t),
@@ -656,7 +658,15 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True):
     elif sf == 'vereinzelt':
         s += ' ' + frisch(rnd, 'vereinzelt', ['Meist bleibt es trocken, nur vereinzelt ist ein kurzer Schauer möglich.',
                                               'Ganz ausschließen lässt sich ein einzelner Schauer nicht, meistens bleibt es aber trocken.'])
-    if nachtfrost and d.get('frost_min', d['tmin']) <= 0 and round(d['tmin']) != round(d.get('frost_min', d['tmin'])):
+    if nachtfrost and round(d.get('frost_min', d['tmin'])) == 0:
+        # 02.12.2026 (Kingman): genau 0 Grad am kältesten Ort ist kein „Frost“ – nur „bis an den Gefrierpunkt“
+        tg_ = TAGE[d['datum'].weekday()]; zum = ('In der Nacht zum %s' % tg_) if Wk not in ('Heute',) else 'In der Nacht'
+        if round(d['tmin']) != 0:
+            s += ' ' + frisch(rnd, 'null2', ['%s kühlt es in den Tälern auf %s Grad ab, stellenweise bis an den Gefrierpunkt.' % (zum, zahl(d['tmin'])),
+                                             '%s geht es in den Tälern auf %s Grad runter, an den kältesten Stellen bis null Grad.' % (zum, zahl(d['tmin']))])
+        else:
+            s += ' ' + frisch(rnd, 'null1', ['%s geht es bis an den Gefrierpunkt.' % zum, '%s rutschen die Werte auf null Grad.' % zum])
+    elif nachtfrost and d.get('frost_min', d['tmin']) <= 0 and round(d['tmin']) != round(d.get('frost_min', d['tmin'])):
         # 23.11.2026 (Kingman, Variante 1): Tafel zeigt das Tal-Mittel, Max nennt beide Werte – passt dann zur Tafel
         t_, k_ = zahl(d['tmin']), zahl(d['frost_min']); tg_ = TAGE[d['datum'].weekday()]
         zum = ('in der Nacht zum %s' % tg_) if Wk not in ('Heute',) else 'heute Nacht'
@@ -1304,7 +1314,8 @@ def kurz_gesagt(d, wann='heute'):
     else: vm = nass('vm')
     if vm: m = 'morgens ' + vm
     elif d['code'] in (45, 48) or L['nebel'] == 'wahrscheinlich': m = 'morgens neblig'
-    elif d.get('frost_min', d['tmin']) <= 0: m = 'morgens frostig'
+    elif round(d.get('frost_min', d['tmin'])) < 0: m = 'morgens frostig'
+    elif round(d.get('frost_min', d['tmin'])) == 0: m = 'morgens kalt'   # 02.12.2026: 0 Grad ist kein Frost
     else: m = 'morgens ' + ('freundlich' if d.get('sonne', 0) >= 4 else 'grau')
     nm = nass('nm')
     if nm and schnee: nm = 'Schnee'
