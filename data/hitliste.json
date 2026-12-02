@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-02T21:08+01:00",
+ "stand": "2026-12-02T22:08+01:00",
  "datum": "2026-12-02",
  "stationen": 9,
  "waermster": {
@@ -8,7 +8,7 @@
  },
  "kaeltester": {
   "ort": "Oberzent",
-  "wert": 0.6
+  "wert": 0.5
  },
  "nassester": {
   "ort": "Breuberg",
@@ -49,7 +49,7 @@
   },
   "Oberzent": {
    "tmax": 2.1,
-   "tmin": 0.6,
+   "tmin": 0.5,
    "regen": 0,
    "boe": 16.6
   },
