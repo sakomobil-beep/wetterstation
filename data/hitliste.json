@@ -1,10 +1,10 @@
 {
- "stand": "2026-12-02T05:08+01:00",
+ "stand": "2026-12-02T06:08+01:00",
  "datum": "2026-12-02",
  "stationen": 9,
  "waermster": {
   "ort": "Bad König",
-  "wert": 3.4
+  "wert": 3.5
  },
  "kaeltester": {
   "ort": "Oberzent",
@@ -24,13 +24,13 @@
  },
  "orte": {
   "Breuberg": {
-   "tmax": 2.7,
+   "tmax": 2.9,
    "tmin": 2.4,
    "regen": 0,
    "boe": 3.5
   },
   "Höchst": {
-   "tmax": 3.3,
+   "tmax": 3.4,
    "tmin": 2.3,
    "regen": 0,
    "boe": 1.8
@@ -72,7 +72,7 @@
    "boe": 4.2
   },
   "Bad König": {
-   "tmax": 3.4,
+   "tmax": 3.5,
    "tmin": 2.3,
    "regen": 0,
    "boe": 0
