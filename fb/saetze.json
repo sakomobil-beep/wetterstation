@@ -2,71 +2,6 @@
 {
 "d": "2026-11-29",
 "g": "dwd",
-"k": "Ein Hinweis vorab: Für unsere Gegend gel"
-},
-{
-"d": "2026-11-29",
-"g": "ueberg_heute2",
-"k": "So, jetzt zum Wetter. "
-},
-{
-"d": "2026-11-29",
-"g": "tag",
-"k": "Heute zeigt sich das Wetter nass, die Hö"
-},
-{
-"d": "2026-11-29",
-"g": "gestern_nass",
-"k": "Anders als gestern wird es heute nass."
-},
-{
-"d": "2026-11-29",
-"g": "mundart",
-"k": "Des werd e nass Sach!"
-},
-{
-"d": "2026-11-29",
-"g": "kein_ausflug",
-"k": "Heute ist jeder Weg ein kleines Abenteue"
-},
-{
-"d": "2026-11-29",
-"g": "ueberg_morgen2",
-"k": "Und morgen? "
-},
-{
-"d": "2026-11-29",
-"g": "tag",
-"k": "Am Montag gibt es viele Wolken, und bei "
-},
-{
-"d": "2026-11-29",
-"g": "frost",
-"k": "Achtung, in der Nacht zum Montag gibt es"
-},
-{
-"d": "2026-11-29",
-"g": "glaette_h",
-"k": "Oben auf den Höhen, Richtung Beerfelden,"
-},
-{
-"d": "2026-11-29",
-"g": "nebel_w",
-"k": "Morgens liegt in den Tälern Nebel bis et"
-},
-{
-"d": "2026-11-29",
-"g": "frage",
-"k": "Regnet es bei euch schon? Schreibt mir e"
-},
-{
-"d": "2026-11-29",
-"g": "folgen",
-"k": "Das Wetter kommt hier direkt von unserer"
-},
-{
-"d": "2026-11-29",
-"g": "dwd",
 "k": "Wichtig zuerst: Der Deutsche Wetterdiens"
 },
 {
@@ -1918,6 +1853,71 @@
 "d": "2026-12-02",
 "g": "frost2",
 "k": "Frostig wird es in der Nacht zum Donners"
+},
+{
+"d": "2026-12-02",
+"g": "alltag",
+"k": "Wer viel unterwegs ist: Regenjacke einpa"
+},
+{
+"d": "2026-12-02",
+"g": "frage",
+"k": "Aus welchem Ort im Odenwald schaut ihr z"
+},
+{
+"d": "2026-12-02",
+"g": "folgen",
+"k": "Wer uns folgt, weiß morgens als Erster B"
+},
+{
+"d": "2026-12-02",
+"g": "ueberg_heute2",
+"k": "Und nun zum Tag. "
+},
+{
+"d": "2026-12-02",
+"g": "tag",
+"k": "Heute lässt sich die Sonne kaum blicken "
+},
+{
+"d": "2026-12-02",
+"g": "nebel_m",
+"k": "Hier und da kann sich heute früh in den "
+},
+{
+"d": "2026-12-02",
+"g": "verlauf",
+"k": "Der Verlauf: am Morgen %s Grad, mittags "
+},
+{
+"d": "2026-12-02",
+"g": "seit_warm",
+"k": "So mild war es zuletzt am 21. November."
+},
+{
+"d": "2026-12-02",
+"g": "mundart",
+"k": "Do brauchd mer die dick Jack!"
+},
+{
+"d": "2026-12-02",
+"g": "ueberg_tipp",
+"k": "Und jetzt mein Tipp: "
+},
+{
+"d": "2026-12-02",
+"g": "ueberg_morgen2",
+"k": "Was bringt der nächste Tag? "
+},
+{
+"d": "2026-12-02",
+"g": "tag",
+"k": "Morgen, am Donnerstag, kommen die Temper"
+},
+{
+"d": "2026-12-02",
+"g": "null2",
+"k": "In der Nacht zum Donnerstag kühlt es in "
 },
 {
 "d": "2026-12-02",
