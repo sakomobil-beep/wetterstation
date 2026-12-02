@@ -2535,8 +2535,8 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
   </div>
 
   <p class="foot" id="ortLinks">Wetter im Odenwald, live gemessen: <a href="michelstadt.html">Michelstadt</a> · <a href="hoechst.html">Höchst</a> · <a href="breuberg.html">Breuberg</a> · <a href="mossautal.html">Mossautal</a> · <a href="oberzent.html">Oberzent</a> · <a href="reichelsheim.html">Reichelsheim</a> · <a href="brombachtal.html">Brombachtal</a> · <a href="luetzelbach.html">Lützelbach</a></p>
-  <!-- SEO-JETZT ANFANG --><p class="foot" id="seoJetzt" data-std="02.12.2026 23">Aktuell in Bad König (eigene Station, 22:59 Uhr): 3,5 °C, 87 % Luftfeuchte, windstill, Luftdruck 1033 hPa, Regen heute 0,0 l/m².</p><!-- SEO-JETZT ENDE -->
-  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 02.12.2026, 22:53 Uhr</span></p>
+  <!-- SEO-JETZT ANFANG --><p class="foot" id="seoJetzt" data-std="02.12.2026 22">Aktuell in Bad König (eigene Station, 21:59 Uhr): 3,4 °C, 89 % Luftfeuchte, windstill, Luftdruck 1033 hPa, Regen heute 0,0 l/m².</p><!-- SEO-JETZT ENDE -->
+  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 02.12.2026, 23:01 Uhr</span></p>
 
 </div>
 
@@ -8945,10 +8945,10 @@ if (typeof currentTab !== 'undefined' && currentTab === 'glaette') window.gkLade
 })();
 </script>
 <script>
-/* TEST 02.12.2026 (Kingman): „Jetzt im Odenwald“ unverändert + Zeitreise unter der Karte + Ortskarte beim Antippen.
-   Nur sichtbar mit ?test=zeitreise – ohne diesen Zusatz läuft hier nichts. */
+/* Zeitreise + Ortskarte in „Jetzt im Odenwald“ (02.12.2026, Kingman: „das kannst du so einbauen, ist cool“):
+   Regler unter der Karte – 24 Std. zurück (gemessen, data/odenwald-archiv) bis 24 Std. voraus (Vorhersage je Ort, data/odenwald-stunden.json,
+   stündlich aus odw_stunden.py); Karte und Rangliste folgen. Ort antippen -> Karte mit Werten, 48-Stunden-Kurve, Ausblick, Ortsseite. */
 (function () {
-  if (!/[?&]test=zeitreise/.test(location.search)) return;
   if (!document.getElementById('owMap')) return;
   var Z = { h: 0, arch: {}, vor: null, tage: null, spielt: null, lade: 0, letzter: null };
   var ZK = { t: 1, g: 1, r: 1, rh: 1 };
@@ -8966,7 +8966,7 @@ if (typeof currentTab !== 'undefined' && currentTab === 'glaette') window.gkLade
     M.forEach(function (m) { holen('data/odenwald-archiv/' + m + '.json').then(function (d) {
       Object.keys(d).forEach(function (o) { var a = Z.arch[o] = Z.arch[o] || []; Object.keys(d[o]).forEach(function (t) { a.push([new Date(t).getTime(), d[o][t]]); }); a.sort(function (x, y) { return x[0] - y[0]; }); });
       owKarte(); }).catch(function () {}); });
-    holen('test/odw-stunden.json').then(function (d) { Z.vor = d; owKarte(); }).catch(function () {});
+    holen('data/odenwald-stunden.json').then(function (d) { Z.vor = d; owKarte(); }).catch(function () {});
     holen('fb/daten.json').then(function (d) { Z.tage = d.orte; ort(); }).catch(function () {});
   }
   function nah(name, ms) {
@@ -9027,7 +9027,7 @@ if (typeof currentTab !== 'undefined' && currentTab === 'glaette') window.gkLade
     '<input type="range" id="owzR" min="-24" max="24" step="1" value="0" aria-label="Zeitreise: 24 Stunden zurück bis 24 Stunden voraus">' +
     '<div class="owz-sk"><span>−24 Std. gemessen</span><b>Jetzt</b><span>Vorhersage +24 Std.</span></div>' +
     '<div class="owz-kn"><button id="owzP">▶ Abspielen</button><button id="owzJ" class="z">● Jetzt</button><span id="owzH">Regler ziehen: Karte und Rangliste folgen der Zeit.</span></div>' +
-    '<p class="owz-test">Testansicht „Zeitreise“ – nur über diesen Link sichtbar. Vorhersage: Momentaufnahme der Modellmischung<span id="owzV"></span>.</p>';
+    '<p class="owz-test">Links gemessen (Stationen, alle 20 Minuten), rechts Vorhersage aus vier Wettermodellen<span id="owzV"></span> – wird stündlich erneuert.</p>';
   kc.appendChild(zeit);
   var rechts = document.querySelector('.owa-rechts'), ok = document.createElement('div'); ok.className = 'ow-card'; ok.id = 'owzOrt'; ok.hidden = true;
   if (rechts) rechts.insertBefore(ok, rechts.firstChild);
@@ -9045,10 +9045,11 @@ if (typeof currentTab !== 'undefined' && currentTab === 'glaette') window.gkLade
   function leiste() {
     var geht = !!ZK[OW.k || 't'], h = Z.h, st = document.getElementById('owzSt');
     R.disabled = !geht; document.getElementById('owzP').disabled = !geht; document.getElementById('owzJ').disabled = h === 0;
+    R.max = Z.vor && vIdx(1) >= 0 ? Math.min(24, Z.vor.zeiten.length - 1 - vIdx(0)) : 0;   // ohne frische Vorhersage nur der Rückblick
     document.getElementById('owzH').textContent = geht ? 'Regler ziehen: Karte und Rangliste folgen der Zeit.' : 'Die Zeitreise gibt es für Temperatur, Wind, Regen heute und Feuchte.';
     st.className = 'owz-st ' + (h === 0 ? 'owz-live' : h < 0 ? 'owz-rueck' : 'owz-vor');
     document.getElementById('owzTx').innerHTML = h === 0 ? 'LIVE <small>· gemessen ' + zeitText(0).replace('heute ', '') + '</small>' : h < 0 ? 'Rückblick <small>· gemessen ' + zeitText(h) + ' (vor ' + (-h) + ' Std.)</small>' : 'Vorhersage <small>· ' + zeitText(h) + ' (in ' + h + ' Std.)</small>';
-    if (Z.vor) document.getElementById('owzV').textContent = ' von ' + Z.vor.erstellt.slice(11, 16) + ' Uhr';
+    if (Z.vor) document.getElementById('owzV').textContent = ' (Stand ' + Z.vor.erstellt.slice(11, 16) + ' Uhr)';
     if (h !== 0 && geht) { var s = document.getElementById('owaSub'); if (s) s.textContent = '· ' + (h < 0 ? 'gemessen ' : 'Vorhersage ') + zeitText(h); }
   }
 
