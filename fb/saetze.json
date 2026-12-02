@@ -1,91 +1,6 @@
 [
 {
 "d": "2026-11-28",
-"g": "frage",
-"k": "Wer musste heute früh schon Scheiben kra"
-},
-{
-"d": "2026-11-28",
-"g": "folgen",
-"k": "Wer uns folgt, weiß morgens als Erster B"
-},
-{
-"d": "2026-11-28",
-"g": "dwd",
-"k": "Erst das Wichtige: Der Deutsche Wetterdi"
-},
-{
-"d": "2026-11-28",
-"g": "r_kalt",
-"k": "Tja, der Winter klopft an. "
-},
-{
-"d": "2026-11-28",
-"g": "ueberg_heute2",
-"k": "So, jetzt zum Wetter. "
-},
-{
-"d": "2026-11-28",
-"g": "tag",
-"k": "Heute erwartet uns viele Wolken – die Te"
-},
-{
-"d": "2026-11-28",
-"g": "ueberg_tipp",
-"k": "Und jetzt mein Tipp: "
-},
-{
-"d": "2026-11-28",
-"g": "ueberg_morgen2",
-"k": "So, und jetzt der Blick nach vorn. "
-},
-{
-"d": "2026-11-28",
-"g": "tag",
-"k": "Morgen, am Sonntag, wird es nass, und da"
-},
-{
-"d": "2026-11-28",
-"g": "frost2",
-"k": "In der Nacht zum Sonntag gibt es Frost: "
-},
-{
-"d": "2026-11-28",
-"g": "alltag",
-"k": "Wer viel unterwegs ist: Regenjacke einpa"
-},
-{
-"d": "2026-11-28",
-"g": "frage",
-"k": "Wer musste heute früh schon Scheiben kra"
-},
-{
-"d": "2026-11-28",
-"g": "folgen",
-"k": "Wer uns folgt, weiß morgens als Erster B"
-},
-{
-"d": "2026-11-28",
-"g": "dwd",
-"k": "Erst das Wichtige: Der Deutsche Wetterdi"
-},
-{
-"d": "2026-11-28",
-"g": "ueberg_heute2",
-"k": "So, jetzt zum Wetter. "
-},
-{
-"d": "2026-11-28",
-"g": "tag",
-"k": "Heute: Regen, und das Thermometer klette"
-},
-{
-"d": "2026-11-28",
-"g": "gestern_nass",
-"k": "Nach dem trockenen Tag gestern kommt heu"
-},
-{
-"d": "2026-11-28",
 "g": "klima_normal",
 "k": "Das ist ganz normal für die Jahreszeit."
 },
@@ -1998,5 +1913,90 @@
 "d": "2026-12-02",
 "g": "wissen_thema",
 "k": "Unser Thema heute: %s"
+},
+{
+"d": "2026-12-02",
+"g": "abend_gruss",
+"k": "N’Abend, Odenwald! Kaffee steht bereit –"
+},
+{
+"d": "2026-12-02",
+"g": "seit_warm",
+"k": "Das war der wärmste Tag seit dem 21. Nov"
+},
+{
+"d": "2026-12-02",
+"g": "nacht_trocken",
+"k": "Es bleibt trocken in der Nacht, der Himm"
+},
+{
+"d": "2026-12-02",
+"g": "nacht_temp",
+"k": "In den Tälern sinken die Werte auf 0 bis"
+},
+{
+"d": "2026-12-02",
+"g": "kratzen_nein",
+"k": "Die Wolkendecke schützt aber – Scheibenk"
+},
+{
+"d": "2026-12-02",
+"g": "abend_ueberg_nacht",
+"k": "Werfen wir einen Blick auf die Nacht. "
+},
+{
+"d": "2026-12-02",
+"g": "abend_ueberg_morgen",
+"k": "Was bringt der nächste Tag? "
+},
+{
+"d": "2026-12-02",
+"g": "tag",
+"k": "Morgen bleibt die Sonne hinter den Wolke"
+},
+{
+"d": "2026-12-02",
+"g": "alltag",
+"k": "Wer viel unterwegs ist: Regenjacke einpa"
+},
+{
+"d": "2026-12-02",
+"g": "tag",
+"k": "Dann bekommen wir viele Wolken – und um "
+},
+{
+"d": "2026-12-02",
+"g": "frost",
+"k": "In der Nacht zum Freitag wird es frostig"
+},
+{
+"d": "2026-12-02",
+"g": "kratzen",
+"k": "Eiskratzer also bereitlegen!"
+},
+{
+"d": "2026-12-02",
+"g": "nebel_w",
+"k": "Morgens liegt in den Tälern Nebel – Lich"
+},
+{
+"d": "2026-12-02",
+"g": "folgen_abend",
+"k": "Folgt ihr uns eigentlich schon? Dann ver"
+},
+{
+"d": "2026-12-02",
+"g": "abend_ende",
+"k": "Und damit Feierabend hier im Studio."
+},
+{
+"d": "2026-12-02",
+"g": "abend_gute_nacht",
+"k": "Macht’s gut und gute Nacht – wir sehen u"
+},
+{
+"d": "2026-12-02",
+"g": "abend_live",
+"k": "Die aktuellen Messwerte findet ihr jeder"
 }
 ]
