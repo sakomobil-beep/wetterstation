@@ -1,66 +1,6 @@
 [
 {
 "d": "2026-11-28",
-"g": "r_kalt",
-"k": "Tja, der Winter klopft an. "
-},
-{
-"d": "2026-11-28",
-"g": "ueberg_heute2",
-"k": "So, jetzt zum Wetter. "
-},
-{
-"d": "2026-11-28",
-"g": "tag",
-"k": "Heute erwartet uns viele Wolken – die Te"
-},
-{
-"d": "2026-11-28",
-"g": "ueberg_tipp",
-"k": "Und jetzt mein Tipp: "
-},
-{
-"d": "2026-11-28",
-"g": "ueberg_morgen2",
-"k": "Und dann? "
-},
-{
-"d": "2026-11-28",
-"g": "tag",
-"k": "Morgen, am Sonntag, wird es nass, und da"
-},
-{
-"d": "2026-11-28",
-"g": "frost2",
-"k": "In der Nacht zum Sonntag gibt es Frost: "
-},
-{
-"d": "2026-11-28",
-"g": "alltag",
-"k": "Wer viel unterwegs ist: Regenjacke einpa"
-},
-{
-"d": "2026-11-28",
-"g": "frage",
-"k": "Aus welchem Ort im Odenwald schaut ihr z"
-},
-{
-"d": "2026-11-28",
-"g": "folgen",
-"k": "Ein Daumen hoch und ein Follow – damit h"
-},
-{
-"d": "2026-11-28",
-"g": "abend_gruss",
-"k": "Schön, dass ihr einschaltet: Max hier mi"
-},
-{
-"d": "2026-11-28",
-"g": "dwd",
-"k": "Erst das Wichtige: Der Deutsche Wetterdi"
-},
-{
-"d": "2026-11-28",
 "g": "abend_ueberg_nacht",
 "k": "Kommen wir zur Nacht. "
 },
@@ -1973,6 +1913,66 @@
 "d": "2026-12-02",
 "g": "ueberg_morgen2",
 "k": "Werfen wir noch einen Blick auf morgen. "
+},
+{
+"d": "2026-12-02",
+"g": "tag",
+"k": "Am Donnerstag bleibt die Sonne hinter de"
+},
+{
+"d": "2026-12-02",
+"g": "nebel_m",
+"k": "Hier und da kann sich morgens in den Täl"
+},
+{
+"d": "2026-12-02",
+"g": "alltag",
+"k": "Wer viel unterwegs ist: Regenjacke einpa"
+},
+{
+"d": "2026-12-02",
+"g": "frage",
+"k": "Wie sieht’s gerade bei euch draußen aus?"
+},
+{
+"d": "2026-12-02",
+"g": "folgen",
+"k": "Noch kein Follower? Ein Klick auf Folgen"
+},
+{
+"d": "2026-12-02",
+"g": "ueberg_heute2",
+"k": "Und nun zum Tag. "
+},
+{
+"d": "2026-12-02",
+"g": "tag",
+"k": "Heute bleibt die Sonne hinter den Wolken"
+},
+{
+"d": "2026-12-02",
+"g": "nebel_m",
+"k": "Hier und da kann sich heute früh in den "
+},
+{
+"d": "2026-12-02",
+"g": "gestern_waermer",
+"k": "Damit wird es rund 3 Grad wärmer als ges"
+},
+{
+"d": "2026-12-02",
+"g": "seit_warm",
+"k": "Damit wird das der wärmste Tag seit dem "
+},
+{
+"d": "2026-12-02",
+"g": "ueberg_tipp",
+"k": "Kleiner Tipp am Rande: "
+},
+{
+"d": "2026-12-02",
+"g": "ueberg_morgen2",
+"k": "Was bringt der nächste Tag? "
 },
 {
 "d": "2026-12-02",
