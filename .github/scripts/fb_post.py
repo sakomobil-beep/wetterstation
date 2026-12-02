@@ -1332,25 +1332,27 @@ def web_karte(rest, d, codef=None, gross=1, nacht=False, werte=None):
 
 def mittagskarte(days, warn, path):
     """Mittagsbeitrag (1200x1200): Reliefkarte des Odenwaldkreises mit den Werten für den Rest des Tages,
-    dazu der aktuelle Messwert der eigenen Station in Bad König."""
+    dazu der aktuelle Messwert der eigenen Station in Bad König.
+    02.12.2026 (Kingman: „informativer – unser Hauptpost mittags, ohne Max-Video“): Messwert mit Feuchte/Wind/Böen,
+    Kasten „Bis zum Abend“, „Gut zu wissen“ bzw. DWD-Warnung, Stundenleiste 13–19 Uhr, „Heute Nacht“ (Kratz-Einstufung), „Morgen“."""
     W = H = 1200
-    d = days[0]
+    d = days[0]; m = days[1] if len(days) > 1 else None
     rest = orte_rest(d['datum'], extra=MITTAG_EXTRA)
     live = live_station()
-    web = web_karte(rest, d)
+    web = web_karte(rest, d, gross=1.2)
     im = Image.new('RGB', (W, H), (238, 242, 247)); dr = ImageDraw.Draw(im)
-    for y in range(170):   # Kopfband
-        dr.line([0, y, W, y], fill=(int(22 + 16 * y / 170), int(70 + 22 * y / 170), int(130 + 30 * y / 170)))
-    dr.rectangle([0, 170, W, 178], fill=(245, 175, 40))
-    dr.text((40, 58), 'NACHMITTAG IM ODENWALDKREIS', font=font(52, True), fill=(255, 255, 255))
-    dr.text((40, 118), 'Mittagsausblick · %s, %d. %s' % (TAGE[d['datum'].weekday()], d['datum'].day, MONATE[d['datum'].month - 1]), font=font(36), fill=(205, 222, 245))
+    for y in range(150):   # Kopfband
+        dr.line([0, y, W, y], fill=(int(22 + 16 * y / 150), int(70 + 22 * y / 150), int(130 + 30 * y / 150)))
+    dr.rectangle([0, 150, W, 158], fill=(245, 175, 40))
+    dr.text((40, 44), 'NACHMITTAG IM ODENWALDKREIS', font=font(52, True), fill=(255, 255, 255))
+    dr.text((40, 102), 'Mittagsausblick · %s, %d. %s' % (TAGE[d['datum'].weekday()], d['datum'].day, MONATE[d['datum'].month - 1]), font=font(34), fill=(205, 222, 245))
     if web is not None:   # 19.11.2026: echte Website-Karte (9 Orte)
-        sk = min(790 / web.width, 870 / web.height); web = web.resize((int(web.width * sk), int(web.height * sk)), Image.LANCZOS)
-        im.paste(web, (400 + (790 - web.width) // 2, 195), web)
+        sk = min(790 / web.width, 728 / web.height); web = web.resize((int(web.width * sk), int(web.height * sk)), Image.LANCZOS)
+        im.paste(web, (400 + (790 - web.width) // 2, 168 + (728 - web.height) // 2), web)
     else:
         # Reliefkarte mittig
-        KW, KH = 520, 841
-        KX, KY = 465, 215
+        KW, KH = 440, 712
+        KX, KY = 520, 172
         DAT = os.path.join(os.path.dirname(__file__), '..', '..', 'data')
         G = json.load(open(os.path.join(DAT, 'odenwald-relief.json'), encoding='utf-8'))
         (lo0, lo1), (la0, la1) = G['lo'], G['la']
@@ -1375,8 +1377,8 @@ def mittagskarte(days, warn, path):
             fv, fnm = font(44, True), font(22, True)
             bw = 92 + max(dr.textlength(txt, font=fv), dr.textlength(name, font=fnm)) + 18; bh = 84
             bx = x + 26 if seite == 'r' else x - 26 - bw
-            if bx < 384: bx = x + 26   # nicht unter die Kästen links
-            bx = min(bx, W - bw - 8); by = max(190, min(y - 42, H - 260))
+            if bx < 400: bx = x + 26   # nicht unter die Kästen links
+            bx = min(bx, W - bw - 8); by = max(165, min(y - 42, 810))
             ax, ay = max(bx, min(bx + bw, x)), max(by, min(by + bh, y))
             dr.line([x, y, ax, ay], fill=(18, 37, 46), width=3)
             dr.rounded_rectangle([bx + 3, by + 4, bx + bw + 3, by + bh + 4], radius=20, fill=(190, 198, 208))
@@ -1386,34 +1388,92 @@ def mittagskarte(days, warn, path):
             dr.text((bx + 92, by + 34), txt, font=fv, fill=(18, 37, 46), anchor='lm')
             dr.text((bx + 92, by + 66), name, font=fnm, fill=(45, 55, 65), anchor='lm')
             dr.ellipse([x - 10, y - 10, x + 10, y + 10], fill=(18, 37, 46), outline=(255, 255, 255), width=4)
-    # Messwert der eigenen Station
+    grau, dunkel = (120, 135, 155), (35, 55, 85)
+    def kasten(x0, y0, x1, y1, titel):
+        dr.rounded_rectangle([x0, y0, x1, y1], radius=26, fill=(255, 255, 255))
+        dr.text(((x0 + x1) / 2, y0 + 32), titel, font=font(25, True), fill=grau, anchor='mm')
+    # 1) Messwert der eigenen Station mit Feuchte, Wind, Böen
+    y0 = 178
     if live:
-        dr.rounded_rectangle([40, 230, 380, 520], radius=28, fill=(255, 255, 255))
-        dr.text((210, 272), 'JETZT GEMESSEN', font=font(28, True), fill=(120, 135, 155), anchor='mm')
-        dr.text((210, 350), ('%.1f°' % live['temp']).replace('.', ','), font=font(104, True), fill=(214, 88, 36), anchor='mm')
-        dr.text((210, 428), 'Station Bad König', font=font(30, True), fill=(35, 55, 85), anchor='mm')
-        dr.text((210, 470), '%s Uhr · 184,5 m' % live['zeit'], font=font(26), fill=(110, 125, 145), anchor='mm')
-    y0 = 560 if live else 240
-    dr.rounded_rectangle([40, y0, 380, y0 + 250], radius=28, fill=(255, 255, 255))
-    dr.text((210, y0 + 40), 'REST DES TAGES', font=font(28, True), fill=(120, 135, 155), anchor='mm')
+        kasten(40, y0, 390, y0 + 300, 'JETZT GEMESSEN')
+        dr.text((215, y0 + 105), ('%.1f°' % live['temp']).replace('.', ','), font=font(100, True), fill=(214, 88, 36), anchor='mm')
+        dr.text((215, y0 + 175), 'Bad König · %s Uhr' % live['zeit'], font=font(26, True), fill=dunkel, anchor='mm')
+        dr.line([65, y0 + 205, 365, y0 + 205], fill=(225, 230, 238), width=2)
+        km = lambda v: '–' if v is None else '%d km/h' % round(v)
+        sp = [('Feuchte', '–' if live.get('feuchte') is None else '%d %%' % live['feuchte']), ('Wind', km(live.get('wind'))), ('Böen', km(live.get('boe')))]
+        for i, (a_, b_) in enumerate(sp):
+            x = 98 + i * 117
+            dr.text((x, y0 + 232), a_, font=font(21), fill=grau, anchor='mm'); dr.text((x, y0 + 265), b_, font=font(25, True), fill=dunkel, anchor='mm')
+        y0 += 318
+    # 2) Bis zum Abend (gemeinsame Einstufung 12–19 Uhr)
     st_m, nass_m, trocken_m = mittag_kreis(d); p_m = (d.get('nied') or {}).get('mi_p', d['rp'])
-    zz = [{'regen': 'Regen', 'gewitter': 'Gewitter', 'schauer': 'Schauer', 'vereinzelt': 'vereinzelt Schauer'}.get(st_m, wort(trocken_m).capitalize()),
-          'Regen %d %%' % p_m if p_m >= 20 else 'meist trocken']
-    if d.get('hoch'): zz.append('Höhen bis %d°' % d['hoch']['tmax'])
-    for i, z in enumerate(zz[:3]):
-        dr.text((210, y0 + 100 + i * 52), z, font=font(32, True), fill=(35, 55, 85), anchor='mm')
+    std = [x for x in d.get('stunden') or [] if 12 <= x['h'] <= 19]
+    kasten(40, y0, 390, y0 + 270, 'BIS ZUM ABEND')
+    wt = {'regen': 'Regen', 'gewitter': 'Gewitter', 'schauer': 'Schauer', 'vereinzelt': 'Vereinzelt Schauer'}.get(st_m, wort(trocken_m).capitalize())
+    icon(dr, 100, y0 + 100, 76, nass_m or trocken_m, auf_weiss=True)
+    fw = 34
+    while fw > 22 and dr.textlength(wt, font=font(fw, True)) > 225: fw -= 2
+    dr.text((150, y0 + 84), wt, font=font(fw, True), fill=dunkel, anchor='lm')
+    dr.text((150, y0 + 122), 'bis %d° in den Tälern' % d['tmax'], font=font(23), fill=grau, anchor='lm')
+    zz = [('Regen', ('%d %%' % p_m) if p_m >= 20 else 'kaum (%d %%)' % p_m)]
+    if std: zz.append(('Böen bis', '%d km/h' % max(x['boe'] for x in std)))
+    if d.get('hoch'): zz.append(('Auf den Höhen', 'bis %d°' % d['hoch']['tmax']))
+    for i, (a_, b_) in enumerate(zz):
+        y = y0 + 168 + i * 34
+        dr.text((65, y), a_, font=font(24), fill=grau, anchor='lm'); dr.text((365, y), b_, font=font(25, True), fill=dunkel, anchor='rm')
+    y0 += 288
+    # 3) DWD-Warnung oder „Gut zu wissen“
     if warn:
-        fz = font(24); zl, cur = [], ''
+        fz = font(22); zl, cur = [], ''
         for wd in warn[0].split():
-            if dr.textlength((cur + ' ' + wd).strip(), font=fz) > 290: zl.append(cur); cur = wd
+            if dr.textlength((cur + ' ' + wd).strip(), font=fz) > 310: zl.append(cur); cur = wd
             else: cur = (cur + ' ' + wd).strip()
         zl.append(cur)
-        dr.rounded_rectangle([40, 860, 380, 860 + 80 + len(zl[:3]) * 34], radius=28, fill=(200, 45, 45))
-        dr.text((210, 900), 'DWD-WARNUNG', font=font(30, True), fill=(255, 255, 255), anchor='mm')
-        for i, z in enumerate(zl[:3]):
-            dr.text((210, 945 + i * 34), z, font=fz, fill=(255, 230, 230), anchor='mm')
-    dr.text((W / 2, H - 92), 'Messwert aus Bad König · übrige Orte aus der Modellmischung', font=font(26), fill=(95, 110, 130), anchor='mm')
-    dr.text((W / 2, H - 52), 'Live-Werte & Vorhersage: wetter-badkoenig.de', font=font(34, True), fill=(25, 85, 160), anchor='mm')
+        if len(zl) > 2: zl = zl[:2]; zl[1] = zl[1].rstrip(' .,') + ' …'
+        dr.rounded_rectangle([40, y0, 390, y0 + 110], radius=26, fill=(200, 45, 45))
+        dr.text((215, y0 + 30), 'DWD-WARNUNG', font=font(26, True), fill=(255, 255, 255), anchor='mm')
+        for i, z in enumerate(zl): dr.text((215, y0 + (76 if len(zl) == 1 else 62 + i * 27)), z, font=fz, fill=(255, 230, 230), anchor='mm')
+    else:
+        kasten(40, y0, 390, y0 + 110, 'GUT ZU WISSEN')
+        tip = {'trocken': 'Draußen bleibt es trocken', 'vereinzelt': 'Meist trocken, kaum Regen', 'schauer': 'Schirm lieber mitnehmen',
+               'regen': 'Schirm nicht vergessen', 'gewitter': 'Gewitter möglich – aufpassen'}.get(st_m, 'Draußen bleibt es trocken')
+        if (d.get('nied') or {}).get('mi_schnee') and st_m in ('schauer', 'regen'): tip = 'Schnee möglich – vorsichtig fahren'
+        dr.text((215, y0 + 74), tip, font=font(23, True), fill=dunkel, anchor='mm')
+    # 4) Unteres Band: Stundenleiste · Heute Nacht · Morgen
+    yb, hb = 905, 205
+    kasten(40, yb, 600, yb + hb, 'SO GEHT ES WEITER')
+    hs = [x for x in d.get('stunden') or [] if 13 <= x['h'] <= 19]
+    for i, x in enumerate(hs):
+        cx = 50 + 540 / len(hs) * (i + .5)
+        tt = min(round(x['t']), d['tmax'])   # nie über dem Höchstwert der Karte
+        dr.text((cx, yb + 68), '%d Uhr' % x['h'], font=font(20), fill=grau, anchor='mm')
+        icon(dr, cx, yb + 108, 46, x.get('code', 3) if x['rp'] < 30 or x.get('code', 3) >= 51 else 80, auf_weiss=True)
+        dr.text((cx, yb + 150), '%d°' % tt, font=font(28, True), fill=t_farbe(tt), anchor='mm')
+        dr.text((cx, yb + 181), '%d %%' % x['rp'], font=font(19, True), fill=(43, 123, 214) if x['rp'] >= 30 else (165, 175, 190), anchor='mm')
+    NA = (m or {}).get('nacht')
+    dr.rounded_rectangle([615, yb, 885, yb + hb], radius=26, fill=(40, 50, 105))
+    dr.text((750, yb + 32), 'HEUTE NACHT', font=font(25, True), fill=(255, 230, 150), anchor='mm')
+    if m:
+        if NA and NA.get('tal_min') is not None: tn = '%d°' % NA['tal_min'] if NA['tal_min'] == NA['tal_max'] else '%d bis %d°' % (NA['tal_min'], NA['tal_max'])
+        else: tn = '%d°' % m['tmin']
+        dr.text((750, yb + 88), tn, font=font(50 if len(tn) <= 9 else 42, True), fill=(255, 255, 255), anchor='mm')
+        z1 = nacht_zeile(days).split('  ·  ')[0] if NA else ''
+        fz1 = 22
+        while fz1 > 16 and dr.textlength(z1, font=font(fz1, True)) > 250: fz1 -= 1
+        dr.text((750, yb + 138), z1, font=font(fz1, True), fill=(225, 232, 250), anchor='mm')
+        ks = kratzen_stufe(m); L = m.get('lage') or {}
+        z2 = 'Scheiben kratzen!' if ks == 'ueberall' else 'stellenweise kratzen' if ks == 'stellenweise' else ('Glätte möglich' if L.get('glaette', 'keine') != 'keine' else 'kein Kratzen nötig')
+        dr.text((750, yb + 172), z2, font=font(22, True), fill=(255, 245, 200) if ks != 'keins' else (190, 205, 235), anchor='mm')
+        kasten(900, yb, 1160, yb + hb, 'MORGEN · ' + TAGE[m['datum'].weekday()][:2].upper())
+        icon(dr, 955, yb + 100, 70, m['code'], auf_weiss=True)
+        dr.text((1005, yb + 86), '%d°' % m['tmax'], font=font(50, True), fill=(214, 88, 36), anchor='lm')
+        dr.text((1005, yb + 128), 'früh %d°' % m['tmin'], font=font(22), fill=grau, anchor='lm')
+        wm = wort_d(m); wm = wm[0].upper() + wm[1:] + (' · %d %%' % m['rp'] if m['rp'] >= 30 else '')
+        fm = 22
+        while fm > 15 and dr.textlength(wm, font=font(fm, True)) > 240: fm -= 1
+        dr.text((1030, yb + 172), wm, font=font(fm, True), fill=dunkel, anchor='mm')
+    dr.text((W / 2, H - 62), 'Messwert aus Bad König · übrige Werte aus der Modellmischung', font=font(22), fill=(95, 110, 130), anchor='mm')
+    dr.text((W / 2, H - 28), 'Live-Werte & Vorhersage: wetter-badkoenig.de', font=font(30, True), fill=(25, 85, 160), anchor='mm')
     im.save(path, quality=90)
     return rest, live
 
