@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-03T04:08+01:00",
+ "stand": "2026-12-03T05:08+01:00",
  "datum": "2026-12-03",
  "stationen": 9,
  "waermster": {
@@ -45,10 +45,10 @@
    "tmax": 2.1,
    "tmin": 1.4,
    "regen": 0,
-   "boe": 1.1
+   "boe": 2.6
   },
   "Oberzent": {
-   "tmax": 1.1,
+   "tmax": 1.2,
    "tmin": 0.8,
    "regen": 0,
    "boe": 5.5
