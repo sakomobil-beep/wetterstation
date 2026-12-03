@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-03T14:08+01:00",
+ "stand": "2026-12-03T16:08+01:00",
  "datum": "2026-12-03",
  "stationen": 9,
  "waermster": {
@@ -11,8 +11,8 @@
   "wert": 0.8
  },
  "nassester": {
-  "ort": "Breuberg",
-  "wert": 0
+  "ort": "Mossautal",
+  "wert": 0.2
  },
  "windigster": {
   "ort": "Mossautal",
@@ -44,13 +44,13 @@
   "Mossautal": {
    "tmax": 4.9,
    "tmin": 1.4,
-   "regen": 0,
+   "regen": 0.2,
    "boe": 6.1
   },
   "Oberzent": {
    "tmax": 3.8,
    "tmin": 0.8,
-   "regen": 0,
+   "regen": 0.2,
    "boe": 5.5
   },
   "Reichelsheim": {
