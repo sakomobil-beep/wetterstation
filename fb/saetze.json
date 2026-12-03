@@ -1,66 +1,6 @@
 [
 {
 "d": "2026-11-29",
-"g": "gestern_nass",
-"k": "Anders als gestern sind heute Schauer mö"
-},
-{
-"d": "2026-11-29",
-"g": "mundart",
-"k": "Do bleibt mer liewer drinne."
-},
-{
-"d": "2026-11-29",
-"g": "kein_ausflug",
-"k": "Heute ist jeder Weg ein kleines Abenteue"
-},
-{
-"d": "2026-11-29",
-"g": "ueberg_morgen2",
-"k": "Und morgen? "
-},
-{
-"d": "2026-11-29",
-"g": "tag",
-"k": "Morgen, am Montag, wird es ziemlich grau"
-},
-{
-"d": "2026-11-29",
-"g": "frost",
-"k": "Achtung, in der Nacht zum Montag gibt es"
-},
-{
-"d": "2026-11-29",
-"g": "glaette_h",
-"k": "Oben auf den Höhen, Richtung Beerfelden,"
-},
-{
-"d": "2026-11-29",
-"g": "frage",
-"k": "Wie kalt war es heute Morgen bei euch? S"
-},
-{
-"d": "2026-11-29",
-"g": "folgen",
-"k": "Ihr schaut gerade zum ersten Mal zu? Dan"
-},
-{
-"d": "2026-11-29",
-"g": "dwd",
-"k": "Ein Hinweis vorab: Für unsere Gegend gel"
-},
-{
-"d": "2026-11-29",
-"g": "ueberg_heute2",
-"k": "Schauen wir, was der Tag bringt. "
-},
-{
-"d": "2026-11-29",
-"g": "tag",
-"k": "Heute: Viele Wolken, und das Thermometer"
-},
-{
-"d": "2026-11-29",
 "g": "vereinzelt",
 "k": "Ganz ausschließen lässt sich ein einzeln"
 },
@@ -1988,6 +1928,66 @@
 "d": "2026-12-03",
 "g": "null2",
 "k": "In der Nacht zum Freitag geht es in den "
+},
+{
+"d": "2026-12-03",
+"g": "frage",
+"k": "Was macht ihr an so einem Regentag? Verr"
+},
+{
+"d": "2026-12-03",
+"g": "folgen",
+"k": "Das Wetter kommt hier direkt von unserer"
+},
+{
+"d": "2026-12-03",
+"g": "r_nass",
+"k": "Na ja, "
+},
+{
+"d": "2026-12-03",
+"g": "ueberg_heute2",
+"k": "Kommen wir zum Wetter für heute. "
+},
+{
+"d": "2026-12-03",
+"g": "tag",
+"k": "Heute wird es nass, und das Thermometer "
+},
+{
+"d": "2026-12-03",
+"g": "nebel_m",
+"k": "Heute früh ist in den Tälern stellenweis"
+},
+{
+"d": "2026-12-03",
+"g": "verlauf",
+"k": "Am Morgen sind es %s Grad, mittags %s, a"
+},
+{
+"d": "2026-12-03",
+"g": "gestern_nass",
+"k": "Anders als gestern wird es heute nass."
+},
+{
+"d": "2026-12-03",
+"g": "klima_normal",
+"k": "Das ist ganz normal für die Jahreszeit."
+},
+{
+"d": "2026-12-03",
+"g": "ueberg_tipp",
+"k": "Mein Tipp für heute: "
+},
+{
+"d": "2026-12-03",
+"g": "ueberg_morgen2",
+"k": "So, und jetzt der Blick nach vorn. "
+},
+{
+"d": "2026-12-03",
+"g": "tag",
+"k": "Morgen, am Freitag, wird es ziemlich gra"
 },
 {
 "d": "2026-12-03",
