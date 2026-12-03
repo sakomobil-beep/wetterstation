@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-03T22:08+01:00",
+ "stand": "2026-12-03T23:08+01:00",
  "datum": "2026-12-03",
  "stationen": 9,
  "waermster": {
@@ -43,7 +43,7 @@
   },
   "Mossautal": {
    "tmax": 4.9,
-   "tmin": 1.4,
+   "tmin": 1.2,
    "regen": 0.5,
    "boe": 6.1
   },
@@ -73,7 +73,7 @@
   },
   "Bad König": {
    "tmax": 6.2,
-   "tmin": 2.3,
+   "tmin": 2.2,
    "regen": 0,
    "boe": 2.7
   }
