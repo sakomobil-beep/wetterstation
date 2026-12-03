@@ -9,8 +9,9 @@ const ch = spawn(bin, ['--headless=new', '--no-sandbox', '--disable-gpu', '--rem
   '--window-size=1400,2400', '--force-device-scale-factor=2', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const ende = (c, t) => { if (t) console.error(t); try { ch.kill(); } catch (e) {} process.exit(c); };
-setTimeout(() => ende(1, 'Zeitüberschreitung'), 90000);
-let tabs; for (let i = 0; i < 100; i++) { try { tabs = await (await fetch('http://127.0.0.1:' + port + '/json')).json(); if (tabs.length) break; } catch (e) {} await sleep(200); }
+setTimeout(() => ende(1, 'Zeitüberschreitung'), 110000);
+let tabs; for (let i = 0; i < 250; i++) { try { tabs = await (await fetch('http://127.0.0.1:' + port + '/json')).json(); if (tabs && tabs.find(t => t.type === 'page')) break; } catch (e) {} await sleep(200); }   // 03.12.2026: bis 50 s auf Chrome warten (Abendlauf: Chrome kam nach 20 s noch nicht)
+if (!tabs || !tabs.find(t => t.type === 'page')) ende(1, 'Chrome nicht gestartet');
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
 let id = 0; const pend = {}; ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pend[m.id]) { pend[m.id](m.result); delete pend[m.id]; } };
 const send = (method, params = {}) => new Promise(r => { const i = ++id; pend[i] = r; ws.send(JSON.stringify({ id: i, method, params })); });

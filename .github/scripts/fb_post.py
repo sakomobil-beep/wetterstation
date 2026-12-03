@@ -1321,8 +1321,12 @@ def web_karte(rest, d, codef=None, gross=1, nacht=False, werte=None):
         if not W: return None
         import tempfile; ziel = os.path.join(tempfile.gettempdir(), 'mittag-karte.png')
         url = os.environ.get('KARTE_URL', 'https://wetter-badkoenig.de/') + '?karte=%d#odenwald' % int(time.time())
-        subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'karte_shot.mjs'), url,
-                        json.dumps(W, ensure_ascii=False), ziel, str(gross)] + (['nacht'] if nacht else []), check=True, timeout=120)
+        cmd = ['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'karte_shot.mjs'), url,
+               json.dumps(W, ensure_ascii=False), ziel, str(gross)] + (['nacht'] if nacht else [])
+        try: subprocess.run(cmd, check=True, timeout=130)
+        except Exception as e1:   # 03.12.2026: ein zweiter Versuch (Abend-Story kam ohne Karte und ohne Nacht, weil Chrome einmal zu langsam startete)
+            print('Website-Karte: 1. Versuch fehlgeschlagen (%s) – zweiter Versuch' % e1); time.sleep(5)
+            subprocess.run(cmd, check=True, timeout=130)
         k = Image.open(ziel).convert('RGBA'); bb = k.getbbox()
         return k.crop(bb) if bb else None
     except Exception as e:
