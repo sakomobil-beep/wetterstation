@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-03T18:08+01:00",
+ "stand": "2026-12-03T20:08+01:00",
  "nacht": {
   "von": "2026-12-03T18:00",
   "bis": "2026-12-04T10:00",
@@ -11,7 +11,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.6,
+   "tmin": 1.5,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -22,13 +22,13 @@
    "name": "Bad König"
   },
   "Breuberg": {
-   "stufe": "keine",
-   "farbe": "gruen",
-   "anteil": 0,
-   "tmin": 1.4,
+   "stufe": "reif",
+   "farbe": "gelb",
+   "anteil": 30,
+   "tmin": 1.2,
    "arten": {
-    "keine": 100,
-    "reif": 0,
+    "keine": 70,
+    "reif": 30,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -39,7 +39,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.7,
+   "tmin": 1.8,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -53,7 +53,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.7,
+   "tmin": 1.8,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -67,7 +67,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.9,
+   "tmin": 1.7,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -81,7 +81,7 @@
    "stufe": "naesse",
    "farbe": "rot",
    "anteil": 30,
-   "tmin": 0.4,
+   "tmin": 0.2,
    "arten": {
     "keine": 70,
     "reif": 0,
@@ -95,7 +95,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 0.9,
+   "tmin": 0.6,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -109,7 +109,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 30,
-   "tmin": 1.0,
+   "tmin": 0.9,
    "arten": {
     "keine": 70,
     "reif": 30,
@@ -137,7 +137,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.8,
+   "tmin": 1.9,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -151,7 +151,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.7,
+   "tmin": 1.6,
    "arten": {
     "keine": 100,
     "reif": 0,
