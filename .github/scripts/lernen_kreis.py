@@ -21,6 +21,7 @@ ORTE = {
     'oberzent':    (49.567, 8.976, 430, 'dwd:00330'),   # Oberzent-Beerfelden, 455 m
     'reichelsheim': (49.713, 8.838, 215, 'wu:IREICH180'),   # 19.11.2026: private Station, 0,3 km von der Ortsmitte
     'brombachtal': (49.733, 8.945, 250, 'wu:IBROMB4'),   # 19.11.2026: private Station, 1,6 km von der Ortsmitte
+    'luetzelbach': (49.784, 9.077, 230, 'wu:ILTZEL13'),   # 03.12.2026: private Station „Lützel-Wiebelsbach“ (Kingman: Lützelbach auch in der Kreis-Vorhersage)
 }
 # Verzögerung: Messungen werden sofort gesammelt, die Korrektur wird erst ab diesem Tag verwendet (Kingman 19.11.2026: 6 Tage)
 LERNEN_AB = {}   # 22.11.2026, 16:30 Uhr: Brombachtal, Reichelsheim, Mossautal ab 01.11. nachgetragen (WU-Stundenwerte + Open-Meteo) – keine Wartezeit mehr
