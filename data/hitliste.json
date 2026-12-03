@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-03T06:08+01:00",
+ "stand": "2026-12-03T08:08+01:00",
  "datum": "2026-12-03",
  "stationen": 9,
  "waermster": {
@@ -15,7 +15,7 @@
   "wert": 0
  },
  "windigster": {
-  "ort": "Lützelbach",
+  "ort": "Mossautal",
   "wert": 6.1
  },
  "nacht": {
@@ -45,10 +45,10 @@
    "tmax": 2.1,
    "tmin": 1.4,
    "regen": 0,
-   "boe": 3.5
+   "boe": 6.1
   },
   "Oberzent": {
-   "tmax": 1.2,
+   "tmax": 1.4,
    "tmin": 0.8,
    "regen": 0,
    "boe": 5.5
@@ -66,7 +66,7 @@
    "boe": 0
   },
   "Lützelbach": {
-   "tmax": 2.3,
+   "tmax": 2.4,
    "tmin": 1.8,
    "regen": 0,
    "boe": 6.1
