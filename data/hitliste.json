@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-03T08:08+01:00",
+ "stand": "2026-12-03T09:08+01:00",
  "datum": "2026-12-03",
  "stationen": 9,
  "waermster": {
@@ -48,7 +48,7 @@
    "boe": 6.1
   },
   "Oberzent": {
-   "tmax": 1.4,
+   "tmax": 1.6,
    "tmin": 0.8,
    "regen": 0,
    "boe": 5.5
@@ -66,7 +66,7 @@
    "boe": 0
   },
   "Lützelbach": {
-   "tmax": 2.4,
+   "tmax": 2.6,
    "tmin": 1.8,
    "regen": 0,
    "boe": 6.1
