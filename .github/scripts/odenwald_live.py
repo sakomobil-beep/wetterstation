@@ -19,12 +19,14 @@ ORTE = [('Breuberg', 160, 'wu', 'IBREUB3', 49.818, 9.040), ('Höchst i. Odw.', 1
 # abgeglichen – Median des Abstands 12:30–15:30 Uhr. Brombachtal (IBROMB4) liefert keinen Luftdruck.
 P_KORR = {'IMICHE124': 2.4, 'IBREUB3': 0.7, 'IHCHST74': 6.4, 'IMOSSA13': 7.1, 'IBEERFEL4': 3.4,
           'IREICH180': 7.3, 'ILTZEL13': 1.0, 'IBROMB18': -5.4,
-          'IMOSSA10': -7.1}   # 22.11.2026, 21:55 Uhr: IMOSSA10 (Reserve Mossautal) 30,22 inHg = 1023,4 hPa gegen IBADKN33 1016,3 hPa
+          'IMOSSA10': -7.1,
+          'IMICHELS20': 16.0}   # 03.12.2026: Reserve Michelstadt – Luftdruck ~16 hPa zu niedrig (nicht auf Meereshöhe), Feinabgleich beim ersten Einsatz   # 22.11.2026, 21:55 Uhr: IMOSSA10 (Reserve Mossautal) 30,22 inHg = 1023,4 hPa gegen IBADKN33 1016,3 hPa
 # 22.11.2026, 16:10 Uhr: Stationen ohne Luftdruck bekommen ihn von einer Nachbarstation (übrige Werte bleiben von der Hauptstation).
 P_ERSATZ = {'IBROMB4': 'IBROMB18'}   # Brombachtal: IBROMB4 (WH2600, kein Drucksensor) → Luftdruck von IBROMB18 (1,2 km)
 # 22.11.2026, 21:50 Uhr (Kingman, Variante 2): sendet die Hauptstation über 60 Min. nichts, springt eine Reserve-Station ein;
 # kommt die Hauptstation zurück, wird sie wieder genommen. Luftdruck der Reserve über P_KORR auf IBADKN33 abgeglichen.
-AUSFALL_ERSATZ = {'IMOSSA13': 'IMOSSA10', 'IBREUB3': 'IBREUB10'}   # 24.11.2026: Breuberg IBREUB3 Außensensor ausgefallen (nur Luftdruck) → IBREUB10 Rai-Breitenbach (1 km), vorübergehend   # Mossautal: IMOSSA13 offline seit 22.11. 19:42 → IMOSSA10 „Bauhof Mossautal“ (2,5 km)
+AUSFALL_ERSATZ = {'IMOSSA13': 'IMOSSA10', 'IBREUB3': 'IBREUB10', 'IMICHE124': 'IMICHELS20'}   # 03.12.2026 (Kingman): Michelstadt IMICHE124 seit 15:43 Uhr still → Reserve IMICHELS20 (frühere Michelstadt-Station)
+#    # 24.11.2026: Breuberg IBREUB3 Außensensor ausgefallen (nur Luftdruck) → IBREUB10 Rai-Breitenbach (1 km), vorübergehend   # Mossautal: IMOSSA13 offline seit 22.11. 19:42 → IMOSSA10 „Bauhof Mossautal“ (2,5 km)
 REGEN_ERSATZ = {'Höchst i. Odw.': ['IHCHSTIO2', 'IDTSANDB5']}   # private WU-Stationen in der Nähe, in dieser Reihenfolge; danach DWD (nächste Station)
 REGEN_MIN_MEDIAN = 5.0    # erst prüfen, wenn die anderen Orte im Mittel (Median) mindestens so viel Regen haben
 REGEN_ANTEIL = 0.25       # unplausibel: weniger als ein Viertel des Medians der anderen Orte
