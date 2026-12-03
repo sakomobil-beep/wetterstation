@@ -241,6 +241,16 @@
    "text": "Heute 1 bis 5 Grad. Regen vormittags und nachmittags und abends.",
    "url": "./",
    "zeit": "2026-12-03T07:17:49+01:00"
+  },
+  {
+   "id": "wissen-2026-12-03",
+   "themen": [
+    "video"
+   ],
+   "titel": "💡 Neue Folge Wetterwissen",
+   "text": "Max erklärt das Wetter – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-03T15:05:16+01:00"
   }
  ]
 }
