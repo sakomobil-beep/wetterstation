@@ -1,80 +1,5 @@
 [
 {
-"d": "2026-11-30",
-"g": "ueberg_morgen2",
-"k": "Schauen wir auf morgen. "
-},
-{
-"d": "2026-11-30",
-"g": "tag",
-"k": "Morgen, am Dienstag, gibt es Nebel, und "
-},
-{
-"d": "2026-11-30",
-"g": "frost2",
-"k": "In der Nacht zum Dienstag gibt es Frost:"
-},
-{
-"d": "2026-11-30",
-"g": "glaette_h",
-"k": "Oben auf den Höhen, Richtung Beerfelden,"
-},
-{
-"d": "2026-11-30",
-"g": "nebel_w",
-"k": "Morgens gibt es in den Tälern Nebel bis "
-},
-{
-"d": "2026-11-30",
-"g": "frage",
-"k": "Wie dicht ist der Nebel bei euch? Schrei"
-},
-{
-"d": "2026-11-30",
-"g": "folgen",
-"k": "Neue Woche, neue Follower? Wenn ihr uns "
-},
-{
-"d": "2026-12-01",
-"g": "dwd",
-"k": "Bevor es losgeht – vom Deutschen Wetterd"
-},
-{
-"d": "2026-12-01",
-"g": "r_neutral",
-"k": "Also, "
-},
-{
-"d": "2026-12-01",
-"g": "ueberg_heute2",
-"k": "Was erwartet uns heute? "
-},
-{
-"d": "2026-12-01",
-"g": "tag",
-"k": "Heute erwartet uns Nebel – die Temperatu"
-},
-{
-"d": "2026-12-01",
-"g": "nebel_w",
-"k": "Im Mümlingtal hängt heute früh der Nebel"
-},
-{
-"d": "2026-12-01",
-"g": "klima_normal",
-"k": "Für Anfang Dezember also genau im Durchs"
-},
-{
-"d": "2026-12-01",
-"g": "ueberg_tipp",
-"k": "Noch was für eure Freizeit: "
-},
-{
-"d": "2026-12-01",
-"g": "ueberg_morgen2",
-"k": "Und dann? "
-},
-{
 "d": "2026-12-01",
 "g": "tag",
 "k": "Morgen, am Mittwoch: Regen, und das Ther"
@@ -1998,5 +1923,80 @@
 "d": "2026-12-03",
 "g": "abend_live",
 "k": "Alle Live-Werte gibt es auf wetter-badko"
+},
+{
+"d": "2026-12-03",
+"g": "r_nass",
+"k": "Na ja, "
+},
+{
+"d": "2026-12-03",
+"g": "ueberg_heute2",
+"k": "Dann mal zum Wetter für heute. "
+},
+{
+"d": "2026-12-03",
+"g": "tag",
+"k": "Heute wird es wechselhaft mit Schauern, "
+},
+{
+"d": "2026-12-03",
+"g": "schauerzeit",
+"k": "Schauer gibt es am ehesten am Vormittag "
+},
+{
+"d": "2026-12-03",
+"g": "nebel_w",
+"k": "Heute früh gibt es in den Tälern Nebel b"
+},
+{
+"d": "2026-12-03",
+"g": "alltag",
+"k": "Den Regenschirm also besser griffbereit "
+},
+{
+"d": "2026-12-03",
+"g": "verlauf",
+"k": "Zum Anziehen: morgens %s Grad, mittags %"
+},
+{
+"d": "2026-12-03",
+"g": "gestern_nass",
+"k": "Anders als gestern sind heute Schauer mö"
+},
+{
+"d": "2026-12-03",
+"g": "klima_normal",
+"k": "Das ist ganz normal für die Jahreszeit."
+},
+{
+"d": "2026-12-03",
+"g": "ueberg_tipp",
+"k": "Bevor ich’s vergesse – mein Tipp: "
+},
+{
+"d": "2026-12-03",
+"g": "ueberg_morgen2",
+"k": "Und morgen? "
+},
+{
+"d": "2026-12-03",
+"g": "tag",
+"k": "Morgen, am Freitag, wird es ziemlich gra"
+},
+{
+"d": "2026-12-03",
+"g": "null2",
+"k": "In der Nacht zum Freitag geht es in den "
+},
+{
+"d": "2026-12-03",
+"g": "frage",
+"k": "Was macht ihr an so einem Regentag? Verr"
+},
+{
+"d": "2026-12-03",
+"g": "folgen",
+"k": "Ihr schaut gerade zum ersten Mal zu? Dan"
 }
 ]
