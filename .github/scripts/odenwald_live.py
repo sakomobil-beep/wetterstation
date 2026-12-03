@@ -18,9 +18,10 @@ ORTE = [('Breuberg', 160, 'wu', 'IBREUB3', 49.818, 9.040), ('Höchst i. Odw.', 1
 # Erweitert 22.11.2026, 15:55 Uhr: alle Odenwald-Stationen auf IBADKN33 (eigene Station, Offset +5,4 hPa, stimmt mit DWD überein)
 # abgeglichen – Median des Abstands 12:30–15:30 Uhr. Brombachtal (IBROMB4) liefert keinen Luftdruck.
 P_KORR = {'IMICHE124': 2.4, 'IBREUB3': 0.7, 'IHCHST74': 6.4, 'IMOSSA13': 7.1, 'IBEERFEL4': 3.4,
-          'IREICH180': 7.3, 'ILTZEL13': 1.0, 'IBROMB18': -5.4,
+          'IREICH180': 7.3, 'ILTZEL13': 17.2, 'IBROMB18': -5.4,
           'IMOSSA10': -7.1,
-          'IMICHELS20': 15.5}   # 03.12.2026: Reserve Michelstadt – Luftdruck ~16 hPa zu niedrig (nicht auf Meereshöhe); 17:37 Uhr mit +16,0 → 1038,4 gegen IBADKN33 1037,9 → 15,5   # 22.11.2026, 21:55 Uhr: IMOSSA10 (Reserve Mossautal) 30,22 inHg = 1023,4 hPa gegen IBADKN33 1016,3 hPa
+          'IMICHELS20': 15.5,
+          'IBREUB10': 8.1}   # 03.12.2026, 18:10 Uhr (Kingman: „mein Wert stimmt laut DWD“): ILTZEL13 lag bei +1,0 auf 1021,7 statt 1037,9 (Station seit 22.11. offenbar umgestellt) → +17,2; IBREUB10 (Reserve Breuberg) roh 1029,8 → +8,1; Abgleich auf IBADKN33 1037,9 hPa   # 03.12.2026: Reserve Michelstadt – Luftdruck ~16 hPa zu niedrig (nicht auf Meereshöhe); 17:37 Uhr mit +16,0 → 1038,4 gegen IBADKN33 1037,9 → 15,5   # 22.11.2026, 21:55 Uhr: IMOSSA10 (Reserve Mossautal) 30,22 inHg = 1023,4 hPa gegen IBADKN33 1016,3 hPa
 # 22.11.2026, 16:10 Uhr: Stationen ohne Luftdruck bekommen ihn von einer Nachbarstation (übrige Werte bleiben von der Hauptstation).
 P_ERSATZ = {'IBROMB4': 'IBROMB18'}   # Brombachtal: IBROMB4 (WH2600, kein Drucksensor) → Luftdruck von IBROMB18 (1,2 km)
 # 22.11.2026, 21:50 Uhr (Kingman, Variante 2): sendet die Hauptstation über 60 Min. nichts, springt eine Reserve-Station ein;
