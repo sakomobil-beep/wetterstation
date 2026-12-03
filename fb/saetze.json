@@ -2,76 +2,6 @@
 {
 "d": "2026-11-30",
 "g": "ueberg_morgen2",
-"k": "Kurzer Blick nach vorn. "
-},
-{
-"d": "2026-11-30",
-"g": "tag",
-"k": "Morgen, am Dienstag, gibt es Nebel, und "
-},
-{
-"d": "2026-11-30",
-"g": "frost2",
-"k": "In der Nacht zum Dienstag gibt es Frost:"
-},
-{
-"d": "2026-11-30",
-"g": "glaette_h",
-"k": "Oben auf den Höhen, Richtung Beerfelden,"
-},
-{
-"d": "2026-11-30",
-"g": "nebel_w",
-"k": "Morgens gibt es in den Tälern Nebel bis "
-},
-{
-"d": "2026-11-30",
-"g": "frage",
-"k": "Wie dicht ist der Nebel bei euch? Schrei"
-},
-{
-"d": "2026-11-30",
-"g": "folgen",
-"k": "Neue Woche, neue Follower? Wenn ihr uns "
-},
-{
-"d": "2026-11-30",
-"g": "dwd",
-"k": "Ein Hinweis vorab: Für unsere Gegend gil"
-},
-{
-"d": "2026-11-30",
-"g": "r_neutral",
-"k": ""
-},
-{
-"d": "2026-11-30",
-"g": "ueberg_heute2",
-"k": "Dann mal zum Wetter für heute. "
-},
-{
-"d": "2026-11-30",
-"g": "tag",
-"k": "Heute ist viele Wolken angesagt, bei bis"
-},
-{
-"d": "2026-11-30",
-"g": "glaette_h",
-"k": "Oben auf den Höhen, Richtung Beerfelden,"
-},
-{
-"d": "2026-11-30",
-"g": "nebel_w",
-"k": "Heute früh gibt es in den Tälern Nebel b"
-},
-{
-"d": "2026-11-30",
-"g": "ueberg_tipp",
-"k": "Bevor ich’s vergesse – mein Tipp: "
-},
-{
-"d": "2026-11-30",
-"g": "ueberg_morgen2",
 "k": "Schauen wir auf morgen. "
 },
 {
@@ -1998,5 +1928,75 @@
 "d": "2026-12-03",
 "g": "folgen",
 "k": "Ihr schaut gerade zum ersten Mal zu? Dan"
+},
+{
+"d": "2026-12-03",
+"g": "abend_gruss",
+"k": "Schön, dass ihr einschaltet: Max hier mi"
+},
+{
+"d": "2026-12-03",
+"g": "seit_warm",
+"k": "So mild war es seit dem 21. November nic"
+},
+{
+"d": "2026-12-03",
+"g": "nacht_trocken",
+"k": "Die Nacht bleibt trocken und meist bedec"
+},
+{
+"d": "2026-12-03",
+"g": "nacht_temp",
+"k": "In den Tälern kühlt es ab auf 0 bis 2 Gr"
+},
+{
+"d": "2026-12-03",
+"g": "kratzen_nein",
+"k": "Weil die Wolken dicht bleiben, müsst ihr"
+},
+{
+"d": "2026-12-03",
+"g": "abend_ueberg_nacht",
+"k": "Kommen wir zur Nacht. "
+},
+{
+"d": "2026-12-03",
+"g": "abend_ueberg_morgen",
+"k": "Schauen wir auf morgen. "
+},
+{
+"d": "2026-12-03",
+"g": "tag",
+"k": "Morgen wird es ungemütlich: viele Wolken"
+},
+{
+"d": "2026-12-03",
+"g": "tag",
+"k": "Dann wird es ziemlich grau, bei rund 5 G"
+},
+{
+"d": "2026-12-03",
+"g": "frost",
+"k": "Achtung, in der Nacht zum Samstag gibt e"
+},
+{
+"d": "2026-12-03",
+"g": "folgen_abend",
+"k": "Kennt ihr jemanden im Odenwald, der wiss"
+},
+{
+"d": "2026-12-03",
+"g": "abend_ende",
+"k": "Das war euer Odenwald-Wetter am Abend."
+},
+{
+"d": "2026-12-03",
+"g": "abend_gute_nacht",
+"k": "Habt einen schönen Abend – morgen früh g"
+},
+{
+"d": "2026-12-03",
+"g": "abend_live",
+"k": "Alle Live-Werte gibt es auf wetter-badko"
 }
 ]
