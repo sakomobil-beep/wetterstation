@@ -20,7 +20,7 @@ ORTE = [('Breuberg', 160, 'wu', 'IBREUB3', 49.818, 9.040), ('Höchst i. Odw.', 1
 P_KORR = {'IMICHE124': 2.4, 'IBREUB3': 0.7, 'IHCHST74': 6.4, 'IMOSSA13': 7.1, 'IBEERFEL4': 3.4,
           'IREICH180': 7.3, 'ILTZEL13': 1.0, 'IBROMB18': -5.4,
           'IMOSSA10': -7.1,
-          'IMICHELS20': 16.0}   # 03.12.2026: Reserve Michelstadt – Luftdruck ~16 hPa zu niedrig (nicht auf Meereshöhe), Feinabgleich beim ersten Einsatz   # 22.11.2026, 21:55 Uhr: IMOSSA10 (Reserve Mossautal) 30,22 inHg = 1023,4 hPa gegen IBADKN33 1016,3 hPa
+          'IMICHELS20': 15.5}   # 03.12.2026: Reserve Michelstadt – Luftdruck ~16 hPa zu niedrig (nicht auf Meereshöhe); 17:37 Uhr mit +16,0 → 1038,4 gegen IBADKN33 1037,9 → 15,5   # 22.11.2026, 21:55 Uhr: IMOSSA10 (Reserve Mossautal) 30,22 inHg = 1023,4 hPa gegen IBADKN33 1016,3 hPa
 # 22.11.2026, 16:10 Uhr: Stationen ohne Luftdruck bekommen ihn von einer Nachbarstation (übrige Werte bleiben von der Hauptstation).
 P_ERSATZ = {'IBROMB4': 'IBROMB18'}   # Brombachtal: IBROMB4 (WH2600, kein Drucksensor) → Luftdruck von IBROMB18 (1,2 km)
 # 22.11.2026, 21:50 Uhr (Kingman, Variante 2): sendet die Hauptstation über 60 Min. nichts, springt eine Reserve-Station ein;
