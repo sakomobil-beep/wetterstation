@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-03T17:08+01:00",
+ "stand": "2026-12-03T18:08+01:00",
  "datum": "2026-12-03",
  "stationen": 9,
  "waermster": {
@@ -11,7 +11,7 @@
   "wert": 0.8
  },
  "nassester": {
-  "ort": "Oberzent",
+  "ort": "Mossautal",
   "wert": 0.5
  },
  "windigster": {
@@ -33,18 +33,18 @@
    "tmax": 6.5,
    "tmin": 1.8,
    "regen": 0.2,
-   "boe": 0
+   "boe": 1.8
   },
   "Michelstadt": {
    "tmax": 6.2,
    "tmin": 2.4,
-   "regen": 0,
-   "boe": 2.1
+   "regen": 0.2,
+   "boe": 4.7
   },
   "Mossautal": {
    "tmax": 4.9,
    "tmin": 1.4,
-   "regen": 0.2,
+   "regen": 0.5,
    "boe": 6.1
   },
   "Oberzent": {
