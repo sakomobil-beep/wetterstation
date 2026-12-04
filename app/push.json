@@ -281,6 +281,16 @@
    "text": "Heute 1 bis 6 Grad, meist trocken.",
    "url": "./",
    "zeit": "2026-12-04T07:15:07+01:00"
+  },
+  {
+   "id": "dwd-000.6bbdb5ce-a168-4486-be24-501f0e7f9381",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Wetterwarnung: Nebel",
+   "text": "Gültig heute 08:00 Uhr bis heute 10:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-12-04T08:08:40+01:00"
   }
  ]
 }
