@@ -76,7 +76,7 @@ def max_satz(name, vh, nied):
 
 
 def seite(o, alle, vh, nied, stand, stil='himmel', nacht=None):
-    X = extras(o, alle, vh, nacht) if os.environ.get('ORT_TEST') else {}
+    X = extras(o, alle, vh, nacht)   # 04.12.2026: ausführliche Ortsseite (von Kingman freigegeben)
     n = o['name']; kn = KURZ.get(n, n); slug = SLUG[n]
     zeit = (o.get('zeit') or '')[11:16]
     wind = 'windstill' if not o.get('w') and not o.get('g') else '%s km/h, Böen %s' % (k(o.get('w'), 0), k(o.get('g'), 0))
@@ -125,13 +125,13 @@ html .himmel{{padding-top:14px}}.himmel.nacht{{background:linear-gradient(180deg
 .logo{{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}}.logo svg{{height:84px;width:auto}}.bl-sub{{fill:#f59e0b}}.bl-main{{fill:#fff}}
 .nav{{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 8px;padding:6px;border-radius:12px;background:rgba(255,255,255,.12)}}.nav a{{font-size:14px;padding:4px 10px;border-radius:8px;opacity:1}}.nav a.on{{background:#f59e0b;color:#1b1b1b}}
 @media(max-width:640px){{.werte{{grid-template-columns:1fr 1fr}}.zwei{{grid-template-columns:1fr}}}}{(chr(10) + EXTRA_CSS + chr(10) + '@media(max-width:640px){.vgl div{grid-template-columns:96px 1fr 62px}}') if X else ''}
-</style>{chr(10)+'<meta name="robots" content="noindex">' if X else ''}
+</style>
 </head>
 <body>
 <header id="kopf" class="kopf{(' himmel ' + himmel_klasse()) if stil == 'himmel' else ''}"><div class="in">
 {KOPF if stil == 'himmel' else ''}
 <div class="brot"><a href="{SITE}">Private Wetterstation Bad König</a> › <a href="{SITE}#odenwald">Odenwald</a> › {e(kn)}</div>
-<h1>Wetter {e(kn)} – live gemessen{' <span class="test">TESTVORSCHAU</span>' if X else ''}</h1>
+<h1>Wetter {e(kn)} – live gemessen</h1>
 <div class="unter">Messwerte einer privaten Wetterstation in {e(kn)} ({o['el']} m), alle 20 Minuten neu · Stand <span id="zeit">{zeit}</span> Uhr</div>
 </div></header>
 <main class="wrap">
@@ -161,7 +161,7 @@ k.classList.remove('tag','nacht','daemmer');k.classList.add(h<auf-0.6||h>unt+0.6
 '''
 
 
-# ---------------------------------------------------------------- Ausführlichere Ortsseite (TESTVORSCHAU 04.12.2026, nur mit ORT_TEST=1)
+# ---------------------------------------------------------------- Ausführlichere Ortsseite (04.12.2026, Testvorschau Michelstadt von Kingman freigegeben)
 SYM = {'klar': '☀️', 'heiter': '🌤️', 'wolkig': '⛅', 'bedeckt': '☁️', 'nebel': '🌫️', 'niesel': '🌦️', 'regen': '🌧️', 'schauer': '🌦️', 'schnee': '🌨️', 'gewitter': '⛈️'}
 CODE_SYM = {0: '☀️', 1: '🌤️', 2: '⛅', 3: '☁️', 45: '🌫️', 48: '🌫️'}
 def sym(wx, nacht=False):
