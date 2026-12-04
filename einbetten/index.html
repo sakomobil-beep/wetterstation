@@ -39,6 +39,8 @@ body{margin:0;background:transparent;font-family:system-ui,-apple-system,"Segoe 
  <div class="fuss"><span>Private Wetterstation Bad König</span><a href="https://wetter-badkoenig.de/" target="_blank" rel="noopener">Mehr auf wetter-badkoenig.de ›</a></div>
 </div>
 <script>
+function melde(){try{parent.postMessage({wbkHoehe:document.documentElement.scrollHeight},'*')}catch(e){}}
+window.addEventListener('resize',melde);
 (function(){
 var B='https://wetter-badkoenig.de/';
 var WMO={0:['☀️','klar'],1:['🌤️','überwiegend klar'],2:['⛅','wechselnd bewölkt'],3:['☁️','bedeckt'],45:['🌫️','Nebel'],48:['🌫️','Nebel mit Reif'],51:['🌦️','Nieselregen'],53:['🌦️','Nieselregen'],55:['🌧️','Nieselregen'],56:['🧊','gefrierender Niesel'],57:['🧊','gefrierender Niesel'],61:['🌧️','leichter Regen'],63:['🌧️','Regen'],65:['🌧️','kräftiger Regen'],66:['🧊','gefrierender Regen'],67:['🧊','gefrierender Regen'],71:['🌨️','leichter Schnee'],73:['🌨️','Schnee'],75:['❄️','kräftiger Schnee'],77:['🌨️','Schneegriesel'],80:['🌦️','Schauer'],81:['🌧️','Schauer'],82:['⛈️','kräftige Schauer'],85:['🌨️','Schneeschauer'],86:['❄️','Schneeschauer'],95:['⛈️','Gewitter'],96:['⛈️','Gewitter mit Hagel'],99:['⛈️','Gewitter mit Hagel']};
@@ -82,7 +84,7 @@ Promise.all([hol('data/widget.json'),hol('fb/daten.json').catch(function(){retur
  var st=new Date(W.stand);document.getElementById('stand').textContent='Stand '+('0'+st.getHours()).slice(-2)+':'+('0'+st.getMinutes()).slice(-2)+' Uhr';
  var c=w(W.code),tr=L.regen>0?'Regen':'trocken';
  var html='<div class="werte"><div class="temp">'+k(L.temp,1)+' °C <span>gefühlt '+k(L.gefuehlt,1)+' °C</span></div><div class="lage">'+c[0]+' '+c[1].charAt(0).toUpperCase()+c[1].slice(1)+', '+tr+'</div><div class="grid">'+
- '<div class="z"><small>Wind</small><b>'+k(L.wind)+' km/h'+(L.wind>0?' aus '+ri(L.richtung):'')+'</b></div>'+
+ '<div class="z"><small>Wind</small><b>'+(L.wind>0?k(L.wind)+' km/h aus '+ri(L.richtung):'windstill')+'</b></div>'+
  '<div class="z"><small>Regen heute</small><b>'+k(L.regen,1)+' mm</b></div>'+
  '<div class="z"><small>Luftfeuchte</small><b>'+L.feuchte+' %</b></div>'+
  '<div class="z"><small>Luftdruck</small><b>'+k(L.druck)+' hPa</b></div>';
@@ -90,6 +92,7 @@ Promise.all([hol('data/widget.json'),hol('fb/daten.json').catch(function(){retur
  html+='</div>'+vorhersage(r[1])+'</div>'+video(r[2],r[3]);
  document.getElementById('inhalt').innerHTML=html;
  var mv=document.getElementById('mv'),pl=document.getElementById('pl');
+ melde();if(mv){mv.addEventListener('loadedmetadata',melde)}
  if(mv&&pl)pl.onclick=function(){mv.controls=true;mv.play();pl.style.display='none';document.getElementById('vt').style.display='none'};
 }).catch(function(){document.getElementById('inhalt').innerHTML='<div class="leer">Live-Werte gerade nicht erreichbar.</div>'});
 })();
