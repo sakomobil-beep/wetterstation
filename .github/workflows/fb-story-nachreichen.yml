@@ -17,6 +17,7 @@ jobs:
         run: |
           cd .github/scripts && python3 - <<'PY'
           import fb_senden as s
+          s.seiten_token()   # Seiten-Token holen (wie der normale Post-Lauf)
           ok = s.fb_story('${{ inputs.datei }}')
           print('Facebook-Story:', 'gepostet' if ok else 'FEHLER')
           if not ok: raise SystemExit(1)
