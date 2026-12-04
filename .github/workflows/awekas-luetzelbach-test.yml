@@ -23,7 +23,7 @@ jobs:
           c = j.get('current') or {}
           print('Station:', {x: j.get(x) for x in ('stationid', 'stationname', 'station', 'error') if x in j})
           ts = c.get('datatimestamp'); print('Stand:', dt.datetime.utcfromtimestamp(ts).isoformat() + ' UTC' if ts else None)
-          for f in ('temperature', 'humidity', 'airpressure', 'windspeed', 'precipitation', 'snowheight', 'snowheighttimestamp'):
+          for f in ('temperature', 'humidity', 'airpress_rel', 'windspeed', 'gustspeed', 'winddirection', 'precipitation', 'rainrate', 'dewpoint', 'windchill', 'solar', 'uv', 'snowheight', 'snowheighttimestamp', 'timeoffset'):
               v = c.get(f)
               if f == 'snowheighttimestamp' and v: v = dt.datetime.utcfromtimestamp(v).isoformat() + ' UTC'
               print(' ', f, '=', v)
