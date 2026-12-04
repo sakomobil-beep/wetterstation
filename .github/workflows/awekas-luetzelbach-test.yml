@@ -1,0 +1,31 @@
+name: AWEKAS-Test Lützelbach (von Hand)
+# 04.12.2026 (Kingman): prüft den AWEKAS-Schlüssel von Robin Volkmann (Secret AWEKAS_KEY_LUETZELBACH,
+# Station 32843 Lützel-Wiebelsbach) – v. a. ob die Schneehöhe ankommt. Der Schlüssel erscheint nie im Log.
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      AWEKAS_KEY: ${{ secrets.AWEKAS_KEY_LUETZELBACH }}
+    steps:
+      - name: Abfragen
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, datetime as dt
+          k = os.environ.get('AWEKAS_KEY') or ''
+          if not k: print('Kein Secret AWEKAS_KEY_LUETZELBACH eingetragen.'); raise SystemExit(1)
+          print('Schlüssel vorhanden, Länge', len(k))
+          try:
+              with urllib.request.urlopen('https://api.awekas.at/current.php?key=' + k, timeout=30) as r: t = r.read().decode('utf-8', 'replace')
+          except Exception as e: print('Fehler:', str(e).replace(k, '***')); raise SystemExit(1)
+          try: j = json.loads(t)
+          except Exception: print('Keine JSON-Antwort:', t[:200].replace(k, '***')); raise SystemExit(1)
+          c = j.get('current') or {}
+          print('Station:', {x: j.get(x) for x in ('stationid', 'stationname', 'station', 'error') if x in j})
+          ts = c.get('datatimestamp'); print('Stand:', dt.datetime.utcfromtimestamp(ts).isoformat() + ' UTC' if ts else None)
+          for f in ('temperature', 'humidity', 'airpressure', 'windspeed', 'precipitation', 'snowheight', 'snowheighttimestamp'):
+              v = c.get(f)
+              if f == 'snowheighttimestamp' and v: v = dt.datetime.utcfromtimestamp(v).isoformat() + ' UTC'
+              print(' ', f, '=', v)
+          print('Alle Felder:', sorted(c.keys()))
+          PY
