@@ -3,7 +3,7 @@ name: Threads nachreichen (von Hand)
 on:
   workflow_dispatch:
     inputs:
-      bild: { description: 'Bild in fb/ (z. B. warn2-post.jpg)', default: 'warn2-post.jpg' }
+      bild: { description: 'Bild oder Video in fb/ (z. B. warn2-post.jpg, abendvideo.mp4)', default: 'warn2-post.jpg' }
       text: { description: 'JSON in fb/ mit Feld "text" (z. B. warn2.json)', default: 'warn2.json' }
 jobs:
   threads:
@@ -18,7 +18,7 @@ jobs:
           cd .github/scripts && python3 - <<'PY'
           import json, os, fb_senden as s
           j = json.load(open(os.path.join('..', '..', 'fb', '${{ inputs.text }}'), encoding='utf-8'))
-          ok = s.threads('${{ inputs.bild }}', j['text'])
+          ok = s.threads('${{ inputs.bild }}', j['text'], video='${{ inputs.bild }}'.endswith('.mp4'))   # 04.12.2026: auch Videos
           print('Threads:', 'gepostet' if ok else 'FEHLER')
           if not ok: raise SystemExit(1)
           PY
