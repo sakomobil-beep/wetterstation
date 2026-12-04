@@ -156,7 +156,7 @@ html .himmel{{padding-top:14px}}.himmel.nacht{{background:linear-gradient(180deg
 {KOPF if stil == 'himmel' else ''}
 <div class="brot"><a href="{SITE}">Private Wetterstation Bad König</a> › <a href="{SITE}#odenwald">Odenwald</a> › {e(kn)}</div>
 <h1>Wetter {e(kn)} – live gemessen</h1>
-<div class="unter">{('Messwerte der ' + e(o['quelle'])) if o.get('quelle_url') else 'Messwerte einer privaten Wetterstation'} in {e(kn)} ({o['el']} m), alle 20 Minuten neu · Stand <span id="zeit">{zeit}</span> Uhr</div>
+<div class="unter">{('Messwerte der ' + e(o['quelle'])) if o.get('quelle_url') else 'Messwerte einer privaten Wetterstation'} in {e(kn)} ({o['el']} m), alle {10 if o.get('api') == 'awekas' else 20} Minuten neu · Stand <span id="zeit">{zeit}</span> Uhr</div>
 </div></header>
 <main class="wrap">
 <section class="card"><div class="werte">
