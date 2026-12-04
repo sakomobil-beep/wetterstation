@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Live-Wetter Bad König – zum Einbetten</title>
+<style>
+:root{--f:#1B4D2E;--f2:#2e6b45}
+*{box-sizing:border-box}
+body{margin:0;background:transparent;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1d2733}
+.k{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.08);overflow:hidden;margin:4px}
+.kopf{background:linear-gradient(90deg,var(--f),var(--f2));color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.kopf b{font-size:17px}.kopf small{opacity:.85}
+.inhalt{display:flex;gap:16px;padding:16px;flex-wrap:wrap}
+.werte{flex:1 1 260px;min-width:0}
+.temp{font-size:52px;font-weight:700;line-height:1}
+.temp span{font-size:22px;font-weight:500;color:#5b6775}
+.lage{margin:6px 0 14px;color:#5b6775}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.z{background:#f3f6fa;border-radius:10px;padding:8px 10px}
+.z small{display:block;color:#6b7684;font-size:12px}.z b{font-size:17px}
+.tg{text-align:center}
+.vh{margin-top:12px;border:1px solid #dfe6e1;border-radius:10px;overflow:hidden}
+.vz{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;font-size:14px}
+.vz+.vz{border-top:1px solid #e6ece8}
+.vz span{color:var(--f);font-weight:600;white-space:nowrap}.vz b{font-weight:600;text-align:right}
+.hw{display:block;color:#b45309;font-weight:600;font-size:13px}
+.max{flex:0 0 210px;margin:0 auto}
+.vid{position:relative;width:210px;height:373px;border-radius:12px;overflow:hidden;background:#000}
+.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);border:0;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--f);box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer;padding-left:5px}
+.vt{position:absolute;left:0;right:0;bottom:0;padding:10px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:13px;pointer-events:none}
+.fuss{border-top:1px solid #e6eaef;padding:10px 16px;font-size:13px;color:#6b7684;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.fuss a{color:var(--f);font-weight:600;text-decoration:none}
+.leer{padding:30px;text-align:center;color:#6b7684}
+</style></head><body>
+<div class="k">
+ <div class="kopf"><b>🌦️ Jetzt gemessen in Bad König</b><small id="stand"></small></div>
+ <div class="inhalt" id="inhalt"><div class="leer">Live-Werte werden geladen …</div></div>
+ <div class="fuss"><span>Private Wetterstation Bad König</span><a href="https://wetter-badkoenig.de/" target="_blank" rel="noopener">Mehr auf wetter-badkoenig.de ›</a></div>
+</div>
+<script>
+(function(){
+var B='https://wetter-badkoenig.de/';
+var WMO={0:['☀️','klar'],1:['🌤️','überwiegend klar'],2:['⛅','wechselnd bewölkt'],3:['☁️','bedeckt'],45:['🌫️','Nebel'],48:['🌫️','Nebel mit Reif'],51:['🌦️','Nieselregen'],53:['🌦️','Nieselregen'],55:['🌧️','Nieselregen'],56:['🧊','gefrierender Niesel'],57:['🧊','gefrierender Niesel'],61:['🌧️','leichter Regen'],63:['🌧️','Regen'],65:['🌧️','kräftiger Regen'],66:['🧊','gefrierender Regen'],67:['🧊','gefrierender Regen'],71:['🌨️','leichter Schnee'],73:['🌨️','Schnee'],75:['❄️','kräftiger Schnee'],77:['🌨️','Schneegriesel'],80:['🌦️','Schauer'],81:['🌧️','Schauer'],82:['⛈️','kräftige Schauer'],85:['🌨️','Schneeschauer'],86:['❄️','Schneeschauer'],95:['⛈️','Gewitter'],96:['⛈️','Gewitter mit Hagel'],99:['⛈️','Gewitter mit Hagel']};
+function w(c){return WMO[c]||['🌡️','']}
+function k(x,n){return (Math.round(x*Math.pow(10,n||0))/Math.pow(10,n||0)).toFixed(n||0).replace('.',',').replace('-','−')}
+function g(x){return k(x)+' °C'}
+var RI=['Nord','Nordost','Ost','Südost','Süd','Südwest','West','Nordwest'];
+function ri(d){return RI[Math.round(((d%360)+360)%360/45)%8]}
+function hol(u){return fetch(B+u+(u.indexOf('?')<0?'?':'&')+'t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function heute(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function hinweise(t){var h=[],L=t.lage||{},N=t.nied||{};
+ if(L.glaette&&L.glaette!=='keine')h.push(L.glaette==='glatteis'?'Glatteis möglich':'Glätte möglich');
+ if(L.nebel&&L.nebel!=='keiner')h.push('Nebel möglich');
+ if(t.frost_min!=null&&t.frost_min<0)h.push('Frost bis '+g(t.frost_min));
+ else if(t.frost_min===0)h.push('stellenweise bis an den Gefrierpunkt');
+ if(N.schnee_tal)h.push('Schnee möglich');
+ return h}
+function zeile(lab,txt,hw){return '<div class="vz"><span>'+lab+'</span><b>'+txt+(hw&&hw.length?'<i class="hw">⚠️ '+hw.join(' · ')+'</i>':'')+'</b></div>'}
+function nied(t){var s=(t.nied&&t.nied.stufe)||'';return s==='trocken'||!s?'trocken':s}
+function vorhersage(D){
+ if(!D||!D.tage)return '';var T=D.tage,h0=heute(),i=0;while(i<T.length&&T[i].datum<h0)i++;
+ var t0=T[i],t1=T[i+1];if(!t0||!t1)return '';
+ var std=new Date().getHours(),z='';
+ var nb=(t1.nacht&&t1.nacht.orte&&t1.nacht.orte['Bad König'])?t1.nacht.orte['Bad König'].tmin:t1.tmin;
+ var nw=w(t1.nacht&&t1.nacht.orte&&t1.nacht.orte['Bad König']&&t1.nacht.orte['Bad König'].wolken<40?0:t0.code);
+ var nachtTxt=(t1.nacht&&t1.nacht.orte&&t1.nacht.orte['Bad König']&&t1.nacht.orte['Bad König'].wolken<40?'🌙 klar':nw[0]+' '+(t0.code<=2?'teils bewölkt':'bewölkt'))+' · bis '+g(nb);
+ if(std<12){var a=w(t0.code);z+=zeile('📅 Heute',a[0]+' '+a[1]+' · bis '+g(t0.tmax)+', '+nied(t0),hinweise(t0));}
+ z+=zeile('🌙 Heute Nacht',nachtTxt,hinweise(t1));
+ if(std>=12){var b=w(t1.code),wt=['So','Mo','Di','Mi','Do','Fr','Sa'][new Date(t1.datum+'T12:00').getDay()];
+  z+=zeile('📅 Morgen, '+wt,b[0]+' '+b[1]+' · '+g(t1.tmin).replace(' °C','')+' bis '+g(t1.tmax)+', '+nied(t1),[]);}
+ return '<div class="vh">'+z+'</div>'}
+function video(V,A){
+ var h=new Date().getHours(),d=heute(),dat='wetter',titel='Max – Wetter am Morgen',m=V;
+ if(A&&A.datum===d&&h>=19){dat='abendvideo';titel='Max – Wetter am Abend';m=A}
+ if(!m)return '';var s=Math.round(m.dauer||0),dt=new Date((m.datum||d)+'T12:00');
+ var tag=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'][dt.getDay()]+', '+('0'+dt.getDate()).slice(-2)+'.'+('0'+(dt.getMonth()+1)).slice(-2)+'.';
+ var v=B+'fb/'+dat+'.mp4?v='+encodeURIComponent(m.erstellt||'');
+ return '<div class="max"><div class="vid"><video id="mv" preload="metadata" playsinline src="'+v+'#t=0.4"></video><button class="play" id="pl" aria-label="Video abspielen">▶</button><div class="vt" id="vt"><b>'+titel+'</b><br>'+tag+(s?' · '+Math.floor(s/60)+':'+('0'+s%60).slice(-2)+' min':'')+'</div></div></div>'}
+Promise.all([hol('data/widget.json'),hol('fb/daten.json').catch(function(){return null}),hol('fb/wetter.json').catch(function(){return null}),hol('fb/abendvideo.json').catch(function(){return null})]).then(function(r){
+ var W=r[0],L=W.live,d=heute(),ts=(W.verlauf||[]).filter(function(p){var x=new Date(p[0]*1000);return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)===d}).map(function(p){return p[1]});
+ var st=new Date(W.stand);document.getElementById('stand').textContent='Stand '+('0'+st.getHours()).slice(-2)+':'+('0'+st.getMinutes()).slice(-2)+' Uhr';
+ var c=w(W.code),tr=L.regen>0?'Regen':'trocken';
+ var html='<div class="werte"><div class="temp">'+k(L.temp,1)+' °C <span>gefühlt '+k(L.gefuehlt,1)+' °C</span></div><div class="lage">'+c[0]+' '+c[1].charAt(0).toUpperCase()+c[1].slice(1)+', '+tr+'</div><div class="grid">'+
+ '<div class="z"><small>Wind</small><b>'+k(L.wind)+' km/h'+(L.wind>0?' aus '+ri(L.richtung):'')+'</b></div>'+
+ '<div class="z"><small>Regen heute</small><b>'+k(L.regen,1)+' mm</b></div>'+
+ '<div class="z"><small>Luftfeuchte</small><b>'+L.feuchte+' %</b></div>'+
+ '<div class="z"><small>Luftdruck</small><b>'+k(L.druck)+' hPa</b></div>';
+ if(ts.length)html+='<div class="z tg"><small>Tiefstwert heute</small><b>'+k(Math.min.apply(0,ts),1)+' °C</b></div><div class="z tg"><small>Höchstwert heute</small><b>'+k(Math.max.apply(0,ts),1)+' °C</b></div>';
+ html+='</div>'+vorhersage(r[1])+'</div>'+video(r[2],r[3]);
+ document.getElementById('inhalt').innerHTML=html;
+ var mv=document.getElementById('mv'),pl=document.getElementById('pl');
+ if(mv&&pl)pl.onclick=function(){mv.controls=true;mv.play();pl.style.display='none';document.getElementById('vt').style.display='none'};
+}).catch(function(){document.getElementById('inhalt').innerHTML='<div class="leer">Live-Werte gerade nicht erreichbar.</div>'});
+})();
+</script>
+</body></html>
