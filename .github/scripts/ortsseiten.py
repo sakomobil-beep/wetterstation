@@ -145,7 +145,7 @@ html .himmel{{padding-top:14px}}.himmel.nacht{{background:linear-gradient(180deg
 {('<section class="card">' + vt + '</section>') if vt else ''}{''.join(chr(10) + X.get(a, '') for a in ('nacht', 'woche', 'kurve') if X.get(a))}
 <section class="card regen"><span>Regen heute: <b>{k(o.get('r'))} l/m²</b></span><span>7 Tage: <b>{k(o.get('r7'), 0)} l/m²</b></span><span>Dieser Monat: <b>{k(o.get('rmon'), 0)} l/m²</b></span></section>
 {(X.get('vergleich', '') + chr(10)) if X.get('vergleich') else ''}<section class="card links">Weitere Orte: {andere} · <a href="{SITE}">Wetter Bad König</a><br>Mehr: <a href="{SITE}#odenwald">Karte Odenwaldkreis</a> · <a href="{SITE}#video">Max-Videos</a> · <a href="https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html" rel="noopener">DWD-Warnungen</a></section>
-<p class="fuss">Messwerte: {e(o.get('quelle') or 'private Station')} in {e(kn)} · Vorhersage: an den Odenwald angepasste Modellmischung · <a href="{SITE}impressum.html">Impressum &amp; Datenschutz</a></p>
+<p class="fuss">Messwerte: {e(o.get('quelle') or 'private Station')} in {e(kn)}{(' – <a href="%s" target="_blank" rel="noopener">Website</a> · <a href="%s" target="_blank" rel="noopener">WhatsApp-Kanal</a>' % (e(o['quelle_url']), e(o.get('quelle_wa', '')))) if o.get('quelle_url') else ''} · Vorhersage: an den Odenwald angepasste Modellmischung · <a href="{SITE}impressum.html">Impressum &amp; Datenschutz</a></p>
 </main>
 <script>
 (function(){{var N={json.dumps(n, ensure_ascii=False)};function f(v,n){{return v==null?'–':v.toFixed(n).replace('.',',').replace('-','−')}}

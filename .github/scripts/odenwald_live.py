@@ -21,7 +21,7 @@ P_KORR = {'IMICHE124': 2.4, 'IBREUB3': 0.7, 'IHCHST74': 6.4, 'IMOSSA13': 7.1, 'I
           'IREICH180': 7.3, 'ILTZEL13': 17.2, 'IBROMB18': -5.4,
           'IMOSSA10': -7.1,
           'IMICHELS20': 15.5,
-          'IBREUB10': 8.1}   # 03.12.2026, 18:10 Uhr (Kingman: „mein Wert stimmt laut DWD“): ILTZEL13 lag bei +1,0 auf 1021,7 statt 1037,9 (Station seit 22.11. offenbar umgestellt) → +17,2; IBREUB10 (Reserve Breuberg) roh 1029,8 → +8,1; Abgleich auf IBADKN33 1037,9 hPa   # 03.12.2026: Reserve Michelstadt – Luftdruck ~16 hPa zu niedrig (nicht auf Meereshöhe); 17:37 Uhr mit +16,0 → 1038,4 gegen IBADKN33 1037,9 → 15,5   # 22.11.2026, 21:55 Uhr: IMOSSA10 (Reserve Mossautal) 30,22 inHg = 1023,4 hPa gegen IBADKN33 1016,3 hPa
+          'IBREUB10': 8.1, 'ILTZEL16': -1.7}   # 04.12.2026: ILTZEL16 (Robin Volkmann) lag um 20:45 bei ~1039,6 statt 1037,9 (Bad König) – nach ein paar Läufen nachprüfen   # 03.12.2026, 18:10 Uhr (Kingman: „mein Wert stimmt laut DWD“): ILTZEL13 lag bei +1,0 auf 1021,7 statt 1037,9 (Station seit 22.11. offenbar umgestellt) → +17,2; IBREUB10 (Reserve Breuberg) roh 1029,8 → +8,1; Abgleich auf IBADKN33 1037,9 hPa   # 03.12.2026: Reserve Michelstadt – Luftdruck ~16 hPa zu niedrig (nicht auf Meereshöhe); 17:37 Uhr mit +16,0 → 1038,4 gegen IBADKN33 1037,9 → 15,5   # 22.11.2026, 21:55 Uhr: IMOSSA10 (Reserve Mossautal) 30,22 inHg = 1023,4 hPa gegen IBADKN33 1016,3 hPa
 # 22.11.2026, 16:10 Uhr: Stationen ohne Luftdruck bekommen ihn von einer Nachbarstation (übrige Werte bleiben von der Hauptstation).
 P_ERSATZ = {'IBROMB4': 'IBROMB18'}   # Brombachtal: IBROMB4 (WH2600, kein Drucksensor) → Luftdruck von IBROMB18 (1,2 km)
 # 22.11.2026, 21:50 Uhr (Kingman, Variante 2): sendet die Hauptstation über 60 Min. nichts, springt eine Reserve-Station ein;
@@ -128,7 +128,11 @@ EXTRA = [('Reichelsheim', 215, 49.713, 8.838),   # 22.11.2026: Fränkisch-Crumba
          ('Brombachtal', 250, 49.735, 8.946), ('Lützelbach', 230, 49.784, 9.077)]
 EXTRA_AN = True   # 18.11.2026 23:50: wieder an; seit 22.11.2026 alle Orte alle 20 Minuten
 # 19.11.2026: unplausible Stationen nie wieder wählen (IBROMB9: Regenmesser 0 mm bei Dauerregen, Luftdruck ~10 hPa zu tief)
-SPERRE = {'IBROMB9', 'IBROMB18'}   # IBROMB18: 8 mm Regen, wo alle anderen 1–2 mm haben
+SPERRE = {'IBROMB9', 'IBROMB18'}
+# 04.12.2026 (Kingman): feste Stationen statt automatischer Suche + Quellenangabe des Betreibers
+FEST = {'Lützelbach': 'ILTZEL16'}   # Wetterstation Lützelbach von Robin Volkmann (Ecowitt WS90, AWEKAS 32843)
+QUELLE_INFO = {'ILTZEL16': dict(quelle='Wetterstation Lützelbach (Robin Volkmann)', quelle_url='https://www.wetterstation-woerth.de/wetterstation-l%C3%BCtzelbach',
+                                quelle_wa='https://whatsapp.com/channel/0029VbDnLVb6buMRYBwmdZ44')}   # IBROMB18: 8 mm Regen, wo alle anderen 1–2 mm haben
 STATIONSWAHL = os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'odenwald-stationen.json')
 
 
@@ -138,6 +142,13 @@ def extra_stationen(jetzt, belegt):
     neu = False
     for n, el, la, lo in EXTRA:
         w = W.get(n)
+        if n in FEST:   # feste Station: nehmen, solange sie aktuelle Werte liefert
+            try: vf = wu(FEST[n])
+            except Exception: vf = None
+            if vf and vf.get('t') is not None and (jetzt - dt.datetime.fromisoformat(vf['zeit'])).total_seconds() < 3600:
+                if not w or w['id'] != FEST[n]: W[n] = dict(id=FEST[n], km=0, gewaehlt=jetzt.isoformat(timespec='minutes'), fest=True); neu = True; print('Station für %s: %s (fest)' % (n, FEST[n]))
+                belegt.add(FEST[n]); continue
+            if w and w['id'] == FEST[n]: W.pop(n, None); w = None   # feste Station sendet nicht -> Ersatz suchen
         if time.time() - START > 90: break   # Zeit reicht nicht mehr – nächster Lauf sucht weiter
         if w and w['id'] in SPERRE: W.pop(n, None); w = None
         if w and (jetzt - dt.datetime.fromisoformat(w['gewaehlt'])).total_seconds() < 7 * 86400: belegt.add(w['id']); continue
@@ -382,6 +393,7 @@ def main():
         if len(phist) >= 2 and (dt.datetime.fromisoformat(phist[-1][0]) - dt.datetime.fromisoformat(phist[0][0])).total_seconds() >= 150 * 60: o['p3h'] = round(phist[-1][1] - phist[0][1], 1)
         o['wx'] = wetter_symbol(o, jetzt)
         if ist_extra: o['extra'] = True
+        if sid in QUELLE_INFO and not o.get('station_ersatz'): o.update(QUELLE_INFO[sid])
         o['station'] = sid; o['reserve'] = reserve_text(n, sid, ist_extra)   # 23.11.2026: für „📡 Stationen“ in der Zentrale
         orte.append(o)
         if v and v.get('t') is not None and (v.get('zeit') or '')[:10] == heute:
