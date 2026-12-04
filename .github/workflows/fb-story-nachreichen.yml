@@ -1,0 +1,23 @@
+name: Facebook-Story nachreichen (von Hand)
+# 04.12.2026 (Kingman: „jetzt bitte noch die richtige Abendstory auf Facebook posten, nur die Story“):
+# postet ein Story-Bild aus fb/ nachträglich NUR als Facebook-Story (kein Beitrag, kein Instagram, kein Threads).
+on:
+  workflow_dispatch:
+    inputs:
+      datei: { description: 'Story-Bild in fb/ (z. B. abendstory.jpg, story.jpg, mittagstory.jpg)', default: 'abendstory.jpg' }
+jobs:
+  story:
+    runs-on: ubuntu-latest
+    env:
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Als Facebook-Story posten
+        run: |
+          cd .github/scripts && python3 - <<'PY'
+          import fb_senden as s
+          ok = s.fb_story('${{ inputs.datei }}')
+          print('Facebook-Story:', 'gepostet' if ok else 'FEHLER')
+          if not ok: raise SystemExit(1)
+          PY
