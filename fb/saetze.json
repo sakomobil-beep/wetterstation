@@ -1,56 +1,6 @@
 [
 {
 "d": "2026-12-01",
-"g": "tag",
-"k": "Am Mittwoch: Viele Wolken, und das Therm"
-},
-{
-"d": "2026-12-01",
-"g": "frost",
-"k": "In der Nacht zum Mittwoch wird es frosti"
-},
-{
-"d": "2026-12-01",
-"g": "nebel_m",
-"k": "Morgens ist in den Tälern stellenweise N"
-},
-{
-"d": "2026-12-01",
-"g": "frage",
-"k": "Wie sieht es bei euch heute früh aus – N"
-},
-{
-"d": "2026-12-01",
-"g": "folgen",
-"k": "Kennt ihr jemanden im Odenwald, der imme"
-},
-{
-"d": "2026-12-01",
-"g": "schluss_nebel",
-"k": "Nebel hin oder her – macht was Schönes a"
-},
-{
-"d": "2026-12-01",
-"g": "r_kalt",
-"k": "Brrr! "
-},
-{
-"d": "2026-12-01",
-"g": "ueberg_heute2",
-"k": "Was erwartet uns heute? "
-},
-{
-"d": "2026-12-01",
-"g": "tag",
-"k": "Heute erwartet uns Nebel – die Temperatu"
-},
-{
-"d": "2026-12-01",
-"g": "nebel_w",
-"k": "Im Mümlingtal hängt heute früh der Nebel"
-},
-{
-"d": "2026-12-01",
 "g": "gestern_gleich",
 "k": "Kaum anders als gestern."
 },
@@ -1978,6 +1928,56 @@
 "d": "2026-12-04",
 "g": "ueberg_morgen2",
 "k": "Und wie geht’s morgen weiter? "
+},
+{
+"d": "2026-12-04",
+"g": "tag",
+"k": "Morgen, am Samstag, wird es ziemlich gra"
+},
+{
+"d": "2026-12-04",
+"g": "null2",
+"k": "In der Nacht zum Samstag geht es in den "
+},
+{
+"d": "2026-12-04",
+"g": "frage",
+"k": "Was habt ihr am Wochenende vor? Schreibt"
+},
+{
+"d": "2026-12-04",
+"g": "folgen",
+"k": "Bevor’s ins Wochenende geht: Folgt uns, "
+},
+{
+"d": "2026-12-04",
+"g": "ueberg_heute2",
+"k": "Dann mal zum Wetter für heute. "
+},
+{
+"d": "2026-12-04",
+"g": "tag",
+"k": "Heute bekommen wir viele Wolken – und um"
+},
+{
+"d": "2026-12-04",
+"g": "verlauf_gleich",
+"k": "Die Temperatur ändert sich über den Tag "
+},
+{
+"d": "2026-12-04",
+"g": "gestern_gleich",
+"k": "Temperaturmäßig also ähnlich wie gestern"
+},
+{
+"d": "2026-12-04",
+"g": "ueberg_tipp",
+"k": "Übrigens, mein Tipp für heute: "
+},
+{
+"d": "2026-12-04",
+"g": "ueberg_morgen2",
+"k": "Und dann? "
 },
 {
 "d": "2026-12-04",

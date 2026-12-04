@@ -1,14 +1,6 @@
 [
 {
 "d": "2026-11-22",
-"k": "Grau in grau draußen? Dann ein Besuch im",
-"o": [
-"Elfenbein",
-"Schloss Erbach"
-]
-},
-{
-"d": "2026-11-22",
 "k": "Geschichte im Nebel: Das Römerbad am Lim",
 "o": [
 "Römerbad"
@@ -475,6 +467,11 @@
 {
 "d": "2026-12-04",
 "k": "Eine Reise durchs Sonnensystem zu Fuß: D",
+"o": []
+},
+{
+"d": "2026-12-04",
+"k": "Eine Runde um das Kloster Höchst und dan",
 "o": []
 }
 ]
