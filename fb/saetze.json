@@ -1,66 +1,6 @@
 [
 {
 "d": "2026-12-01",
-"g": "wissen_intro",
-"k": "Wetterwissen mit Max – schön, dass ihr d"
-},
-{
-"d": "2026-12-01",
-"g": "wissen_ende",
-"k": "Wieder was gelernt? Dann folgt uns für m"
-},
-{
-"d": "2026-12-01",
-"g": "wissen_thema",
-"k": "Heute geht es um die Frage: %s"
-},
-{
-"d": "2026-12-01",
-"g": "r_neutral",
-"k": "Also, "
-},
-{
-"d": "2026-12-01",
-"g": "ueberg_heute2",
-"k": "Was erwartet uns heute? "
-},
-{
-"d": "2026-12-01",
-"g": "tag",
-"k": "Heute erwartet uns Nebel – die Temperatu"
-},
-{
-"d": "2026-12-01",
-"g": "nebel_w",
-"k": "Im Mümlingtal hängt heute früh der Nebel"
-},
-{
-"d": "2026-12-01",
-"g": "gestern_gleich",
-"k": "Temperaturmäßig also ähnlich wie gestern"
-},
-{
-"d": "2026-12-01",
-"g": "ueberg_tipp",
-"k": "Max-Tipp des Tages: "
-},
-{
-"d": "2026-12-01",
-"g": "ueberg_morgen2",
-"k": "Werfen wir noch einen Blick auf morgen. "
-},
-{
-"d": "2026-12-01",
-"g": "tag",
-"k": "Morgen, am Mittwoch, bekommen wir nach N"
-},
-{
-"d": "2026-12-01",
-"g": "frost2",
-"k": "In der Nacht zum Mittwoch gibt es Frost:"
-},
-{
-"d": "2026-12-01",
 "g": "frage",
 "k": "Wie sieht es bei euch heute früh aus – N"
 },
@@ -1998,5 +1938,65 @@
 "d": "2026-12-04",
 "g": "folgen",
 "k": "Ein Daumen hoch und ein Follow – damit h"
+},
+{
+"d": "2026-12-04",
+"g": "ueberg_heute2",
+"k": "Dann mal zum Wetter für heute. "
+},
+{
+"d": "2026-12-04",
+"g": "tag",
+"k": "Heute bekommen wir viele Wolken – und um"
+},
+{
+"d": "2026-12-04",
+"g": "verlauf",
+"k": "Zum Anziehen: morgens %s Grad, mittags %"
+},
+{
+"d": "2026-12-04",
+"g": "gestern_gleich",
+"k": "Kaum anders als gestern."
+},
+{
+"d": "2026-12-04",
+"g": "klima_normal",
+"k": "Für Anfang Dezember also genau im Durchs"
+},
+{
+"d": "2026-12-04",
+"g": "ueberg_tipp",
+"k": "Was könnt ihr heute machen? "
+},
+{
+"d": "2026-12-04",
+"g": "ueberg_morgen2",
+"k": "Und dann? "
+},
+{
+"d": "2026-12-04",
+"g": "tag",
+"k": "Morgen, am Samstag, wird es ziemlich gra"
+},
+{
+"d": "2026-12-04",
+"g": "frost2",
+"k": "In der Nacht zum Samstag gibt es Frost: "
+},
+{
+"d": "2026-12-04",
+"g": "kratzen_st",
+"k": "Stellenweise, etwa in Breuberg, heißt es"
+},
+{
+"d": "2026-12-04",
+"g": "frage",
+"k": "Was habt ihr am Wochenende vor? Schreibt"
+},
+{
+"d": "2026-12-04",
+"g": "folgen",
+"k": "Bevor’s ins Wochenende geht: Folgt uns, "
 }
 ]
