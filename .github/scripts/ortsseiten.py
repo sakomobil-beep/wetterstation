@@ -82,10 +82,10 @@ def schnee_kasten(o):
     if sh and sz and (dt.datetime.now(TZ) - dt.datetime.fromisoformat(sz)).total_seconds() < 3 * 3600:
         sm = o.get('schnee_morgen'); d = (sh - sm) if sm is not None else None
         seit = ('Seit heute früh %s%s cm · ' % ('+' if d > 0 else '−', ('%g' % abs(d)).replace('.', ','))) if d else ''
-        q = (' von Robin Volkmann (<a href="%s" target="_blank" rel="noopener">wetterstation-woerth.de</a>)' % html.escape(o['quelle_url'])) if o.get('quelle_url') else ''
+        q = (' von <a href="%s" target="_blank" rel="noopener">Robin Volkmann</a>' % html.escape(o['quelle_url'])) if o.get('quelle_url') else ' von Robin Volkmann'
         return ('<section class="card" style="background:#eef6ff"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap">'
                 '<b style="font-size:19px">❄️ Schneehöhe jetzt: <span id="snw">%s</span> cm</b><span style="font-size:12px;font-weight:700;color:#0b7a3e;background:#dff3e7;border-radius:10px;padding:1px 8px">● live</span></div>'
-                '<small style="color:var(--muted)">%sgemessen um <span id="snz">%s</span> Uhr mit dem Laser-Schneesensor der Station Lützel-Wiebelsbach%s</small></section>\n') % (
+                '<small style="color:var(--muted)">%sgemessen um <span id="snz">%s</span> Uhr mit dem Laser-Schneesensor der Wetterstation Lützelbach%s</small></section>\n') % (
                 ('%g' % sh).replace('.', ','), seit, sz[11:16], q)
     try: S = json.load(open(os.environ.get('SCHNEE_DATEI') or os.path.join(BASIS, 'data', 'schnee.json'), encoding='utf-8'))
     except Exception: return ''
