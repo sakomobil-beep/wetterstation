@@ -291,6 +291,16 @@
    "text": "Gültig heute 08:00 Uhr bis heute 10:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
    "url": "./",
    "zeit": "2026-12-04T08:08:40+01:00"
+  },
+  {
+   "id": "wissen-2026-12-04",
+   "themen": [
+    "video"
+   ],
+   "titel": "💡 Neue Folge Wetterwissen",
+   "text": "Max erklärt das Wetter – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-04T15:04:48+01:00"
   }
  ]
 }
