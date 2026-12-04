@@ -1041,7 +1041,8 @@ def hinweise(d):
     elif L.get('glaette') in ('naesse', 'reif'): h.append('Glätte möglich')
     if L.get('nebel') == 'wahrscheinlich': h.append('morgens Nebel in den Tälern')
     kt = kratzen_text(d)   # 02.12.2026: Kratzen nach der eigenen Einstufung, nicht mehr nach dem kältesten Ort
-    if fm <= 0: h.append('Frost bis %d °C' % fm + (' – Scheiben kratzen!' if kratzen_stufe(d) == 'ueberall' else ''))
+    if round(fm) < 0: h.append('Frost bis %d °C' % fm + (' – Scheiben kratzen!' if kratzen_stufe(d) == 'ueberall' else ''))
+    elif round(fm) == 0: h.append('Nachts stellenweise bis an den Gefrierpunkt' + (' – Scheiben kratzen!' if kratzen_stufe(d) == 'ueberall' else ''))   # 04.12.2026: 0 Grad ist kein Frost (wie bei Max)
     if kt and kratzen_stufe(d) == 'stellenweise': h.append(kt)
     elif kt and fm > 0: h.append(kt)
     elif fm <= 3 and d.get('nacht_klar'): h.append('Bodenfrost möglich')   # nur klare, windstille Nacht
