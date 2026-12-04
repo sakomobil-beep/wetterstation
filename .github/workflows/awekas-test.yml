@@ -1,0 +1,31 @@
+name: AWEKAS-Test (von Hand)
+# 04.12.2026 (Kingman): prüft, ob der AWEKAS-Schlüssel (Secret AWEKAS_KEY) Werte liefert –
+# für die eigene Station und testweise für Robins Station 32843 (Lützelbach, Schneehöhe). Der Schlüssel erscheint nie im Log.
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      AWEKAS_KEY: ${{ secrets.AWEKAS_KEY }}
+    steps:
+      - name: Abfragen
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          k = os.environ.get('AWEKAS_KEY') or ''
+          if not k: print('Kein Secret AWEKAS_KEY eingetragen.'); raise SystemExit(1)
+          print('Schlüssel vorhanden, Länge', len(k))
+          V = [('eigene Station', ''), ('32843 (id)', '&id=32843'), ('32843 (stationid)', '&stationid=32843'), ('32843 (station)', '&station=32843')]
+          for name, zus in V:
+              url = 'https://api.awekas.at/current.php?key=' + k + zus
+              try:
+                  with urllib.request.urlopen(url, timeout=30) as r: t = r.read().decode('utf-8', 'replace')
+                  try: j = json.loads(t)
+                  except Exception: print(name, '-> keine JSON-Antwort:', t[:150].replace(k, '***')); continue
+                  c = j.get('current') or {}
+                  st = {x: j.get(x) for x in ('stationid', 'stationname', 'station', 'error') if x in j}
+                  schnee = {x: v for x, v in c.items() if 'snow' in x.lower() or 'schnee' in x.lower()}
+                  print(name, '->', 'Fehler' if j.get('error') else 'OK', st, '| Temperatur', c.get('temperature'), '| Druck', c.get('airpressure') or c.get('pressure'), '| Schnee-Felder', schnee)
+                  print('   Felder:', sorted(c.keys())[:60])
+              except Exception as e: print(name, '-> Fehler:', str(e).replace(k, '***'))
+          PY
