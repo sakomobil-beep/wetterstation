@@ -77,6 +77,16 @@ def max_satz(name, vh, nied):
 
 def schnee_kasten(o):
     """04.12.2026 (Kingman): Schneehöhe der nächsten DWD-Station (7 Uhr) – nur wenn Schnee liegt und der Wert höchstens 2 Tage alt ist."""
+    # 05.12.2026 (Kingman): Lützelbach live vom Laser-Schneesensor (AWEKAS, Robin Volkmann) – Vorrang vor dem DWD-Wert, solange höchstens 3 Stunden alt
+    sh = o.get('schnee'); sz = o.get('schnee_zeit')
+    if sh and sz and (dt.datetime.now(TZ) - dt.datetime.fromisoformat(sz)).total_seconds() < 3 * 3600:
+        sm = o.get('schnee_morgen'); d = (sh - sm) if sm is not None else None
+        seit = ('Seit heute früh %s%s cm · ' % ('+' if d > 0 else '−', ('%g' % abs(d)).replace('.', ','))) if d else ''
+        q = (' von Robin Volkmann (<a href="%s" target="_blank" rel="noopener">wetterstation-woerth.de</a>)' % html.escape(o['quelle_url'])) if o.get('quelle_url') else ''
+        return ('<section class="card" style="background:#eef6ff"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap">'
+                '<b style="font-size:19px">❄️ Schneehöhe jetzt: <span id="snw">%s</span> cm</b><span style="font-size:12px;font-weight:700;color:#0b7a3e;background:#dff3e7;border-radius:10px;padding:1px 8px">● live</span></div>'
+                '<small style="color:var(--muted)">%sgemessen um <span id="snz">%s</span> Uhr mit dem Laser-Schneesensor der Station Lützel-Wiebelsbach%s</small></section>\n') % (
+                ('%g' % sh).replace('.', ','), seit, sz[11:16], q)
     try: S = json.load(open(os.environ.get('SCHNEE_DATEI') or os.path.join(BASIS, 'data', 'schnee.json'), encoding='utf-8'))
     except Exception: return ''
     k_ = (S.get('orte') or {}).get(o['name']); w = (S.get('stationen') or {}).get(k_) if k_ else None
@@ -165,7 +175,7 @@ html .himmel{{padding-top:14px}}.himmel.nacht{{background:linear-gradient(180deg
 (function(){{var N={json.dumps(n, ensure_ascii=False)};function f(v,n){{return v==null?'–':v.toFixed(n).replace('.',',').replace('-','−')}}
 function lade(){{fetch('{SITE}data/odenwald-live.json?x='+Date.now()).then(function(r){{return r.json()}}).then(function(d){{var o=(d.orte||[]).concat(d.extra||[]).filter(function(x){{return x.name==N}})[0];if(!o)return;
 document.getElementById('t').textContent=f(o.t,1)+' °C';document.getElementById('rh').textContent=f(o.rh,0)+' %';document.getElementById('p').textContent=f(o.p,0)+' hPa';
-document.getElementById('w').textContent=(!o.w&&!o.g)?'windstill':f(o.w,0)+' km/h, Böen '+f(o.g,0);document.getElementById('zeit').textContent=(o.zeit||'').slice(11,16)}}).catch(function(){{}})}}
+document.getElementById('w').textContent=(!o.w&&!o.g)?'windstill':f(o.w,0)+' km/h, Böen '+f(o.g,0);document.getElementById('zeit').textContent=(o.zeit||'').slice(11,16);var sw=document.getElementById('snw');if(sw&&o.schnee!=null&&o.schnee_zeit){{sw.textContent=String(o.schnee).replace('.',',');document.getElementById('snz').textContent=o.schnee_zeit.slice(11,16)}}}}).catch(function(){{}})}}
 setInterval(lade,5*60000);
 var k=document.getElementById('kopf');if(k&&k.classList.contains('himmel')){{var h=new Date().getHours()+new Date().getMinutes()/60,m=new Date().getMonth(),auf=[8,7.5,6.7,6.6,5.8,5.3,5.5,6.1,6.9,7.6,7.5,8.2][m],unt=[16.9,17.7,18.5,20.3,21,21.5,21.4,20.7,19.6,18.5,16.7,16.4][m];
 k.classList.remove('tag','nacht','daemmer');k.classList.add(h<auf-0.6||h>unt+0.6?'nacht':(h<auf+0.6||h>unt-0.6)?'daemmer':'tag')}}}})();

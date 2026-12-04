@@ -29,6 +29,7 @@ jobs:
       - run: timeout 240 python .github/scripts/odenwald_live.py || echo "Odenwald-Live nicht aktualisiert"
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}   # 23.11.2026: Push bei Stationsausfall
+          AWEKAS_KEY_LUETZELBACH: ${{ secrets.AWEKAS_KEY_LUETZELBACH }}   # 05.12.2026: Lützelbach live über AWEKAS (Robin Volkmann), inkl. Schneehöhe
       - run: timeout 60 python .github/scripts/luftqualitaet.py || echo "Luftqualität nicht aktualisiert"   # 22.11.2026, ruft höchstens alle 30 Min. ab
       - run: timeout 60 python .github/scripts/ortsseiten.py || echo "Ortsseiten nicht aktualisiert"   # 22.11.2026: 8 Ortsseiten + Jetzt-Satz der Startseite (für Google), nur bei Änderung
       - name: Speichern

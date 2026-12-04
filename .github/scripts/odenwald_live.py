@@ -90,7 +90,37 @@ def get_wu(url):
             time.sleep(2)
 
 
+# 05.12.2026 (Kingman): Lützelbach live über die AWEKAS-Schnittstelle (Schlüssel von Robin Volkmann, Secret AWEKAS_KEY_LUETZELBACH) –
+# liefert zusätzlich die Schneehöhe (Laser-Schneesensor). Fällt AWEKAS aus oder ist der Wert älter als 30 Minuten, gilt wie bisher Weather Underground.
+AWEKAS = {'ILTZEL16': 'AWEKAS_KEY_LUETZELBACH'}
+
+
+def awekas(sid):
+    k = os.environ.get(AWEKAS.get(sid, '')) or ''
+    if not k: return None
+    try:
+        with urllib.request.urlopen(urllib.request.Request('https://api.awekas.at/current.php?key=' + k, headers={'User-Agent': 'wetter-badkoenig.de'}), timeout=12) as r:
+            c = (json.loads(r.read().decode()) or {}).get('current') or {}
+    except Exception as e:
+        print('AWEKAS %s nicht abrufbar:' % sid, str(e).replace(k, '***')); return None
+    ts = c.get('datatimestamp')
+    if not ts or c.get('temperature') is None or time.time() - ts > 30 * 60: print('AWEKAS %s: kein aktueller Wert' % sid); return None
+    t, w = r1(c.get('temperature')), r1(c.get('windspeed'))
+    gf = r1(c['windchill']) if t is not None and t <= 10 and (w or 0) > 4.8 and c.get('windchill') is not None else t
+    v = dict(t=t, rh=c.get('humidity'), w=w, g=r1(c.get('gustspeed')), r=r1(c.get('precipitation')), rr=r1(c.get('rainrate')),
+             sol=c.get('solar'), p=r1(c.get('airpress_rel')), wd=c.get('winddirection'), td=r1(c.get('dewpoint')), uv=c.get('uv'), gf=gf,
+             zeit=dt.datetime.fromtimestamp(ts, TZ).isoformat(timespec='minutes'), api='awekas')
+    sh, st = c.get('snowheight'), c.get('snowheighttimestamp')
+    if sh is not None and st and time.time() - st < 3 * 3600:
+        v['schnee'] = r1(sh); v['schnee_zeit'] = dt.datetime.fromtimestamp(st, TZ).isoformat(timespec='minutes')
+    if v['p'] is not None and sid in P_KORR: v['p'] = r1(v['p'] + P_KORR[sid])   # gleicher Abgleich wie bei WU (Sensor 1,7 hPa zu hoch)
+    return v
+
+
 def wu(sid):
+    if sid in AWEKAS:
+        v = awekas(sid)
+        if v: return v
     if sid == 'IBADKN33':   # 18.11.2026: eigene Station nicht doppelt abrufen – der Live-Werte-Lauf hat sie gerade in data/live.json geholt
         try:
             o = json.load(open(os.path.join(os.path.dirname(DATEI), 'live.json'), encoding='utf-8'))['cur']['observations'][0]
@@ -368,7 +398,7 @@ def main():
     abruf_jetzt = (jetzt.minute // 10) % 2 == 0 or alt.get('datum') != heute
     for n, el, art, sid, la, lo, ist_extra in liste:
         alt_e = next((o for o in alt.get('orte', []) + alt.get('extra', []) if o['name'] == n), None)
-        if sid != 'IBADKN33' and not abruf_jetzt and alt_e and (alt_e.get('station') == sid or not ist_extra) and alt_e.get('zeit') \
+        if sid != 'IBADKN33' and sid not in AWEKAS and not abruf_jetzt and alt_e and (alt_e.get('station') == sid or not ist_extra) and alt_e.get('zeit') \
            and (jetzt - dt.datetime.fromisoformat(alt_e['zeit'])).total_seconds() < 25 * 60:
             alt_e.setdefault('station', sid); alt_e['reserve'] = reserve_text(n, sid, ist_extra)
             orte.append(alt_e); continue   # alter Wert bleibt bis zum nächsten Abruf
@@ -391,6 +421,10 @@ def main():
         o = dict(name=n, el=el, lat=la, lon=lo, quelle='eigene Station' if sid == 'IBADKN33' else 'privat (WU)' if art == 'wu' else 'DWD', **(v or {}))
         o['rhist'] = rhist; o['dr30'] = dr30; o['phist'] = phist
         if len(phist) >= 2 and (dt.datetime.fromisoformat(phist[-1][0]) - dt.datetime.fromisoformat(phist[0][0])).total_seconds() >= 150 * 60: o['p3h'] = round(phist[-1][1] - phist[0][1], 1)
+        if o.get('schnee') is not None:   # 05.12.2026: Schneehöhe am Morgen merken (für „seit heute früh +x cm“)
+            sm = (alt_o or {}).get('schnee_morgen')
+            if sm is None and jetzt.hour >= 6: sm = o['schnee']
+            if sm is not None: o['schnee_morgen'] = sm
         o['wx'] = wetter_symbol(o, jetzt)
         if ist_extra: o['extra'] = True
         if sid in QUELLE_INFO and not o.get('station_ersatz'): o.update(QUELLE_INFO[sid])
