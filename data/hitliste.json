@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-04T08:11+01:00",
+ "stand": "2026-12-04T09:08+01:00",
  "datum": "2026-12-04",
  "stationen": 9,
  "waermster": {
@@ -8,7 +8,7 @@
  },
  "kaeltester": {
   "ort": "Oberzent",
-  "wert": 0.7
+  "wert": 0.6
  },
  "nassester": {
   "ort": "Breuberg",
@@ -49,9 +49,9 @@
   },
   "Oberzent": {
    "tmax": 2.2,
-   "tmin": 0.7,
+   "tmin": 0.6,
    "regen": 0,
-   "boe": 7.2
+   "boe": 9.3
   },
   "Reichelsheim": {
    "tmax": 3.3,
@@ -63,11 +63,11 @@
    "tmax": 3.3,
    "tmin": 1.7,
    "regen": 0,
-   "boe": 7.9
+   "boe": 12.2
   },
   "Lützelbach": {
    "tmax": 3.2,
-   "tmin": 2.9,
+   "tmin": 2.8,
    "regen": 0,
    "boe": 8.5
   },
