@@ -25,7 +25,7 @@ jobs:
                   c = j.get('current') or {}
                   st = {x: j.get(x) for x in ('stationid', 'stationname', 'station', 'error') if x in j}
                   schnee = {x: v for x, v in c.items() if 'snow' in x.lower() or 'schnee' in x.lower()}
-                  print(name, '->', 'Fehler' if j.get('error') else 'OK', st, '| Temperatur', c.get('temperature'), '| Druck', c.get('airpressure') or c.get('pressure'), '| Schnee-Felder', schnee)
+                  import datetime as dt; ts = c.get('datatimestamp'); print(name, '->', 'Fehler' if j.get('error') else 'OK', st, '| Stand', dt.datetime.fromtimestamp(ts).isoformat() if ts else None, '| Temperatur', c.get('temperature'), '| Druck', c.get('airpressure') or c.get('pressure'), '| Schnee-Felder', schnee)
                   print('   Felder:', sorted(c.keys())[:60])
               except Exception as e: print(name, '-> Fehler:', str(e).replace(k, '***'))
           PY
