@@ -1298,6 +1298,15 @@ def tag_extras(d, rnd):
     N = d.get('nied') or {}; mm = int(round(N.get('mm', d.get('regen', 0)) or 0))
     if nass_tag(d) and mm >= 1 and not N.get('schnee_tal'):
         s += ' Insgesamt kommen etwa %s Liter Regen pro Quadratmeter zusammen' % zahl(mm) + (' – das ist nicht viel.' if mm < 3 else ' – das ist eine ordentliche Menge.' if mm >= 10 else '.')
+    try:   # 04.12.2026 (Kingman): gemessene Schneehöhe der DWD-Stationen im Odenwald (7 Uhr), nur wenn Schnee liegt
+        S = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'data', 'schnee.json'), encoding='utf-8'))
+        L_ = sorted([v for v in (S.get('stationen') or {}).values() if v.get('sh')], key=lambda v: -v['sh'])
+        alt = (d['datum'] - dt.date.fromisoformat(L_[0]['datum'])).days if L_ else 99
+        if L_ and alt <= 1:
+            kurz_ = lambda v: v['name'].split('-')[-1]
+            s += ' ' + ('Laut Wetterdienst lagen %s früh in %s %s Zentimeter Schnee' % ('heute' if alt == 0 else 'gestern', kurz_(L_[0]), zahl(L_[0]['sh']))
+                         + ((', in %s %s.' % (kurz_(L_[1]), zahl(L_[1]['sh']))) if len(L_) > 1 else '.'))
+    except Exception: pass
     b = d.get('boe') or 0
     if 30 <= b < 45:
         s += ' ' + frisch(rnd, 'wind_leicht', ['Dazu weht ein spürbarer Wind, mit Böen um %d Kilometer pro Stunde.', 'Der Wind ist heute zu spüren, in Böen um %d Kilometer pro Stunde.'], tage=3) % round(b)

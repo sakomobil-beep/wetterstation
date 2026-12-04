@@ -1914,6 +1914,7 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
       <h2 class="ow-h">Jetzt im Odenwald</h2>
       <p class="ow-sub" id="owSub">Live-Werte von 6 Stationen im Odenwaldkreis · wird geladen …</p>
       <div class="ow-chips" id="owChips"></div>
+      <div id="owSchnee" hidden style="margin:10px 0;padding:10px 14px;border-radius:14px;background:#eef6ff;color:#12252E;font-size:15px;line-height:1.5"></div>
       <div class="ow-grid">
         <div>
           <div class="ow-card"><div class="ow-tw"><table class="ow-tab" id="owTab"></table></div>
@@ -9104,6 +9105,23 @@ if (typeof currentTab !== 'undefined' && currentTab === 'glaette') window.gkLade
     leiste(); ort();
   };
   if (OW.d) owKarte();
+})();
+</script>
+<script>
+/* 04.12.2026 (Kingman): Schneehöhen der DWD-Stationen im Odenwald (7 Uhr) – nur sichtbar, wenn irgendwo Schnee liegt (max. 2 Tage alt) */
+(function () {
+  var el = document.getElementById('owSchnee'); if (!el) return;
+  fetch('data/schnee.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (S) {
+    var st = S.stationen || {}, heute = new Date(); heute.setHours(0, 0, 0, 0);
+    var L = Object.keys(st).map(function (k) { return [k, st[k]]; }).filter(function (x) {
+      var d = new Date(x[1].datum + 'T00:00:00'); return x[1].sh > 0 && ((heute - d) / 864e5 <= 2 || /schneetest/.test(location.search));
+    }).sort(function (a, b) { return b[1].sh - a[1].sh; });
+    if (!L.length) return;
+    var d = new Date(L[0][1].datum + 'T00:00:00'), t = (heute - d) / 864e5;
+    var wann = t <= 0 ? 'heute früh' : t <= 1 ? 'gestern früh' : 'am ' + d.getDate() + '.' + (d.getMonth() + 1) + '. früh';
+    el.innerHTML = '❄️ <b>Schnee ' + wann + '</b> (DWD, 7 Uhr): ' + L.map(function (x) { return x[0] + ' <b>' + x[1].sh + ' cm</b>'; }).join(' · ');
+    el.hidden = false;
+  }).catch(function () {});
 })();
 </script>
 </body>

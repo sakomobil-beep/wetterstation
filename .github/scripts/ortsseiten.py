@@ -75,6 +75,20 @@ def max_satz(name, vh, nied):
     return ' '.join(t)
 
 
+def schnee_kasten(o):
+    """04.12.2026 (Kingman): Schneehöhe der nächsten DWD-Station (7 Uhr) – nur wenn Schnee liegt und der Wert höchstens 2 Tage alt ist."""
+    try: S = json.load(open(os.environ.get('SCHNEE_DATEI') or os.path.join(BASIS, 'data', 'schnee.json'), encoding='utf-8'))
+    except Exception: return ''
+    k_ = (S.get('orte') or {}).get(o['name']); w = (S.get('stationen') or {}).get(k_) if k_ else None
+    if not w or not w.get('sh'): return ''
+    tag = dt.date.fromisoformat(w['datum']); heute = dt.datetime.now(TZ).date()
+    if (heute - tag).days > 2 and not os.environ.get('SCHNEE_TEST'): return ''
+    wann = 'heute früh' if tag == heute else 'gestern früh' if (heute - tag).days == 1 else 'am %d.%d. früh' % (tag.day, tag.month)
+    ns = ('Neuschnee %d cm · ' % w['nsh']) if w.get('nsh') else ''
+    return ('<section class="card" style="background:#eef6ff"><b style="font-size:19px">❄️ Schneehöhe %s: %d cm</b><br>'
+            '<small style="color:var(--muted)">%sDWD-Station %s (%d m), gemessen um 7 Uhr</small></section>\n') % (wann, w['sh'], ns, html.escape(w['name']), w['el'])
+
+
 def seite(o, alle, vh, nied, stand, stil='himmel', nacht=None):
     X = extras(o, alle, vh, nacht)   # 04.12.2026: ausführliche Ortsseite (von Kingman freigegeben)
     n = o['name']; kn = KURZ.get(n, n); slug = SLUG[n]
@@ -141,7 +155,7 @@ html .himmel{{padding-top:14px}}.himmel.nacht{{background:linear-gradient(180deg
 <div><small>Wind</small><b id="w">{wind}</b></div>
 <div><small>Luftdruck</small><b id="p">{k(o.get('p'), 0)} hPa</b></div>
 </div></section>
-{('<section class="card" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px;background:#eaf2fb"><span>📡 Messwerte von der <b>' + e(o['quelle']) + '</b></span><span style="display:flex;gap:8px;flex-wrap:wrap"><a href="' + e(o['quelle_url']) + '" target="_blank" rel="noopener" style="background:#2f6fb0;color:#fff;border-radius:999px;padding:5px 12px;text-decoration:none;font-weight:600">🌐 Website</a>' + ('<a href="' + e(o['quelle_wa']) + '" target="_blank" rel="noopener" style="background:#25d366;color:#fff;border-radius:999px;padding:5px 12px;text-decoration:none;font-weight:600">💬 WhatsApp-Kanal</a>' if o.get('quelle_wa') else '') + '</span></section>' + chr(10)) if o.get('quelle_url') else ''}{''.join(X.get(a, '') + chr(10) for a in ('mehr', 'stunden') if X.get(a))}{('<section class="card max"><img src="' + SITE + 'max-kopf.png" alt=""><div><b>Max sagt:</b> ' + e(ms) + '</div></section>') if ms else ''}
+{schnee_kasten(o)}{('<section class="card" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px;background:#eaf2fb"><span>📡 Messwerte von der <b>' + e(o['quelle']) + '</b></span><span style="display:flex;gap:8px;flex-wrap:wrap"><a href="' + e(o['quelle_url']) + '" target="_blank" rel="noopener" style="background:#2f6fb0;color:#fff;border-radius:999px;padding:5px 12px;text-decoration:none;font-weight:600">🌐 Website</a>' + ('<a href="' + e(o['quelle_wa']) + '" target="_blank" rel="noopener" style="background:#25d366;color:#fff;border-radius:999px;padding:5px 12px;text-decoration:none;font-weight:600">💬 WhatsApp-Kanal</a>' if o.get('quelle_wa') else '') + '</span></section>' + chr(10)) if o.get('quelle_url') else ''}{''.join(X.get(a, '') + chr(10) for a in ('mehr', 'stunden') if X.get(a))}{('<section class="card max"><img src="' + SITE + 'max-kopf.png" alt=""><div><b>Max sagt:</b> ' + e(ms) + '</div></section>') if ms else ''}
 {('<section class="card">' + vt + '</section>') if vt else ''}{''.join(chr(10) + X.get(a, '') for a in ('nacht', 'woche', 'kurve') if X.get(a))}
 <section class="card regen"><span>Regen heute: <b>{k(o.get('r'))} l/m²</b></span><span>7 Tage: <b>{k(o.get('r7'), 0)} l/m²</b></span><span>Dieser Monat: <b>{k(o.get('rmon'), 0)} l/m²</b></span></section>
 {(X.get('vergleich', '') + chr(10)) if X.get('vergleich') else ''}<section class="card links">Weitere Orte: {andere} · <a href="{SITE}">Wetter Bad König</a><br>Mehr: <a href="{SITE}#odenwald">Karte Odenwaldkreis</a> · <a href="{SITE}#video">Max-Videos</a> · <a href="https://www.dwd.de/DE/wetter/warnungen_gemeinden/warnWetter_node.html" rel="noopener">DWD-Warnungen</a></section>

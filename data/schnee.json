@@ -1,0 +1,57 @@
+{
+ "stand": "2026-12-04T21:47+01:00",
+ "stationen": {
+  "Annelsbach": {
+   "id": "15171",
+   "name": "Höchst-Annelsbach",
+   "el": 219,
+   "datum": "2026-12-03",
+   "sh": 0,
+   "nsh": 0
+  },
+  "Michelstadt": {
+   "id": "03284",
+   "name": "Michelstadt",
+   "el": 240,
+   "datum": "2026-12-03",
+   "sh": 0,
+   "nsh": 0
+  },
+  "Hammelbach": {
+   "id": "01742",
+   "name": "Grasellenbach-Hammelbach",
+   "el": 447,
+   "datum": "2026-12-03",
+   "sh": 0,
+   "nsh": 0
+  },
+  "Vielbrunn": {
+   "id": "03287",
+   "name": "Michelstadt-Vielbrunn",
+   "el": 453,
+   "datum": "2026-12-03",
+   "sh": 0,
+   "nsh": null
+  },
+  "Beerfelden": {
+   "id": "00330",
+   "name": "Oberzent-Beerfelden",
+   "el": 455,
+   "datum": "2026-12-03",
+   "sh": 0,
+   "nsh": 0
+  }
+ },
+ "orte": {
+  "Höchst i. Odw.": "Annelsbach",
+  "Höchst": "Annelsbach",
+  "Breuberg": "Annelsbach",
+  "Lützelbach": "Annelsbach",
+  "Bad König": "Michelstadt",
+  "Michelstadt": "Michelstadt",
+  "Brombachtal": "Michelstadt",
+  "Oberzent": "Beerfelden",
+  "Mossautal": "Hammelbach",
+  "Reichelsheim": "Hammelbach"
+ }
+}

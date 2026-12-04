@@ -96,12 +96,13 @@ jobs:
         run: |
           if python .github/scripts/sperrzeit.py; then echo "Postzeit – Glätte-Karte rechnet im nächsten Lauf."; exit 0; fi
           git pull --rebase -X theirs -q || true
+          python .github/scripts/dwd_schnee.py || echo "DWD-Schneehöhen nicht abrufbar."   # 04.12.2026: Schneehöhen der DWD-Stationen im Odenwald
           python .github/scripts/glaette_karte.py || { echo "Glätte-Karte: Daten nicht abrufbar – nächster Lauf versucht es erneut."; exit 0; }
           python .github/scripts/selbstpost_hinweis.py || echo "Selbst-Post-Hinweis nicht möglich."
           python .github/scripts/odw_treffer.py || echo "Odenwald-Trefferquote nicht möglich."   # 02.12.2026: Messwerte für „Wie genau war die Vorhersage im Odenwald?“
           python .github/scripts/odw_stunden.py || echo "Stundenvorhersage Odenwald nicht möglich."   # 02.12.2026: Zeitreise in „Jetzt im Odenwald“
           git config user.name "wetter-bot"; git config user.email "actions@users.noreply.github.com"
-          git add data/glaette-karte.json data/hitliste.json fb/glaette.jpg fb/glaette-story.jpg fb/glaette.json $(ls data/selbstpost-push.json 2>/dev/null) $(ls data/odenwald-ist.json 2>/dev/null) $(ls data/odenwald-stunden.json 2>/dev/null) 2>/dev/null || true
+          git add data/glaette-karte.json data/hitliste.json fb/glaette.jpg fb/glaette-story.jpg fb/glaette.json $(ls data/selbstpost-push.json 2>/dev/null) $(ls data/odenwald-ist.json 2>/dev/null) $(ls data/odenwald-stunden.json 2>/dev/null) $(ls data/schnee.json 2>/dev/null) 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -q -m "Glätte-Karte $(TZ=Europe/Berlin date +'%d.%m.%Y %H:%M')"
             for i in 1 2 3 4 5 6; do git pull --rebase -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null || true; sleep $((i*4)); done
