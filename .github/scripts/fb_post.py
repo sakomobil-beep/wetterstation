@@ -757,6 +757,14 @@ def nacht_kratzen(days):
         d['nacht'] = dict(regen=rg(h1), regen_morgen=rg(h2), schnee=sn, orte=orte, kratzen=stufe, kratzen_orte=kr, nur_hoehen=bool(kr) and not kr_tal,
                           tal_min=min(v['tmin'] for v in tal.values()) if tal else None, tal_max=max(v['tmin'] for v in tal.values()) if tal else None,
                           hoch_min=min(v['tmin'] for v in hoch.values()) if hoch else None, wolken=round(sum(wl) / len(wl)) if wl else None)
+        # 04.12.2026 (Kingman: „Tiefstwert immer von heute auf morgen“): der Tiefstwert eines Tages ist überall die Nacht DAVOR
+        # (20–8 Uhr) statt des Kalendertags 0–24 Uhr (der schon die folgende Nacht anschneidet). Alter Wert bleibt in tmin_tag.
+        tv = [v['tmin'] for v in tal.values()]; hv = [v['tmin'] for v in hoch.values()]
+        if tv:
+            d.setdefault('tmin_tag', d['tmin']); d.setdefault('frost_min_tag', d.get('frost_min', d['tmin']))
+            d['tmin'] = min(round(sum(tv) / len(tv)), round(d['tmax'])); d['frost_min'] = min(tv)
+        if hv and d.get('hoch') and d['hoch'].get('tmin') is not None:
+            d['hoch'].setdefault('tmin_tag', d['hoch']['tmin']); d['hoch']['tmin'] = min(round(sum(hv) / len(hv)), round(d['hoch'].get('tmax', 99)))
         print('Nacht vor %s: Kratzen %s %s, Täler %s bis %s Grad, Höhen %s Grad, Wolken %s %%' % (
             tag, stufe, kr, d['nacht']['tal_min'], d['nacht']['tal_max'], d['nacht']['hoch_min'], d['nacht']['wolken']))
 
@@ -1543,6 +1551,124 @@ def nacht_zeile(days):
     return '  ·  '.join(t)
 
 
+def nacht_tief(m):
+    """04.12.2026 (Kingman: „Tiefstwert immer von heute auf morgen“): Tiefstwert der kommenden Nacht (20–8 Uhr) in den Tälern.
+    m = Tag von morgen. Fällt ohne Nachtdaten auf den Tagestiefstwert zurück."""
+    return m['tmin']   # seit 04.12.2026 ist tmin selbst schon die Nacht davor (Mittel der Talorte, siehe nacht_kratzen)
+
+
+def abendstory_info(days, warn, path, k):
+    """Abend-Story (1080x1920) so informativ wie die Mittagskarte – Vorschlag 04.12.2026:
+    Jetzt gemessen · Heute Nacht · Nachtkarte · Stundenleiste 20–8 Uhr · Morgen · Gut zu wissen / DWD."""
+    d, m = days[0], days[1]; NA = m.get('nacht') or {}
+    W, H = 1080, 1920
+    im = Image.new('RGB', (W, H)); dr = ImageDraw.Draw(im)
+    for y in range(H):
+        t = y / H; dr.line([0, y, W, y], fill=(int(24 + 40 * t), int(30 + 40 * t), int(78 + 55 * t)))
+    for y in range(150):
+        dr.line([0, y, W, y], fill=(int(28 + 10 * y / 150), int(36 + 14 * y / 150), int(96 + 24 * y / 150)))
+    dr.rectangle([0, 150, W, 157], fill=(245, 175, 40))
+    dr.text((40, 34), 'ABEND IM ODENWALDKREIS', font=font(56, True), fill=(255, 255, 255))
+    dr.text((40, 100), 'Abendausblick · %s, %d. %s' % (TAGE[d['datum'].weekday()], d['datum'].day, MONATE[d['datum'].month - 1]), font=font(34), fill=(205, 215, 245))
+    grau, dunkel, weiss = (120, 135, 155), (35, 55, 85), (255, 255, 255)
+    def kasten(x0, y0, x1, y1, titel, dunkelk=False):
+        dr.rounded_rectangle([x0, y0, x1, y1], radius=28, fill=(40, 50, 105) if dunkelk else weiss)
+        dr.text(((x0 + x1) / 2, y0 + 34), titel, font=font(27, True), fill=(255, 230, 150) if dunkelk else grau, anchor='mm')
+    # 1) Jetzt gemessen | Heute Nacht
+    y0, h0 = 180, 290
+    live = live_station()
+    kasten(40, y0, 520, y0 + h0, 'JETZT GEMESSEN')
+    if live:
+        dr.text((280, y0 + 112), ('%.1f°' % live['temp']).replace('.', ','), font=font(104, True), fill=(214, 88, 36), anchor='mm')
+        dr.text((280, y0 + 180), 'Bad König · %s Uhr' % live['zeit'], font=font(27, True), fill=dunkel, anchor='mm')
+        km = lambda v: '–' if v is None else '%d km/h' % round(v)
+        for i, (a_, b_) in enumerate([('Feuchte', '–' if live.get('feuchte') is None else '%d %%' % live['feuchte']), ('Wind', km(live.get('wind'))), ('Böen', km(live.get('boe')))]):
+            x = 120 + i * 160
+            dr.text((x, y0 + 222), a_, font=font(22), fill=grau, anchor='mm'); dr.text((x, y0 + 256), b_, font=font(27, True), fill=dunkel, anchor='mm')
+    else:
+        dr.text((280, y0 + 150), 'Messwert gerade nicht da', font=font(26), fill=grau, anchor='mm')
+    kasten(560, y0, 1040, y0 + h0, 'HEUTE NACHT', True)
+    tn = '%d°' % NA['tal_min'] if NA.get('tal_min') is not None and NA['tal_min'] == NA['tal_max'] else ('%d bis %d°' % (NA['tal_min'], NA['tal_max']) if NA.get('tal_min') is not None else '%d°' % m['tmin'])
+    dr.text((800, y0 + 112), tn, font=font(76 if len(tn) <= 9 else 62, True), fill=weiss, anchor='mm')
+    dr.text((800, y0 + 168), 'in den Tälern' + (' · Höhen %d°' % NA['hoch_min'] if NA.get('hoch_min') is not None else ''), font=font(25), fill=(200, 212, 240), anchor='mm')
+    z1 = nacht_zeile(days).split('  ·  ')[0] if NA else ''
+    fz = 27
+    while fz > 18 and dr.textlength(z1, font=font(fz, True)) > 440: fz -= 1
+    dr.text((800, y0 + 212), z1, font=font(fz, True), fill=(225, 232, 250), anchor='mm')
+    ks = kratzen_stufe(m); L = m.get('lage') or {}
+    z2 = 'Morgens Scheiben kratzen!' if ks == 'ueberall' else 'stellenweise kratzen' if ks == 'stellenweise' else ('Glätte möglich' if L.get('glaette', 'keine') != 'keine' else 'kein Kratzen nötig')
+    dr.text((800, y0 + 254), z2, font=font(27, True), fill=(255, 235, 160) if ks != 'keins' or L.get('glaette', 'keine') != 'keine' else (190, 205, 235), anchor='mm')
+    # 2) Nachtkarte
+    y1 = y0 + h0 + 20; hk = 720
+    dr.rounded_rectangle([40, y1, W - 40, y1 + hk], radius=28, fill=(225, 232, 245))
+    dr.text((W / 2, y1 + 36), 'TIEFSTWERTE HEUTE NACHT', font=font(30, True), fill=(40, 50, 105), anchor='mm')
+    sk = min(980 / k.width, (hk - 80) / k.height); kk = k.resize((int(k.width * sk), int(k.height * sk)), Image.LANCZOS)
+    im.paste(kk, ((W - kk.width) // 2, y1 + 66 + (hk - 76 - kk.height) // 2), kk); dr = ImageDraw.Draw(im)
+    # 3) Stundenleiste durch die Nacht
+    y2 = y1 + hk + 20; h2 = 230
+    kasten(40, y2, W - 40, y2 + h2, 'SO GEHT ES DURCH DIE NACHT · BAD KÖNIG')
+    hs = [dict(x) for x in d.get('stunden') or [] if x['h'] in (20, 22)] + [dict(x) for x in m.get('stunden') or [] if x['h'] in (0, 2, 4, 6, 8)]
+    bk = (NA.get('orte') or {}).get('Bad König')
+    if hs and bk and bk.get('tmin') is not None:   # Stundenwerte an den Nacht-Tiefstwert von Bad König angleichen (keine Widersprüche zur Karte)
+        off = bk['tmin'] - min(x['t'] for x in hs)
+        if off < 0:
+            for x in hs: x['t'] += off * (1 if x['h'] < 12 else 0.5)
+    for i, x in enumerate(hs):
+        cx = 50 + 980 / len(hs) * (i + .5); nt = x['h'] >= 18 or x['h'] < 8
+        dr.text((cx, y2 + 76), '%d Uhr' % x['h'], font=font(23), fill=grau, anchor='mm')
+        c_ = x.get('code', 3) if x['rp'] < 30 or x.get('code', 3) >= 51 else 80
+        if nt and c_ <= 2:   # nachts Mond statt Sonne
+            dr.ellipse([cx - 22, y2 + 100, cx + 22, y2 + 144], fill=(245, 200, 70)); dr.ellipse([cx - 8, y2 + 92, cx + 32, y2 + 132], fill=weiss)
+            if c_: icon(dr, cx + 8, y2 + 132, 34, 3, auf_weiss=True)
+        else: icon(dr, cx, y2 + 122, 52, c_, auf_weiss=True)
+        tt = round(x['t'])
+        dr.text((cx, y2 + 170), '%d°' % tt, font=font(31, True), fill=t_farbe(tt), anchor='mm')
+        dr.text((cx, y2 + 204), '%d %%' % x['rp'], font=font(21, True), fill=(43, 123, 214) if x['rp'] >= 30 else (165, 175, 190), anchor='mm')
+    # 4) Morgen | Gut zu wissen
+    y3 = y2 + h2 + 20; h3 = 290
+    kasten(40, y3, 520, y3 + h3, 'MORGEN · %s' % TAGE[m['datum'].weekday()].upper())
+    icon(dr, 120, y3 + 125, 96, m['code'], auf_weiss=True)
+    dr.text((190, y3 + 108), '%d°' % m['tmax'], font=font(72, True), fill=(214, 88, 36), anchor='lm')
+    dr.text((300 + 10 * (m['tmax'] >= 10 or m['tmax'] < 0), y3 + 96), 'früh %d°' % nacht_tief(m), font=font(26), fill=grau, anchor='lm')
+    dr.text((300 + 10 * (m['tmax'] >= 10 or m['tmax'] < 0), y3 + 130), 'Höhen %d°' % m['hoch']['tmax'] if m.get('hoch') else '', font=font(26), fill=grau, anchor='lm')
+    wm = wort_d(m); wm = wm[0].upper() + wm[1:]
+    fw_ = 30
+    while fw_ > 20 and dr.textlength(wm, font=font(fw_, True)) > 420: fw_ -= 1
+    dr.text((280, y3 + 190), wm, font=font(fw_, True), fill=dunkel, anchor='mm')
+    zz = [('Regen', ('%d %%' % m['rp']) if m['rp'] >= 20 else 'kaum (%d %%)' % m['rp']), ('Böen bis', '%d km/h' % round(m['boe']) if m.get('boe') else '–')]
+    for i, (a_, b_) in enumerate(zz):
+        yy = y3 + 232 + i * 36
+        dr.text((70, yy), a_, font=font(25), fill=grau, anchor='lm'); dr.text((490, yy), b_, font=font(26, True), fill=dunkel, anchor='rm')
+    if warn:
+        dr.rounded_rectangle([560, y3, 1040, y3 + h3], radius=28, fill=(200, 45, 45))
+        dr.text((800, y3 + 34), 'DWD-WARNUNG', font=font(28, True), fill=weiss, anchor='mm')
+        fz = font(25); zl, cur = [], ''
+        for wd in warn[0].split():
+            if dr.textlength((cur + ' ' + wd).strip(), font=fz) > 430: zl.append(cur); cur = wd
+            else: cur = (cur + ' ' + wd).strip()
+        zl.append(cur); zl = zl[:6]
+        for i, z in enumerate(zl): dr.text((800, y3 + 90 + i * 34), z, font=fz, fill=(255, 230, 230), anchor='mm')
+    else:
+        kasten(560, y3, 1040, y3 + h3, 'GUT ZU WISSEN')
+        tips = []
+        if ks == 'ueberall': tips.append('Morgens Scheiben kratzen')
+        elif ks == 'stellenweise': tips.append('Stellenweise Scheiben kratzen')
+        if L.get('glaette', 'keine') != 'keine': tips.append('Glätte möglich – langsam fahren')
+        if L.get('nebel', 'keiner') != 'keiner': tips.append('Morgens Nebel möglich')
+        if m['rp'] >= 40: tips.append('Schirm für morgen einpacken')
+        if (m.get('boe') or 0) >= 50: tips.append('Morgen stürmische Böen')
+        if not tips: tips = ['Ruhige Nacht', 'Morgen trocken unterwegs' if m['rp'] < 30 else 'Morgen zeitweise nass']
+        for i, t_ in enumerate(tips[:3]):
+            yy = y3 + 104 + i * 62
+            dr.ellipse([590, yy - 8, 606, yy + 8], fill=(245, 175, 40))
+            fz = 28
+            while fz > 20 and dr.textlength(t_, font=font(fz, True)) > 400: fz -= 1
+            dr.text((622, yy), t_, font=font(fz, True), fill=dunkel, anchor='lm')
+    dr.text((W / 2, H - 100), 'Messwert aus Bad König · übrige Werte aus der Modellmischung', font=font(24), fill=(190, 200, 230), anchor='mm')
+    dr.text((W / 2, H - 52), 'wetter-badkoenig.de', font=font(48, True), fill=weiss, anchor='mm')
+    im.save(path, quality=90)
+
+
 def story(days, warn, path, abends=False):
     """Instagram-Story (1080x1920). morgens: das Wetter von heute (fb/story.jpg),
     abends: der Ausblick auf morgen in Abendfarben (fb/abendstory.jpg).
@@ -1561,6 +1687,9 @@ def story(days, warn, path, abends=False):
         if NA: k = web_karte({}, d, gross=1.35, nacht=True, werte={WEB_NAMEN.get(o, o): dict(t=v['tmin'], wx=nacht_wx(o, v, days)) for o, v in NA['orte'].items()})
         else: k = web_karte(story_orte(days, n), d, codef=ort_code_tag, gross=1.35)
     except Exception as e: print('Story-Karte nicht möglich:', e)
+    if abends and NA and k is not None:   # 04.12.2026 (Kingman: „so informativ wie den Mittagsausblick“)
+        try: return abendstory_info(days, warn, path, k)
+        except Exception as e: print('Neue Abend-Story nicht möglich, bisheriger Aufbau:', e)
     wt = wort_d(d)[0].upper() + wort_d(d)[1:]
     z = ['Regen %d %%' % d['rp'] if d['rp'] >= 20 else 'meist trocken', 'Böen bis %d km/h' % round(d['boe']) if d.get('boe') else '',
          ('Höhen %d° / %d°' % (d['hoch']['tmax'], d['hoch']['tmin'])) if d.get('hoch') else '']

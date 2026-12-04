@@ -3830,7 +3830,8 @@ def odw_treffer_merken(d, name):
     h = d.get('hoch') or {}
     rnd = lambda x: None if x is None else round(x)
     try:
-        T[d['datum'].isoformat()] = {'tal_max': rnd(d['tmax']), 'tal_min': rnd(d['tmin']), 'hoch_max': rnd(h.get('tmax')), 'hoch_min': rnd(h.get('tmin')),
+        # Trefferquote misst Kalendertage (0–24 Uhr) -> dafür den Kalendertag-Tiefstwert merken (seit 04.12.2026 tmin_tag)
+        T[d['datum'].isoformat()] = {'tal_max': rnd(d['tmax']), 'tal_min': rnd(d.get('tmin_tag', d['tmin'])), 'hoch_max': rnd(h.get('tmax')), 'hoch_min': rnd(h.get('tmin_tag', h.get('tmin'))),
                                      'regen': round(d.get('regen') or 0, 1), 'rp': d.get('rp'), 'boe': rnd(d.get('boe')), 'video': name,
                                      'am': dt.datetime.now(ZoneInfo('Europe/Berlin')).isoformat(timespec='minutes')}
         grenze = (d['datum'] - dt.timedelta(days=90)).isoformat()
