@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-04T18:08+01:00",
+ "stand": "2026-12-04T20:08+01:00",
  "datum": "2026-12-04",
  "stationen": 9,
  "waermster": {
@@ -15,8 +15,8 @@
   "wert": 0
  },
  "windigster": {
-  "ort": "Mossautal",
-  "wert": 14.3
+  "ort": "Brombachtal",
+  "wert": 16.2
  },
  "nacht": {
   "ort": "Oberzent",
@@ -63,7 +63,7 @@
    "tmax": 5.4,
    "tmin": 1.7,
    "regen": 0,
-   "boe": 12.2
+   "boe": 16.2
   },
   "Lützelbach": {
    "tmax": 4.1,
