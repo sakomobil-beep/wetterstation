@@ -1,21 +1,6 @@
 [
 {
 "d": "2026-12-01",
-"g": "frage",
-"k": "Wie sieht es bei euch heute früh aus – N"
-},
-{
-"d": "2026-12-01",
-"g": "folgen",
-"k": "Folgt ihr uns eigentlich schon? Dann ver"
-},
-{
-"d": "2026-12-01",
-"g": "schluss_nebel",
-"k": "Warm einpacken und vorsichtig fahren – b"
-},
-{
-"d": "2026-12-01",
 "g": "r_neutral",
 "k": "Also, "
 },
@@ -1998,5 +1983,20 @@
 "d": "2026-12-04",
 "g": "folgen",
 "k": "Bevor’s ins Wochenende geht: Folgt uns, "
+},
+{
+"d": "2026-12-04",
+"g": "wissen_intro",
+"k": "Hallo zusammen, hier ist Max – Zeit für "
+},
+{
+"d": "2026-12-04",
+"g": "wissen_ende",
+"k": "Am Montag gibt’s das nächste Wetterwisse"
+},
+{
+"d": "2026-12-04",
+"g": "wissen_thema",
+"k": "Heute klären wir: %s"
 }
 ]
