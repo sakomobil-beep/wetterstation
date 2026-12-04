@@ -1392,7 +1392,10 @@ def skript(days, warn, heute, nur_special=False):
     if not nur_special and a.get('gestern'):
         seg.append(dict(art='rueckblick', bg='schloss', tafel_img=tafel_gestern(a['gestern'], heute - dt.timedelta(days=1)),
                         text=gestern_txt(a['gestern'], rnd)))
-    seg.append(dict(art='tag', tag=a, titel='HEUTE', bg='auto', grafiken=(['regen'] if a['rp'] >= 30 else []) + (['wind'] if a.get('boe', 0) >= 45 else []),
+    # 05.12.2026 (Kingman: „immer die Werte der kommenden Nacht nehmen“): Tafel HEUTE zeigt als Tiefstwert die kommende Nacht (heute auf morgen)
+    a_tafel = dict(a, tmin=b['tmin'], frost_min=b.get('frost_min', b['tmin']),
+                   hoch=(dict(a['hoch'], tmin=b['hoch']['tmin']) if a.get('hoch') and b.get('hoch') and b['hoch'].get('tmin') is not None else a.get('hoch')))
+    seg.append(dict(art='tag', tag=a_tafel, titel='HEUTE', bg='auto', grafiken=(['regen'] if a['rp'] >= 30 else []) + (['wind'] if a.get('boe', 0) >= 45 else []),
                     text=ueberg_sauber(reaktion(a, rnd), frisch(rnd, 'ueberg_heute2', ['Kommen wir zum Wetter für heute. ', 'So, jetzt zum Wetter. ', 'Und nun zum Tag. ', 'Schauen wir, was der Tag bringt. ', 'Was erwartet uns heute? ', 'Dann mal zum Wetter für heute. ']))
                          + ((wetterlage_text(a, rnd) + ' ').lstrip() if not nur_special else '') + tagtext(a, 'Heute', nachtfrost=False) + (tag_extras(a, rnd) if not nur_special else '') + vergleich_gestern(a, rnd) + einordnung(a, rnd) + heute_vergleich(a, heute, rnd) + mundart(a, rnd) + fenster_txt(a, rnd) + grafik_saetze(a, (['regen'] if a['rp'] >= 30 else []) + (['wind'] if a.get('boe', 0) >= 45 else []), rnd)))
     # 17.11.2026 (Kingmans Wunsch): Ist eine DWD-Warnung ab Stufe 2 aktiv, gibt Max keinen Ausflugstipp.

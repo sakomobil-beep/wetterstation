@@ -1160,6 +1160,7 @@ def bild(days, warn, path, labels=('HEUTE', 'MORGEN'), kopf=None, nacht=False):
     ct('Private Wetterstation Bad König', 180, font(28), fill=(235, 242, 252))
     # zwei Karten
     for k, d in enumerate(days[:2]):
+        if k == 0 and labels[0] == 'HEUTE': d = heute_anzeige(days)   # 05.12.2026: Heute = kommende Nacht
         x0 = 60 + k * 555; y0 = 230; x1 = x0 + 525; y1 = 870
         dr.rounded_rectangle([x0, y0, x1, y1], radius=36, fill=(255, 255, 255))
         cx = (x0 + x1) / 2
@@ -1552,6 +1553,16 @@ def nacht_zeile(days):
     return '  ·  '.join(t)
 
 
+def heute_anzeige(days):
+    """05.12.2026 (Kingman: „immer die Werte der kommenden Nacht nehmen“): Tag „Heute“ für Karten und Stories –
+    als Tiefstwert die kommende Nacht (heute auf morgen) statt der vergangenen Nacht."""
+    a = days[0]
+    if len(days) < 2: return a
+    b = days[1]
+    return dict(a, tmin=b['tmin'], frost_min=b.get('frost_min', b['tmin']),
+                hoch=(dict(a['hoch'], tmin=b['hoch']['tmin']) if a.get('hoch') and b.get('hoch') and b['hoch'].get('tmin') is not None else a.get('hoch')))
+
+
 def nacht_tief(m):
     """04.12.2026 (Kingman: „Tiefstwert immer von heute auf morgen“): Tiefstwert der kommenden Nacht (20–8 Uhr) in den Tälern.
     m = Tag von morgen. Fällt ohne Nachtdaten auf den Tagestiefstwert zurück."""
@@ -1674,7 +1685,7 @@ def story(days, warn, path, abends=False):
     """Instagram-Story (1080x1920). morgens: das Wetter von heute (fb/story.jpg),
     abends: der Ausblick auf morgen in Abendfarben (fb/abendstory.jpg).
     Seit 19.11.2026 mit der Website-Kreiskarte (9 Orte, Höchstwerte, Symbole nach Variante B)."""
-    n = 1 if abends else 0; d = days[n]
+    n = 1 if abends else 0; d = days[n] if abends else heute_anzeige(days)
     W, H = 1080, 1920
     im = Image.new('RGB', (W, H)); dr = ImageDraw.Draw(im)
     for y in range(H):   # Verlauf: morgens Morgenhimmel, abends Abendhimmel
