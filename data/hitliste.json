@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-05T05:08+01:00",
+ "stand": "2026-12-05T06:08+01:00",
  "datum": "2026-12-05",
  "stationen": 9,
  "waermster": {
@@ -8,7 +8,7 @@
  },
  "kaeltester": {
   "ort": "Oberzent",
-  "wert": 0.1
+  "wert": 0.0
  },
  "nassester": {
   "ort": "Breuberg",
@@ -20,12 +20,12 @@
  },
  "nacht": {
   "ort": "Oberzent",
-  "wert": 0.1
+  "wert": 0.0
  },
  "orte": {
   "Breuberg": {
    "tmax": 4.3,
-   "tmin": 4.1,
+   "tmin": 4.0,
    "regen": 0,
    "boe": 12.2
   },
@@ -37,7 +37,7 @@
   },
   "Michelstadt": {
    "tmax": 3.0,
-   "tmin": 2.9,
+   "tmin": 2.7,
    "regen": 0,
    "boe": 5.3
   },
@@ -49,9 +49,9 @@
   },
   "Oberzent": {
    "tmax": 0.8,
-   "tmin": 0.1,
+   "tmin": 0.0,
    "regen": 0,
-   "boe": 7.2
+   "boe": 9.3
   },
   "Reichelsheim": {
    "tmax": 3.0,
@@ -73,9 +73,9 @@
   },
   "Bad König": {
    "tmax": 3.7,
-   "tmin": 3.5,
+   "tmin": 3.4,
    "regen": 0,
-   "boe": 3.5
+   "boe": 3.9
   }
  }
 }
