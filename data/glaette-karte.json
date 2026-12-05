@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-05T14:08+01:00",
+ "stand": "2026-12-05T15:08+01:00",
  "nacht": {
   "von": "2026-12-05T18:00",
   "bis": "2026-12-06T10:00",
@@ -10,11 +10,11 @@
   "Bad König": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 55,
+   "anteil": 70,
    "tmin": -3.4,
    "arten": {
-    "keine": 45,
-    "reif": 55,
+    "keine": 30,
+    "reif": 70,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -24,11 +24,11 @@
   "Breuberg": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 40,
-   "tmin": -3.2,
+   "anteil": 55,
+   "tmin": -3.1,
    "arten": {
-    "keine": 60,
-    "reif": 40,
+    "keine": 45,
+    "reif": 55,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -38,11 +38,11 @@
   "Höchst i.Odw.": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 55,
+   "anteil": 70,
    "tmin": -3.2,
    "arten": {
-    "keine": 45,
-    "reif": 55,
+    "keine": 30,
+    "reif": 70,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -50,13 +50,13 @@
    "name": "Höchst"
   },
   "Michelstadt": {
-   "stufe": "keine",
-   "farbe": "gruen",
-   "anteil": 15,
+   "stufe": "reif",
+   "farbe": "gelb",
+   "anteil": 30,
    "tmin": -2.9,
    "arten": {
-    "keine": 85,
-    "reif": 15,
+    "keine": 70,
+    "reif": 30,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -64,13 +64,13 @@
    "name": "Michelstadt"
   },
   "Erbach": {
-   "stufe": "keine",
-   "farbe": "gruen",
-   "anteil": 15,
+   "stufe": "reif",
+   "farbe": "gelb",
+   "anteil": 30,
    "tmin": -3.0,
    "arten": {
-    "keine": 85,
-    "reif": 15,
+    "keine": 70,
+    "reif": 30,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -80,11 +80,11 @@
   "Mossautal": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 55,
-   "tmin": -3.7,
+   "anteil": 70,
+   "tmin": -3.8,
    "arten": {
-    "keine": 45,
-    "reif": 55,
+    "keine": 30,
+    "reif": 70,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -95,7 +95,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 40,
-   "tmin": -2.6,
+   "tmin": -2.5,
    "arten": {
     "keine": 60,
     "reif": 40,
@@ -108,11 +108,11 @@
   "Brombachtal": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 55,
+   "anteil": 70,
    "tmin": -3.0,
    "arten": {
-    "keine": 45,
-    "reif": 55,
+    "keine": 30,
+    "reif": 70,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -123,7 +123,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 85,
-   "tmin": -3.3,
+   "tmin": -3.2,
    "arten": {
     "keine": 15,
     "reif": 85,
@@ -137,7 +137,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 85,
-   "tmin": -2.8,
+   "tmin": -2.9,
    "arten": {
     "keine": 15,
     "reif": 85,
@@ -150,11 +150,11 @@
   "Brensbach": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 85,
+   "anteil": 100,
    "tmin": -3.1,
    "arten": {
-    "keine": 15,
-    "reif": 85,
+    "keine": 0,
+    "reif": 100,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -162,13 +162,13 @@
    "name": "Brensbach"
   },
   "Lützelbach": {
-   "stufe": "keine",
-   "farbe": "gruen",
-   "anteil": 15,
+   "stufe": "reif",
+   "farbe": "gelb",
+   "anteil": 30,
    "tmin": -2.4,
    "arten": {
-    "keine": 85,
-    "reif": 15,
+    "keine": 70,
+    "reif": 30,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
