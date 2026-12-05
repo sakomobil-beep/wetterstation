@@ -2539,7 +2539,7 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
 
   <p class="foot" id="ortLinks">Wetter im Odenwald, live gemessen: <a href="michelstadt.html">Michelstadt</a> · <a href="hoechst.html">Höchst</a> · <a href="breuberg.html">Breuberg</a> · <a href="mossautal.html">Mossautal</a> · <a href="oberzent.html">Oberzent</a> · <a href="reichelsheim.html">Reichelsheim</a> · <a href="brombachtal.html">Brombachtal</a> · <a href="luetzelbach.html">Lützelbach</a></p>
   <!-- SEO-JETZT ANFANG --><p class="foot" id="seoJetzt" data-std="05.12.2026 09">Aktuell in Bad König (eigene Station, 08:57 Uhr): 2,2 °C, 82 % Luftfeuchte, windstill, Luftdruck 1037 hPa, Regen heute 0,0 l/m².</p><!-- SEO-JETZT ENDE -->
-  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 05.12.2026, 09:37 Uhr</span></p>
+  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 05.12.2026, 09:57 Uhr</span></p>
 
 </div>
 
@@ -4507,7 +4507,7 @@ function minTxt(d) {
   var out = nf(fw, 0) + '°';
   if (d.date === todayStr()) {
     var n = nachtMin();
-    if (n !== null) out += '<small class="nachtz">🌙 ' + (new Date().getHours() < 6 ? 'Diese Nacht' : 'Heute Nacht') + ' bis ' + nf(n, 0) + '°</small>';
+    if (n !== null) out += '<small class="nachtz">🌙 ' + (new Date().getHours() < 6 ? 'Diese Nacht' : 'Kommende Nacht') + ' bis ' + nf(n, 0) + '°</small>';
   }
   return out;
 }
@@ -4729,7 +4729,7 @@ function rgKreisTag(ds) {
   var tx = mx(tal, 'tmax', Math.max), hx = mx(hoch, 'tmax', Math.max), tn = ds === todayStr() ? mx(tage, 'nmin', Math.min) : null, hn_ = tn !== null;
   if (tn === null) tn = mx(tage, 'tmin', Math.min);
   if (tx !== null) out.push('Höchstwerte in den Tälern um ' + nf(tx, 0) + ' °C' + (hx !== null ? ', auf den Höhen um ' + nf(hx, 0) + ' °C' : '') + '.');
-  if (tn !== null) out.push((hn_ ? 'Heute Nacht ' : 'Früh ') + (tn <= 0 ? 'Frost bis ' : 'um ') + nf(tn, 0) + ' °C' + (tn <= 0 ? ', Glätte möglich' : '') + '.');
+  if (tn !== null) out.push((hn_ ? 'Kommende Nacht ' : 'Früh ') + (tn <= 0 ? 'Frost bis ' : 'um ') + nf(tn, 0) + ' °C' + (tn <= 0 ? ', Glätte möglich' : '') + '.');
   var pmax = mx(tage, 'prob', Math.max);
   var schneeH = hoch.some(function (x) { return /^(snow|snow-light|sleet)$/.test(x.d.icon); }), schneeT = tal.some(function (x) { return /^(snow|snow-light|sleet)$/.test(x.d.icon); });
   if (schneeT) out.push('Schneefall bis in die Täler möglich.');
