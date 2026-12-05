@@ -1697,7 +1697,9 @@ def morgenstory_info(days, warn, path, k):
     grau, dunkel, weiss = (120, 135, 155), (35, 55, 85), (255, 255, 255)
     def kasten(x0, y0, x1, y1, titel, farbe=None):
         dr.rounded_rectangle([x0, y0, x1, y1], radius=28, fill=farbe or weiss)
-        dr.text(((x0 + x1) / 2, y0 + 34), titel, font=font(27, True), fill=(255, 230, 150) if farbe else grau, anchor='mm')
+        fz = 27
+        while fz > 18 and dr.textlength(titel, font=font(fz, True)) > (x1 - x0) - 50: fz -= 1
+        dr.text(((x0 + x1) / 2, y0 + 34), titel, font=font(fz, True), fill=(255, 230, 150) if farbe else grau, anchor='mm')
     vm = [x for x in d.get('stunden') or [] if 7 <= x['h'] <= 13]
     # 1) Jetzt gemessen | Bis Mittag
     y0, h0 = 180, 290
@@ -1710,17 +1712,36 @@ def morgenstory_info(days, warn, path, k):
         for i, (a_, b_) in enumerate([('Feuchte', '–' if live.get('feuchte') is None else '%d %%' % live['feuchte']), ('Wind', km(live.get('wind'))), ('Böen', km(live.get('boe')))]):
             x = 120 + i * 160
             dr.text((x, y0 + 222), a_, font=font(22), fill=grau, anchor='mm'); dr.text((x, y0 + 256), b_, font=font(27, True), fill=dunkel, anchor='mm')
-    kasten(560, y0, 1040, y0 + h0, 'BIS MITTAG', (40, 95, 170))
-    tmin_v, tmax_v = round(min(x['t'] for x in vm)), round(max(x['t'] for x in vm))
-    tv = '%d°' % tmax_v if tmin_v == tmax_v else '%d bis %d°' % (tmin_v, tmax_v)
+    kasten(560, y0, 1040, y0 + h0, 'BIS MITTAG · ODENWALDKREIS', (40, 95, 170))
+    # 05.12.2026 (Kingman): „Bis Mittag“ für den ganzen Odenwaldkreis (alle Orte, 7–13 Uhr) statt nur Bad König
+    OW = None
+    try:
+        S = json.load(open(os.path.join(os.path.dirname(OUT), 'data', 'odenwald-stunden.json'), encoding='utf-8'))
+        ix = [i for i, z in enumerate(S['zeiten']) if z[:10] == d['datum'].isoformat() and 7 <= int(z[11:13]) <= 13]
+        if len(ix) >= 4: OW = (S['orte'], ix)
+    except Exception as e: print('Odenwald-Stundenwerte für „Bis Mittag“ fehlen:', e)
+    hn = {n for n, *_ in HOEHEN}
+    if OW:
+        orte, ix = OW
+        def spanne(namen):
+            v = [orte[o]['t'][i] for o in namen for i in ix if orte[o]['t'][i] is not None]
+            return (round(min(v)), round(max(v))) if v else None
+        st, sh = spanne([o for o in orte if o not in hn]), spanne([o for o in orte if o in hn])
+        wx = [orte[o]['wx'][i] for o in orte for i in ix if orte[o]['wx'][i]]
+        hw = max(set(wx), key=wx.count) if wx else 'bedeckt'
+        wv = {'sonne': 'Sonnig', 'wolkig': 'Wechselnd bewölkt', 'bedeckt': 'Bedeckt', 'nebel': 'Neblig', 'regen': 'Regen', 'schauer': 'Schauer', 'schnee': 'Schnee', 'gewitter': 'Gewitter'}.get(hw, hw.capitalize())
+        rps = [orte[o]['rp'][i] for o in orte for i in ix if orte[o].get('rp') and orte[o]['rp'][i] is not None]
+        rpv = max(rps) if rps else max(x['rp'] for x in vm)
+    else:
+        st, sh = (round(min(x['t'] for x in vm)), round(max(x['t'] for x in vm))), None
+        cvm = max(set(x.get('code', 3) for x in vm), key=lambda c: sum(1 for x in vm if x.get('code', 3) == c))
+        wv = wort(cvm); wv = wv[0].upper() + wv[1:]; rpv = max(x['rp'] for x in vm)
+    sp = lambda a: '%d°' % a[1] if a[0] == a[1] else '%d bis %d°' % a
+    tv = sp(st)
     dr.text((800, y0 + 112), tv, font=font(76 if len(tv) <= 9 else 62, True), fill=weiss, anchor='mm')
-    dr.text((800, y0 + 168), 'in Bad König, 7 bis 13 Uhr', font=font(25), fill=(215, 228, 248), anchor='mm')
-    cvm = max(set(x.get('code', 3) for x in vm), key=lambda c: sum(1 for x in vm if x.get('code', 3) == c))
-    wv = wort(cvm); wv = wv[0].upper() + wv[1:]
+    dr.text((800, y0 + 168), 'in den Tälern' + (' · Höhen %s' % sp(sh) if sh else ''), font=font(25), fill=(215, 228, 248), anchor='mm')
     dr.text((800, y0 + 212), wv, font=font(29, True), fill=(235, 242, 252), anchor='mm')
-    rpv = max(x['rp'] for x in vm)
-    nass = [x['h'] for x in vm if x['rp'] >= 40]
-    z2 = 'bis Mittag trocken' if rpv < 30 else ('ab %d Uhr Regen möglich' % nass[0] if nass else 'zeitweise etwas nass')
+    z2 = 'bis Mittag trocken' if rpv < 30 else 'bis Mittag Regen möglich (%d %%)' % rpv
     dr.text((800, y0 + 254), z2, font=font(27, True), fill=(255, 235, 160) if rpv >= 30 else (205, 222, 245), anchor='mm')
     # 2) Karte um 10 Uhr
     y1 = y0 + h0 + 20; hk = 720
