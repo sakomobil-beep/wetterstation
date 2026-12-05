@@ -877,6 +877,7 @@ html[data-saison="weihnachten"][data-tab]:not([data-tab="aktuell"]) .top { borde
 .fcdsel { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
 .fcdsel button { border: 0; padding: 7px 14px; border-radius: 999px; background: rgba(18,37,46,.08); font: 600 .88rem/1 inherit; font-family: inherit; color: inherit; cursor: pointer; }
 .fcdsel button[aria-pressed="true"] { background: #12252e; color: #fff; }
+.nachtz { display: block; width: max-content; margin: 6px auto 0; padding: 2px 9px; border-radius: 9px; background: #3b4d8f; color: #fff; font-size: .7em; font-weight: 700; letter-spacing: 0; }
 .frueh { display: block; font-size: .72em; font-weight: 500; opacity: .75; margin-top: 2px; }
 html[data-theme="dark"] .fcsw button[aria-selected="false"] { background: rgba(255,255,255,.06); color: #e8eef2; border-color: rgba(255,255,255,.2); }
 html[data-theme="dark"] .fcdsel button { background: rgba(255,255,255,.1); }
@@ -2537,7 +2538,7 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
 
   <p class="foot" id="ortLinks">Wetter im Odenwald, live gemessen: <a href="michelstadt.html">Michelstadt</a> · <a href="hoechst.html">Höchst</a> · <a href="breuberg.html">Breuberg</a> · <a href="mossautal.html">Mossautal</a> · <a href="oberzent.html">Oberzent</a> · <a href="reichelsheim.html">Reichelsheim</a> · <a href="brombachtal.html">Brombachtal</a> · <a href="luetzelbach.html">Lützelbach</a></p>
   <!-- SEO-JETZT ANFANG --><p class="foot" id="seoJetzt" data-std="05.12.2026 09">Aktuell in Bad König (eigene Station, 08:57 Uhr): 2,2 °C, 82 % Luftfeuchte, windstill, Luftdruck 1037 hPa, Regen heute 0,0 l/m².</p><!-- SEO-JETZT ENDE -->
-  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 05.12.2026, 08:45 Uhr</span></p>
+  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 05.12.2026, 09:35 Uhr</span></p>
 
 </div>
 
@@ -4494,14 +4495,20 @@ function nachtMin() {   /* seit 15.11.2026 ganztags: der vergangene Frühwert st
   var v = FC.hours.filter(function (h) { return h.t.getTime() >= Date.now() - 3600000 && h.t <= bis && h.temp !== null; }).map(function (h) { return h.temp; });
   return v.length >= (frueh ? 1 : 6) ? minOf(v) : null;
 }
+/* 05.12.2026 (Kingman: „wie die großen Portale“): Tageskachel = Höchstwert / Frühwert desselben Tages (Stunden bis 9 Uhr, also die Nacht davor);
+   bei „Heute“ zusätzlich eine eigene Zeile mit der kommenden Nacht – so steht jede Nacht nur einmal als Tageswert da */
+function fruehWert(hs) {
+  var v = (hs || []).filter(function (h) { return h.t.getHours() <= 9 && h.temp !== null; }).map(function (h) { return h.temp; });
+  return v.length >= 2 ? minOf(v) : null;
+}
 function minTxt(d) {
-  var n = d.date === todayStr() ? nachtMin() : null;
-  if (n === null) return nf(d.tmin, 0) + '°';
-  /* 05.12.2026 (Kingman): „heute früh“ war der Tiefstwert des ganzen Kalendertags (inkl. Abend) – jetzt nur die Stunden bis 9 Uhr */
-  var fv = FC.hours.filter(function (h) { return h.day === todayStr() && h.t.getHours() <= 9 && h.temp !== null; }).map(function (h) { return h.temp; });
-  var fm = fv.length >= 3 ? minOf(fv) : null;
-  var frueh = new Date().getHours() >= 6 && new Date().getHours() < 12 && fm !== null && Math.round(fm) !== Math.round(n) ? '<small class="frueh">heute früh ' + nf(fm, 0) + '°</small>' : '';
-  return nf(n, 0) + '°' + frueh;
+  var fw = fruehWert(d.hours); if (fw === null) fw = d.tmin;
+  var out = nf(fw, 0) + '°';
+  if (d.date === todayStr()) {
+    var n = nachtMin();
+    if (n !== null) out += '<small class="nachtz">🌙 ' + (new Date().getHours() < 6 ? 'Diese Nacht' : 'Heute Nacht') + ' bis ' + nf(n, 0) + '°</small>';
+  }
+  return out;
 }
 /* Tiefstwert für Frost-Hinweise: bei „Heute“ die kommende Nacht (die vergangene Frostnacht zählt nicht mehr) */
 function effMin(d) { var n = d && d.date === todayStr() ? nachtMin() : null; return n !== null ? n : d.tmin; }
@@ -4718,9 +4725,10 @@ function rgKreisTag(ds) {
   tage.forEach(function (x) { cnt[x.d.icon] = (cnt[x.d.icon] || 0) + 1; if (!best || cnt[x.d.icon] > cnt[best]) best = x.d.icon; });
   var sky = (SKY_DAY[best] || 'Wechselnd bewölkt').replace(', zwischendurch Sonne', '');
   var out = [sky + '.'];
-  var tx = mx(tal, 'tmax', Math.max), hx = mx(hoch, 'tmax', Math.max), tn = mx(tage, 'tmin', Math.min);
+  var tx = mx(tal, 'tmax', Math.max), hx = mx(hoch, 'tmax', Math.max), tn = ds === todayStr() ? mx(tage, 'nmin', Math.min) : null, hn_ = tn !== null;
+  if (tn === null) tn = mx(tage, 'tmin', Math.min);
   if (tx !== null) out.push('Höchstwerte in den Tälern um ' + nf(tx, 0) + ' °C' + (hx !== null ? ', auf den Höhen um ' + nf(hx, 0) + ' °C' : '') + '.');
-  if (tn !== null) out.push('Nachts ' + (tn <= 0 ? 'Frost bis ' : 'um ') + nf(tn, 0) + ' °C' + (tn <= 0 ? ', Glätte möglich' : '') + '.');
+  if (tn !== null) out.push((hn_ ? 'Heute Nacht ' : 'Früh ') + (tn <= 0 ? 'Frost bis ' : 'um ') + nf(tn, 0) + ' °C' + (tn <= 0 ? ', Glätte möglich' : '') + '.');
   var pmax = mx(tage, 'prob', Math.max);
   var schneeH = hoch.some(function (x) { return /^(snow|snow-light|sleet)$/.test(x.d.icon); }), schneeT = tal.some(function (x) { return /^(snow|snow-light|sleet)$/.test(x.d.icon); });
   if (schneeT) out.push('Schneefall bis in die Täler möglich.');
@@ -4775,20 +4783,22 @@ function rgDays(hours) {
     if (ds === todayStr()) pp = g[ds].filter(function (h) { return h.t.getTime() >= Date.now() - 3600000; }).map(function (h) { return h.prob; }).filter(function (v) { return v !== null && v !== undefined; });   /* 21.11.2026: vergangene Stunden zählen heute nicht */
     if (pp.length) out[ds].prob = maxOf(pp);
   });
-  /* ab Mittag: bei „Heute“ der Tiefstwert der kommenden Nacht statt des Werts von heute früh (wie bei Bad König) */
+  /* 05.12.2026: Tiefstwert jedes Tages = Frühwert (bis 9 Uhr); bei „Heute“ die kommende Nacht extra als nmin */
+  Object.keys(out).forEach(function (ds) { var fw = fruehWert(g[ds]); if (fw !== null) out[ds].tmin = fw; });
   var td = out[todayStr()];
-  if (td) {   /* seit 15.11.2026 ganztags */
-    var frueh = new Date().getHours() < 6, bis = parseYmd(frueh ? todayStr() : addDays(todayStr(), 1)); bis.setHours(frueh ? 7 : 9);   /* 05.12.2026 08:45: laufende Nacht nur bis 6 Uhr (wie Startseite), danach kommende Nacht */   /* 05.12.2026: jetzige Nacht (wie Bad König) */
+  if (td) {
+    var frueh = new Date().getHours() < 6, bis = parseYmd(frueh ? todayStr() : addDays(todayStr(), 1)); bis.setHours(frueh ? 7 : 9);
     var v = hours.filter(function (h) { return h.t.getTime() >= Date.now() - 3600000 && h.t <= bis && h.temp !== null; }).map(function (h) { return h.temp; });
-    if (v.length >= (frueh ? 1 : 6)) { td.tmin = minOf(v); td.nacht = true; }
+    if (v.length >= (frueh ? 1 : 6)) td.nmin = minOf(v);
   }
   return out;
 }
 function rgDay(t, ds) {
   if (t.home) {
     var hd = FC.days.filter(function (x) { return x.date === ds; })[0] || null;
-    var nm = hd && ds === todayStr() ? nachtMin() : null;
-    return nm !== null ? Object.assign({}, hd, { tmin: nm, nacht: true }) : hd;
+    if (!hd) return null;
+    var fw = fruehWert(hd.hours), nm = ds === todayStr() ? nachtMin() : null;
+    return Object.assign({}, hd, { tmin: fw !== null ? fw : hd.tmin, nmin: nm });
   }
   var d = RG.data[t.id] && RG.data[t.id][ds];
   if (d) return d;
