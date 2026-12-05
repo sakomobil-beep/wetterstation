@@ -1984,6 +1984,123 @@ def feierabend(days):
     return out
 
 
+def sonnenuntergang(tag, la=49.743, lo=9.006):
+    n = tag.timetuple().tm_yday; g = 2 * math.pi / 365 * (n - 1)
+    eq = 229.18 * (0.000075 + 0.001868 * math.cos(g) - 0.032077 * math.sin(g) - 0.014615 * math.cos(2 * g) - 0.040849 * math.sin(2 * g))
+    de = 0.006918 - 0.399912 * math.cos(g) + 0.070257 * math.sin(g) - 0.006758 * math.cos(2 * g) + 0.000907 * math.sin(2 * g)
+    ha = math.degrees(math.acos(math.cos(math.radians(90.833)) / (math.cos(math.radians(la)) * math.cos(de)) - math.tan(math.radians(la)) * math.tan(de)))
+    utc_min = 720 - 4 * (lo - ha) - eq
+    off = 60 if tag.month in (11, 12, 1, 2, 3) else 120
+    m = int(round(utc_min + off)); return '%d:%02d' % (m // 60, m % 60)
+
+
+def mittagstory_info(days, warn, path):
+    """Mittags-Story (1080x1920) für Nachmittag und Abend – 05.12.2026 (Kingman: „ja das passt“): Gerade gemessen (Kreis) ·
+    Bis zum Abend (Odenwaldkreis) · Karte 15 Uhr · Leiste 13–20 Uhr Bad König · Gut zu wissen · Hinweis Abendausblick."""
+    d = days[0]; m = days[1]; jetzt = dt.datetime.now(TZ)
+    W, H = 1080, 1920
+    im = Image.new('RGB', (W, H)); dr = ImageDraw.Draw(im)
+    for y in range(H):
+        t = y / H; dr.line([0, y, W, y], fill=(int(70 + 80 * t), int(120 + 60 * t), int(190 + 30 * t)))
+    for y in range(150):
+        dr.line([0, y, W, y], fill=(int(32 + 18 * y / 150), int(82 + 28 * y / 150), int(150 + 22 * y / 150)))
+    dr.rectangle([0, 150, W, 157], fill=(245, 175, 40))
+    dr.text((40, 34), 'HEUTE NACHMITTAG', font=font(56, True), fill=(255, 255, 255))
+    dr.text((40, 100), 'Odenwaldkreis · %s, %d. %s' % (TAGE[d['datum'].weekday()], d['datum'].day, MONATE[d['datum'].month - 1]), font=font(34), fill=(225, 238, 252))
+    grau, dunkel, weiss = (120, 135, 155), (35, 55, 85), (255, 255, 255)
+    def kasten(x0, y0, x1, y1, titel, farbe=None):
+        dr.rounded_rectangle([x0, y0, x1, y1], radius=28, fill=farbe or weiss)
+        fz = 27
+        while fz > 18 and dr.textlength(titel, font=font(fz, True)) > (x1 - x0) - 50: fz -= 1
+        dr.text(((x0 + x1) / 2, y0 + 34), titel, font=font(fz, True), fill=(255, 230, 150) if farbe else grau, anchor='mm')
+    S = json.load(open(os.path.join(os.path.dirname(OUT), 'data', 'odenwald-stunden.json'), encoding='utf-8'))
+    orte = S['orte']; hn = {n for n, *_ in HOEHEN}
+    ix = [i for i, z in enumerate(S['zeiten']) if z[:10] == d['datum'].isoformat() and 13 <= int(z[11:13]) <= 19]
+    # 1) Gerade gemessen (kurz) | Bis zum Abend
+    y0, h0 = 180, 290
+    kasten(40, y0, 520, y0 + h0, 'GERADE GEMESSEN')
+    L = [x for x in (live_orte() or []) if x[2] is not None]
+    if L:
+        w_, k_ = max(L, key=lambda x: x[2]), min(L, key=lambda x: x[2])
+        tv = '%d bis %d°' % (round(k_[2]), round(w_[2]))
+        dr.text((280, y0 + 112), tv, font=font(70 if len(tv) <= 9 else 58, True), fill=(214, 88, 36), anchor='mm')
+        dr.text((280, y0 + 168), 'im Odenwaldkreis · %s Uhr' % jetzt.strftime('%H:%M'), font=font(25), fill=grau, anchor='mm')
+        dr.text((280, y0 + 212), 'wärmster: %s %s°' % (w_[0], ('%.1f' % w_[2]).replace('.', ',')), font=font(26, True), fill=dunkel, anchor='mm')
+        dr.text((280, y0 + 252), 'kühlster: %s %s°' % (k_[0], ('%.1f' % k_[2]).replace('.', ',')), font=font(26, True), fill=dunkel, anchor='mm')
+    kasten(560, y0, 1040, y0 + h0, 'BIS ZUM ABEND · ODENWALDKREIS', (40, 95, 170))
+    def spanne(namen):
+        v = [orte[o]['t'][i] for o in namen for i in ix if orte[o]['t'][i] is not None]
+        return (round(min(v)), round(max(v))) if v else None
+    sp = lambda a: '%d°' % a[1] if a[0] == a[1] else '%d bis %d°' % a
+    st, sh = spanne([o for o in orte if o not in hn]), spanne([o for o in orte if o in hn])
+    wx = [orte[o]['wx'][i] for o in orte for i in ix if orte[o]['wx'][i]]
+    hw = max(set(wx), key=wx.count) if wx else 'bedeckt'
+    wv = {'sonne': 'Sonnig', 'wolkig': 'Wechselnd bewölkt', 'bedeckt': 'Bedeckt', 'nebel': 'Neblig', 'regen': 'Regen', 'schauer': 'Schauer', 'schnee': 'Schnee', 'gewitter': 'Gewitter'}.get(hw, hw.capitalize())
+    rps = [orte[o]['rp'][i] for o in orte for i in ix if orte[o]['rp'][i] is not None]; rpv = max(rps) if rps else 0
+    tv = sp(st)
+    dr.text((800, y0 + 112), tv, font=font(76 if len(tv) <= 9 else 62, True), fill=weiss, anchor='mm')
+    dr.text((800, y0 + 168), 'in den Tälern' + (' · Höhen %s' % sp(sh) if sh else ''), font=font(25), fill=(215, 228, 248), anchor='mm')
+    dr.text((800, y0 + 212), wv, font=font(29, True), fill=(235, 242, 252), anchor='mm')
+    dr.text((800, y0 + 254), 'bis zum Abend trocken' if rpv < 30 else 'Regen möglich (%d %%)' % rpv, font=font(27, True), fill=(255, 235, 160) if rpv >= 30 else (205, 222, 245), anchor='mm')
+    # 2) Karte 15 Uhr
+    y1 = y0 + h0 + 20; hk = 700
+    dr.rounded_rectangle([40, y1, W - 40, y1 + hk], radius=28, fill=(232, 240, 250))
+    dr.text((W / 2, y1 + 36), 'SO SIEHT ES UM 15 UHR AUS', font=font(30, True), fill=(40, 70, 130), anchor='mm')
+    i15 = next((i for i, z in enumerate(S['zeiten']) if z[:10] == d['datum'].isoformat() and z.endswith('T15:00')), None)
+    k = web_karte({}, d, gross=1.35, werte={WEB_NAMEN.get(o, o): dict(t=v['t'][i15], wx=v['wx'][i15]) for o, v in orte.items()}) if i15 is not None else None
+    if k is not None:
+        sk = min(980 / k.width, (hk - 80) / k.height); kk = k.resize((int(k.width * sk), int(k.height * sk)), Image.LANCZOS)
+        im.paste(kk, ((W - kk.width) // 2, y1 + 66 + (hk - 76 - kk.height) // 2), kk); dr = ImageDraw.Draw(im)
+    # 3) Leiste 13–20 Uhr
+    su = sonnenuntergang(d['datum']); suh = int(su.split(':')[0]) + 1
+    y2 = y1 + hk + 20; h2 = 230
+    kasten(40, y2, W - 40, y2 + h2, 'SO GEHT ES DURCH DEN NACHMITTAG · BAD KÖNIG')
+    hs = [x for x in d.get('stunden') or [] if 13 <= x['h'] <= 20]
+    for i, x in enumerate(hs):
+        cx = 50 + 980 / len(hs) * (i + .5); nt = x['h'] >= suh
+        dr.text((cx, y2 + 76), '%d Uhr' % x['h'], font=font(23), fill=grau, anchor='mm')
+        c_ = x.get('code', 3) if x['rp'] < 30 or x.get('code', 3) >= 51 else 80
+        if nt and c_ <= 2:
+            dr.ellipse([cx - 22, y2 + 100, cx + 22, y2 + 144], fill=(245, 200, 70)); dr.ellipse([cx - 8, y2 + 92, cx + 32, y2 + 132], fill=weiss)
+            if c_: icon(dr, cx + 8, y2 + 132, 34, 3, auf_weiss=True)
+        else: icon(dr, cx, y2 + 122, 52, c_, auf_weiss=True)
+        tt = round(x['t'])
+        dr.text((cx, y2 + 170), '%d°' % tt, font=font(31, True), fill=t_farbe(tt), anchor='mm')
+        dr.text((cx, y2 + 204), '%d %%' % x['rp'], font=font(21, True), fill=(43, 123, 214) if x['rp'] >= 30 else (165, 175, 190), anchor='mm')
+    # 4) Gut zu wissen
+    y3 = y2 + h2 + 20; h3 = 320
+    kasten(40, y3, 1040, y3 + h3, 'GUT ZU WISSEN FÜR NACHMITTAG UND ABEND')
+    tips = []
+    rs = radar_satz()
+    tips.append('Radar: ' + (rs[1] if rs else 'gerade nicht abrufbar'))
+    i17 = next((i for i, z in enumerate(S['zeiten']) if z[:10] == d['datum'].isoformat() and z.endswith('T17:00')), None)
+    if i17 is not None:
+        tt = [orte[o]['t'][i17] for o in orte if o not in hn and orte[o]['t'][i17] is not None]
+        if tt: tips.append('Feierabend 17 Uhr: um %d° in den Tälern' % round(sum(tt) / len(tt)))
+    tips.append('Sonnenuntergang %s Uhr' % su)
+    NA = m.get('nacht') or {}; Lg = m.get('lage') or {}
+    if Lg.get('glaette', 'keine') != 'keine': tips.append('Am Abend Glätte möglich')
+    elif (m.get('frost_min') if m.get('frost_min') is not None else m['tmin']) < 0:
+        fs = [x['h'] for x in d.get('stunden') or [] if x['h'] >= 17 and x['t'] <= 0]
+        tips.append(('Ab etwa %d Uhr Frost' % fs[0]) if fs else 'In der Nacht Frost – Auto abdecken')
+    for i, t_ in enumerate(tips[:5]):
+        yy = y3 + 92 + i * 46
+        dr.ellipse([80, yy - 8, 96, yy + 8], fill=(245, 175, 40))
+        fz = 28
+        while fz > 20 and dr.textlength(t_, font=font(fz, True)) > 900: fz -= 1
+        dr.text((112, yy), t_, font=font(fz, True), fill=dunkel, anchor='lm')
+    dr.text((W / 2, H - 100), 'Abendausblick mit der Nacht und morgen ab 19 Uhr ›', font=font(28, True), fill=(30, 60, 110), anchor='mm')
+    dr.text((W / 2, H - 52), 'wetter-badkoenig.de', font=font(48, True), fill=(20, 45, 95), anchor='mm')
+    im.save(path, quality=90)
+
+
+def mittag_story(days, path):
+    """05.12.2026: neue Mittags-Story „Heute Nachmittag“; klappt sie nicht, die bisherige „Jetzt im Odenwald“."""
+    try: return mittagstory_info(days, [], path)
+    except Exception as e:
+        print('Neue Mittags-Story nicht möglich, bisherige:', e); return jetzt_story(days, path)
+
+
 def jetzt_story(days, path):
     """Mittags-Story 1080x1920 „Jetzt im Odenwald“ (ersetzt seit 15.11.2026 die Kopie der Mittagskarte)."""
     W, H = 1080, 1920; jetzt = dt.datetime.now(TZ)
@@ -2125,7 +2242,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     if '--nur-stories' in sys.argv:   # 19.11.2026: Knopf „Story-Bilder neu erstellen (ohne Posten)“ in der Zentrale
         for name, f in (('story', lambda p: story(days, warn, p)), ('abendstory', lambda p: story(days, warn, p, abends=True)),
-                        ('mittagstory', lambda p: jetzt_story(days, p))):
+                        ('mittagstory', lambda p: mittag_story(days, p))):
             try:
                 f(os.path.join(OUT, name + '.jpg'))
                 json.dump({'erstellt': now.isoformat(timespec='minutes'), 'datum': days[1 if name == 'abendstory' else 0]['datum'].isoformat()},
@@ -2154,7 +2271,7 @@ def main():
                       open(os.path.join(OUT, 'mittag.json'), 'w', encoding='utf-8'), ensure_ascii=False)
             print(mtxt)
             try:   # Mittags-Story (Hochformat) für Facebook + Instagram
-                try: jetzt_story(days, os.path.join(OUT, 'mittagstory.jpg'))   # „Jetzt im Odenwald“ (15.11.2026)
+                try: mittag_story(days, os.path.join(OUT, 'mittagstory.jpg'))   # „Jetzt im Odenwald“ (15.11.2026)
                 except Exception as e:
                     print('Story „Jetzt im Odenwald“ nicht möglich, nehme die Karte:', e)
                     mittagstory(os.path.join(OUT, 'mittag.jpg'), os.path.join(OUT, 'mittagstory.jpg'))
