@@ -1,6 +1,18 @@
 [
  {
   "datum": "2026-12-05",
+  "datei": "2026-12-05-abend.mp4",
+  "art": "abend",
+  "erstellt": "2026-12-05T18:07+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Frost",
+   "Amtliche Warnung vor Glätte"
+  ],
+  "dauer": 128.8
+ },
+ {
+  "datum": "2026-12-05",
   "datei": "2026-12-05.mp4",
   "art": "morgen",
   "erstellt": "2026-12-05T07:09+00:00",
