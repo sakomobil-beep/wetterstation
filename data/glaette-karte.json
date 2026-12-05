@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-05T17:08+01:00",
+ "stand": "2026-12-05T18:08+01:00",
  "nacht": {
   "von": "2026-12-05T18:00",
   "bis": "2026-12-06T10:00",
@@ -11,7 +11,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 70,
-   "tmin": -3.6,
+   "tmin": -3.5,
    "arten": {
     "keine": 30,
     "reif": 70,
@@ -39,7 +39,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 70,
-   "tmin": -2.9,
+   "tmin": -3.1,
    "arten": {
     "keine": 30,
     "reif": 70,
@@ -52,11 +52,11 @@
   "Michelstadt": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 70,
-   "tmin": -3.1,
+   "anteil": 30,
+   "tmin": -3.0,
    "arten": {
-    "keine": 30,
-    "reif": 70,
+    "keine": 70,
+    "reif": 30,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -80,11 +80,11 @@
   "Mossautal": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 70,
-   "tmin": -3.7,
+   "anteil": 30,
+   "tmin": -3.9,
    "arten": {
-    "keine": 30,
-    "reif": 70,
+    "keine": 70,
+    "reif": 30,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -109,7 +109,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 30,
-   "tmin": -2.8,
+   "tmin": -2.9,
    "arten": {
     "keine": 70,
     "reif": 30,
@@ -123,7 +123,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 85,
-   "tmin": -3.4,
+   "tmin": -3.5,
    "arten": {
     "keine": 15,
     "reif": 85,
