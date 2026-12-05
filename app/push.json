@@ -1,32 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "test-1795948617",
-   "themen": [
-    "unwetter",
-    "warn",
-    "video",
-    "morgen"
-   ],
-   "titel": "📲 Odenwald-Wetter mit Max",
-   "text": "Test von Claude: Benachrichtigungen funktionieren 👍",
-   "url": "./",
-   "zeit": "2026-11-29T11:36:57+01:00"
-  },
-  {
-   "id": "test-1795951831",
-   "themen": [
-    "unwetter",
-    "warn",
-    "video",
-    "morgen"
-   ],
-   "titel": "📲 Odenwald-Wetter mit Max",
-   "text": "Hallo Kingman! Die Odenwetter-App ist startklar 🎉",
-   "url": "./",
-   "zeit": "2026-11-29T12:30:31+01:00"
-  },
-  {
    "id": "test-1795952039",
    "themen": [
     "unwetter",
@@ -311,6 +285,26 @@
    "text": "Max mit dem Wetter für morgen im Odenwald.",
    "url": "./#heute",
    "zeit": "2026-12-04T19:15:22+01:00"
+  },
+  {
+   "id": "video-2026-12-05",
+   "themen": [
+    "video"
+   ],
+   "titel": "🎬 Max ist da: Das Wetter für heute",
+   "text": "Das neue Morgenvideo für den ganzen Odenwald – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-05T08:15:26+01:00"
+  },
+  {
+   "id": "morgen-2026-12-05",
+   "themen": [
+    "morgen"
+   ],
+   "titel": "☀️ Guten Morgen, Odenwald!",
+   "text": "Heute 1 bis 4 Grad, meist trocken.",
+   "url": "./",
+   "zeit": "2026-12-05T08:15:26+01:00"
   }
  ]
 }
