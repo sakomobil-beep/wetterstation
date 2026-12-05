@@ -610,10 +610,10 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True):
     A = art(d)[0].upper() + art(d)[1:]
     opt = ['%s gibt es %s bei Höchstwerten um %s Grad.' % (W, art(d), t),
            '%s wird es %s, bei rund %s Grad.' % (W, adj, t),
-           '%s erwartet uns %s – die Temperatur schafft es auf etwa %s Grad.' % (W, art(d), t),
+           '%s erwarten wir %s – die Temperatur schafft es auf etwa %s Grad.' % (W, art(d), t),
            '%s: %s, und das Thermometer klettert auf %s Grad.' % (Wk, A, t),
            '%s zeigt sich das Wetter %s, die Höchstwerte liegen bei %s Grad.' % (W, adj, t),
-           '%s ist %s angesagt, bei bis zu %s Grad.' % (W, art(d), t),
+           '%s haben wir %s, bei bis zu %s Grad.' % (W, art(d), t),
            '%s heißt es: %s, bei etwa %s Grad.' % (W, art(d), t),
            '%s bekommen wir %s – und um die %s Grad.' % (W, art(d), t),
            '%s wird es %s. Die Temperatur: rund %s Grad.' % (W, adj, t)]
