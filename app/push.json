@@ -1,29 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "test-1795952039",
-   "themen": [
-    "unwetter",
-    "warn",
-    "video",
-    "morgen"
-   ],
-   "titel": "📲 Odenwald-Wetter mit Max",
-   "text": "Test 2: Kommt das in der Odenwetter-App an?",
-   "url": "./",
-   "zeit": "2026-11-29T12:33:59+01:00"
-  },
-  {
-   "id": "dwd-000.4e8f4647-e1ee-495a-b87b-a9b34c7ac4e8",
-   "themen": [
-    "warn"
-   ],
-   "titel": "⚠️ Wetterwarnung: Frost",
-   "text": "Gültig heute 16:00 Uhr bis morgen 08:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
-   "url": "./",
-   "zeit": "2026-11-29T12:41:10+01:00"
-  },
-  {
    "id": "dwd-000.960680cf-d16d-4a63-8813-3b6a75f326cc",
    "themen": [
     "warn"
@@ -305,6 +282,26 @@
    "text": "Heute 1 bis 4 Grad, meist trocken.",
    "url": "./",
    "zeit": "2026-12-05T08:15:26+01:00"
+  },
+  {
+   "id": "dwd-000.b4f917da-0b3a-4f15-8b10-9c64be6c9dca",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Wetterwarnung: Frost",
+   "text": "Gültig heute 16:00 Uhr bis morgen 12:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-12-05T13:08:22+01:00"
+  },
+  {
+   "id": "dwd-000.f0fc408b-2348-4faf-876b-361d53b212e3",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Wetterwarnung: Glätte",
+   "text": "Gültig heute 18:00 Uhr bis morgen 10:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-12-05T13:08:22+01:00"
   }
  ]
 }
