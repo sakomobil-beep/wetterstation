@@ -32,6 +32,11 @@ body{margin:0;background:transparent;font-family:system-ui,-apple-system,"Segoe 
 .fuss{border-top:1px solid #e6eaef;padding:10px 16px;font-size:13px;color:#6b7684;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
 .fuss a{color:var(--f);font-weight:600;text-decoration:none}
 .leer{padding:30px;text-align:center;color:#6b7684}
+
+.kgrid{margin-top:12px;display:grid;grid-template-columns:1fr;gap:8px}
+.kday{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:14px;background:linear-gradient(135deg,var(--g1,#F4F7FA),var(--g2,#E6ECF1));border:1px solid rgba(18,37,46,.06)}
+.kday svg{width:44px;height:44px;display:block}.kday .kd{font-weight:600;margin-bottom:2px}.kday p{margin:0;font-size:13.5px;line-height:1.45}
+.wx-sun{--g1:#FFF6DA;--g2:#FFE6A8}.wx-part{--g1:#FFF8E8;--g2:#E3ECF3}.wx-cloud{--g1:#F1F4F7;--g2:#DCE3E9}.wx-rain{--g1:#E8F2FB;--g2:#C9DEF1}.wx-snow{--g1:#F7FBFF;--g2:#DDEBF7}.wx-storm{--g1:#ECE8F4;--g2:#CFC6E2}.wx-fog{--g1:#F2F2EF;--g2:#DEDDD7}.wx-night{--g1:#E7EAF3;--g2:#CBD2E4}
 </style></head><body>
 <div class="k">
  <div class="kopf"><b>🌦️ Jetzt gemessen in Bad König</b><small id="stand"></small></div>
@@ -60,18 +65,69 @@ function hinweise(t,ohneFrost){var h=[],L=t.lage||{},N=t.nied||{};
  return h}
 function zeile(lab,txt,hw){return '<div class="vz"><span>'+lab+'</span><b>'+txt+(hw&&hw.length?'<i class="hw">⚠️ '+hw.join(' · ')+'</i>':'')+'</b></div>'}
 function nied(t){var s=(t.nied&&t.nied.stufe)||'';return s==='trocken'||!s?'trocken':s}
+function icSun(cx, cy, r) {
+  var g = '<g class="wa-rays" stroke="#EFA21F" stroke-width="2.4" stroke-linecap="round">';
+  for (var i = 0; i < 8; i++) {
+    var a = i * Math.PI / 4, c = Math.cos(a), s = Math.sin(a);
+    g += '<line x1="' + (cx + c * (r + 3)).toFixed(1) + '" y1="' + (cy + s * (r + 3)).toFixed(1) + '" x2="' + (cx + c * (r + 6.5)).toFixed(1) + '" y2="' + (cy + s * (r + 6.5)).toFixed(1) + '"/>';
+  }
+  return g + '</g><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#F2B233"/>';
+}
+function icMoon(x, y, k) {
+  return '<path transform="translate(' + x + ' ' + y + ') scale(' + k + ')" fill="#8FA2B6" d="M27 9a15 15 0 1 0 12 24A12 12 0 0 1 27 9z"/>';
+}
+function icCloud(x, y, k, fill) {
+  return '<g class="wa-cloud"><g transform="translate(' + x + ' ' + y + ') scale(' + k + ')" fill="' + fill + '"><circle cx="13.5" cy="23.5" r="6"/><circle cx="21.5" cy="17" r="8"/><circle cx="30.5" cy="16.5" r="6.5"/><circle cx="36" cy="24" r="5.5"/><rect x="7.5" y="22" width="34" height="8" rx="4"/></g></g>';
+}
+function wxIcon(name) {
+  var b = '';
+  var top = icCloud(0, -3, 1, '#97A8B3');
+  switch (name) {
+    case 'clear-day': b = icSun(24, 24, 8.5); break;
+    case 'clear-night': b = icMoon(2, 2, 0.95); break;
+    case 'partly-cloudy-day': b = icSun(17, 16, 6.5) + icCloud(6, 13, 0.86, '#B2C0C9'); break;
+    case 'partly-cloudy-night': b = icMoon(-2, -3, 0.72) + icCloud(6, 13, 0.86, '#B2C0C9'); break;
+    case 'fog': b = icCloud(2, -2, 0.92, '#B2C0C9') + '<g class="wa-fog" stroke="#9AAAB5" stroke-width="2.6" stroke-linecap="round"><line x1="9" y1="33" x2="39" y2="33"/><line x1="13" y1="38.5" x2="35" y2="38.5"/><line x1="9" y1="44" x2="31" y2="44"/></g>'; break;
+    case 'rain': b = top + '<g class="wa-rain" stroke="#2F7FC1" stroke-width="2.6" stroke-linecap="round"><line x1="17" y1="32" x2="14.5" y2="40"/><line x1="25" y1="32" x2="22.5" y2="40"/><line x1="33" y1="32" x2="30.5" y2="40"/><line x1="21" y1="40.5" x2="19.5" y2="45"/><line x1="29" y1="40.5" x2="27.5" y2="45"/></g>'; break;
+    case 'showers-day': b = icSun(15, 13, 6) + icCloud(4, 4, 0.92, '#97A8B3') + '<g class="wa-rain" stroke="#2F7FC1" stroke-width="2.6" stroke-linecap="round"><line x1="19" y1="35" x2="16.5" y2="42"/><line x1="28" y1="35" x2="25.5" y2="42"/></g>'; break;
+    case 'showers-night': b = icMoon(-2, -4, 0.66) + icCloud(4, 4, 0.92, '#97A8B3') + '<g class="wa-rain" stroke="#2F7FC1" stroke-width="2.6" stroke-linecap="round"><line x1="19" y1="35" x2="16.5" y2="42"/><line x1="28" y1="35" x2="25.5" y2="42"/></g>'; break;
+    case 'sleet': b = top + '<g class="wa-rain" stroke="#2F7FC1" stroke-width="2.6" stroke-linecap="round"><line x1="17" y1="32" x2="14.5" y2="40"/><line x1="31" y1="32" x2="28.5" y2="40"/></g><g class="wa-snow" fill="#7FA7C9"><circle cx="24" cy="36" r="2.4"/><circle cx="22" cy="43.5" r="2.4"/></g>'; break;
+    case 'snow': b = top + '<g class="wa-snow" fill="#7FA7C9"><circle cx="16" cy="35" r="2.5"/><circle cx="24" cy="38" r="2.5"/><circle cx="32" cy="35" r="2.5"/><circle cx="20" cy="43.5" r="2.5"/><circle cx="28" cy="43.5" r="2.5"/></g>'; break;
+    case 'snow-light': b = top + '<g class="wa-snow" fill="#7FA7C9"><circle cx="18" cy="36" r="2.4"/><circle cx="30" cy="36" r="2.4"/><circle cx="24" cy="43" r="2.4"/></g>'; break;
+    case 'flocken': b = top + '<g class="wa-snow" fill="#7FA7C9"><circle cx="24" cy="38" r="2.4"/></g>'; break;   // 24.11.2026 Schnee-Abstufung
+    case 'hail': b = top + '<g class="wa-snow" fill="#FFFFFF" stroke="#7FA7C9" stroke-width="2"><circle cx="17" cy="36" r="2.8"/><circle cx="25" cy="41" r="2.8"/><circle cx="33" cy="36" r="2.8"/></g>'; break;
+    case 'thunderstorm': b = icCloud(0, -3, 1, '#7F909C') + '<polygon class="wa-bolt" fill="#F2B233" points="26,26 17,38 23,38 20,47 31,33 25,33 28,26"/>'; break;
+    case 'wet': b = '<path class="wa-wet" fill="#2F7FC1" d="M24 8C18 18 14.5 23 14.5 28.5a9.5 9.5 0 0 0 19 0C33.5 23 30 18 24 8z"/><ellipse cx="20" cy="29" rx="2" ry="3.5" fill="#fff" opacity=".45"/>'; break;
+    case 'wind': b = '<g class="wa-wind" fill="none" stroke="#7C93A5" stroke-width="2.8" stroke-linecap="round"><path d="M6 17h24a5 5 0 1 0-5-5"/><path d="M6 25h32a5 5 0 1 1-5 5"/><path d="M6 33h18"/></g>'; break;
+    default: b = icCloud(-4, 3, 1.15, '#A3B2BC');
+  }
+  return '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">' + b + '</svg>';
+}
+function wxClass(ic) {
+  return ({ 'clear-day': 'wx-sun', 'partly-cloudy-day': 'wx-part', 'cloudy': 'wx-cloud', 'rain': 'wx-rain', 'sleet': 'wx-snow', 'snow': 'wx-snow', 'snow-light': 'wx-snow', 'flocken': 'wx-snow',
+    'hail': 'wx-storm', 'thunderstorm': 'wx-storm', 'showers-day': 'wx-rain', 'showers-night': 'wx-rain', 'fog': 'wx-fog', 'wind': 'wx-cloud', 'clear-night': 'wx-night', 'partly-cloudy-night': 'wx-night' })[ic] || 'wx-cloud';
+}
+
+function ikon(c,nacht){if(c===0||c===1)return nacht?'clear-night':'clear-day';if(c===2)return nacht?'partly-cloudy-night':'partly-cloudy-day';if(c===3)return 'cloudy';if(c===45||c===48)return 'fog';
+ if(c>=95)return 'thunderstorm';if(c===56||c===57||c===66||c===67)return 'sleet';if(c===71||c===85)return 'snow-light';if(c>=71&&c<=86)return 'snow';if(c>=80&&c<=82)return nacht?'showers-night':'showers-day';if(c>=51)return 'rain';return 'cloudy'}
+var HIM={0:'Viel Sonnenschein',1:'Überwiegend sonnig',2:'Wechsel aus Sonne und Wolken',3:'Stark bewölkt bis bedeckt',45:'Nebelig, später teils aufgelockert',48:'Nebelig mit Reif, später teils aufgelockert'};
+function himmel(c){if(HIM[c])return HIM[c];if(c>=95)return 'Gewittrig';if(c>=71&&c<=86)return 'Winterlich mit Schnee';if(c===56||c===57||c===66||c===67)return 'Gefrierender Regen';if(c>=51)return 'Wechselhaft mit Regen';return 'Wechselnd bewölkt'}
+function nsatz(t){return {trocken:'Überwiegend trocken.',vereinzelt:'Vereinzelt etwas Regen möglich, meist trocken.',schauer:'Zeitweise Schauer.',regen:'Verbreitet Regen.',gewitter:'Schauer und Gewitter möglich.'}[(t.nied&&t.nied.stufe)||'trocken']||'Überwiegend trocken.'}
+function z0(x){return k(x)}
+function karte(cls,icn,titel,txt){return '<div class="kday '+cls+'">'+wxIcon(icn)+'<div><div class="kd">'+titel+'</div><p>'+txt+'</p></div></div>'}
+function lageS(t){var L=t.lage||{},h=[];if(L.glaette&&L.glaette!=='keine')h.push(L.glaette==='glatteis'?'Glatteis möglich':'Glätte möglich');if(L.nebel&&L.nebel!=='keiner')h.push('Nebel möglich');return h}
 function vorhersage(D){
  if(!D||!D.tage)return '';var T=D.tage,h0=heute(),i=0;while(i<T.length&&T[i].datum<h0)i++;
- var t0=T[i],t1=T[i+1];if(!t0||!t1)return '';
- var std=new Date().getHours(),z='';
- var nb=(t1.nacht&&t1.nacht.orte&&t1.nacht.orte['Bad König'])?t1.nacht.orte['Bad König'].tmin:t1.tmin;
- var nw=w(t1.nacht&&t1.nacht.orte&&t1.nacht.orte['Bad König']&&t1.nacht.orte['Bad König'].wolken<40?0:t0.code);
- var nachtTxt=(t1.nacht&&t1.nacht.orte&&t1.nacht.orte['Bad König']&&t1.nacht.orte['Bad König'].wolken<40?'🌙 klar':nw[0]+' '+(t0.code<=2?'teils bewölkt':'bewölkt'))+' · bis '+g(nb);
- if(std<12){var a=w(t0.code);z+=zeile('📅 Heute',a[0]+' '+a[1]+' · bis '+g(t0.tmax)+', '+nied(t0),hinweise(t0,true));}
- z+=zeile('🌙 Kommende Nacht',nachtTxt,hinweise(t1));
- [[t1,'Morgen'],[T[i+2],'Übermorgen']].forEach(function(p){var t=p[0];if(!t)return;var b=w(t.code),wt=['So','Mo','Di','Mi','Do','Fr','Sa'][new Date(t.datum+'T12:00').getDay()];
-  z+=zeile('📅 '+p[1]+', '+wt,b[0]+' '+b[1]+' · '+g(t.tmin).replace(' °C','')+' bis '+g(t.tmax)+', '+nied(t),[]);});
- return '<div class="vh">'+z+'</div>'}
+ var t0=T[i],t1=T[i+1];if(!t0||!t1)return '';var std=new Date().getHours(),z='';
+ var bk=t1.nacht&&t1.nacht.orte&&t1.nacht.orte['Bad König'],nb=bk?bk.tmin:t1.tmin,klar=bk&&bk.wolken<40;
+ if(std<12){var a=ikon(t0.code);z+=karte(wxClass(a),a,'Heute',himmel(t0.code)+'. Höchstwerte um '+z0(t0.tmax)+' °C. '+nsatz(t0));}
+ var ni=klar?'clear-night':t0.code<=2?'partly-cloudy-night':'cloudy',fm=t1.frost_min!=null?t1.frost_min:nb;
+ var nt=(klar?'Klar':t0.code<=2?'Teils bewölkt':'Bewölkt')+', Tiefstwerte in Bad König um '+z0(nb)+' °C'+(fm<nb-0.4?', stellenweise bis '+z0(fm)+' °C':'')+'.'+(fm<=0?' Frost':'')+(lageS(t1).length?(fm<=0?', ':' ')+lageS(t1).join(', ')+'.':(fm<=0?'.':''));
+ z+=karte('wx-night',ni,'Kommende Nacht',nt);
+ [[t1,'Morgen'],[T[i+2],'Übermorgen']].forEach(function(p){var t=p[0];if(!t)return;var a=ikon(t.code),wt=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'][new Date(t.datum+'T12:00').getDay()];
+  var fr=t.tmin<=0?'Früh Frost bis '+z0(t.tmin)+' °C':'Früh um '+z0(t.tmin)+' °C';
+  z+=karte(wxClass(a),a,p[1]+', '+wt,himmel(t.code)+'. Höchstwerte um '+z0(t.tmax)+' °C. '+fr+'. '+nsatz(t));});
+ return '<div class="kgrid">'+z+'</div>'}
 function video(V,A){
  var h=new Date().getHours(),d=heute(),dat='wetter',titel='Max – Wetter am Morgen',m=V;
  if(A&&A.datum===d&&h>=19){dat='abendvideo';titel='Max – Wetter am Abend';m=A}
