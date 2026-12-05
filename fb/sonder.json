@@ -1,4 +1,14 @@
 {
- "erstellt": "2026-11-30T16:44+01:00",
- "meldungen": []
+ "erstellt": "2026-12-05T13:08+01:00",
+ "meldungen": [
+  {
+   "typ": "glaette",
+   "titel": "Glätte",
+   "emoji": "🧊",
+   "amtlich": true,
+   "stufe": "Stufe 1 – Wetterwarnung",
+   "bild": "sonder-glaette.jpg",
+   "text": "🧊 WETTER-SONDERMELDUNG für den Odenwald: Glätte 🧊\n\n⚠️ Stufe 1 – Wetterwarnung\n📍 Gilt für: ganzer Odenwaldkreis\n• DWD: Amtliche WARNUNG vor GLÄTTE\n🕒 Gültig von heute 18:00 Uhr bis morgen 10:00 Uhr\n\n👉 Hinweis auf: Rutschgefahr. \n\nLive-Werte, Radar & Warnungen 👉 https://wetter-badkoenig.de\n#Odenwald #Odenwaldkreis #BadKönig #Wetter #Glätte #Unwetter"
+  }
+ ]
 }
