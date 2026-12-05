@@ -51,10 +51,10 @@ var RI=['Nord','Nordost','Ost','Südost','Süd','Südwest','West','Nordwest'];
 function ri(d){return RI[Math.round(((d%360)+360)%360/45)%8]}
 function hol(u){return fetch(B+u+(u.indexOf('?')<0?'?':'&')+'t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
 function heute(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
-function hinweise(t){var h=[],L=t.lage||{},N=t.nied||{};
+function hinweise(t,ohneFrost){var h=[],L=t.lage||{},N=t.nied||{};
  if(L.glaette&&L.glaette!=='keine')h.push(L.glaette==='glatteis'?'Glatteis möglich':'Glätte möglich');
  if(L.nebel&&L.nebel!=='keiner')h.push('Nebel möglich');
- if(t.frost_min!=null&&t.frost_min<0)h.push('Frost bis '+g(t.frost_min));
+ if(ohneFrost){}else if(t.frost_min!=null&&t.frost_min<0)h.push('Frost bis '+g(t.frost_min));
  else if(t.frost_min===0)h.push('stellenweise bis an den Gefrierpunkt');
  if(N.schnee_tal)h.push('Schnee möglich');
  return h}
@@ -67,10 +67,10 @@ function vorhersage(D){
  var nb=(t1.nacht&&t1.nacht.orte&&t1.nacht.orte['Bad König'])?t1.nacht.orte['Bad König'].tmin:t1.tmin;
  var nw=w(t1.nacht&&t1.nacht.orte&&t1.nacht.orte['Bad König']&&t1.nacht.orte['Bad König'].wolken<40?0:t0.code);
  var nachtTxt=(t1.nacht&&t1.nacht.orte&&t1.nacht.orte['Bad König']&&t1.nacht.orte['Bad König'].wolken<40?'🌙 klar':nw[0]+' '+(t0.code<=2?'teils bewölkt':'bewölkt'))+' · bis '+g(nb);
- if(std<12){var a=w(t0.code);z+=zeile('📅 Heute',a[0]+' '+a[1]+' · bis '+g(t0.tmax)+', '+nied(t0),hinweise(t0));}
- z+=zeile('🌙 Heute Nacht',nachtTxt,hinweise(t1));
- if(std>=12){var b=w(t1.code),wt=['So','Mo','Di','Mi','Do','Fr','Sa'][new Date(t1.datum+'T12:00').getDay()];
-  z+=zeile('📅 Morgen, '+wt,b[0]+' '+b[1]+' · '+g(t1.tmin).replace(' °C','')+' bis '+g(t1.tmax)+', '+nied(t1),[]);}
+ if(std<12){var a=w(t0.code);z+=zeile('📅 Heute',a[0]+' '+a[1]+' · bis '+g(t0.tmax)+', '+nied(t0),hinweise(t0,true));}
+ z+=zeile('🌙 Kommende Nacht',nachtTxt,hinweise(t1));
+ [[t1,'Morgen'],[T[i+2],'Übermorgen']].forEach(function(p){var t=p[0];if(!t)return;var b=w(t.code),wt=['So','Mo','Di','Mi','Do','Fr','Sa'][new Date(t.datum+'T12:00').getDay()];
+  z+=zeile('📅 '+p[1]+', '+wt,b[0]+' '+b[1]+' · '+g(t.tmin).replace(' °C','')+' bis '+g(t.tmax)+', '+nied(t),[]);});
  return '<div class="vh">'+z+'</div>'}
 function video(V,A){
  var h=new Date().getHours(),d=heute(),dat='wetter',titel='Max – Wetter am Morgen',m=V;
