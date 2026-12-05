@@ -1681,6 +1681,91 @@ def abendstory_info(days, warn, path, k):
     im.save(path, quality=90)
 
 
+def morgenstory_info(days, warn, path, k):
+    """Morgen-Story (1080x1920) nur für den Vormittag – 05.12.2026 (Kingman): Jetzt gemessen · Bis Mittag ·
+    Karte um 10 Uhr · Stundenleiste 7–13 Uhr · Gut zu wissen · Hinweis auf die Mittagsstory."""
+    d = days[0]; L = d.get('lage') or {}
+    W, H = 1080, 1920
+    im = Image.new('RGB', (W, H)); dr = ImageDraw.Draw(im)
+    for y in range(H):
+        t = y / H; dr.line([0, y, W, y], fill=(int(60 + 90 * t), int(130 + 70 * t), int(205 + 30 * t)))
+    for y in range(150):
+        dr.line([0, y, W, y], fill=(int(30 + 20 * y / 150), int(90 + 30 * y / 150), int(170 + 20 * y / 150)))
+    dr.rectangle([0, 150, W, 157], fill=(245, 175, 40))
+    dr.text((40, 34), 'HEUTE VORMITTAG', font=font(56, True), fill=(255, 255, 255))
+    dr.text((40, 100), 'Odenwaldkreis · %s, %d. %s' % (TAGE[d['datum'].weekday()], d['datum'].day, MONATE[d['datum'].month - 1]), font=font(34), fill=(225, 238, 252))
+    grau, dunkel, weiss = (120, 135, 155), (35, 55, 85), (255, 255, 255)
+    def kasten(x0, y0, x1, y1, titel, farbe=None):
+        dr.rounded_rectangle([x0, y0, x1, y1], radius=28, fill=farbe or weiss)
+        dr.text(((x0 + x1) / 2, y0 + 34), titel, font=font(27, True), fill=(255, 230, 150) if farbe else grau, anchor='mm')
+    vm = [x for x in d.get('stunden') or [] if 7 <= x['h'] <= 13]
+    # 1) Jetzt gemessen | Bis Mittag
+    y0, h0 = 180, 290
+    live = live_station()
+    kasten(40, y0, 520, y0 + h0, 'JETZT GEMESSEN')
+    if live:
+        dr.text((280, y0 + 112), ('%.1f°' % live['temp']).replace('.', ','), font=font(104, True), fill=(214, 88, 36), anchor='mm')
+        dr.text((280, y0 + 180), 'Bad König · %s Uhr' % live['zeit'], font=font(27, True), fill=dunkel, anchor='mm')
+        km = lambda v: '–' if v is None else '%d km/h' % round(v)
+        for i, (a_, b_) in enumerate([('Feuchte', '–' if live.get('feuchte') is None else '%d %%' % live['feuchte']), ('Wind', km(live.get('wind'))), ('Böen', km(live.get('boe')))]):
+            x = 120 + i * 160
+            dr.text((x, y0 + 222), a_, font=font(22), fill=grau, anchor='mm'); dr.text((x, y0 + 256), b_, font=font(27, True), fill=dunkel, anchor='mm')
+    kasten(560, y0, 1040, y0 + h0, 'BIS MITTAG', (40, 95, 170))
+    tmin_v, tmax_v = round(min(x['t'] for x in vm)), round(max(x['t'] for x in vm))
+    tv = '%d°' % tmax_v if tmin_v == tmax_v else '%d bis %d°' % (tmin_v, tmax_v)
+    dr.text((800, y0 + 112), tv, font=font(76 if len(tv) <= 9 else 62, True), fill=weiss, anchor='mm')
+    dr.text((800, y0 + 168), 'in Bad König, 7 bis 13 Uhr', font=font(25), fill=(215, 228, 248), anchor='mm')
+    cvm = max(set(x.get('code', 3) for x in vm), key=lambda c: sum(1 for x in vm if x.get('code', 3) == c))
+    wv = wort(cvm); wv = wv[0].upper() + wv[1:]
+    dr.text((800, y0 + 212), wv, font=font(29, True), fill=(235, 242, 252), anchor='mm')
+    rpv = max(x['rp'] for x in vm)
+    nass = [x['h'] for x in vm if x['rp'] >= 40]
+    z2 = 'bis Mittag trocken' if rpv < 30 else ('ab %d Uhr Regen möglich' % nass[0] if nass else 'zeitweise etwas nass')
+    dr.text((800, y0 + 254), z2, font=font(27, True), fill=(255, 235, 160) if rpv >= 30 else (205, 222, 245), anchor='mm')
+    # 2) Karte um 10 Uhr
+    y1 = y0 + h0 + 20; hk = 720
+    dr.rounded_rectangle([40, y1, W - 40, y1 + hk], radius=28, fill=(232, 240, 250))
+    dr.text((W / 2, y1 + 36), 'SO SIEHT ES UM 10 UHR AUS', font=font(30, True), fill=(40, 70, 130), anchor='mm')
+    if k is not None:
+        sk = min(980 / k.width, (hk - 80) / k.height); kk = k.resize((int(k.width * sk), int(k.height * sk)), Image.LANCZOS)
+        im.paste(kk, ((W - kk.width) // 2, y1 + 66 + (hk - 76 - kk.height) // 2), kk); dr = ImageDraw.Draw(im)
+    # 3) Stundenleiste 7–13 Uhr
+    y2 = y1 + hk + 20; h2 = 230
+    kasten(40, y2, W - 40, y2 + h2, 'SO GEHT ES DURCH DEN VORMITTAG · BAD KÖNIG')
+    for i, x in enumerate(vm):
+        cx = 50 + 980 / len(vm) * (i + .5)
+        dr.text((cx, y2 + 76), '%d Uhr' % x['h'], font=font(23), fill=grau, anchor='mm')
+        c_ = x.get('code', 3) if x['rp'] < 30 or x.get('code', 3) >= 51 else 80
+        icon(dr, cx, y2 + 122, 52, c_, auf_weiss=True)
+        tt = round(x['t'])
+        dr.text((cx, y2 + 170), '%d°' % tt, font=font(31, True), fill=t_farbe(tt), anchor='mm')
+        dr.text((cx, y2 + 204), '%d %%' % x['rp'], font=font(21, True), fill=(43, 123, 214) if x['rp'] >= 30 else (165, 175, 190), anchor='mm')
+    # 4) Gut zu wissen | Am Nachmittag
+    y3 = y2 + h2 + 20; h3 = 290
+    kasten(40, y3, 1040, y3 + h3, 'GUT ZU WISSEN FÜR DEN VORMITTAG')
+    ks = kratzen_stufe(d)
+    tips = []
+    if ks == 'ueberall': tips.append('Heute früh Scheiben kratzen')
+    elif ks == 'stellenweise': tips.append('Stellenweise Scheiben kratzen')
+    if L.get('glaette', 'keine') != 'keine': tips.append('Glätte möglich – vorsichtig fahren')
+    if L.get('nebel', 'keiner') != 'keiner': tips.append('Nebel möglich bis etwa %d Uhr' % L.get('nebel_bis', 10))
+    tips.append('Bis Mittag trocken – kein Schirm nötig' if rpv < 30 else 'Schirm einpacken')
+    if (d.get('boe') or 0) >= 45: tips.append('Böiger Wind bis %d km/h' % round(d['boe']))
+    fe = d.get('fenster') or {}
+    if fe.get('sonnig') and fe.get('von') is not None: tips.append(('Sonne erst am Nachmittag (ca. %d–%d Uhr)' if fe['von'] >= 12 else 'Sonnig etwa %d–%d Uhr') % (fe['von'], fe['bis']))
+    if live and live.get('temp') is not None and live['temp'] < 3: tips.append('Frisch – warm anziehen')
+    for i, t_ in enumerate(tips[:4]):
+        yy = y3 + 96 + i * 50
+        dr.ellipse([80, yy - 8, 96, yy + 8], fill=(245, 175, 40))
+        dr.text((112, yy), t_, font=font(30, True), fill=dunkel, anchor='lm')
+    if warn:
+        dr.rounded_rectangle([40, y3 + h3 + 14, 1040, y3 + h3 + 70], radius=20, fill=(200, 45, 45))
+        dr.text((540, y3 + h3 + 42), 'DWD: ' + warn[0][:60], font=font(26, True), fill=weiss, anchor='mm')
+    dr.text((W / 2, H - 100), 'Mehr zum Nachmittag ab 12 Uhr in der Mittagsstory ›', font=font(28, True), fill=(30, 60, 110), anchor='mm')
+    dr.text((W / 2, H - 52), 'wetter-badkoenig.de', font=font(48, True), fill=(20, 45, 95), anchor='mm')
+    im.save(path, quality=90)
+
+
 def story(days, warn, path, abends=False):
     """Instagram-Story (1080x1920). morgens: das Wetter von heute (fb/story.jpg),
     abends: der Ausblick auf morgen in Abendfarben (fb/abendstory.jpg).
@@ -1697,8 +1782,17 @@ def story(days, warn, path, abends=False):
     k = None; NA = d.get('nacht') if abends else None
     try:
         if NA: k = web_karte({}, d, gross=1.35, nacht=True, werte={WEB_NAMEN.get(o, o): dict(t=v['tmin'], wx=nacht_wx(o, v, days)) for o, v in NA['orte'].items()})
-        else: k = web_karte(story_orte(days, n), d, codef=ort_code_tag, gross=1.35)
+        elif abends: k = web_karte(story_orte(days, n), d, codef=ort_code_tag, gross=1.35)
     except Exception as e: print('Story-Karte nicht möglich:', e)
+    if not abends:   # 05.12.2026 (Kingman): Morgen-Story zeigt nur den Vormittag – Karte mit den Werten um 10 Uhr
+        try:
+            S = json.load(open(os.path.join(os.path.dirname(OUT), 'data', 'odenwald-stunden.json'), encoding='utf-8'))
+            i10 = next(i for i, z in enumerate(S['zeiten']) if z.endswith('T10:00'))
+            k10 = web_karte({}, d, gross=1.35, werte={WEB_NAMEN.get(o, o): dict(t=v['t'][i10], wx=v['wx'][i10]) for o, v in S['orte'].items() if v['t'][i10] is not None})
+        except Exception as e:
+            print('Vormittagskarte (10 Uhr) nicht möglich, nehme Tageskarte:', e); k10 = web_karte(story_orte(days, n), d, codef=ort_code_tag, gross=1.35)
+        try: return morgenstory_info(days, warn, path, k10)
+        except Exception as e: print('Neue Morgen-Story nicht möglich, bisheriger Aufbau:', e); k = k10
     if abends and NA and k is not None:   # 04.12.2026 (Kingman: „so informativ wie den Mittagsausblick“)
         try: return abendstory_info(days, warn, path, k)
         except Exception as e: print('Neue Abend-Story nicht möglich, bisheriger Aufbau:', e)

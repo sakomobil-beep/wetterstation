@@ -263,7 +263,7 @@ def fb_story(datei):
     return False
 
 
-TH_STORY = {'story': '🌤️ Das Wetter für heute in Bad König und im Odenwald.',
+TH_STORY = {'story': '🌤️ So wird der Vormittag in Bad König und im Odenwald – mehr zum Nachmittag ab 12 Uhr.',   # 05.12.2026
             'abendstory': '🌙 So wird das Wetter morgen im Odenwald.'}
 
 
