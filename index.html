@@ -2539,7 +2539,7 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
 
   <p class="foot" id="ortLinks">Wetter im Odenwald, live gemessen: <a href="michelstadt.html">Michelstadt</a> · <a href="hoechst.html">Höchst</a> · <a href="breuberg.html">Breuberg</a> · <a href="mossautal.html">Mossautal</a> · <a href="oberzent.html">Oberzent</a> · <a href="reichelsheim.html">Reichelsheim</a> · <a href="brombachtal.html">Brombachtal</a> · <a href="luetzelbach.html">Lützelbach</a></p>
   <!-- SEO-JETZT ANFANG --><p class="foot" id="seoJetzt" data-std="05.12.2026 11">Aktuell in Bad König (eigene Station, 10:57 Uhr): 2,5 °C, 80 % Luftfeuchte, Wind 4 km/h, Böen 4 km/h, Luftdruck 1037 hPa, Regen heute 0,0 l/m².</p><!-- SEO-JETZT ENDE -->
-  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 05.12.2026, 11:27 Uhr</span></p>
+  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 05.12.2026, 11:38 Uhr</span></p>
 
 </div>
 
@@ -4764,28 +4764,41 @@ function loadRegion() {
 }
 /* 3-Tage-Vorhersage für den ganzen Odenwaldkreis (Täler und Höhen zusammengefasst) */
 function rgKreisTag(ds) {
+  /* 05.12.2026 (Kingman: Kreis nach demselben Schema wie Bad König): Am Morgen – Im weiteren Tagesverlauf – Am Abend – In der Nacht, Täler und Höhen */
   var tage = RG_TOWNS.map(function (t) { return { t: t, d: rgDay(t, ds) }; }).filter(function (x) { return x.d; });
   if (tage.length < 3) return null;
   var tal = tage.filter(function (x) { return x.t.el < 300; }), hoch = tage.filter(function (x) { return x.t.el >= 300; });
   var mx = function (a, k, f) { var v = a.map(function (x) { return x.d[k]; }).filter(function (v) { return v !== null && v !== undefined; }); return v.length ? f.apply(null, v) : null; };
   var cnt = {}, best = null;
   tage.forEach(function (x) { cnt[x.d.icon] = (cnt[x.d.icon] || 0) + 1; if (!best || cnt[x.d.icon] > cnt[best]) best = x.d.icon; });
-  var sky = (SKY_DAY[best] || 'Wechselnd bewölkt').replace(', zwischendurch Sonne', '');
-  var out = [sky + '.'];
-  var tx = mx(tal, 'tmax', Math.max), hx = mx(hoch, 'tmax', Math.max), tn = ds === todayStr() ? mx(tage, 'nmin', Math.min) : null, hn_ = tn !== null;
-  if (tn === null) tn = mx(tage, 'tmin', Math.min);
-  if (tx !== null) out.push('Höchstwerte in den Tälern um ' + nf(tx, 0) + ' °C' + (hx !== null ? ', auf den Höhen um ' + nf(hx, 0) + ' °C' : '') + '.');
-  if (tn !== null) out.push((hn_ ? 'Kommende Nacht ' : 'Früh ') + (tn <= 0 ? 'Frost bis ' : 'um ') + nf(tn, 0) + ' °C' + (tn <= 0 ? ', Glätte möglich' : '') + '.');
+  var heute = ds === todayStr(), jetzt = Date.now() - 3600000, N = (typeof NIED !== 'undefined' && NIED[ds]) || null;
+  function std(liste, von, bis, off, ganz) { var a = parseYmd(addDays(ds, off || 0)); a.setHours(von); var b = parseYmd(addDays(ds, off || 0)); b.setHours(bis); var r = [];
+    liste.forEach(function (x) { (x.d.alle || x.d.hours || []).forEach(function (h) { if (h.t >= a && h.t <= b && (ganz || !heute || h.t.getTime() >= jetzt)) r.push(h); }); }); return r; }
+  function temps(hs) { return hs.map(function (h) { return h.temp; }).filter(function (v) { return v !== null && v !== undefined; }); }
+  function himmel(hs, nacht, k) { var ic = summarize(ds, hs, nacht).icon;
+    if (/^(rain|showers-day|showers-night|sleet|snow|snow-light|flocken|hail|thunderstorm)$/.test(ic) && (!k || !N || ['schauer', 'regen', 'gewitter'].indexOf(N[k]) < 0)) ic = 'cloudy';
+    if (nacht && ic === 'cloudy') return 'bewölkt';
+    return TEIL_TXT[ic] || 'wechselnd bewölkt'; }
+  function sp(v) { var lo = Math.round(minOf(v)), hi = Math.round(maxOf(v)); return lo === hi ? 'um ' + nf(lo, 0) + ' °C' : nf(lo, 0) + ' bis ' + nf(hi, 0) + ' °C'; }
+  var winter = [9, 10, 11, 0, 1, 2].indexOf(parseYmd(ds).getMonth()) >= 0, out = [];
+  [['Am Morgen', 6, 10, 'vm'], ['Im weiteren Tagesverlauf', 11, 16, 'nm'], ['Am Abend', 17, 21, 'ab']].forEach(function (t) {
+    var ht = std(tal, t[1], t[2]), hh = std(hoch, t[1], t[2]); if (temps(ht).length < 2) return;
+    var satz = t[0] + ' ' + himmel(ht.concat(hh), t[0] === 'Am Abend' && winter, t[3]);
+    if (t[3] === 'nm' && temps(hh).length) satz += ', in den Tälern um ' + nf(Math.round(maxOf(temps(ht))), 0) + ' °C, auf den Höhen um ' + nf(Math.round(maxOf(temps(hh))), 0) + ' °C';
+    else satz += ' bei ' + sp(temps(ht).concat(temps(hh)));
+    out.push(satz + '.');
+  });
+  var na = std(tage, 22, 23).concat(std(tage, 0, 7, 1)), nv = temps(na), tn = nv.length >= 4 ? minOf(nv) : mx(tage, 'tnacht', Math.min);
+  if (tn !== null) out.push('In der Nacht ' + (na.length ? himmel(na, true) + ', ' : '') + (Math.round(tn) < 0 ? 'Frost bis ' + nf(Math.round(tn), 0) + ' °C, Glätte möglich.' : Math.round(tn) === 0 ? 'Tiefstwerte um den Gefrierpunkt, Glätte möglich.' : 'Tiefstwerte um ' + nf(Math.round(tn), 0) + ' °C.'));
   var pmax = mx(tage, 'prob', Math.max);
   var schneeH = hoch.some(function (x) { return /^(snow|snow-light|sleet)$/.test(x.d.icon); }), schneeT = tal.some(function (x) { return /^(snow|snow-light|sleet)$/.test(x.d.icon); });
   if (schneeT) out.push('Schneefall bis in die Täler möglich.');
   else if (schneeH) out.push('Auf den Höhen Schnee oder Schneeregen möglich.');
-  else if (typeof NIED !== 'undefined' && NIED[ds] && NIED[ds].stufe) {   /* 21.11.2026: Regen-Satz aus der gemeinsamen Einstufung (wie Max), nicht aus den Rohwerten je Ort über den ganzen Kalendertag */
-    out.push({ trocken: 'Überwiegend trocken.', vereinzelt: 'Vereinzelt etwas Regen möglich, meist trocken.', schauer: 'Zeitweise Schauer.', regen: 'Verbreitet Regen.', gewitter: 'Schauer und Gewitter möglich.' }[NIED[ds].stufe] || 'Überwiegend trocken.');
-  }
+  else if (N && N.stufe) out.push({ trocken: 'Überwiegend trocken.', vereinzelt: 'Vereinzelt etwas Regen möglich, meist trocken.', schauer: 'Zeitweise Schauer.', regen: 'Verbreitet Regen.', gewitter: 'Schauer und Gewitter möglich.' }[N.stufe] || 'Überwiegend trocken.');
   else if (pmax !== null) out.push(pmax >= 70 ? 'Verbreitet Regen.' : pmax >= 40 ? 'Zeitweise Regen möglich.' : 'Überwiegend trocken.');
   var gx = mx(tage, 'gust', Math.max);
   if (gx !== null && gx >= 50) out.push('Windig, auf den Höhen Böen bis ' + nf(gx, 0) + ' km/h.');
+  var tx = mx(tal, 'tmax', Math.max), hx = mx(hoch, 'tmax', Math.max);
   return { icon: best, tmax: tx !== null ? tx : hx, tmin: tn, text: out.join(' ') };
 }
 /* Tendenz für den Kreis (17.11.2026): nach den sicheren Tagen nur eine grobe Richtung in Worten – aus der Vorhersage für Bad König
@@ -4838,6 +4851,13 @@ function rgDays(hours) {
     var v = hours.filter(function (h) { return h.t.getTime() >= Date.now() - 3600000 && h.t <= bis && h.temp !== null; }).map(function (h) { return h.temp; });
     if (v.length >= (frueh ? 1 : 6)) td.nmin = minOf(v);
   }
+  /* 05.12.2026 (Kingman: Kreis wie Bad König): Tiefstwert der Nacht danach (18 bis 9 Uhr) je Ort */
+  Object.keys(out).forEach(function (ds) {
+    var a = parseYmd(ds); a.setHours(18); var b = parseYmd(addDays(ds, 1)); b.setHours(9);
+    var nv = hours.filter(function (h) { return h.t >= a && h.t <= b && h.temp !== null && (ds !== todayStr() || h.t.getTime() >= Date.now() - 3600000); }).map(function (h) { return h.temp; });
+    if (nv.length >= 6) out[ds].tnacht = minOf(nv);
+    out[ds].alle = hours;
+  });
   return out;
 }
 function rgDay(t, ds) {
@@ -4845,7 +4865,7 @@ function rgDay(t, ds) {
     var hd = FC.days.filter(function (x) { return x.date === ds; })[0] || null;
     if (!hd) return null;
     var fw = (ds === todayStr() ? messFrueh() : null); if (fw === null) fw = fruehWert(hd.hours); var nm = ds === todayStr() ? nachtMin() : null;
-    return Object.assign({}, hd, { tmin: fw !== null ? fw : hd.tmin, nmin: nm });
+    return Object.assign({}, hd, { tmin: fw !== null ? fw : hd.tmin, nmin: nm, tnacht: nachtNach(ds), alle: FC.hours });
   }
   var d = RG.data[t.id] && RG.data[t.id][ds];
   if (d) return d;
@@ -4992,7 +5012,7 @@ function renderRegion() {
       var L = (OW.d.verlauf || {})[t.n.replace('Station ', '')] || [], gm = L.length ? Math.max.apply(null, L.map(function (p) { return p[1]; })) : null;
       if (gm !== null && gm > d.tmax) d = Object.assign({}, d, { tmax: gm });
     }
-    var tt = d ? nf(d.tmax, 0) + '°' : '–', tl = d ? ' / ' + nf(d.tmin, 0) + '°' : '';
+    var tt = d ? nf(d.tmax, 0) + '°' : '–', tl = d ? ' / ' + nf(d.tnacht !== undefined && d.tnacht !== null ? d.tnacht : d.tmin, 0) + '°' : '';
     /* 22.11.2026: Kacheln im selben Stil wie „Jetzt im Odenwald“ (Stil C: helle Karte, Farbstreifen, kleines Symbol) */
     var nm = t.n.replace(' i. Odw.', '').replace('Station ', ''), tx = d ? 26 : 13, bw = Math.round(tx + Math.max((tt + tl).length * 6.2, nm.length * 4.3) + 8), bh = 28;
     var bx = op ? q[0] + op[0] - (d && op[0] < 0 ? 18 : 0) : x, by = y, f = tColor(d && d.tmax, true);
@@ -5013,9 +5033,9 @@ function renderRegion() {
   rows = zeilen.map(function (z) { return z.html; }).join('');
   var th = function (k, txt) { var akt = RGS.k === k; return '<th data-s="' + k + '"' + (akt ? ' class="sakt"' : '') + ' title="Antippen zum Sortieren">' + txt + ' ' + (akt ? (RGS.r > 0 ? '▼' : '▲') : '↕') + '</th>'; };
   var kt = rgKreisTag(ds);
-  box.innerHTML = '<div class="region2"><div class="rleft"><h3>Odenwaldkreis · ' + esc(dayLabel(ds)) + '</h3><p class="rsub">Höchst- und Tiefstwerte für ' + esc(longDate(ds)) + '</p>' +
+  box.innerHTML = '<div class="region2"><div class="rleft"><h3>Odenwaldkreis · ' + esc(dayLabel(ds)) + '</h3><p class="rsub">Höchstwerte für ' + esc(longDate(ds)) + ' und Tiefstwerte der Nacht danach</p>' +
     (kt && kt.text ? '<div class="rtext">' + esc(kt.text) + '</div>' : '') +
-    '<table class="rtab"><tr><th data-s="" title="Reihenfolge von Nord nach Süd">Ort</th>' + th('el', 'Höhe') + th('tmax', 'Höchst / Tief') + th('regen', 'Regen') + '</tr>' + rows + '</table>' +
+    '<table class="rtab"><tr><th data-s="" title="Reihenfolge von Nord nach Süd">Ort</th>' + th('el', 'Höhe') + th('tmax', 'Höchst / Nacht') + th('regen', 'Regen') + '</tr>' + rows + '</table>' +
     '<p class="rsub" style="margin:8px 0 0">Antippen hebt den Ort in Karte und Tabelle hervor, die Spaltenköpfe sortieren die Tabelle. Station Bad König: an die Station angepasste Präzisions-Vorhersage · übrige Orte: Mischung aus ICON-D2, AROME, ECMWF und ICON-EU für die Höhe des Ortes.</p>' + rgKreis3(kt && kt.text ? ds : null) + '</div>' +
     '<div class="rmapcol">' + rgSchalter() + '<div class="rmap relief' + rgVersteckt() + '" id="rgMap"><div class="rginfo" id="rgInfo" hidden></div><div class="rgzoom"><button type="button" data-z="1.4" aria-label="Hineinzoomen">+</button><button type="button" data-z="0.7" aria-label="Herauszoomen">−</button><button type="button" data-z="0" aria-label="Ansicht zurücksetzen">⟲</button></div><svg id="rgSvg" viewBox="' + RGV.vb.join(' ') + '" role="img" aria-label="Reliefkarte des Odenwaldkreises mit Vorhersage">' +
     '<defs><clipPath id="rgClip"><polygon points="' + poly + '"/></clipPath></defs>' +
