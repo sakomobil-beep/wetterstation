@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-05T11:08+01:00",
+ "stand": "2026-12-05T13:10+01:00",
  "nacht": {
   "von": "2026-12-05T18:00",
   "bis": "2026-12-06T10:00",
@@ -25,7 +25,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 40,
-   "tmin": -3.1,
+   "tmin": -3.2,
    "arten": {
     "keine": 60,
     "reif": 40,
@@ -39,7 +39,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 55,
-   "tmin": -3.0,
+   "tmin": -3.1,
    "arten": {
     "keine": 45,
     "reif": 55,
@@ -50,13 +50,13 @@
    "name": "Höchst"
   },
   "Michelstadt": {
-   "stufe": "reif",
-   "farbe": "gelb",
-   "anteil": 55,
-   "tmin": -3.0,
+   "stufe": "keine",
+   "farbe": "gruen",
+   "anteil": 15,
+   "tmin": -2.9,
    "arten": {
-    "keine": 45,
-    "reif": 55,
+    "keine": 85,
+    "reif": 15,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -67,7 +67,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 15,
-   "tmin": -2.9,
+   "tmin": -3.0,
    "arten": {
     "keine": 85,
     "reif": 15,
@@ -95,7 +95,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 40,
-   "tmin": -2.4,
+   "tmin": -2.6,
    "arten": {
     "keine": 60,
     "reif": 40,
@@ -109,7 +109,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 55,
-   "tmin": -2.9,
+   "tmin": -3.0,
    "arten": {
     "keine": 45,
     "reif": 55,
@@ -136,11 +136,11 @@
   "Fränkisch-Crumbach": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 55,
+   "anteil": 85,
    "tmin": -2.8,
    "arten": {
-    "keine": 45,
-    "reif": 55,
+    "keine": 15,
+    "reif": 85,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -150,11 +150,11 @@
   "Brensbach": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 55,
-   "tmin": -3.3,
+   "anteil": 85,
+   "tmin": -3.1,
    "arten": {
-    "keine": 45,
-    "reif": 55,
+    "keine": 15,
+    "reif": 85,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -165,7 +165,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 15,
-   "tmin": -2.3,
+   "tmin": -2.5,
    "arten": {
     "keine": 85,
     "reif": 15,
