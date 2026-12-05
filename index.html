@@ -2539,7 +2539,7 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
 
   <p class="foot" id="ortLinks">Wetter im Odenwald, live gemessen: <a href="michelstadt.html">Michelstadt</a> · <a href="hoechst.html">Höchst</a> · <a href="breuberg.html">Breuberg</a> · <a href="mossautal.html">Mossautal</a> · <a href="oberzent.html">Oberzent</a> · <a href="reichelsheim.html">Reichelsheim</a> · <a href="brombachtal.html">Brombachtal</a> · <a href="luetzelbach.html">Lützelbach</a></p>
   <!-- SEO-JETZT ANFANG --><p class="foot" id="seoJetzt" data-std="05.12.2026 10">Aktuell in Bad König (eigene Station, 09:57 Uhr): 2,3 °C, 81 % Luftfeuchte, windstill, Luftdruck 1037 hPa, Regen heute 0,0 l/m².</p><!-- SEO-JETZT ENDE -->
-  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 05.12.2026, 09:58 Uhr</span></p>
+  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 05.12.2026, 10:06 Uhr</span></p>
 
 </div>
 
@@ -3988,7 +3988,8 @@ function dayText(d) {
   if (!d.night && sh >= 1 && d.icon !== 'clear-day') out.push(sh === 1 ? 'Etwa eine Sonnenstunde.' : 'Etwa ' + sh + ' Sonnenstunden.');
   if (d.wind !== null) out.push(windWord(d.wind) + (d.dir !== null ? ' aus ' + dirLong(d.dir) : '') + (d.gust !== null && d.gust >= 40 ? ', Böen bis ' + nf(d.gust, 0) + ' km/h' : '') + '.');
   var fm = d.frostMin !== undefined ? d.frostMin : d.tmin;
-  if (fm !== null && fm <= 0) out.push('Frostgefahr.');
+  if (d.nachtMin !== undefined && d.nachtMin !== null) out.push((new Date().getHours() < 6 ? 'In dieser Nacht' : 'In der kommenden Nacht') + ' bis ' + nf(d.nachtMin, 0) + ' °C' + (fm !== null && fm <= 0 ? ', Frostgefahr.' : '.'));   /* 05.12.2026 */
+  else if (fm !== null && fm <= 0) out.push('Frostgefahr.');
   else if (fm !== null && fm <= 2 && d.cloud !== null && d.cloud <= 30 && (d.wind === null || d.wind <= 10)) out.push('Örtlich Bodenfrost möglich.');   // nur klar + windstill
   if (d.conf === 'gering') out.push('Unsichere Vorhersage – die Wettermodelle sind sich noch uneinig.');
   return out.join(' ');
@@ -4511,9 +4512,9 @@ function messFrueh() {
     return v.length >= 3 && Date.now() >= t0 + 6 * 3600000 ? minOf(v) : null;
   } catch (e) { return null; }
 }
+function tagMin(d) { var fw = d.date === todayStr() ? messFrueh() : null; if (fw === null) fw = fruehWert(d.hours); if (fw === null) fw = d.tmin; return fw; }
 function minTxt(d) {
-  var fw = d.date === todayStr() ? messFrueh() : null;
-  if (fw === null) fw = fruehWert(d.hours); if (fw === null) fw = d.tmin;
+  var fw = tagMin(d);
   var out = nf(fw, 0) + '°';
   if (d.date === todayStr()) {
     var n = nachtMin();
@@ -4579,7 +4580,7 @@ function selectFcDay(ds) {
     b.setAttribute('aria-pressed', b.getAttribute('data-date') === ds ? 'true' : 'false');
   });
   $('fcDayTitle').textContent = longDate(ds);
-  $('fcDayText').textContent = dayText(ds === todayStr() ? Object.assign({}, d, { frostMin: effMin(d), tmin: effMin(d) }) : d)   /* 15.11.2026: Text nimmt wie die Kachel den Tiefstwert der kommenden Nacht */;
+  $('fcDayText').textContent = dayText(ds === todayStr() ? Object.assign({}, d, { frostMin: effMin(d), tmin: tagMin(d), nachtMin: nachtMin() }) : d)   /* 05.12.2026: Text nimmt wie die Kachel den Frühwert, die kommende Nacht als eigener Satz */;
   $('fcHero').className = 'fchero ' + wxClass(d.icon);
   $('fcBigIc').innerHTML = wxIcon(d.icon);
   $('fcCond').textContent = (ICON_TXT[d.icon] || '') + (ds === todayStr() ? ' · heute' : ds === addDays(todayStr(), 1) ? ' · morgen' : '');
