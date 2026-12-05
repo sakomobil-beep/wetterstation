@@ -968,6 +968,7 @@ def skript_abend(days, warn, heute, orte=None):
     if not wochenende and paar:   # 22.11.2026: Merksatz zum Schluss
         seg[-1]['text'] += ' ' + kurz_gesagt(paar[0], 'morgen'); seg[-1]['kurz_tag'] = paar[0]   # 02.12.2026: Selbstkontrolle prüft ihn gegen morgen, nicht übermorgen
     seg.append(dict(art='cta', bg='studio', text=folgen_fuer(heute, rnd, bool(warn), abend=True)))   # Aufruf zum Folgen (wie im Morgenvideo)
+    if BDKNG_AN: seg.append(bdkng_segment(rnd, 'studio', abend=True))
     seg.append(dict(art='outro', bg='studio', text=frisch(rnd, 'abend_ende', ['Das war euer Odenwald-Wetter am Abend.', 'So viel für heute aus dem Studio.', 'Das war es für heute von mir.',
                                                                              'Und damit Feierabend hier im Studio.', 'Das war der Tag in Zahlen.'], tage=4)
                     + ' ' + frisch(rnd, 'abend_gute_nacht', ['Kommt gut durch die Nacht – bis morgen früh beim Morgenvideo!',
@@ -1463,6 +1464,7 @@ def skript(days, warn, heute, nur_special=False):
         FRAGE[0] = frage_fuer(a, heute, rnd)
         seg.append(dict(art='frage', bg='schloss', frage=FRAGE[0], text=(kurz_gesagt(a) + ' ' if warnstufe < 3 else '') + FRAGE[0]))
         seg.append(dict(art='cta', bg='schloss', text=folgen_fuer(heute, rnd, bool(warn))))   # Aufruf zum Folgen
+        if BDKNG_AN: seg.append(bdkng_segment(rnd, 'schloss'))
     seg.append(dict(art='outro', bg='schloss', text=hm + rnd.choice(['Alle Live-Werte findet ihr auf wetter-badkoenig.de.', 'Mehr gibt es live auf wetter-badkoenig.de.',
                                                        'Die aktuellen Werte von meiner Station gibt es jederzeit auf wetter-badkoenig.de.', 'Schaut gern mal rein auf wetter-badkoenig.de.'])
                        + ' ' + abschied(a, rnd) + advent_gruss(heute, rnd)))
@@ -2697,7 +2699,7 @@ class MaxAnimation:
         txt = s.get('text', '')
         if s.get('art') == 'special' or (special and s.get('art') in ('tag', 'intro')): return 'besorgt'
         if any(w in txt for w in ('Rekord', 'noch nie', 'Wahnsinn', 'unglaublich')) and lt < 2.5: return 'staunen'
-        if s.get('art') in ('tipp', 'intro', 'outro', 'cta', 'frage'): return 'freude'
+        if s.get('art') in ('tipp', 'intro', 'outro', 'cta', 'frage', 'partner'): return 'freude'
         if lt < 1.6 and txt.split('.')[0].rstrip().endswith('?'): return 'nachdenklich'
         tg = s.get('tag') or {}
         if tg:
@@ -3028,6 +3030,32 @@ def seq_zeiten(s):
     return out
 
 
+# 05.12.2026 (Kingman, Idee 1): BDKNG-Partner-Hinweis am Schluss von Morgen- und Abendvideo – vorerst NUR im Probevideo
+# (Schalter BDKNG_PARTNER=1, Knopf „Video neu erstellen“), live erst nach Freigabe.
+BDKNG_AN = os.environ.get('BDKNG_PARTNER') == '1'
+def bdkng_segment(rnd, bg, abend=False):
+    morgens = ['Was heute sonst in Bad König los ist, lest ihr bei unserem Partner BDKNG.',
+               'Verkehr, Termine und alles Wichtige aus Bad König gibt es bei unserem Partner BDKNG.',
+               'Und was in Bad König sonst so passiert, steht bei BDKNG – Nachrichten aus Bad König.']
+    abends = ['Und was es Neues aus Bad König gibt, findet ihr bei unserem Partner BDKNG.',
+              'Die Nachrichten aus Bad König gibt es bei unserem Partner BDKNG.',
+              'Was morgen in Bad König ansteht, Termine und Verkehr, lest ihr bei BDKNG.']
+    return dict(art='partner', bg=bg, text=frisch(rnd, 'bdkng_abend' if abend else 'bdkng_morgen', abends if abend else morgens, tage=3))
+def tafel_partner():
+    w, h = 440, 330; gr = (27, 77, 46)
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
+    dr.rounded_rectangle([0, 0, w, h], radius=28, fill=(255, 255, 255, 242))
+    dr.rounded_rectangle([0, 0, w, 74], radius=28, fill=gr + (255,)); dr.rectangle([0, 46, w, 74], fill=gr + (255,))
+    dr.text((w / 2, 37), 'UNSER PARTNER', font=F(34), fill=(255, 255, 255), anchor='mm')
+    try:
+        lg = Image.open(os.path.join(os.path.dirname(__file__), '..', '..', 'bdkng-logo.png')).convert('RGBA')
+        lg = lg.resize((int(lg.width * 120 / lg.height), 120), Image.LANCZOS); im.alpha_composite(lg, ((w - lg.width) // 2, 92))
+    except Exception as e: print('BDKNG-Logo fehlt:', e)
+    dr.text((w / 2, 245), 'Nachrichten aus Bad König', font=F(25), fill=(35, 50, 70), anchor='mm')
+    dr.text((w / 2, 287), 'bdkng.de', font=F(30), fill=gr, anchor='mm')
+    return im
+
+
 def tafel_text(kopf, zeilen, farbe):
     w = 440
     f = F(30); dr0 = ImageDraw.Draw(Image.new('RGB', (1, 1)))
@@ -3251,6 +3279,7 @@ def tafel_fuer(s, special):
     if s['art'] == 'wissen': return tafel_text('WETTER-WISSEN', [kurz(s.get('titel_w', ''), 80)], (215, 160, 20))
     if s['art'] == 'frage': return tafel_text('💬 SCHREIBT UNS!'.replace('💬 ', ''), [kurz(s['frage'], 120)], (254, 44, 85))
     if s['art'] == 'cta': return tafel_text('FOLGST DU UNS?', ['+ Folgen', '❤ Liken', '↻ Teilen', 'auf Facebook,', 'Instagram & Threads'], (24, 119, 242))
+    if s['art'] == 'partner': return tafel_partner()
     if s['art'] == 'outro': return tafel_text('LIVE IM NETZ', ['wetter-badkoenig.de', 'Station Bad König · 184,5 m', 'Wetter für den ganzen Odenwald'], (25, 85, 160))
     return None
 
@@ -3675,7 +3704,7 @@ def baue(segmente, heute, ziel, special, titel=None):
         # Moderator (links unten), Mund nach Lautstärke
         zeigt = 1 if s['tafel'] is not None and s['art'] in ('tag', 'wochenende', 'woche', 'special', 'rueckblick', 'frage') and (lt < 2.2 or s.get('tafel_wechsel') and 0.3 < tafel_seit < 1.9) else 0
         if s['art'] in ('intro', 'outro') and lt < 2.0: zeigt = 3
-        elif s['art'] == 'cta' and (lt < 1.5 or lt > s['dauer'] - 2.5): zeigt = 3
+        elif s['art'] in ('cta', 'partner') and (lt < 1.5 or lt > s['dauer'] - 2.5): zeigt = 3
         elif s['art'] == 'tipp' and 0.6 < lt < 2.6: zeigt = 2
         zst, xoff = ANIM.schritt(i, t, s, lt, zeigt, ernst=bool(special) and s['art'] in ('special', 'tag', 'intro'), studio=studio,
                                  prop=s['prop'], erster=s is erstes_intro and i < 3 * FPS + int(s['t0'] * FPS), special=bool(special))
