@@ -881,7 +881,8 @@ def karten_txt(orte, tag, rnd, nacht=False):
     if warm[1] == kalt[1]:
         return rnd.choice(['Und das gilt ziemlich genau für den ganzen Kreis – überall um die %s Grad.',
                            'Im ganzen Odenwaldkreis sieht es ähnlich aus: überall rund %s Grad.']) % zahl(warm[1])
-    return rnd.choice(['Und so verteilt sich das über den Kreis: Am mildesten wird es in %s mit %s Grad, am kühlsten oben in %s mit %s Grad.',
+    oben = 'oben ' if kalt[0] in ('Oberzent', 'Mossautal') else ''   # 05.12.2026 (Kingman): „oben“ nur bei Orten auf der Höhe, nicht z. B. bei Breuberg im Tal
+    return rnd.choice(['Und so verteilt sich das über den Kreis: Am mildesten wird es in %s mit %s Grad, am kühlsten ' + oben + 'in %s mit %s Grad.',
                        'Schauen wir in den ganzen Kreis: %s liegt mit %s Grad vorn, %s bleibt mit %s Grad am kühlsten.',
                        'Im Kreis verteilt sich das so: In %s sind %s Grad drin, in %s nur %s Grad.']) % (warm[0], zahl(warm[1]), kalt[0], zahl(kalt[1]))
 
