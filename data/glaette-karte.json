@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-05T06:08+01:00",
+ "stand": "2026-12-05T07:08+01:00",
  "nacht": {
   "von": "2026-12-04T18:00",
   "bis": "2026-12-05T10:00",
@@ -39,7 +39,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.5,
+   "tmin": 1.6,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -81,7 +81,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": -0.1,
+   "tmin": -0.2,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -106,13 +106,13 @@
    "name": "Oberzent"
   },
   "Brombachtal": {
-   "stufe": "keine",
-   "farbe": "gruen",
-   "anteil": 0,
+   "stufe": "reif",
+   "farbe": "gelb",
+   "anteil": 30,
    "tmin": 0.6,
    "arten": {
-    "keine": 100,
-    "reif": 0,
+    "keine": 70,
+    "reif": 30,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -123,7 +123,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.5,
+   "tmin": 1.4,
    "arten": {
     "keine": 100,
     "reif": 0,
