@@ -1289,7 +1289,7 @@ def tag_extras(d, rnd):
     if all(h in st for h in (7, 13, 19)):
         cap = lambda v: min(int(round(v)), int(round(d['tmax'])))
         mo, mi, ab = cap(st[7]['t']), cap(st[13]['t']), cap(st[19]['t'])
-        if d.get('frost_min', d['tmin']) <= 0: mo = min(mo, int(round(d['tmin'])))
+        # 05.12.2026 (Kingman): „morgens“ = nur der Wert um 7 Uhr – nicht mehr durch den Tagestiefstwert ersetzen (der lag z. B. erst spät abends)
         if max(mo, mi, ab) - min(mo, mi, ab) <= 1:
             s += ' ' + frisch(rnd, 'verlauf_gleich', ['Die Temperatur ändert sich über den Tag kaum.', 'Viel tut sich bei der Temperatur heute nicht.'], tage=3)
         else:
