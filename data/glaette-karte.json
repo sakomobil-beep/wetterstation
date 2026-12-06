@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-06T02:08+01:00",
+ "stand": "2026-12-06T02:57+01:00",
  "nacht": {
   "von": "2026-12-05T18:00",
   "bis": "2026-12-06T10:00",
@@ -25,7 +25,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 55,
-   "tmin": -3.9,
+   "tmin": -3.8,
    "arten": {
     "keine": 45,
     "reif": 55,
@@ -66,11 +66,11 @@
   "Erbach": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 70,
-   "tmin": -3.4,
+   "anteil": 30,
+   "tmin": -3.3,
    "arten": {
-    "keine": 30,
-    "reif": 70,
+    "keine": 70,
+    "reif": 30,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -81,7 +81,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 70,
-   "tmin": -4.5,
+   "tmin": -4.4,
    "arten": {
     "keine": 30,
     "reif": 70,
@@ -108,11 +108,11 @@
   "Brombachtal": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 70,
+   "anteil": 100,
    "tmin": -3.6,
    "arten": {
-    "keine": 30,
-    "reif": 70,
+    "keine": 0,
+    "reif": 100,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -136,11 +136,11 @@
   "Fränkisch-Crumbach": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 70,
-   "tmin": -3.9,
+   "anteil": 100,
+   "tmin": -3.8,
    "arten": {
-    "keine": 30,
-    "reif": 70,
+    "keine": 0,
+    "reif": 100,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -151,7 +151,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 100,
-   "tmin": -4.4,
+   "tmin": -4.5,
    "arten": {
     "keine": 0,
     "reif": 100,
