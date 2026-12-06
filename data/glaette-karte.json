@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-06T10:08+01:00",
+ "stand": "2026-12-06T11:08+01:00",
  "nacht": {
   "von": "2026-12-06T18:00",
   "bis": "2026-12-07T10:00",
@@ -10,11 +10,11 @@
   "Bad König": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 30,
-   "tmin": -4.8,
+   "anteil": 70,
+   "tmin": -4.9,
    "arten": {
-    "keine": 70,
-    "reif": 30,
+    "keine": 30,
+    "reif": 70,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -25,7 +25,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 55,
-   "tmin": -5.0,
+   "tmin": -4.9,
    "arten": {
     "keine": 45,
     "reif": 55,
@@ -53,7 +53,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 70,
-   "tmin": -4.4,
+   "tmin": -4.1,
    "arten": {
     "keine": 30,
     "reif": 70,
@@ -66,11 +66,11 @@
   "Erbach": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 30,
+   "anteil": 70,
    "tmin": -3.8,
    "arten": {
-    "keine": 70,
-    "reif": 30,
+    "keine": 30,
+    "reif": 70,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -109,7 +109,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 55,
-   "tmin": -4.2,
+   "tmin": -4.1,
    "arten": {
     "keine": 45,
     "reif": 55,
@@ -137,7 +137,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 85,
-   "tmin": -4.3,
+   "tmin": -4.2,
    "arten": {
     "keine": 15,
     "reif": 85,
@@ -164,11 +164,11 @@
   "Lützelbach": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 70,
-   "tmin": -4.2,
+   "anteil": 30,
+   "tmin": -3.9,
    "arten": {
-    "keine": 30,
-    "reif": 70,
+    "keine": 70,
+    "reif": 30,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
