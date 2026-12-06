@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-06T07:08+01:00",
+ "stand": "2026-12-06T09:08+01:00",
  "nacht": {
   "von": "2026-12-05T18:00",
   "bis": "2026-12-06T10:00",
@@ -11,7 +11,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 100,
-   "tmin": -4.3,
+   "tmin": -4.4,
    "arten": {
     "keine": 0,
     "reif": 100,
@@ -25,7 +25,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 100,
-   "tmin": -3.9,
+   "tmin": -4.0,
    "arten": {
     "keine": 0,
     "reif": 100,
@@ -67,7 +67,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 70,
-   "tmin": -3.4,
+   "tmin": -3.5,
    "arten": {
     "keine": 30,
     "reif": 70,
@@ -109,7 +109,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 100,
-   "tmin": -3.9,
+   "tmin": -4.0,
    "arten": {
     "keine": 0,
     "reif": 100,
@@ -136,11 +136,11 @@
   "Fränkisch-Crumbach": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 60,
-   "tmin": -3.9,
+   "anteil": 100,
+   "tmin": -3.8,
    "arten": {
-    "keine": 40,
-    "reif": 60,
+    "keine": 0,
+    "reif": 100,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
