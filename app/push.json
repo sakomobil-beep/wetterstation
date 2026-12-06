@@ -1,26 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "woche-2026-11-29",
-   "themen": [
-    "video"
-   ],
-   "titel": "🗓️ Wochenausblick mit Max",
-   "text": "So wird die neue Woche im Odenwald.",
-   "url": "./#heute",
-   "zeit": "2026-11-29T20:12:16+01:00"
-  },
-  {
-   "id": "video-2026-11-30",
-   "themen": [
-    "video"
-   ],
-   "titel": "🎬 Max ist da: Das Wetter für heute",
-   "text": "Das neue Morgenvideo für den ganzen Odenwald – jetzt ansehen!",
-   "url": "./#heute",
-   "zeit": "2026-11-30T07:14:55+01:00"
-  },
-  {
    "id": "morgen-2026-11-30",
    "themen": [
     "morgen"
@@ -302,6 +282,26 @@
    "text": "Gültig heute 05:36 Uhr bis heute 10:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
    "url": "./",
    "zeit": "2026-12-06T06:08:10+01:00"
+  },
+  {
+   "id": "video-2026-12-06",
+   "themen": [
+    "video"
+   ],
+   "titel": "🎬 Max ist da: Das Wetter für heute",
+   "text": "Das neue Morgenvideo für den ganzen Odenwald – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-06T08:16:53+01:00"
+  },
+  {
+   "id": "morgen-2026-12-06",
+   "themen": [
+    "morgen"
+   ],
+   "titel": "☀️ Guten Morgen, Odenwald!",
+   "text": "Heute -5 bis 2 Grad, meist trocken. Vorsicht, Glätte möglich!",
+   "url": "./",
+   "zeit": "2026-12-06T08:16:53+01:00"
   }
  ]
 }
