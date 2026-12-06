@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-06T03:08+01:00",
+ "stand": "2026-12-06T04:08+01:00",
  "nacht": {
   "von": "2026-12-05T18:00",
   "bis": "2026-12-06T10:00",
@@ -10,11 +10,11 @@
   "Bad König": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 70,
-   "tmin": -4.1,
+   "anteil": 100,
+   "tmin": -4.2,
    "arten": {
-    "keine": 30,
-    "reif": 70,
+    "keine": 0,
+    "reif": 100,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -25,7 +25,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 55,
-   "tmin": -3.8,
+   "tmin": -3.9,
    "arten": {
     "keine": 45,
     "reif": 55,
@@ -52,11 +52,11 @@
   "Michelstadt": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 30,
-   "tmin": -3.5,
+   "anteil": 70,
+   "tmin": -3.6,
    "arten": {
-    "keine": 70,
-    "reif": 30,
+    "keine": 30,
+    "reif": 70,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -80,11 +80,11 @@
   "Mossautal": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 70,
-   "tmin": -4.4,
+   "anteil": 100,
+   "tmin": -4.6,
    "arten": {
-    "keine": 30,
-    "reif": 70,
+    "keine": 0,
+    "reif": 100,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -95,7 +95,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 55,
-   "tmin": -3.1,
+   "tmin": -3.2,
    "arten": {
     "keine": 45,
     "reif": 55,
@@ -109,7 +109,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 100,
-   "tmin": -3.6,
+   "tmin": -3.8,
    "arten": {
     "keine": 0,
     "reif": 100,
@@ -123,7 +123,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 100,
-   "tmin": -4.1,
+   "tmin": -4.2,
    "arten": {
     "keine": 0,
     "reif": 100,
@@ -137,7 +137,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 100,
-   "tmin": -3.8,
+   "tmin": -3.9,
    "arten": {
     "keine": 0,
     "reif": 100,
@@ -151,7 +151,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 100,
-   "tmin": -4.5,
+   "tmin": -4.4,
    "arten": {
     "keine": 0,
     "reif": 100,
