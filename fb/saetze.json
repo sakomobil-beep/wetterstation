@@ -1,85 +1,5 @@
 [
 {
-"d": "2026-12-02",
-"g": "ueberg_morgen2",
-"k": "Was bringt der nächste Tag? "
-},
-{
-"d": "2026-12-02",
-"g": "tag",
-"k": "Morgen, am Donnerstag, kommen die Temper"
-},
-{
-"d": "2026-12-02",
-"g": "nebel_w",
-"k": "Morgens gibt es in den Tälern Nebel bis "
-},
-{
-"d": "2026-12-02",
-"g": "alltag",
-"k": "Wer viel unterwegs ist: Regenjacke einpa"
-},
-{
-"d": "2026-12-02",
-"g": "frage",
-"k": "Aus welchem Ort im Odenwald schaut ihr z"
-},
-{
-"d": "2026-12-02",
-"g": "folgen",
-"k": "Wer uns folgt, weiß morgens als Erster B"
-},
-{
-"d": "2026-12-03",
-"g": "r_nass",
-"k": "Na ja, "
-},
-{
-"d": "2026-12-03",
-"g": "ueberg_heute2",
-"k": "Kommen wir zum Wetter für heute. "
-},
-{
-"d": "2026-12-03",
-"g": "tag",
-"k": "Heute bleibt es frisch: Regen, mit höchs"
-},
-{
-"d": "2026-12-03",
-"g": "schauerzeit",
-"k": "Schauer gibt es am ehesten am Vormittag "
-},
-{
-"d": "2026-12-03",
-"g": "nebel_m",
-"k": "Heute früh ist in den Tälern stellenweis"
-},
-{
-"d": "2026-12-03",
-"g": "verlauf",
-"k": "Am Morgen sind es %s Grad, mittags %s, a"
-},
-{
-"d": "2026-12-03",
-"g": "gestern_nass",
-"k": "Nach dem trockenen Tag gestern kann es h"
-},
-{
-"d": "2026-12-03",
-"g": "klima_normal",
-"k": "Das ist ganz normal für die Jahreszeit."
-},
-{
-"d": "2026-12-03",
-"g": "ueberg_tipp",
-"k": "Mein Tipp für heute: "
-},
-{
-"d": "2026-12-03",
-"g": "ueberg_morgen2",
-"k": "So, und jetzt der Blick nach vorn. "
-},
-{
 "d": "2026-12-03",
 "g": "tag",
 "k": "Morgen, am Freitag, wird es ziemlich gra"
@@ -1998,5 +1918,85 @@
 "d": "2026-12-05",
 "g": "folgen",
 "k": "Bei Warnungen melden wir uns sofort – fo"
+},
+{
+"d": "2026-12-06",
+"g": "dwd",
+"k": "Ein Hinweis vorab: Für unsere Gegend gel"
+},
+{
+"d": "2026-12-06",
+"g": "r_kalt",
+"k": "Puh, das wird frisch. "
+},
+{
+"d": "2026-12-06",
+"g": "ueberg_heute2",
+"k": "So, jetzt zum Wetter. "
+},
+{
+"d": "2026-12-06",
+"g": "tag",
+"k": "Heute bleibt es kühl: nach Nebel am Morg"
+},
+{
+"d": "2026-12-06",
+"g": "kaltluft",
+"k": "Kleine Besonderheit: Nachts ist es diesm"
+},
+{
+"d": "2026-12-06",
+"g": "verlauf",
+"k": "Am Morgen sind es %s Grad, mittags %s, a"
+},
+{
+"d": "2026-12-06",
+"g": "ueberg_tipp",
+"k": "Und jetzt mein Tipp: "
+},
+{
+"d": "2026-12-06",
+"g": "ueberg_morgen2",
+"k": "Schauen wir auf morgen. "
+},
+{
+"d": "2026-12-06",
+"g": "tag",
+"k": "Morgen, am Montag, kommen die Temperatur"
+},
+{
+"d": "2026-12-06",
+"g": "frost",
+"k": "In der Nacht zum Montag wird es frostig,"
+},
+{
+"d": "2026-12-06",
+"g": "kratzen",
+"k": "Also: morgens Scheiben kratzen!"
+},
+{
+"d": "2026-12-06",
+"g": "glaette_r",
+"k": "Achtet morgens auf Reifglätte, vor allem"
+},
+{
+"d": "2026-12-06",
+"g": "nebel_w",
+"k": "Morgens liegt in den Tälern Nebel bis et"
+},
+{
+"d": "2026-12-06",
+"g": "frage",
+"k": "Wie sieht es bei euch heute früh aus – N"
+},
+{
+"d": "2026-12-06",
+"g": "folgen",
+"k": "Damit ihr die nächste Unwetterwarnung ni"
+},
+{
+"d": "2026-12-06",
+"g": "schluss_nebel",
+"k": "Abblendlicht an, Abstand halten – und da"
 }
 ]
