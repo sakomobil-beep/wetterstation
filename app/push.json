@@ -1,16 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "morgen-2026-11-30",
-   "themen": [
-    "morgen"
-   ],
-   "titel": "☀️ Guten Morgen, Odenwald!",
-   "text": "Heute 0 bis 5 Grad, meist trocken.",
-   "url": "./",
-   "zeit": "2026-11-30T07:14:55+01:00"
-  },
-  {
    "id": "wissen-2026-11-30",
    "themen": [
     "video"
@@ -302,6 +292,16 @@
    "text": "Heute -5 bis 2 Grad, meist trocken. Vorsicht, Glätte möglich!",
    "url": "./",
    "zeit": "2026-12-06T08:16:53+01:00"
+  },
+  {
+   "id": "dwd-000.fc22d180-61eb-4cd0-923d-9c158496bb36",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Wetterwarnung: Frost",
+   "text": "Gültig heute 17:00 Uhr bis morgen 10:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-12-06T14:08:17+01:00"
   }
  ]
 }
