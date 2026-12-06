@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-06T05:08+01:00",
+ "stand": "2026-12-06T06:10+01:00",
  "datum": "2026-12-06",
  "stationen": 9,
  "waermster": {
@@ -7,8 +7,8 @@
   "wert": -1.8
  },
  "kaeltester": {
-  "ort": "Lützelbach",
-  "wert": -6.4
+  "ort": "Brombachtal",
+  "wert": -6.7
  },
  "nassester": {
   "ort": "Breuberg",
@@ -19,8 +19,8 @@
   "wert": 5.5
  },
  "nacht": {
-  "ort": "Lützelbach",
-  "wert": -6.4
+  "ort": "Brombachtal",
+  "wert": -6.7
  },
  "orte": {
   "Breuberg": {
@@ -55,13 +55,13 @@
   },
   "Reichelsheim": {
    "tmax": -4.0,
-   "tmin": -5.8,
+   "tmin": -6.2,
    "regen": 0,
    "boe": 0
   },
   "Brombachtal": {
    "tmax": -4.5,
-   "tmin": -6.3,
+   "tmin": -6.7,
    "regen": 0,
    "boe": 0
   },
@@ -69,7 +69,7 @@
    "tmax": -4.6,
    "tmin": -6.4,
    "regen": 0,
-   "boe": 2.2
+   "boe": 2.5
   },
   "Bad König": {
    "tmax": -3.7,

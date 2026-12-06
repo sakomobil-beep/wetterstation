@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-06T05:08+01:00",
+ "stand": "2026-12-06T06:10+01:00",
  "nacht": {
   "von": "2026-12-05T18:00",
   "bis": "2026-12-06T10:00",
@@ -25,7 +25,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 55,
-   "tmin": -3.9,
+   "tmin": -3.8,
    "arten": {
     "keine": 45,
     "reif": 55,
@@ -66,11 +66,11 @@
   "Erbach": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 30,
+   "anteil": 70,
    "tmin": -3.3,
    "arten": {
-    "keine": 70,
-    "reif": 30,
+    "keine": 30,
+    "reif": 70,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -81,7 +81,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 100,
-   "tmin": -4.6,
+   "tmin": -4.7,
    "arten": {
     "keine": 0,
     "reif": 100,
@@ -94,11 +94,11 @@
   "Oberzent": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 55,
-   "tmin": -3.2,
+   "anteil": 70,
+   "tmin": -3.3,
    "arten": {
-    "keine": 45,
-    "reif": 55,
+    "keine": 30,
+    "reif": 70,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -109,7 +109,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 100,
-   "tmin": -3.8,
+   "tmin": -3.9,
    "arten": {
     "keine": 0,
     "reif": 100,
@@ -122,11 +122,11 @@
   "Reichelsheim (Odenwald)": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 100,
+   "anteil": 60,
    "tmin": -4.2,
    "arten": {
-    "keine": 0,
-    "reif": 100,
+    "keine": 40,
+    "reif": 60,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -136,11 +136,11 @@
   "Fränkisch-Crumbach": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 100,
-   "tmin": -3.9,
+   "anteil": 60,
+   "tmin": -3.8,
    "arten": {
-    "keine": 0,
-    "reif": 100,
+    "keine": 40,
+    "reif": 60,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -151,7 +151,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 100,
-   "tmin": -4.4,
+   "tmin": -4.1,
    "arten": {
     "keine": 0,
     "reif": 100,
