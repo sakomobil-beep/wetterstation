@@ -1,5 +1,5 @@
 {
- "erstellt": "2026-12-05T13:08+01:00",
+ "erstellt": "2026-12-06T02:55+01:00",
  "meldungen": [
   {
    "typ": "glaette",
@@ -8,7 +8,16 @@
    "amtlich": true,
    "stufe": "Stufe 1 – Wetterwarnung",
    "bild": "sonder-glaette.jpg",
-   "text": "🧊 WETTER-SONDERMELDUNG für den Odenwald: Glätte 🧊\n\n⚠️ Stufe 1 – Wetterwarnung\n📍 Gilt für: ganzer Odenwaldkreis\n• DWD: Amtliche WARNUNG vor GLÄTTE\n🕒 Gültig von heute 18:00 Uhr bis morgen 10:00 Uhr\n\n👉 Hinweis auf: Rutschgefahr. \n\nLive-Werte, Radar & Warnungen 👉 https://wetter-badkoenig.de\n#Odenwald #Odenwaldkreis #BadKönig #Wetter #Glätte #Unwetter"
+   "text": "🧊 WETTER-SONDERMELDUNG für den Odenwald: Glätte 🧊\n\n⚠️ Stufe 1 – Wetterwarnung\n📍 Gilt für: ganzer Odenwaldkreis\n• DWD: Amtliche WARNUNG vor GLÄTTE\n🕒 Gültig von Samstag 18:00 Uhr bis heute 10:00 Uhr\n\n👉 Hinweis auf: Rutschgefahr. \n\nLive-Werte, Radar & Warnungen 👉 https://wetter-badkoenig.de\n#Odenwald #Odenwaldkreis #BadKönig #Wetter #Glätte #Unwetter"
+  },
+  {
+   "typ": "nebel",
+   "titel": "Dichter Nebel",
+   "emoji": "🌫️",
+   "amtlich": true,
+   "stufe": "Stufe 1 – Wetterwarnung",
+   "bild": "sonder-nebel.jpg",
+   "text": "🌫️ WETTER-SONDERMELDUNG für den Odenwald: Dichter Nebel 🌫️\n\n⚠️ Stufe 1 – Wetterwarnung\n📍 Gilt für: Breuberg\n• DWD: Amtliche WARNUNG vor NEBEL\n🕒 Gültig von Samstag 23:48 Uhr bis heute 10:00 Uhr\n\n👉 Hinweis auf: mögliche starke Sichteinschränkungen. \n\nLive-Werte, Radar & Warnungen 👉 https://wetter-badkoenig.de\n#Odenwald #Odenwaldkreis #BadKönig #Wetter #Nebel #Unwetter"
   }
  ]
 }
