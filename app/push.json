@@ -1,16 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "dwd-000.ba42be78-71da-4f83-9473-21bb8f17f940",
-   "themen": [
-    "warn"
-   ],
-   "titel": "⚠️ Markante Wetterwarnung: Markante Glätte",
-   "text": "Gültig heute 18:00 Uhr bis morgen 06:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
-   "url": "./",
-   "zeit": "2026-11-29T19:40:11+01:00"
-  },
-  {
    "id": "woche-2026-11-29",
    "themen": [
     "video"
@@ -302,6 +292,16 @@
    "text": "Max mit dem Wetter für morgen im Odenwald.",
    "url": "./#heute",
    "zeit": "2026-12-05T19:13:40+01:00"
+  },
+  {
+   "id": "dwd-000.d2a0c2d7-3ff7-400e-9844-c12bee1aa580",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Wetterwarnung: Nebel",
+   "text": "Gültig heute 05:36 Uhr bis heute 10:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-12-06T06:08:10+01:00"
   }
  ]
 }
