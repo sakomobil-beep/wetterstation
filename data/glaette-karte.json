@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-06T13:08+01:00",
+ "stand": "2026-12-06T14:10+01:00",
  "nacht": {
   "von": "2026-12-06T18:00",
   "bis": "2026-12-07T10:00",
@@ -11,7 +11,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 70,
-   "tmin": -4.9,
+   "tmin": -4.5,
    "arten": {
     "keine": 30,
     "reif": 70,
@@ -25,7 +25,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 55,
-   "tmin": -5.0,
+   "tmin": -4.7,
    "arten": {
     "keine": 45,
     "reif": 55,
@@ -38,11 +38,11 @@
   "Höchst i.Odw.": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 85,
-   "tmin": -4.2,
+   "anteil": 45,
+   "tmin": -4.0,
    "arten": {
-    "keine": 15,
-    "reif": 85,
+    "keine": 55,
+    "reif": 45,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -53,7 +53,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 70,
-   "tmin": -4.5,
+   "tmin": -4.3,
    "arten": {
     "keine": 30,
     "reif": 70,
@@ -81,7 +81,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 70,
-   "tmin": -5.1,
+   "tmin": -5.5,
    "arten": {
     "keine": 30,
     "reif": 70,
@@ -95,7 +95,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 55,
-   "tmin": -3.7,
+   "tmin": -4.0,
    "arten": {
     "keine": 45,
     "reif": 55,
@@ -109,7 +109,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 55,
-   "tmin": -4.5,
+   "tmin": -4.6,
    "arten": {
     "keine": 45,
     "reif": 55,
@@ -123,7 +123,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 45,
-   "tmin": -4.6,
+   "tmin": -4.3,
    "arten": {
     "keine": 55,
     "reif": 45,
@@ -137,7 +137,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 45,
-   "tmin": -4.2,
+   "tmin": -4.1,
    "arten": {
     "keine": 55,
     "reif": 45,
@@ -165,7 +165,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 55,
-   "tmin": -4.5,
+   "tmin": -4.2,
    "arten": {
     "keine": 45,
     "reif": 55,
