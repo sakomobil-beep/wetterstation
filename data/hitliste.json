@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-06T15:08+01:00",
+ "stand": "2026-12-06T17:08+01:00",
  "datum": "2026-12-06",
  "stationen": 9,
  "waermster": {
@@ -15,8 +15,8 @@
   "wert": 0.2
  },
  "windigster": {
-  "ort": "Breuberg",
-  "wert": 8.5
+  "ort": "Oberzent",
+  "wert": 11.1
  },
  "nacht": {
   "ort": "Brombachtal",
@@ -51,7 +51,7 @@
    "tmax": 2.5,
    "tmin": -4.2,
    "regen": 0.2,
-   "boe": 7.2
+   "boe": 11.1
   },
   "Reichelsheim": {
    "tmax": 3.5,
