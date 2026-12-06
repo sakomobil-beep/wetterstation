@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-06T04:08+01:00",
+ "stand": "2026-12-06T05:08+01:00",
  "datum": "2026-12-06",
  "stationen": 9,
  "waermster": {
@@ -8,7 +8,7 @@
  },
  "kaeltester": {
   "ort": "Lützelbach",
-  "wert": -6.1
+  "wert": -6.4
  },
  "nassester": {
   "ort": "Breuberg",
@@ -20,7 +20,7 @@
  },
  "nacht": {
   "ort": "Lützelbach",
-  "wert": -6.1
+  "wert": -6.4
  },
  "orte": {
   "Breuberg": {
@@ -43,7 +43,7 @@
   },
   "Mossautal": {
    "tmax": -3.7,
-   "tmin": -4.9,
+   "tmin": -5.3,
    "regen": 0,
    "boe": 1.1
   },
@@ -55,19 +55,19 @@
   },
   "Reichelsheim": {
    "tmax": -4.0,
-   "tmin": -5.4,
+   "tmin": -5.8,
    "regen": 0,
    "boe": 0
   },
   "Brombachtal": {
    "tmax": -4.5,
-   "tmin": -6.0,
+   "tmin": -6.3,
    "regen": 0,
    "boe": 0
   },
   "Lützelbach": {
    "tmax": -4.6,
-   "tmin": -6.1,
+   "tmin": -6.4,
    "regen": 0,
    "boe": 2.2
   },
