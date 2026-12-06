@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-06T06:10+01:00",
+ "stand": "2026-12-06T07:08+01:00",
  "nacht": {
   "von": "2026-12-05T18:00",
   "bis": "2026-12-06T10:00",
@@ -11,7 +11,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 100,
-   "tmin": -4.2,
+   "tmin": -4.3,
    "arten": {
     "keine": 0,
     "reif": 100,
@@ -24,11 +24,11 @@
   "Breuberg": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 55,
-   "tmin": -3.8,
+   "anteil": 100,
+   "tmin": -3.9,
    "arten": {
-    "keine": 45,
-    "reif": 55,
+    "keine": 0,
+    "reif": 100,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -38,11 +38,11 @@
   "Höchst i.Odw.": {
    "stufe": "reif",
    "farbe": "gelb",
-   "anteil": 70,
+   "anteil": 100,
    "tmin": -3.5,
    "arten": {
-    "keine": 30,
-    "reif": 70,
+    "keine": 0,
+    "reif": 100,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -53,7 +53,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 70,
-   "tmin": -3.6,
+   "tmin": -3.7,
    "arten": {
     "keine": 30,
     "reif": 70,
@@ -67,7 +67,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 70,
-   "tmin": -3.3,
+   "tmin": -3.4,
    "arten": {
     "keine": 30,
     "reif": 70,
@@ -81,7 +81,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 100,
-   "tmin": -4.7,
+   "tmin": -4.9,
    "arten": {
     "keine": 0,
     "reif": 100,
@@ -95,7 +95,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 70,
-   "tmin": -3.3,
+   "tmin": -3.4,
    "arten": {
     "keine": 30,
     "reif": 70,
@@ -123,7 +123,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 60,
-   "tmin": -4.2,
+   "tmin": -4.3,
    "arten": {
     "keine": 40,
     "reif": 60,
@@ -137,7 +137,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 60,
-   "tmin": -3.8,
+   "tmin": -3.9,
    "arten": {
     "keine": 40,
     "reif": 60,
@@ -151,7 +151,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 100,
-   "tmin": -4.1,
+   "tmin": -4.2,
    "arten": {
     "keine": 0,
     "reif": 100,
