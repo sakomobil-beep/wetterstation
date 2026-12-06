@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-06T02:57+01:00",
+ "stand": "2026-12-06T03:08+01:00",
  "datum": "2026-12-06",
  "stationen": 9,
  "waermster": {
@@ -49,7 +49,7 @@
   },
   "Oberzent": {
    "tmax": -1.8,
-   "tmin": -3.8,
+   "tmin": -4.2,
    "regen": 0,
    "boe": 5.5
   },
@@ -72,7 +72,7 @@
    "boe": 2.2
   },
   "Bad König": {
-   "tmax": -3.8,
+   "tmax": -3.7,
    "tmin": -4.8,
    "regen": 0,
    "boe": 0
