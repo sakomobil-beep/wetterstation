@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-08T00:11+01:00",
+ "stand": "2026-12-08T00:21+01:00",
  "nacht": {
   "von": "2026-12-07T18:00",
   "bis": "2026-12-08T10:00",
@@ -66,11 +66,11 @@
   "Erbach": {
    "stufe": "schnee",
    "farbe": "rot",
-   "anteil": 30,
+   "anteil": 60,
    "tmin": -3.5,
    "arten": {
-    "keine": 70,
-    "reif": 0,
+    "keine": 40,
+    "reif": 30,
     "naesse": 0,
     "schnee": 30,
     "glatteis": 0
@@ -84,22 +84,22 @@
    "tmin": -4.6,
    "arten": {
     "keine": 40,
-    "reif": 0,
-    "naesse": 30,
+    "reif": 30,
+    "naesse": 0,
     "schnee": 30,
     "glatteis": 0
    },
    "name": "Mossautal"
   },
   "Oberzent": {
-   "stufe": "naesse",
-   "farbe": "rot",
+   "stufe": "reif",
+   "farbe": "gelb",
    "anteil": 45,
    "tmin": -4.6,
    "arten": {
     "keine": 55,
-    "reif": 0,
-    "naesse": 30,
+    "reif": 30,
+    "naesse": 0,
     "schnee": 15,
     "glatteis": 0
    },
@@ -112,8 +112,8 @@
    "tmin": -4.0,
    "arten": {
     "keine": 40,
-    "reif": 0,
-    "naesse": 30,
+    "reif": 30,
+    "naesse": 0,
     "schnee": 30,
     "glatteis": 0
    },
@@ -126,8 +126,8 @@
    "tmin": -3.8,
    "arten": {
     "keine": 40,
-    "reif": 0,
-    "naesse": 30,
+    "reif": 30,
+    "naesse": 0,
     "schnee": 30,
     "glatteis": 0
    },
@@ -140,8 +140,8 @@
    "tmin": -3.6,
    "arten": {
     "keine": 40,
-    "reif": 0,
-    "naesse": 30,
+    "reif": 30,
+    "naesse": 0,
     "schnee": 30,
     "glatteis": 0
    },
@@ -154,8 +154,8 @@
    "tmin": -3.5,
    "arten": {
     "keine": 40,
-    "reif": 0,
-    "naesse": 30,
+    "reif": 30,
+    "naesse": 0,
     "schnee": 30,
     "glatteis": 0
    },
@@ -168,8 +168,8 @@
    "tmin": -3.8,
    "arten": {
     "keine": 40,
-    "reif": 0,
-    "naesse": 30,
+    "reif": 30,
+    "naesse": 0,
     "schnee": 30,
     "glatteis": 0
    },
