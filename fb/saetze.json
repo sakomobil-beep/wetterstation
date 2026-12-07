@@ -1,115 +1,5 @@
 [
 {
-"d": "2026-12-04",
-"g": "ueberg_morgen2",
-"k": "Und dann? "
-},
-{
-"d": "2026-12-04",
-"g": "tag",
-"k": "Morgen, am Sonntag, gibt es nach Nebel a"
-},
-{
-"d": "2026-12-04",
-"g": "frost2",
-"k": "Frostig wird es in der Nacht zum Sonntag"
-},
-{
-"d": "2026-12-04",
-"g": "kratzen",
-"k": "Also: morgens Scheiben kratzen!"
-},
-{
-"d": "2026-12-04",
-"g": "glaette_r",
-"k": "Morgens kann Reif auf Brücken und Nebens"
-},
-{
-"d": "2026-12-04",
-"g": "kaltluft",
-"k": "In der klaren Nacht sammelt sich die kal"
-},
-{
-"d": "2026-12-04",
-"g": "frage",
-"k": "Wie sieht’s gerade bei euch draußen aus?"
-},
-{
-"d": "2026-12-04",
-"g": "folgen",
-"k": "Kennt ihr jemanden im Odenwald, der imme"
-},
-{
-"d": "2026-12-05",
-"g": "ueberg_heute2",
-"k": "Schauen wir, was der Tag bringt. "
-},
-{
-"d": "2026-12-05",
-"g": "tag",
-"k": "Heute kommen die Temperaturen kaum aus d"
-},
-{
-"d": "2026-12-05",
-"g": "verlauf",
-"k": "Zum Anziehen: morgens %s Grad, mittags %"
-},
-{
-"d": "2026-12-05",
-"g": "mundart",
-"k": "Do brauchd mer die dick Jack!"
-},
-{
-"d": "2026-12-05",
-"g": "ueberg_tipp",
-"k": "Noch was für eure Freizeit: "
-},
-{
-"d": "2026-12-05",
-"g": "ueberg_morgen2",
-"k": "Kurzer Blick nach vorn. "
-},
-{
-"d": "2026-12-05",
-"g": "tag",
-"k": "Morgen, am Sonntag, wird es nach Nebel a"
-},
-{
-"d": "2026-12-05",
-"g": "frost",
-"k": "In der Nacht zum Sonntag wird es frostig"
-},
-{
-"d": "2026-12-05",
-"g": "kratzen",
-"k": "Wer früh losmuss: Zeit zum Kratzen einpl"
-},
-{
-"d": "2026-12-05",
-"g": "glaette_r",
-"k": "Achtet morgens auf Reifglätte, vor allem"
-},
-{
-"d": "2026-12-05",
-"g": "kaltluft",
-"k": "Kleine Besonderheit: Nachts ist es diesm"
-},
-{
-"d": "2026-12-05",
-"g": "frage",
-"k": "Wer musste heute früh schon Scheiben kra"
-},
-{
-"d": "2026-12-05",
-"g": "folgen",
-"k": "Folgt ihr uns eigentlich schon? Dann ver"
-},
-{
-"d": "2026-12-05",
-"g": "ueberg_heute2",
-"k": "Schauen wir, was der Tag bringt. "
-},
-{
 "d": "2026-12-05",
 "g": "tag",
 "k": "Heute kommen die Temperaturen kaum aus d"
@@ -1978,6 +1868,116 @@
 "d": "2026-12-07",
 "g": "matsch_h",
 "k": "Oben auf den Höhen kann tagsüber etwas S"
+},
+{
+"d": "2026-12-07",
+"g": "mw_nacht",
+"k": "Ein Blick auf die Nacht: "
+},
+{
+"d": "2026-12-07",
+"g": "mw_wechsel",
+"k": "Morgen wird’s nass und ungemütlich – meh"
+},
+{
+"d": "2026-12-07",
+"g": "frage",
+"k": "Aus welchem Ort im Odenwald schaut ihr z"
+},
+{
+"d": "2026-12-07",
+"g": "folgen",
+"k": "Neue Woche, neue Follower? Wenn ihr uns "
+},
+{
+"d": "2026-12-07",
+"g": "dwd",
+"k": "Wichtig zuerst: Der Deutsche Wetterdiens"
+},
+{
+"d": "2026-12-07",
+"g": "ueberg_heute2",
+"k": "Was erwartet uns heute? "
+},
+{
+"d": "2026-12-07",
+"g": "tag",
+"k": "Was bringt der Tag heute? Viele Wolken, "
+},
+{
+"d": "2026-12-07",
+"g": "eistag",
+"k": "Ein echter Eistag also – es taut den gan"
+},
+{
+"d": "2026-12-07",
+"g": "nebel_w",
+"k": "Heute früh liegt in den Tälern Nebel bis"
+},
+{
+"d": "2026-12-07",
+"g": "nebel_gefr",
+"k": "Bei Frost gefriert der Nebel: Es gibt Ra"
+},
+{
+"d": "2026-12-07",
+"g": "verlauf",
+"k": "Der Verlauf: am Morgen %s Grad, mittags "
+},
+{
+"d": "2026-12-07",
+"g": "klima_kalt",
+"k": "Normal wären um diese Zeit eher 4 Grad."
+},
+{
+"d": "2026-12-07",
+"g": "erst_eis",
+"k": "Das wäre übrigens der erste Eistag in di"
+},
+{
+"d": "2026-12-07",
+"g": "kein_ausflug",
+"k": "Habt ihr heute einen Ausflug vor? Versch"
+},
+{
+"d": "2026-12-07",
+"g": "tag",
+"k": "Am Dienstag zeigt sich das Wetter nass, "
+},
+{
+"d": "2026-12-07",
+"g": "frost2",
+"k": "In der Nacht zum Dienstag geht es in den"
+},
+{
+"d": "2026-12-07",
+"g": "kratzen",
+"k": "Wer früh losmuss: Zeit zum Kratzen einpl"
+},
+{
+"d": "2026-12-07",
+"g": "eistag_h",
+"k": "Oben auf den Höhen bleibt es ganztags un"
+},
+{
+"d": "2026-12-07",
+"g": "glatteis_t",
+"k": "Ganz wichtig: Am Vormittag fällt gefrier"
+},
+{
+"d": "2026-12-07",
+"g": "nebel_m",
+"k": "Hier und da kann sich morgens in den Täl"
+},
+{
+"d": "2026-12-07",
+"g": "nebel_gefr",
+"k": "Bei Frost gefriert der Nebel: Es gibt Ra"
+},
+{
+"d": "2026-12-07",
+"g": "matsch_h",
+"k": "Auf den Höhen, Richtung Beerfelden, gibt"
 },
 {
 "d": "2026-12-07",
