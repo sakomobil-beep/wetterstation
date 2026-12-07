@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-07T14:01+01:00",
+ "stand": "2026-12-07T14:08+01:00",
  "datum": "2026-12-07",
  "stationen": 9,
  "waermster": {
@@ -24,7 +24,7 @@
  },
  "orte": {
   "Breuberg": {
-   "tmax": -2.2,
+   "tmax": -2.0,
    "tmin": -3.3,
    "regen": 0,
    "boe": 4.2
@@ -48,25 +48,25 @@
    "boe": 7.2
   },
   "Oberzent": {
-   "tmax": -1.9,
+   "tmax": -1.6,
    "tmin": -6.9,
    "regen": 0,
    "boe": 7.2
   },
   "Reichelsheim": {
-   "tmax": -2.9,
+   "tmax": -2.4,
    "tmin": -4.5,
    "regen": 0,
    "boe": 0
   },
   "Brombachtal": {
-   "tmax": -3.0,
+   "tmax": -2.9,
    "tmin": -4.6,
    "regen": 0,
    "boe": 4.0
   },
   "Lützelbach": {
-   "tmax": -2.9,
+   "tmax": -2.8,
    "tmin": -4.5,
    "regen": 0,
    "boe": 5.4
