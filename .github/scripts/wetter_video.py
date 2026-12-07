@@ -600,7 +600,30 @@ def nacht_text(a, b, rnd):
     return frisch(rnd, 'abend_ueberg_nacht', ['Kommen wir zur Nacht. ', 'Und was bringt die Nacht? ', 'Werfen wir einen Blick auf die Nacht. ', 'Dann zur kommenden Nacht. '], tage=4) + s
 
 
-def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=False):
+def morgen_kurz(a, b, rnd, heute):
+    """07.12.2026 (Kingman, Mittelweg): im Morgenausblick zu morgen nur ein Satz – und nur bei echtem Wetterwechsel.
+    Gibt (Satz oder '', Hinweis auf den Abend) zurück."""
+    sb, sa = stufe(b), stufe(a); N = b.get('nied') or {}
+    was = None
+    if N.get('schnee_tal'): was = 'winterlich, mit Schnee'
+    elif sb == 'gewitter': was = 'gewittrig'
+    elif b.get('boe', 0) >= 60: was = 'stürmisch'
+    elif sb in ('regen', 'schauer') and sa in ('trocken', 'vereinzelt'): was = 'nass und ungemütlich'
+    elif sb in ('trocken', 'vereinzelt') and sa in ('regen', 'schauer', 'gewitter'): was = 'wieder trockener'
+    elif b['tmax'] - a['tmax'] >= 5: was = 'deutlich milder'
+    elif a['tmax'] - b['tmax'] >= 5: was = 'deutlich kälter'
+    elif b.get('sonne', 0) >= 5 and a.get('sonne', 0) < 2: was = 'deutlich freundlicher'
+    abend = 'heute Abend um 20 Uhr im Wochenausblick' if heute.weekday() == 6 else 'heute Abend um 19 Uhr im Abendausblick'
+    if was:
+        return frisch(rnd, 'mw_wechsel', ['Morgen wird’s %s – mehr dazu %s.' % (was, abend),
+                                          'Und morgen? Da wird’s %s. Alles Genaue gibt’s %s.' % (was, abend),
+                                          'Kleiner Vorgeschmack: Morgen wird’s %s – die Details %s.' % (was, abend)], tage=3)
+    return frisch(rnd, 'mw_ruhig', ['Wie’s morgen wird, verrate ich euch %s.' % abend,
+                                    'Und wie’s morgen weitergeht, erfahrt ihr %s.' % abend,
+                                    'Den Blick auf morgen gibt’s %s.' % abend], tage=3)
+
+
+def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=False, nur_nacht=False):
     """Tagesvorhersage in wechselnden, gesprochen klingenden Formulierungen (pro Tag fest, damit Tests gleich bleiben)."""
     rnd = random.Random('tag' + str(d['datum']) + wann)
     W, w, t = wann, wort_tag(d), zahl(d['tmax'])
@@ -718,6 +741,8 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=Fa
         if vor is not None and d['boe'] >= vor + 10: s += ' Und der Wind frischt auf, im Odenwaldkreis sind Böen um %d Kilometer pro Stunde drin.' % b
         elif vor is not None and d['boe'] <= vor - 10: s += ' Der Wind lässt nach, es bleibt aber windig – im Odenwaldkreis mit Böen um %d Kilometer pro Stunde.' % b
         else: s += ' Dazu frischer Wind, im Odenwaldkreis mit Böen um %d Kilometer pro Stunde.' % b
+    if nur_nacht:   # 07.12.2026: nur der Nacht-Teil (Frost, Kratzen, Glätte/Nebel am Morgen) – für den Morgenausblick
+        return (s[i0:i1] + s[i2:i3]).strip()
     if nacht_vorn and (i1 > i0 or i3 > i2):   # 07.12.2026 (Kingman): erst die Nacht davor (Frost, Kratzen, Glätte/Nebel am Morgen), dann der Tag
         nacht = (s[i0:i1] + s[i2:i3]).strip(); rest = (s[:i0] + s[i1:i2] + s[i3:]).strip()
         s = nacht + ' ' + rest
@@ -1423,9 +1448,8 @@ def skript(days, warn, heute, nur_special=False):
         if _bdk: seg[-1]['text'] = _bdk.strip().replace('Und falls', 'Falls') + max_privat(a, rnd, heute)   # bdkng.de ersetzt an dem Tag den Freizeittipp – immer nur EIN Tipp (29.11.2026)
     if not nur_special:
         seg.append(dict(art='tag', tag=b, titel='MORGEN', bg='hoehen', grafiken=[],
-                        text=frisch(rnd, 'ueberg_morgen2', ['Und morgen? ', 'So, und jetzt der Blick nach vorn. ', 'Was bringt der nächste Tag? ', 'Schauen wir auf morgen. ',
-                                                           'Und wie geht’s morgen weiter? ', 'Kurzer Blick nach vorn. ', 'Und dann? ', 'Werfen wir noch einen Blick auf morgen. '])
-                             + tagtext(b, rnd.choice(['Morgen, am %s,', 'Am %s']) % TAGE[b['datum'].weekday()], nacht_vorn=True) ))
+                        text=(lambda _n: ((frisch(rnd, 'mw_nacht', ['Kurz noch zur kommenden Nacht: ', 'Ein Blick auf die Nacht: ', 'Und für heute Nacht: '], tage=3) + _n + ' ') if _n else '')
+                              + morgen_kurz(a, b, rnd, heute))(tagtext(b, 'Am %s' % TAGE[b['datum'].weekday()], nur_nacht=True))))   # 07.12.2026 (Kingman, Mittelweg): Nacht nur wenn wichtig, morgen nur ein Satz + Hinweis auf den Abendausblick
         if heute.weekday() == 4 and len(days) >= 7: seg.pop()   # freitags kein eigener Samstag-Teil – Samstag kommt im Wochenendwetter
         if 3 <= heute.weekday() <= 4 and len(days) >= 7:   # Wochenendwetter erst ab Donnerstag (vorher zu ungenau)
             sa = next(d for d in days if d['datum'].weekday() == 5)
