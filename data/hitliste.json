@@ -1,10 +1,10 @@
 {
- "stand": "2026-12-07T14:31+01:00",
+ "stand": "2026-12-07T15:21+01:00",
  "datum": "2026-12-07",
  "stationen": 9,
  "waermster": {
   "ort": "Michelstadt",
-  "wert": -0.7
+  "wert": -0.6
  },
  "kaeltester": {
   "ort": "Oberzent",
@@ -16,7 +16,7 @@
  },
  "windigster": {
   "ort": "Mossautal",
-  "wert": 7.2
+  "wert": 8.2
  },
  "nacht": {
   "ort": "Oberzent",
@@ -36,7 +36,7 @@
    "boe": 3.5
   },
   "Michelstadt": {
-   "tmax": -0.7,
+   "tmax": -0.6,
    "tmin": -5.8,
    "regen": 0,
    "boe": 2.4
@@ -45,10 +45,10 @@
    "tmax": -2.3,
    "tmin": -5.7,
    "regen": 0,
-   "boe": 7.2
+   "boe": 8.2
   },
   "Oberzent": {
-   "tmax": -1.5,
+   "tmax": -0.7,
    "tmin": -6.9,
    "regen": 0,
    "boe": 7.2
@@ -60,7 +60,7 @@
    "boe": 0
   },
   "Brombachtal": {
-   "tmax": -2.9,
+   "tmax": -2.8,
    "tmin": -4.6,
    "regen": 0,
    "boe": 4.0
