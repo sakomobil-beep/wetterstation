@@ -544,6 +544,7 @@ def winter_saetze(d, wann, rnd):
         out.append(frisch(rnd, 'glaette_h', ['Oben auf den Höhen, Richtung Beerfelden, kann es %s glatt sein.' % morgens]))
     if L['nebel'] != 'keiner' and nebel_wind(d):   # (18.11.2026) bei kräftigem Wind hält sich kein Nebel – nicht ansagen
         L = dict(L, nebel='keiner')
+    n_vor = len(out)
     if L['nebel'] == 'wahrscheinlich' and gewarnt_nebel:   # gewarnt: nur noch, wie lange er sich hält
         if L['nebel_bis'] and 7 <= L['nebel_bis'] <= 13: out.append('Der Nebel hält sich in den Tälern bis etwa %d Uhr.' % L['nebel_bis'])
     elif L['nebel'] == 'wahrscheinlich':
@@ -554,6 +555,9 @@ def winter_saetze(d, wann, rnd):
     elif L['nebel'] == 'moeglich' and wort_tag(d) != 'neblig':   # Nebel schon im Wettersatz genannt → nicht nochmal „vielleicht“
         out.append(frisch(rnd, 'nebel_m', ['%s ist in den Tälern stellenweise Nebel möglich.' % morgens.capitalize(),
                                            'Hier und da kann sich %s in den Tälern Nebel bilden.' % morgens]))
+    if len(out) > n_vor and nebel_gefriert(d):   # 07.12.2026 (Wortschatz 1): gefrierender Nebel / Raureif
+        out[-1] += ' ' + frisch(rnd, 'nebel_gefr', ['Der Nebel gefriert dabei – Raureif macht Bäume und Zäune weiß, Straßen und Brücken können glatt werden.',
+                                                    'Bei Frost gefriert der Nebel: Es gibt Raureif, und auf Brücken und Nebenstraßen kann es glatt werden.'], tage=3)
     if L['kaltluft'] and d.get('frost_min', d['tmin']) <= 3:
         out.append(frisch(rnd, 'kaltluft', ['In der klaren Nacht sammelt sich die kalte Luft in den Tälern – im Mümlingtal wird es dann kälter als oben auf den Höhen.',
                                             'Typisch Odenwald: In der klaren Nacht sackt die Kaltluft in die Täler, da ist es unten frostiger als oben.',
@@ -643,6 +647,50 @@ def morgen_kurz(a, b, rnd, heute):
                                     'Den Blick auf morgen gibt’s %s.' % abend], tage=3)
 
 
+SAISON_DATEI = os.path.join(FB, 'saison.json')   # 07.12.2026: „erster Schnee im Tal“ dieser Saison (Station misst keinen Schnee)
+
+
+def saison_start(tag):
+    """Saison für „erster Frost / Eistag / Schnee“: 1. August bis 31. Juli."""
+    return dt.date(tag.year if tag.month >= 8 else tag.year - 1, 8, 1)
+
+
+def saison_wort(tag): return 'in diesem Herbst' if 8 <= tag.month <= 11 else 'in diesem Winter'
+
+
+def saison_erst(d, rnd):
+    """07.12.2026 (Kingman, Wortschatz 5): „der erste Eistag / Frost / Schnee bis in die Täler in diesem Winter“.
+    Eistag/Frost aus dem Stationsarchiv (nur, wenn das Archiv die ganze Saison abdeckt), Schnee aus fb/saison.json."""
+    tag = d['datum'] if isinstance(d['datum'], dt.date) else dt.date.fromisoformat(str(d['datum'])); st = saison_start(tag); sw = saison_wort(tag)
+    A = _archiv_tage(); alle = sorted(A)
+    voll = bool(alle) and alle[0] <= st
+    vorher = [A[t] for t in alle if st <= t < tag]
+    out = []
+    if voll and d['tmax'] < 0 and not any(hi is not None and hi < 0 for hi, lo, rr in vorher):
+        out.append(frisch(rnd, 'erst_eis', ['Das wäre übrigens der erste Eistag %s.' % sw, 'Es wäre der erste Eistag %s.' % sw], tage=2))
+    elif voll and d.get('frost_min', d['tmin']) < 0 and not any(lo is not None and lo <= 0 for hi, lo, rr in vorher):
+        out.append(frisch(rnd, 'erst_frost', ['Das wäre übrigens der erste Frost %s.' % sw, 'Es wäre der erste Frost %s.' % sw], tage=2))
+    N = d.get('nied') or {}
+    if N.get('schnee_tal') and (d.get('schnee') or 0) >= 0.5:
+        try: S = json.load(open(SAISON_DATEI, encoding='utf-8'))
+        except Exception: S = {}
+        frueher = [x for x in S.get('schnee_tal', []) if st.isoformat() <= x < tag.isoformat()]
+        if not frueher:
+            out.append(frisch(rnd, 'erst_schnee', ['Das wäre der erste Schnee bis in die Täler %s.' % sw, 'Es wäre der erste Schnee im Tal %s.' % sw], tage=2))
+        if tag.isoformat() not in S.get('schnee_tal', []):
+            S.setdefault('schnee_tal', []).append(tag.isoformat()); S['schnee_tal'] = sorted(S['schnee_tal'])[-60:]
+            try: json.dump(S, open(SAISON_DATEI, 'w', encoding='utf-8'), ensure_ascii=False)
+            except Exception as e: print('saison.json nicht gespeichert:', e)
+    return (' ' + ' '.join(out)) if out else ''
+
+
+def nebel_gefriert(d):
+    """07.12.2026 (Wortschatz 1): Nebel bei Frost am Morgen → gefrierender Nebel, Raureif (Stundenwerte 5–10 Uhr bzw. Modell-Code 48)."""
+    St = [x for x in d.get('stunden') or [] if 4 <= x['h'] <= 10]
+    kalt = [x['t'] for x in St if x.get('t') is not None]
+    return (bool(kalt) and min(kalt) <= -0.5) or sum(x.get('code') == 48 for x in St) >= 2
+
+
 def cm_txt(x):
     """07.12.2026: Neuschnee-Menge gesprochen, als Spanne (Modelle sind bei Schnee unsicher)."""
     return 'ein bis zwei Zentimeter' if x < 2 else 'zwei bis fünf Zentimeter' if x < 5 else 'fünf bis zehn Zentimeter' if x < 10 else 'mehr als zehn Zentimeter'
@@ -706,6 +754,11 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=Fa
     elif sf == 'vereinzelt':
         s += ' ' + frisch(rnd, 'vereinzelt', ['Meist bleibt es trocken, nur vereinzelt ist ein kurzer Schauer möglich.',
                                               'Ganz ausschließen lässt sich ein einzelner Schauer nicht, meistens bleibt es aber trocken.'])
+    tv = d.get('tmax_vor')   # 07.12.2026 (Wortschatz 2b): Temperatursturz / kräftiger Anstieg gegenüber dem Vortag (heute macht das vergleich_gestern)
+    if tv is not None and Wk != 'Heute':
+        vt = 'heute' if Wk == 'Morgen' else 'am Vortag'; dd = round(d['tmax'] - tv)
+        if dd <= -6: s += ' ' + frisch(rnd, 'sturz', ['Ein richtiger Temperatursturz: Das sind rund %s Grad weniger als %s.' % (zahl(-dd), vt), 'Da purzeln die Temperaturen – rund %s Grad weniger als %s.' % (zahl(-dd), vt)], tage=3)
+        elif dd >= 6: s += ' ' + frisch(rnd, 'anstieg', ['Ein kräftiger Temperaturanstieg: rund %s Grad mehr als %s.' % (zahl(dd), vt), 'Da geht es mit den Temperaturen deutlich rauf – rund %s Grad mehr als %s.' % (zahl(dd), vt)], tage=3)
     # 07.12.2026 (Kingman, Wortschatz 2): Eistag = es taut den ganzen Tag nicht (Höchstwert in den Tälern unter 0 Grad)
     if d['tmax'] < 0:
         s += ' ' + frisch(rnd, 'eistag', ['Ein echter Eistag also – es taut den ganzen Tag nicht.', 'Das wird ein Eistag: Den ganzen Tag bleibt es unter null Grad.'], tage=3)
@@ -723,6 +776,7 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=Fa
     N_ = d.get('nied') or {}
     if N_.get('schnee_tal') and (d.get('schnee') or 0) >= 1:   # (Wortschatz 3) Neuschnee im Tal nur, wenn die Einstufung Schnee im Tal sieht
         s += ' ' + frisch(rnd, 'neuschnee_t', ['Auch in den Tälern sind %s Neuschnee möglich.' % cm_txt(d['schnee']), 'In den Tälern kommen etwa %s Neuschnee zusammen.' % cm_txt(d['schnee'])], tage=3)
+    if Wk != 'Heute': s += saison_erst(d, rnd)   # 07.12.2026 (Wortschatz 5); heute sagt es heute_vergleich
     i0 = len(s)   # 07.12.2026: Beginn Nacht-Teil (für nacht_vorn)
     if nachtfrost and round(d.get('frost_min', d['tmin'])) == 0:
         # 02.12.2026 (Kingman): genau 0 Grad am kältesten Ort ist kein „Frost“ – nur „bis an den Gefrierpunkt“
@@ -1375,6 +1429,8 @@ def seit_vergleich(wert, art, heute, rnd, gemessen=False, min_tage=10):
 
 def heute_vergleich(d, heute, rnd):
     """Idee 3 im Morgenvideo: Höchstwert und Frost von heute gegen das eigene Archiv (höchstens ein Satz)."""
+    e = saison_erst(d, rnd)   # 07.12.2026 (Wortschatz 5): „der erste … in diesem Winter“ geht vor „seit …“
+    if e: return e.replace('Das wäre übrigens', 'Das ist übrigens').replace('Es wäre', 'Es ist').replace('Das wäre', 'Das ist')
     if (d.get('frost_min', d['tmin']) <= 0):
         t = seit_vergleich(None if d.get('frost_min', d['tmin']) > 0 else 0, 'frost', heute, rnd, min_tage=14)
         if t: return t
@@ -3900,7 +3956,7 @@ def pruefen(segs):
 def main():
     daten = json.load(open(os.path.join(FB, 'daten.json'), encoding='utf-8'))
     days = [dict(d, datum=dt.date.fromisoformat(d['datum'])) for d in daten['tage']]
-    for i in range(1, len(days)): days[i]['boe_vor'] = days[i - 1].get('boe')   # für „Wind frischt auf / lässt nach“
+    for i in range(1, len(days)): days[i]['boe_vor'] = days[i - 1].get('boe'); days[i]['tmax_vor'] = days[i - 1].get('tmax')   # „Wind frischt auf / lässt nach“, Temperatursturz (07.12.2026)
     # Videos = Odenwald-Wetter: Talwerte aus der Modellmischung für Breuberg, Höchst, Bad König, Michelstadt (wie die Odenwald-Vorhersage der Website)
     for d in days:
         T = d.get('tal')
