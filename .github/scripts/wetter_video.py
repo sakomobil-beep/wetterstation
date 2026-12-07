@@ -938,6 +938,29 @@ def karten_txt(orte, tag, rnd, nacht=False):
                        'Im Kreis verteilt sich das so: In %s sind %s Grad drin, in %s nur %s Grad.']) % (warm[0], zahl(warm[1]), kalt[0], zahl(kalt[1]))
 
 
+def tendenz_satz(b, c, rnd):
+    """07.12.2026 (Kingman): Im Abendvideo steht morgen im Fokus – übermorgen nur noch EIN Satz als Tendenz, ohne Zahlen.
+    Grundlage: gemeinsame Einstufung (nied, lage) und Höchstwerte im Vergleich zu morgen."""
+    tg = TAGE[c['datum'].weekday()]; N = c.get('nied') or {}; L = c.get('lage') or {}; teile = []
+    dt_ = (c.get('tmax') or 0) - (b.get('tmax') or 0)
+    if dt_ >= 3: teile.append('wird es milder')
+    elif dt_ <= -3: teile.append('wird es kälter')
+    if N.get('gefr') or N.get('nacht_gefr') or L.get('gefr'): teile.append('es kann Glatteis durch gefrierenden Regen geben')
+    elif N.get('schnee_tal') or N.get('nacht_schnee'): teile.append('Schnee ist bis in die Täler möglich')
+    else:
+        nb, nc = nass_tag(b), nass_tag(c)
+        if nc and N.get('mix'): teile.append('es kann Regen und Schneeregen geben')
+        elif nc and not nb: teile.append('es wird wieder nasser')
+        elif nb and not nc: teile.append('es wird trockener')
+        if (N.get('matsch') or N.get('nacht_matsch')): teile.append('auf den Höhen gibt es etwas Schnee und Schneematsch')
+    if (c.get('boe') or 0) >= 60: teile.append('der Wind wird kräftig')
+    if not teile: return frisch(rnd, 'tendenz_gleich', ['Und am %s? Da bleibt es ähnlich.' % tg, 'Danach, am %s, bleibt es ähnlich.' % tg], tage=4)
+    if len(teile) > 2: teile = teile[:2]
+    satz = ' und '.join(teile)
+    if satz.startswith('wird'): return 'Die Tendenz für %s: Dann %s.' % (tg, satz)
+    return 'Die Tendenz für %s: %s.' % (tg, satz[0].upper() + satz[1:])
+
+
 def skript_abend(days, warn, heute, orte=None):
     """Abendvideo (Studio): Rückblick auf heute, Ausblick auf morgen/übermorgen (freitags aufs Wochenende)."""
     rnd = random.Random('abend' + heute.isoformat())
@@ -945,7 +968,7 @@ def skript_abend(days, warn, heute, orte=None):
     WARMER_ABEND[0] = a['tmax'] >= 25
     wochenende = heute.weekday() == 4   # Freitag
     paar = days[1:3]
-    seg = [dict(art='intro', bg='studio', tafel_img=tafel_text('GUTEN ABEND', ['%s, %d. %s' % (TAGE[heute.weekday()], heute.day, MONATE[heute.month - 1]), '• Der Tag in Zahlen', '• Das Wochenende' if wochenende else '• Morgen und übermorgen'], (40, 30, 100)), text=(frisch(rnd, 'abend_gruss',
+    seg = [dict(art='intro', bg='studio', tafel_img=tafel_text('GUTEN ABEND', ['%s, %d. %s' % (TAGE[heute.weekday()], heute.day, MONATE[heute.month - 1]), '• Der Tag in Zahlen', '• Das Wochenende' if wochenende else '• Der Blick auf morgen'], (40, 30, 100)), text=(frisch(rnd, 'abend_gruss',
         ['Guten Abend, Odenwald! Euer Max meldet sich aus dem Studio.',
          'Ei gude wie, Odenwald – hier ist euer Abendwetter mit Max.',
          'Schön, dass ihr einschaltet: Max hier mit dem Odenwald-Wetter am Abend.',
@@ -1011,14 +1034,13 @@ def skript_abend(days, warn, heute, orte=None):
         if kt:   # Reliefkarte des Kreises: die Orte erscheinen nacheinander, während Max spricht
             seg.append(dict(art='tag', bg='studio', titel='MORGEN IM KREIS',
                             tafel_seq=karten_folge(orte, 1), text=kt))
-        seg.append(dict(art='tag', bg='studio', titel='ÜBERMORGEN', tag=paar[1],
-                        tafel_img=tafel_tag('ÜBERMORGEN', paar[1]), text='Und übermorgen: ' + tagtext(paar[1], 'Dann')))
     nacht_frost = any((orte or {}).get(n) and len((orte or {})[n]) > 1 and ((orte or {})[n][1] or {}).get('tmin_kalt', 99) <= 0 for n, *_ in ORTE_KARTE)
     if nacht_frost and not neu_nacht:   # alte Nachtkarte nur noch ohne neuen Nacht-Abschnitt
         nt = karten_txt(orte or {}, 1, rnd, nacht=True)
         if nt: seg.append(dict(art='tag', bg='studio', titel='HEUTE NACHT', tafel_seq=karten_folge(orte, 1, nacht=True), text=nt))
     if not wochenende and paar:   # 22.11.2026: Merksatz zum Schluss
         seg[-1]['text'] += ' ' + kurz_gesagt(paar[0], 'morgen'); seg[-1]['kurz_tag'] = paar[0]   # 02.12.2026: Selbstkontrolle prüft ihn gegen morgen, nicht übermorgen
+        if len(paar) > 1: seg[-1]['text'] += ' ' + tendenz_satz(paar[0], paar[1], rnd)   # 07.12.2026: übermorgen nur als Tendenz
     seg.append(dict(art='cta', bg='studio', text=folgen_fuer(heute, rnd, bool(warn), abend=True)))   # Aufruf zum Folgen (wie im Morgenvideo)
     if BDKNG_AN: seg.append(bdkng_segment(rnd, 'studio', abend=True))
     seg.append(dict(art='outro', bg='studio', text=frisch(rnd, 'abend_ende', ['Das war euer Odenwald-Wetter am Abend.', 'So viel für heute aus dem Studio.', 'Das war es für heute von mir.',
