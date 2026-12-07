@@ -1249,6 +1249,33 @@ def tipp(d):
     return 'Schirm griffbereit halten – Schauer sind möglich.'
 
 
+def wort_art(d):
+    """07.12.2026 (Kingman): Wetterwort mit Niederschlagsart aus der Einstufung – wie Max im Abendvideo."""
+    N = d.get('nied') or {}; w = wort_d(d); nass_ = N.get('stufe') in ('schauer', 'regen', 'gewitter')
+    if nass_ and N.get('gefr') and w not in ('Gewitter',): return '🧊', 'Gefrierender Regen'
+    if nass_ and N.get('mix') and not N.get('schnee_tal') and w in ('Regen', 'Nieselregen', 'Schauer', 'Schnee', 'leichter Schneefall', 'einzelne Flocken'):
+        return '🌨️', 'Regen und Schneeregen' if w != 'Schauer' else 'Schauer, teils Schneeregen'
+    return emoji(d['code']), w
+
+
+def tendenz_kurz(b, c):
+    """07.12.2026 (Kingman): übermorgen nur als Tendenz ohne Zahlen (gleiche Regeln wie Max im Abendvideo)."""
+    N = c.get('nied') or {}; L = c.get('lage') or {}; t = []
+    dt_ = (c.get('tmax') or 0) - (b.get('tmax') or 0)
+    if dt_ >= 3: t.append('milder')
+    elif dt_ <= -3: t.append('kälter')
+    nass = lambda x: (x.get('nied') or {}).get('stufe') in ('schauer', 'regen', 'gewitter')
+    if N.get('gefr') or N.get('nacht_gefr') or L.get('gefr'): t.append('Glatteis durch gefrierenden Regen möglich')
+    elif N.get('schnee_tal') or N.get('nacht_schnee'): t.append('Schnee bis in die Täler möglich')
+    else:
+        if nass(c) and N.get('mix'): t.append('Regen und Schneeregen')
+        elif nass(c) and not nass(b): t.append('wieder nasser')
+        elif nass(b) and not nass(c): t.append('trockener')
+        if N.get('matsch') or N.get('nacht_matsch'): t.append('auf den Höhen etwas Schnee und Schneematsch')
+    if (c.get('boe') or 0) >= 60: t.append('kräftiger Wind')
+    return ', '.join(t[:3]) if t else 'ähnlich wie morgen'
+
+
 def text_abend(paar, wochenende, warn, rest=()):
     a, b = paar
     zeilen = ['Guten Abend Odenwald! 🌙 Abendausblick – ' + ('euer Wochenendwetter für den Odenwald:' if wochenende else 'hier kommt das Wetter für morgen:'), '']
@@ -1256,17 +1283,14 @@ def text_abend(paar, wochenende, warn, rest=()):
                   (', auf den Höhen um %d °C' % a['hoch']['tmin']) if a.get('hoch') else ''))
     zeilen.append('')
     for name, d in ((('Samstag', a), ('Sonntag', b)) if wochenende else (('Morgen', a),)):
-        zeilen.append('📅 %s (%s): %s %s, Täler %d bis %d °C' % (name, TAGE[d['datum'].weekday()], emoji(d['code']), wort_d(d), d['tmin'], d['tmax']))
+        zeilen.append('📅 %s (%s): %s %s, Täler %d bis %d °C' % ((name, TAGE[d['datum'].weekday()]) + wort_art(d) + (d['tmin'], d['tmax'])))
         if d.get('hoch'): zeilen.append('⛰️ Höhen (Oberzent, Mossautal): %d bis %d °C%s' % (d['hoch']['tmin'], d['hoch']['tmax'], ' – Schnee möglich ❄️' if d['hoch']['schnee'] else ''))
         zeilen.append('🕒 ' + tagesablauf(d))
         zeilen += details(d)
         zeilen.append('👉 Tipp: ' + tipp(d))
         zeilen.append('')
-    if not wochenende:
-        zeilen.append('📅 Übermorgen (%s): %s %s, %d bis %d °C%s.' % (TAGE[b['datum'].weekday()], emoji(b['code']), wort_d(b), b['tmin'], b['tmax'],
-                      ', Regenrisiko %d %%' % b['rp'] if b['rp'] >= 30 else ', meist trocken'))
-    if rest:
-        zeilen.append('📈 Danach: ' + ' · '.join('%s %s %d°' % (TAGE[d['datum'].weekday()][:2], emoji(d['code']), d['tmax']) for d in rest))
+    if not wochenende:   # 07.12.2026 (Kingman): übermorgen nur als Tendenz ohne Zahlen, keine „Danach“-Zeile mehr
+        zeilen.append('🔭 Tendenz %s: %s' % (TAGE[b['datum'].weekday()], tendenz_kurz(a, b)))
     for w in warn_zeilen(warn, 3): zeilen.append('🚨 DWD: ' + w)
     zeilen += ['', 'Gute Nacht und bis morgen früh beim Wettervideo! 🎬',
                '📍 Vorhersage für den Odenwaldkreis aus vier Wettermodellen – Messwerte von unserer Station in Bad König.',
