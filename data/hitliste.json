@@ -1,10 +1,10 @@
 {
- "stand": "2026-12-07T14:11+01:00",
+ "stand": "2026-12-07T14:21+01:00",
  "datum": "2026-12-07",
  "stationen": 9,
  "waermster": {
   "ort": "Michelstadt",
-  "wert": -1.1
+  "wert": -0.7
  },
  "kaeltester": {
   "ort": "Oberzent",
@@ -30,13 +30,13 @@
    "boe": 4.2
   },
   "Höchst": {
-   "tmax": -1.9,
+   "tmax": -1.8,
    "tmin": -3.4,
    "regen": 0,
    "boe": 3.5
   },
   "Michelstadt": {
-   "tmax": -1.1,
+   "tmax": -0.7,
    "tmin": -5.8,
    "regen": 0,
    "boe": 2.4
@@ -48,7 +48,7 @@
    "boe": 7.2
   },
   "Oberzent": {
-   "tmax": -1.6,
+   "tmax": -1.5,
    "tmin": -6.9,
    "regen": 0,
    "boe": 7.2
@@ -72,7 +72,7 @@
    "boe": 5.4
   },
   "Bad König": {
-   "tmax": -2.0,
+   "tmax": -1.9,
    "tmin": -3.8,
    "regen": 0,
    "boe": 3.2

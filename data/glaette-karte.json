@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-07T14:11+01:00",
+ "stand": "2026-12-07T14:21+01:00",
  "nacht": {
   "von": "2026-12-07T18:00",
   "bis": "2026-12-08T10:00",
@@ -11,7 +11,7 @@
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 45,
-   "tmin": -3.6,
+   "tmin": -3.7,
    "arten": {
     "keine": 55,
     "reif": 30,
@@ -25,7 +25,7 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 60,
-   "tmin": -3.8,
+   "tmin": -3.9,
    "arten": {
     "keine": 40,
     "reif": 30,
@@ -53,7 +53,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 15,
-   "tmin": -3.2,
+   "tmin": -3.3,
    "arten": {
     "keine": 85,
     "reif": 0,
@@ -64,13 +64,13 @@
    "name": "Michelstadt"
   },
   "Erbach": {
-   "stufe": "keine",
-   "farbe": "gruen",
-   "anteil": 15,
+   "stufe": "reif",
+   "farbe": "gelb",
+   "anteil": 45,
    "tmin": -3.4,
    "arten": {
-    "keine": 85,
-    "reif": 0,
+    "keine": 55,
+    "reif": 30,
     "naesse": 0,
     "schnee": 15,
     "glatteis": 0
@@ -92,13 +92,13 @@
    "name": "Mossautal"
   },
   "Oberzent": {
-   "stufe": "keine",
-   "farbe": "gruen",
-   "anteil": 0,
-   "tmin": -4.1,
+   "stufe": "reif",
+   "farbe": "gelb",
+   "anteil": 30,
+   "tmin": -4.2,
    "arten": {
-    "keine": 100,
-    "reif": 0,
+    "keine": 70,
+    "reif": 30,
     "naesse": 0,
     "schnee": 0,
     "glatteis": 0
@@ -165,7 +165,7 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 60,
-   "tmin": -3.7,
+   "tmin": -3.8,
    "arten": {
     "keine": 40,
     "reif": 30,
