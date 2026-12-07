@@ -1,16 +1,6 @@
 [
 {
 "d": "2026-12-04",
-"g": "null2",
-"k": "In der Nacht zum Samstag geht es in den "
-},
-{
-"d": "2026-12-04",
-"g": "frage",
-"k": "Was habt ihr am Wochenende vor? Schreibt"
-},
-{
-"d": "2026-12-04",
 "g": "folgen",
 "k": "Ein Daumen hoch und ein Follow – damit h"
 },
@@ -1906,58 +1896,28 @@
 },
 {
 "d": "2026-12-07",
+"g": "abend_gruss",
+"k": "Schön, dass ihr einschaltet: Max hier mi"
+},
+{
+"d": "2026-12-07",
 "g": "dwd",
-"k": "Wichtig zuerst: Der Deutsche Wetterdiens"
-},
-{
-"d": "2026-12-07",
-"g": "ueberg_heute2",
-"k": "Kommen wir zum Wetter für heute. "
-},
-{
-"d": "2026-12-07",
-"g": "tag",
-"k": "Was bringt der Tag heute? Nebel, und das"
-},
-{
-"d": "2026-12-07",
-"g": "nebel_w",
-"k": "Heute früh liegt in den Tälern Nebel bis"
-},
-{
-"d": "2026-12-07",
-"g": "verlauf",
-"k": "Der Verlauf: am Morgen %s Grad, mittags "
-},
-{
-"d": "2026-12-07",
-"g": "klima_kalt",
-"k": "Normal wären um diese Zeit eher 4 Grad."
+"k": "Erst das Wichtige: Der Deutsche Wetterdi"
 },
 {
 "d": "2026-12-07",
 "g": "seit_kalt",
-"k": "So kalt war es tagsüber zuletzt am 6. Ja"
+"k": "So kalt war es tagsüber seit dem 6. Janu"
 },
 {
 "d": "2026-12-07",
-"g": "kein_ausflug",
-"k": "Habt ihr heute eine Fahrt geplant? Überl"
+"g": "nacht_trocken",
+"k": "Die Nacht bleibt trocken und meist bedec"
 },
 {
 "d": "2026-12-07",
-"g": "tag",
-"k": "Am Dienstag zeigt sich das Wetter nass, "
-},
-{
-"d": "2026-12-07",
-"g": "frost2",
-"k": "In der Nacht zum Dienstag geht es in den"
-},
-{
-"d": "2026-12-07",
-"g": "kratzen",
-"k": "Wer früh losmuss: Zeit zum Kratzen einpl"
+"g": "nacht_temp",
+"k": "In den Tälern sinken die Werte auf minus"
 },
 {
 "d": "2026-12-07",
@@ -1967,36 +1927,76 @@
 {
 "d": "2026-12-07",
 "g": "nebel_m",
-"k": "Hier und da kann sich morgens in den Täl"
+"k": "Morgen früh ist in den Tälern stellenwei"
 },
 {
 "d": "2026-12-07",
 "g": "matsch_h",
-"k": "Auf den Höhen, Richtung Beerfelden, gibt"
+"k": "Oben auf den Höhen kann morgen früh etwa"
 },
 {
 "d": "2026-12-07",
-"g": "mw_nacht",
-"k": "Und für heute Nacht: "
+"g": "kratzen",
+"k": "Wer früh losmuss: Zeit zum Kratzen einpl"
 },
 {
 "d": "2026-12-07",
-"g": "mw_wechsel",
-"k": "Und morgen? Da wird’s nass und ungemütli"
+"g": "abend_ueberg_nacht",
+"k": "Und was bringt die Nacht? "
 },
 {
 "d": "2026-12-07",
-"g": "frage",
-"k": "Wie kalt war es heute Morgen bei euch? S"
+"g": "abend_ueberg_morgen",
+"k": "Schauen wir auf morgen. "
 },
 {
 "d": "2026-12-07",
-"g": "folgen",
-"k": "Ihr schaut gerade zum ersten Mal zu? Dan"
+"g": "tag",
+"k": "Morgen gibt es gefrierenden Regen, und b"
 },
 {
 "d": "2026-12-07",
-"g": "schluss_nebel",
-"k": "Nebel hin oder her – macht was Schönes a"
+"g": "tag",
+"k": "Dann: Regen und Schneeregen, und das The"
+},
+{
+"d": "2026-12-07",
+"g": "frost",
+"k": "In der Nacht zum Mittwoch friert es, bis"
+},
+{
+"d": "2026-12-07",
+"g": "kratzen",
+"k": "Eiskratzer also bereitlegen!"
+},
+{
+"d": "2026-12-07",
+"g": "glatteis",
+"k": "Ganz wichtig: Morgens kann es Glatteis g"
+},
+{
+"d": "2026-12-07",
+"g": "alltag",
+"k": "Tipp: Gartenmöbel und Mülltonnen lieber "
+},
+{
+"d": "2026-12-07",
+"g": "folgen_abend",
+"k": "Folgt ihr uns eigentlich schon? Dann ver"
+},
+{
+"d": "2026-12-07",
+"g": "abend_ende",
+"k": "So viel für heute aus dem Studio."
+},
+{
+"d": "2026-12-07",
+"g": "abend_gute_nacht",
+"k": "Kommt gut durch die Nacht – bis morgen f"
+},
+{
+"d": "2026-12-07",
+"g": "abend_live",
+"k": "Alle Live-Werte gibt es auf wetter-badko"
 }
 ]
