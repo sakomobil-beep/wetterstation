@@ -1,106 +1,6 @@
 [
 {
 "d": "2026-12-04",
-"g": "frost2",
-"k": "In der Nacht zum Samstag gibt es Frost: "
-},
-{
-"d": "2026-12-04",
-"g": "kratzen_st",
-"k": "Stellenweise, etwa in Breuberg, heißt es"
-},
-{
-"d": "2026-12-04",
-"g": "frage",
-"k": "Was habt ihr am Wochenende vor? Schreibt"
-},
-{
-"d": "2026-12-04",
-"g": "folgen",
-"k": "Bevor’s ins Wochenende geht: Folgt uns, "
-},
-{
-"d": "2026-12-04",
-"g": "wissen_intro",
-"k": "Hallo zusammen, hier ist Max – Zeit für "
-},
-{
-"d": "2026-12-04",
-"g": "wissen_ende",
-"k": "Am Montag gibt’s das nächste Wetterwisse"
-},
-{
-"d": "2026-12-04",
-"g": "wissen_thema",
-"k": "Heute klären wir: %s"
-},
-{
-"d": "2026-12-04",
-"g": "abend_gruss",
-"k": "Guten Abend, Odenwald! Euer Max meldet s"
-},
-{
-"d": "2026-12-04",
-"g": "nacht_trocken",
-"k": "Die Nacht bleibt trocken und meist bedec"
-},
-{
-"d": "2026-12-04",
-"g": "nacht_temp",
-"k": "In den Tälern geht es runter auf 0 bis 2"
-},
-{
-"d": "2026-12-04",
-"g": "kratzen_nein",
-"k": "Die Wolkendecke schützt aber – Scheibenk"
-},
-{
-"d": "2026-12-04",
-"g": "abend_ueberg_nacht",
-"k": "Und was bringt die Nacht? "
-},
-{
-"d": "2026-12-04",
-"g": "tag",
-"k": "Samstag ist viele Wolken angesagt, bei b"
-},
-{
-"d": "2026-12-04",
-"g": "tag",
-"k": "Sonntag wird es nach Nebel am Morgen fre"
-},
-{
-"d": "2026-12-04",
-"g": "frost2",
-"k": "In der Nacht zum Sonntag geht es in den "
-},
-{
-"d": "2026-12-04",
-"g": "kratzen",
-"k": "Plant morgens ein paar Minuten zum Schei"
-},
-{
-"d": "2026-12-04",
-"g": "glaette_r",
-"k": "Morgens kann Reif auf Brücken und Nebens"
-},
-{
-"d": "2026-12-04",
-"g": "kaltluft",
-"k": "Typisch Odenwald: In der klaren Nacht sa"
-},
-{
-"d": "2026-12-04",
-"g": "folgen_abend",
-"k": "Das Wetter kommt direkt von unserer eige"
-},
-{
-"d": "2026-12-04",
-"g": "abend_ende",
-"k": "So viel für heute aus dem Studio."
-},
-{
-"d": "2026-12-04",
 "g": "abend_gute_nacht",
 "k": "Schlaft gut – morgen früh bin ich mit de"
 },
@@ -1998,5 +1898,105 @@
 "d": "2026-12-07",
 "g": "wissen_thema",
 "k": "Unser Thema heute: %s"
+},
+{
+"d": "2026-12-07",
+"g": "abend_gruss",
+"k": "N’Abend, Odenwald! Kaffee steht bereit –"
+},
+{
+"d": "2026-12-07",
+"g": "dwd",
+"k": "Erst das Wichtige: Der Deutsche Wetterdi"
+},
+{
+"d": "2026-12-07",
+"g": "seit_kalt",
+"k": "So kalt war es tagsüber seit dem 6. Janu"
+},
+{
+"d": "2026-12-07",
+"g": "nacht_trocken",
+"k": "Die Nacht bleibt trocken und meist bedec"
+},
+{
+"d": "2026-12-07",
+"g": "nacht_temp",
+"k": "In den Tälern sinken die Werte auf minus"
+},
+{
+"d": "2026-12-07",
+"g": "glaette_r",
+"k": "Morgen früh kann Reif auf Brücken und Ne"
+},
+{
+"d": "2026-12-07",
+"g": "nebel_m",
+"k": "Morgen früh ist in den Tälern stellenwei"
+},
+{
+"d": "2026-12-07",
+"g": "kratzen",
+"k": "Plant morgens ein paar Minuten zum Schei"
+},
+{
+"d": "2026-12-07",
+"g": "abend_ueberg_nacht",
+"k": "Kommen wir zur Nacht. "
+},
+{
+"d": "2026-12-07",
+"g": "abend_ueberg_morgen",
+"k": "Jetzt der Blick nach vorn. "
+},
+{
+"d": "2026-12-07",
+"g": "tag",
+"k": "Morgen gibt es Regen, und bei 1 Grad ist"
+},
+{
+"d": "2026-12-07",
+"g": "tag",
+"k": "Dann: Regen, und das Thermometer kletter"
+},
+{
+"d": "2026-12-07",
+"g": "frost",
+"k": "In der Nacht zum Mittwoch friert es, bis"
+},
+{
+"d": "2026-12-07",
+"g": "kratzen",
+"k": "Eiskratzer also bereitlegen!"
+},
+{
+"d": "2026-12-07",
+"g": "glatteis",
+"k": "Ganz wichtig: Morgens kann es Glatteis g"
+},
+{
+"d": "2026-12-07",
+"g": "alltag",
+"k": "Tipp: Gartenmöbel und Mülltonnen lieber "
+},
+{
+"d": "2026-12-07",
+"g": "folgen_abend",
+"k": "Kennt ihr jemanden im Odenwald, der wiss"
+},
+{
+"d": "2026-12-07",
+"g": "abend_ende",
+"k": "Das war euer Odenwald-Wetter am Abend."
+},
+{
+"d": "2026-12-07",
+"g": "abend_gute_nacht",
+"k": "Habt einen schönen Abend – morgen früh g"
+},
+{
+"d": "2026-12-07",
+"g": "abend_live",
+"k": "Alle Live-Werte gibt es auf wetter-badko"
 }
 ]
