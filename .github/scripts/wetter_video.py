@@ -600,7 +600,7 @@ def nacht_text(a, b, rnd):
     return frisch(rnd, 'abend_ueberg_nacht', ['Kommen wir zur Nacht. ', 'Und was bringt die Nacht? ', 'Werfen wir einen Blick auf die Nacht. ', 'Dann zur kommenden Nacht. '], tage=4) + s
 
 
-def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True):
+def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=False):
     """Tagesvorhersage in wechselnden, gesprochen klingenden Formulierungen (pro Tag fest, damit Tests gleich bleiben)."""
     rnd = random.Random('tag' + str(d['datum']) + wann)
     W, w, t = wann, wort_tag(d), zahl(d['tmax'])
@@ -658,6 +658,7 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True):
     elif sf == 'vereinzelt':
         s += ' ' + frisch(rnd, 'vereinzelt', ['Meist bleibt es trocken, nur vereinzelt ist ein kurzer Schauer möglich.',
                                               'Ganz ausschließen lässt sich ein einzelner Schauer nicht, meistens bleibt es aber trocken.'])
+    i0 = len(s)   # 07.12.2026: Beginn Nacht-Teil (für nacht_vorn)
     if nachtfrost and round(d.get('frost_min', d['tmin'])) == 0:
         # 02.12.2026 (Kingman): genau 0 Grad am kältesten Ort ist kein „Frost“ – nur „bis an den Gefrierpunkt“
         tg_ = TAGE[d['datum'].weekday()]; zum = ('In der Nacht zum %s' % tg_) if Wk not in ('Heute',) else 'In der Nacht'
@@ -686,6 +687,7 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True):
                                          'Nachts wird es mit %s Grad richtig frostig.' % n,
                                          'Und nachts? Frost, bis %s Grad.' % n])
     if nachtfrost: s += kratz_satz(d, rnd)   # 02.12.2026: Kratzen nur nach der Kratz-Einstufung
+    i1 = len(s)
     H = d.get('hoch')   # Höhenlagen des Odenwaldkreises (Oberzent, Mossautal)
     if H:
         if H['schnee']:
@@ -700,7 +702,9 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True):
             s += ' ' + rnd.choice(['Nachts friert es auf den Höhen, bis %s Grad.' % zahl(H['tmin']),
                                     'Auf den Höhen gibt es nachts leichten Frost, bis %s Grad.' % zahl(H['tmin'])])
     # (14.11.2026) alte Regel „Regen auf gefrorenen Boden“ entfernt – Glätte sagt nur noch die gemeinsame Einstufung (winter_saetze)
+    i2 = len(s)
     if winter: s += winter_saetze(d, wann, rnd)   # abends sagt das der Nacht-Abschnitt
+    i3 = len(s)
     s += alltag(d, wann, rnd)   # 27.11.2026 Idee 4
     # 28.11.2026: Hinweise auf uneinige Wettermodelle entfernt (Kingman: „Wir vertrauen darauf, dass die Vorhersage richtig ist“)
     # (18.11.2026) Böen: Tageswert = stärkster Ort im Odenwaldkreis (meist die Höhen) – das sagt Max jetzt dazu,
@@ -714,6 +718,9 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True):
         if vor is not None and d['boe'] >= vor + 10: s += ' Und der Wind frischt auf, im Odenwaldkreis sind Böen um %d Kilometer pro Stunde drin.' % b
         elif vor is not None and d['boe'] <= vor - 10: s += ' Der Wind lässt nach, es bleibt aber windig – im Odenwaldkreis mit Böen um %d Kilometer pro Stunde.' % b
         else: s += ' Dazu frischer Wind, im Odenwaldkreis mit Böen um %d Kilometer pro Stunde.' % b
+    if nacht_vorn and (i1 > i0 or i3 > i2):   # 07.12.2026 (Kingman): erst die Nacht davor (Frost, Kratzen, Glätte/Nebel am Morgen), dann der Tag
+        nacht = (s[i0:i1] + s[i2:i3]).strip(); rest = (s[:i0] + s[i1:i2] + s[i3:]).strip()
+        s = nacht + ' ' + rest
     return s
 
 
@@ -1402,6 +1409,9 @@ def skript(days, warn, heute, nur_special=False):
                          + ((wetterlage_text(a, rnd) + ' ').lstrip() if not nur_special else '') + tagtext(a, 'Heute', nachtfrost=False) + (tag_extras(a, rnd) if not nur_special else '') + vergleich_gestern(a, rnd) + einordnung(a, rnd) + heute_vergleich(a, heute, rnd) + mundart(a, rnd) + fenster_txt(a, rnd) + grafik_saetze(a, (['regen'] if a['rp'] >= 30 else []) + (['wind'] if a.get('boe', 0) >= 45 else []), rnd)))
     # 17.11.2026 (Kingmans Wunsch): Ist eine DWD-Warnung ab Stufe 2 aktiv, gibt Max keinen Ausflugstipp.
     warnstufe = max(list((WARN_DATEN[0][1] or {}).get(r, 0) for r in (WARN_DATEN[0][0] or [])) or [0]) if WARN_DATEN[0] else 0
+    if warnstufe < 3 and not nur_special:   # 07.12.2026 (Kingman): Merksatz für heute direkt nach dem Heute-Teil, nicht nach dem Blick auf morgen
+        _h = next((x for x in reversed(seg) if x.get('titel') == 'HEUTE'), None)
+        if _h: _h['text'] = _h['text'].rstrip() + ' ' + kurz_gesagt(a); _h['kurz_tag'] = a
     if warnstufe >= 2:
         print('DWD-Warnung Stufe %d aktiv – kein Ausflugstipp, Max rät vom Ausflug ab.' % warnstufe)
         seg.append(dict(art='ausflug', bg='schloss', text=kein_ausflug(rnd)))
@@ -1415,7 +1425,7 @@ def skript(days, warn, heute, nur_special=False):
         seg.append(dict(art='tag', tag=b, titel='MORGEN', bg='hoehen', grafiken=[],
                         text=frisch(rnd, 'ueberg_morgen2', ['Und morgen? ', 'So, und jetzt der Blick nach vorn. ', 'Was bringt der nächste Tag? ', 'Schauen wir auf morgen. ',
                                                            'Und wie geht’s morgen weiter? ', 'Kurzer Blick nach vorn. ', 'Und dann? ', 'Werfen wir noch einen Blick auf morgen. '])
-                             + tagtext(b, rnd.choice(['Morgen, am %s,', 'Am %s']) % TAGE[b['datum'].weekday()]) ))
+                             + tagtext(b, rnd.choice(['Morgen, am %s,', 'Am %s']) % TAGE[b['datum'].weekday()], nacht_vorn=True) ))
         if heute.weekday() == 4 and len(days) >= 7: seg.pop()   # freitags kein eigener Samstag-Teil – Samstag kommt im Wochenendwetter
         if 3 <= heute.weekday() <= 4 and len(days) >= 7:   # Wochenendwetter erst ab Donnerstag (vorher zu ungenau)
             sa = next(d for d in days if d['datum'].weekday() == 5)
@@ -1463,7 +1473,7 @@ def skript(days, warn, heute, nur_special=False):
     hm = himmel_txt(a, rnd) if not nur_special else ''
     if not nur_special:   # Frage an die Zuschauer (Interaktion auf Facebook/Instagram)
         FRAGE[0] = frage_fuer(a, heute, rnd)
-        seg.append(dict(art='frage', bg='schloss', frage=FRAGE[0], text=(kurz_gesagt(a) + ' ' if warnstufe < 3 else '') + FRAGE[0]))
+        seg.append(dict(art='frage', bg='schloss', frage=FRAGE[0], text=FRAGE[0]))   # 07.12.2026: „Kurz gesagt“ steht jetzt am Ende vom Heute-Teil
         seg.append(dict(art='cta', bg='schloss', text=folgen_fuer(heute, rnd, bool(warn))))   # Aufruf zum Folgen
         if BDKNG_AN: seg.append(bdkng_segment(rnd, 'schloss'))
     seg.append(dict(art='outro', bg='schloss', text=hm + rnd.choice(['Alle Live-Werte findet ihr auf wetter-badkoenig.de.', 'Mehr gibt es live auf wetter-badkoenig.de.',
