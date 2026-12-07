@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-07T22:41+01:00",
+ "stand": "2026-12-07T22:51+01:00",
  "nacht": {
   "von": "2026-12-07T18:00",
   "bis": "2026-12-08T10:00",
@@ -81,7 +81,7 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 60,
-   "tmin": -4.5,
+   "tmin": -4.6,
    "arten": {
     "keine": 40,
     "reif": 0,
@@ -94,13 +94,13 @@
   "Oberzent": {
    "stufe": "naesse",
    "farbe": "rot",
-   "anteil": 45,
+   "anteil": 60,
    "tmin": -4.5,
    "arten": {
-    "keine": 55,
+    "keine": 40,
     "reif": 15,
     "naesse": 30,
-    "schnee": 0,
+    "schnee": 15,
     "glatteis": 0
    },
    "name": "Oberzent"
@@ -123,7 +123,7 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 60,
-   "tmin": -3.6,
+   "tmin": -3.5,
    "arten": {
     "keine": 40,
     "reif": 0,
@@ -151,7 +151,7 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 60,
-   "tmin": -3.6,
+   "tmin": -3.5,
    "arten": {
     "keine": 40,
     "reif": 0,
