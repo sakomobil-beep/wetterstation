@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-07T21:41+01:00",
+ "stand": "2026-12-07T21:51+01:00",
  "nacht": {
   "von": "2026-12-07T18:00",
   "bis": "2026-12-08T10:00",
@@ -67,7 +67,7 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 60,
-   "tmin": -3.3,
+   "tmin": -3.4,
    "arten": {
     "keine": 40,
     "reif": 30,
@@ -123,7 +123,7 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 60,
-   "tmin": -3.5,
+   "tmin": -3.6,
    "arten": {
     "keine": 40,
     "reif": 0,
