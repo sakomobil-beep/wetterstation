@@ -556,8 +556,11 @@ def winter_saetze(d, wann, rnd):
         out.append(frisch(rnd, 'nebel_m', ['%s ist in den Tälern stellenweise Nebel möglich.' % morgens.capitalize(),
                                            'Hier und da kann sich %s in den Tälern Nebel bilden.' % morgens]))
     if len(out) > n_vor and nebel_gefriert(d):   # 07.12.2026 (Wortschatz 1): gefrierender Nebel / Raureif
-        out[-1] += ' ' + frisch(rnd, 'nebel_gefr', ['Der Nebel gefriert dabei – Raureif macht Bäume und Zäune weiß, Straßen und Brücken können glatt werden.',
-                                                    'Bei Frost gefriert der Nebel: Es gibt Raureif, und auf Brücken und Nebenstraßen kann es glatt werden.'], tage=3)
+        if any('glatt' in x.lower() or 'glätte' in x.lower() for x in out):   # Glätte schon gesagt → nur Raureif (homogen)
+            out[-1] += ' ' + frisch(rnd, 'nebel_gefr2', ['Der Nebel gefriert dabei – Raureif macht Bäume und Zäune weiß.', 'Bei Frost gefriert der Nebel, es gibt Raureif.'], tage=3)
+        else:
+            out[-1] += ' ' + frisch(rnd, 'nebel_gefr', ['Der Nebel gefriert dabei – Raureif macht Bäume und Zäune weiß, Straßen und Brücken können glatt werden.',
+                                                        'Bei Frost gefriert der Nebel: Es gibt Raureif, und auf Brücken und Nebenstraßen kann es glatt werden.'], tage=3)
     if L['kaltluft'] and d.get('frost_min', d['tmin']) <= 3:
         out.append(frisch(rnd, 'kaltluft', ['In der klaren Nacht sammelt sich die kalte Luft in den Tälern – im Mümlingtal wird es dann kälter als oben auf den Höhen.',
                                             'Typisch Odenwald: In der klaren Nacht sackt die Kaltluft in die Täler, da ist es unten frostiger als oben.',
@@ -621,6 +624,7 @@ def nacht_text(a, b, rnd):
         elif lo <= 3 and wo <= 30: s += ' Bei klarem Himmel ist Bodenfrost möglich.'   # 07.12.2026 (Wortschatz 1)
     s += winter_saetze(b, 'Morgen', rnd)
     s += kratz_satz(b, rnd, nacht_abschnitt=True)
+    s = homogen(s)   # 07.12.2026 (homogen): keine Doppelungen im Nacht-Abschnitt
     return frisch(rnd, 'abend_ueberg_nacht', ['Kommen wir zur Nacht. ', 'Und was bringt die Nacht? ', 'Werfen wir einen Blick auf die Nacht. ', 'Dann zur kommenden Nacht. '], tage=4) + s
 
 
@@ -716,10 +720,9 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=Fa
     if Wk in ('Heute', 'Morgen'):
         opt += ['Und wie wird es %s? %s, bei rund %s Grad.' % (Wk.lower(), A, t),
                 'Was bringt der Tag %s? %s, und das Thermometer zeigt bis zu %s Grad.' % (Wk.lower(), A, t)]
-    if d['tmax'] < 0:   # 24.11.2026: eigene Sätze bei Dauerfrost
-        opt += ['%s bleibt es den ganzen Tag frostig, bei höchstens %s Grad.' % (W, t),
-                '%s gibt es Dauerfrost – über %s Grad kommen wir nicht hinaus.' % (W, t),
-                '%s heißt es Jacke an – %s, und nur rund %s Grad.' % (W, art(d), t)]
+    if d['tmax'] < 0:   # 24.11.2026: eigene Sätze bei Dauerfrost – 07.12.2026: „Dauerfrost“ sagt jetzt der Eistag-Satz (keine Doppelung)
+        opt += ['%s heißt es Jacke an – %s, und nur rund %s Grad.' % (W, art(d), t),
+                '%s bleibt es eisig kalt: %s, höchstens %s Grad.' % (W, art(d), t)]
     elif d['tmax'] <= 10:   # 24.11.2026: „sind nicht drin“ ersetzt, mehr Abwechslung
         opt += ['%s wird es %s, und das Thermometer kommt über %s Grad nicht hinaus.' % (W, adj, t),
                 '%s bleibt es frisch: %s, mit höchstens %s Grad.' % (W, art(d), t),
@@ -754,14 +757,15 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=Fa
     elif sf == 'vereinzelt':
         s += ' ' + frisch(rnd, 'vereinzelt', ['Meist bleibt es trocken, nur vereinzelt ist ein kurzer Schauer möglich.',
                                               'Ganz ausschließen lässt sich ein einzelner Schauer nicht, meistens bleibt es aber trocken.'])
+    ex = []   # 07.12.2026 (Kingman „homogen“): Zusatzsätze sammeln, höchstens zwei nach Wichtigkeit (Priorität, Satz)
     tv = d.get('tmax_vor')   # 07.12.2026 (Wortschatz 2b): Temperatursturz / kräftiger Anstieg gegenüber dem Vortag (heute macht das vergleich_gestern)
     if tv is not None and Wk != 'Heute':
         vt = 'heute' if Wk == 'Morgen' else 'am Vortag'; dd = round(d['tmax'] - tv)
-        if dd <= -6: s += ' ' + frisch(rnd, 'sturz', ['Ein richtiger Temperatursturz: Das sind rund %s Grad weniger als %s.' % (zahl(-dd), vt), 'Da purzeln die Temperaturen – rund %s Grad weniger als %s.' % (zahl(-dd), vt)], tage=3)
-        elif dd >= 6: s += ' ' + frisch(rnd, 'anstieg', ['Ein kräftiger Temperaturanstieg: rund %s Grad mehr als %s.' % (zahl(dd), vt), 'Da geht es mit den Temperaturen deutlich rauf – rund %s Grad mehr als %s.' % (zahl(dd), vt)], tage=3)
+        if dd <= -6: ex.append((3, frisch(rnd, 'sturz', ['Ein richtiger Temperatursturz: Das sind rund %s Grad weniger als %s.' % (zahl(-dd), vt), 'Da purzeln die Temperaturen – rund %s Grad weniger als %s.' % (zahl(-dd), vt)], tage=3)))
+        elif dd >= 6: ex.append((3, frisch(rnd, 'anstieg', ['Ein kräftiger Temperaturanstieg: rund %s Grad mehr als %s.' % (zahl(dd), vt), 'Da geht es mit den Temperaturen deutlich rauf – rund %s Grad mehr als %s.' % (zahl(dd), vt)], tage=3)))
     # 07.12.2026 (Kingman, Wortschatz 2): Eistag = es taut den ganzen Tag nicht (Höchstwert in den Tälern unter 0 Grad)
     if d['tmax'] < 0:
-        s += ' ' + frisch(rnd, 'eistag', ['Ein echter Eistag also – es taut den ganzen Tag nicht.', 'Das wird ein Eistag: Den ganzen Tag bleibt es unter null Grad.'], tage=3)
+        ex.append((2, frisch(rnd, 'eistag', ['Ein echter Eistag also – es taut den ganzen Tag nicht.', 'Das wird ein Eistag: Den ganzen Tag bleibt es unter null Grad.'], tage=3)))
     # (Wortschatz 7) Auflockerung im Tagesverlauf aus den Stundenwerten: vormittags grau/neblig, nachmittags trocken mit Sonne
     St = {x['h']: x for x in d.get('stunden') or []}
     vm_ = [St[h]['code'] for h in range(7, 12) if h in St]; nm_ = [St[h]['code'] for h in range(13, 17) if h in St]
@@ -769,14 +773,21 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=Fa
         grau = sum(c in (3, 45, 48) or c >= 51 for c in vm_) / len(vm_); hell = sum(c <= 2 for c in nm_) / len(nm_)
         nm_trocken = (d.get('nied') or {}).get('nm', stufe(d)) in ('trocken', 'vereinzelt')
         if grau >= 0.8 and hell >= 0.65 and nm_trocken:
-            s += ' ' + frisch(rnd, 'auflockern', ['Am Nachmittag lockert es auf, dann kommt auch mal die Sonne durch.', 'Im Laufe des Nachmittags zeigen sich Wolkenlücken – es heitert auf.',
-                                                  'Nach einem grauen Vormittag lockert es nachmittags auf.'], tage=3)
+            ex.append((5, frisch(rnd, 'auflockern', ['Am Nachmittag lockert es auf, dann kommt auch mal die Sonne durch.', 'Im Laufe des Nachmittags zeigen sich Wolkenlücken – es heitert auf.',
+                                                  'Nach einem grauen Vormittag lockert es nachmittags auf.'], tage=3)))
         elif sum(c <= 2 for c in vm_) / len(vm_) >= 0.8 and sum(c in (3,) or c >= 51 for c in nm_) / len(nm_) >= 0.65:
-            s += ' ' + frisch(rnd, 'zuziehen', ['Am Nachmittag ziehen dann Wolken auf.', 'Später am Tag zieht es zu.'], tage=3)
+            ex.append((5, frisch(rnd, 'zuziehen', ['Am Nachmittag ziehen dann Wolken auf.', 'Später am Tag zieht es zu.'], tage=3)))
     N_ = d.get('nied') or {}
     if N_.get('schnee_tal') and (d.get('schnee') or 0) >= 1:   # (Wortschatz 3) Neuschnee im Tal nur, wenn die Einstufung Schnee im Tal sieht
-        s += ' ' + frisch(rnd, 'neuschnee_t', ['Auch in den Tälern sind %s Neuschnee möglich.' % cm_txt(d['schnee']), 'In den Tälern kommen etwa %s Neuschnee zusammen.' % cm_txt(d['schnee'])], tage=3)
-    if Wk != 'Heute': s += saison_erst(d, rnd)   # 07.12.2026 (Wortschatz 5); heute sagt es heute_vergleich
+        ex.append((1, frisch(rnd, 'neuschnee_t', ['Auch in den Tälern sind %s Neuschnee möglich.' % cm_txt(d['schnee']), 'In den Tälern kommen etwa %s Neuschnee zusammen.' % cm_txt(d['schnee'])], tage=3)))
+    if Wk != 'Heute':
+        se = saison_erst(d, rnd).strip()   # 07.12.2026 (Wortschatz 5); heute sagt es heute_vergleich
+        if se: ex.append((4, se))
+    if any('Eistag' in x for p_, x in ex if p_ == 4) and any(p_ == 2 for p_, x in ex):   # (2) Eistag nur einmal nennen
+        ex = [e for e in ex if e[0] not in (2, 4)] + [(2, 'Ein echter Eistag – und zwar der erste %s: Es taut den ganzen Tag nicht.' % saison_wort(d['datum']))]
+    ex = [x for _, x in sorted(ex, key=lambda e: e[0])[:2]]
+    if ex: s += ' ' + ' '.join(ex)
+    s += wind_satz(d, rnd)   # (1) feste Reihenfolge: Wind gehört zum Tag
     i0 = len(s)   # 07.12.2026: Beginn Nacht-Teil (für nacht_vorn)
     if nachtfrost and round(d.get('frost_min', d['tmin'])) == 0:
         # 02.12.2026 (Kingman): genau 0 Grad am kältesten Ort ist kein „Frost“ – nur „bis an den Gefrierpunkt“
@@ -812,13 +823,17 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=Fa
     i1 = len(s)
     H = d.get('hoch')   # Höhenlagen des Odenwaldkreises (Oberzent, Mossautal)
     if H:
+        L_ = d.get('lage') or {}; glatt_schon = L_.get('glaette', 'keine') != 'keine' or L_.get('gefr')   # (2) Glätte nur einmal
+        viele_zahlen = s.count('Grad') >= 3   # (6) Zahlen sparen
         if H['schnee']:
-            s += ' ' + rnd.choice(['Auf den Höhen, etwa rund um Beerfelden, kann es dabei schneien – da wird es glatt.',
+            s += ' ' + rnd.choice(['Auf den Höhen, etwa rund um Beerfelden, kann es dabei schneien%s.' % ('' if glatt_schon else ' – da wird es glatt'),
                                     'Oben auf den Höhen, Richtung Oberzent, fällt das Ganze als Schnee. Also vorsichtig fahren!',
                                     'Und wer hoch hinaus muss: Auf den Odenwaldhöhen ist Schnee drin, bei rund %s Grad.' % zahl(H['tmax'])])
             if (H.get('schnee_cm') or 0) >= 1: s += ' Dort sind %s Neuschnee drin.' % cm_txt(H['schnee_cm'])   # 07.12.2026 (Wortschatz 3)
         elif H.get('tmax') is not None and H['tmax'] < 0 <= d['tmax']:   # 07.12.2026 (Wortschatz 2): Eistag nur oben
-            s += ' ' + frisch(rnd, 'eistag_h', ['Auf den Höhen wird es ein Eistag, dort taut es den ganzen Tag nicht.', 'Oben auf den Höhen bleibt es ganztags unter null Grad.'], tage=3)
+            s += ' ' + frisch(rnd, 'eistag_h', ['Auf den Höhen wird es ein Eistag, da taut es den ganzen Tag nicht.', 'Oben auf den Höhen bleibt es ganztags unter null Grad.'], tage=3)
+        elif hoch_temp and d['tmax'] - H['tmax'] >= 2 and viele_zahlen:
+            s += ' ' + frisch(rnd, 'hoch_ohne_zahl', ['Oben auf den Höhen bleibt es ein paar Grad kühler.', 'Auf den Höhen ist es dagegen %s frischer.' % ('deutlich' if d['tmax'] - H['tmax'] >= 4 else 'etwas')], tage=3)
         elif hoch_temp and d['tmax'] - H['tmax'] >= 2:   # entfällt, wenn gleich danach die Kreiskarte die Orte nennt
             s += ' ' + rnd.choice(['Auf den Höhen, etwa in Oberzent, sind es nur rund %s Grad.' % zahl(H['tmax']),
                                     'Oben auf den Höhen wird es mit etwa %s Grad %s frischer als in den Tälern.' % (zahl(H['tmax']), 'deutlich' if d['tmax'] - H['tmax'] >= 4 else 'etwas'),
@@ -830,7 +845,21 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=Fa
     i2 = len(s)
     if winter: s += winter_saetze(d, wann, rnd)   # abends sagt das der Nacht-Abschnitt
     i3 = len(s)
-    s += alltag(d, wann, rnd)   # 27.11.2026 Idee 4
+    # 07.12.2026 (Kingman „homogen“, 1/5): Reihenfolge Tag – Wind – Nacht – Glätte/Nebel – Höhen – Alltagstipp;
+    # nach einer ernsten Lage (Glatteis, Schnee im Tal, Sturm) kein lockerer Alltagstipp
+    N2 = d.get('nied') or {}; L2 = d.get('lage') or {}
+    ernst = L2.get('glaette') == 'glatteis' or L2.get('gefr') or N2.get('schnee_tal') or d.get('boe', 0) >= 65
+    al = '' if ernst else alltag(d, wann, rnd)   # 27.11.2026 Idee 4
+    tag_, nacht_, hoehen_, winter_ = s[:i0], s[i0:i1], s[i1:i2], s[i2:i3]
+    if nur_nacht: return homogen((nacht_ + winter_).strip())
+    if nacht_vorn and (nacht_.strip() or winter_.strip()):   # 07.12.2026: erst die Nacht davor, dann der Tag
+        return homogen((nacht_ + winter_).strip() + ' ' + (tag_ + hoehen_ + al).strip())
+    return homogen((tag_ + nacht_ + winter_ + hoehen_ + al).strip())
+
+
+def wind_satz(d, rnd):
+    """Böen-Satz (bisher am Ende von tagtext) – 07.12.2026 zum Tag gezogen."""
+    s = ''
     # 28.11.2026: Hinweise auf uneinige Wettermodelle entfernt (Kingman: „Wir vertrauen darauf, dass die Vorhersage richtig ist“)
     # (18.11.2026) Böen: Tageswert = stärkster Ort im Odenwaldkreis (meist die Höhen) – das sagt Max jetzt dazu,
     # samt Tageszeit, wenn die Spitze nachts liegt; „frischt auf“ nur, wenn der Wind gegenüber dem Vortag wirklich zunimmt.
@@ -843,12 +872,30 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=Fa
         if vor is not None and d['boe'] >= vor + 10: s += ' Und der Wind frischt auf, im Odenwaldkreis sind Böen um %d Kilometer pro Stunde drin.' % b
         elif vor is not None and d['boe'] <= vor - 10: s += ' Der Wind lässt nach, es bleibt aber windig – im Odenwaldkreis mit Böen um %d Kilometer pro Stunde.' % b
         else: s += ' Dazu frischer Wind, im Odenwaldkreis mit Böen um %d Kilometer pro Stunde.' % b
-    if nur_nacht:   # 07.12.2026: nur der Nacht-Teil (Frost, Kratzen, Glätte/Nebel am Morgen) – für den Morgenausblick
-        return (s[i0:i1] + s[i2:i3]).strip()
-    if nacht_vorn and (i1 > i0 or i3 > i2):   # 07.12.2026 (Kingman): erst die Nacht davor (Frost, Kratzen, Glätte/Nebel am Morgen), dann der Tag
-        nacht = (s[i0:i1] + s[i2:i3]).strip(); rest = (s[:i0] + s[i1:i2] + s[i3:]).strip()
-        s = nacht + ' ' + rest
     return s
+
+
+def homogen(text):
+    """07.12.2026 (Kingman „homogen“, 2/7): Selbstkontrolle beim Sprechtext – „auf den Höhen“ höchstens zweimal,
+    kein Satz doppelt, Glätte-Hinweise ohne „Achtung“ höchstens einmal. Warnungen (Achtung/Vorsicht/Glatteis) bleiben immer."""
+    import re as _re
+    S = [x for x in _re.split(r'(?<=[.!?])\s+', text.strip()) if x]
+    out, hoehen, glatt, gesehen = [], 0, 0, set()
+    for x in S:
+        k = x.lower(); wichtig = any(w in k for w in ('achtung', 'vorsicht', 'glatteis', 'gefrierend', 'warnung'))
+        if k in gesehen: continue
+        h = k.count('auf den höhen') + k.count('oben auf den höhen') * 0
+        if h and hoehen >= 2 and not wichtig and 'schnee' not in k: print('Homogen: gestrichen (Höhen 3x):', x); continue
+        gl = ('glatt' in k or 'glätte' in k) and not wichtig
+        if gl and glatt >= 1 and 'schnee' not in k and 'raureif' not in k: print('Homogen: gestrichen (Glätte doppelt):', x); continue
+        hoehen += h; glatt += 1 if ('glatt' in k or 'glätte' in k) else 0; gesehen.add(k)
+        if out:   # (4) Übergänge: gleicher Satzanfang direkt hintereinander → verbinden
+            v = out[-1]
+            for a_, b_ in (('Auf den Höhen', 'Dort'), ('Oben auf den Höhen', 'Dort oben'), ('In der Nacht', 'Dabei'), ('Morgen früh', 'Dann')):
+                if v.startswith(a_) and x.startswith(a_ + ' ') and not wichtig:
+                    rest_ = x[len(a_) + 1:]; x = b_ + ' ' + rest_; break
+        out.append(x)
+    return ' '.join(out)
 
 
 def boe_zeit(d):
