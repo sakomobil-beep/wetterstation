@@ -692,6 +692,8 @@ def lage_winter(days):
         diff = round(H_['tmin'] - T_['tmin_kalt']) if T_ and H_ else 0
         tal.update(glaette_hoch=hoch.get('glaette', 'keine'), kaltluft=bool(d.get('nacht_klar') and diff >= 0), kalt_diff=diff)
         if n == 0: nebel_live(tal, tag)
+        N_ = d.get('nied') or {}   # 07.12.2026 (Kingman/DWD): gefrierender Regen laut Einstufung → überall Glatteis, auch tagsüber
+        if N_.get('nacht_gefr') or N_.get('gefr'): tal['glaette'] = 'glatteis'; tal['gefr'] = True
         d['lage'] = tal
         print('Lage %s: Nebel %s (%d %%, bis %s Uhr), Glätte Tal %s / Höhen %s, Kaltluft %s (%+d)' % (
             tag, tal['nebel'], tal['nebel_p'], tal['nebel_bis'], tal['glaette'], tal['glaette_hoch'], tal['kaltluft'], diff))
@@ -815,32 +817,44 @@ def niederschlag(days):
             T = H.get('time') or []
             for k, t in enumerate(T):
                 if t[:10] != tag: continue
-                h = int(t[11:13]); e = std.setdefault(h, dict(w=0.0, nw=0.0, mm=0.0, g=0.0, sn_t=[0.0, 0.0], sn_h=[0.0, 0.0]))
+                h = int(t[11:13]); e = std.setdefault(h, dict(w=0.0, nw=0.0, mm=0.0, g=0.0, sn_t=[0.0, 0.0], sn_h=[0.0, 0.0], tt=[0.0, 0.0], th=[0.0, 0.0]))
                 for m in MODELLE:
                     w = gewicht(m, n); p = (H.get('precipitation_' + m) or [None] * len(T))[k]
                     if not w or p is None: continue
                     sf = (H.get('snowfall_' + m) or [None] * len(T))[k] or 0; c = (H.get('weather_code_' + m) or [None] * len(T))[k] or 0
                     e['w'] += w; e['mm'] += w * p
+                    tm = (H.get('temperature_2m_' + m) or [None] * len(T))[k]   # 07.12.2026: Temperatur für gefrierenden Regen / Schneeregen
+                    if tm is not None: z = e['th'] if hoch else e['tt']; z[0] += w; z[1] += w * tm
                     if p >= 0.1:
                         e['nw'] += w; e['g'] += w if c >= 95 else 0
                         z = e['sn_h'] if hoch else e['sn_t']; z[0] += w; z[1] += w if sf > 0 else 0
         if not std: continue
         H_ = {h: dict(p=round(100 * e['nw'] / e['w']), mm=e['mm'] / e['w'], g=100 * e['g'] / e['w'],
-                      sn_t=(e['sn_t'][1] / e['sn_t'][0]) if e['sn_t'][0] else 0, sn_h=(e['sn_h'][1] / e['sn_h'][0]) if e['sn_h'][0] else 0)
+                      sn_t=(e['sn_t'][1] / e['sn_t'][0]) if e['sn_t'][0] else 0, sn_h=(e['sn_h'][1] / e['sn_h'][0]) if e['sn_h'][0] else 0,
+                      tt=(e['tt'][1] / e['tt'][0]) if e['tt'][0] else None, th=(e['th'][1] / e['th'][0]) if e['th'][0] else None)
               for h, e in std.items() if e['w']}
         def teil(a, b):
             x = [v for h, v in H_.items() if a <= h < b]
             if not x: return dict(stufe='trocken', p=0, mm=0.0)
             P = max(v['p'] for v in x); S = sum(v['mm'] for v in x); G = max(v['g'] for v in x)
             nass = [v for v in x if v['p'] >= 30]
+            # 07.12.2026 (Kingman, DWD: gefrierender Regen/Schneeregen): Niederschlagsart aus Temperatur + Schnee-Anteil
+            gefr = any(v['tt'] is not None and v['tt'] <= 0.3 and v['sn_t'] < 0.5 for v in nass)          # Regen auf gefrorenen Boden im Tal
+            mix = any(v['sn_t'] >= 0.15 or (v['tt'] is not None and v['tt'] <= 1.0) for v in nass)        # 0–1 °C: Schneeregen dabei
+            matsch = any(v['sn_h'] >= 0.3 and v['th'] is not None and v['th'] <= 0.5 for v in nass)        # Höhen: etwas Schnee/Schneematsch
             return dict(stufe=stufe_aus(P, S, G), p=P, mm=round(S, 1),
                         schnee_tal=bool(nass) and sum(v['sn_t'] for v in nass) / len(nass) >= 0.5,
-                        schnee_hoch=bool(nass) and sum(v['sn_h'] for v in nass) / len(nass) >= 0.5)
+                        schnee_hoch=bool(nass) and sum(v['sn_h'] for v in nass) / len(nass) >= 0.5,
+                        gefr=gefr, mix=mix, matsch=matsch)
         N = dict(tag=teil(6, 24), vm=teil(6, 12), nm=teil(12, 18), ab=teil(18, 24), nacht=teil(0, 6), fa=teil(16, 19), mi=teil(12, 19))
         d['nied'] = dict(stufe=N['tag']['stufe'], vm=N['vm']['stufe'], nm=N['nm']['stufe'], ab=N['ab']['stufe'],
                          p=N['tag']['p'], mm=N['tag']['mm'], schnee_tal=N['tag'].get('schnee_tal', False), schnee_hoch=N['tag'].get('schnee_hoch', False),
                          fa=N['fa']['stufe'], fa_schnee=N['fa'].get('schnee_tal', False),
-                         mi=N['mi']['stufe'], mi_p=N['mi']['p'], mi_mm=N['mi']['mm'], mi_schnee=N['mi'].get('schnee_tal', False))
+                         mi=N['mi']['stufe'], mi_p=N['mi']['p'], mi_mm=N['mi']['mm'], mi_schnee=N['mi'].get('schnee_tal', False),
+                         gefr=any(N[k].get('gefr') for k in ('vm', 'nm', 'ab')), gefr_wann=[k for k in ('vm', 'nm', 'ab') if N[k].get('gefr')],
+                         mix=N['tag'].get('mix', False) and not N['tag'].get('schnee_tal', False), matsch=N['tag'].get('matsch', False),
+                         nacht=N['nacht']['stufe'], nacht_gefr=N['nacht'].get('gefr', False), nacht_matsch=N['nacht'].get('matsch', False),
+                         nacht_schnee=N['nacht'].get('schnee_tal', False), nacht_mix=N['nacht'].get('mix', False))
         d['rp'], d['rp_vm'], d['rp_nm'], d['rp_ab'] = N['tag']['p'], N['vm']['p'], N['nm']['p'], N['ab']['p']
         d['regen'] = round(sum(v['mm'] for v in H_.values()), 1)
         st_ = d['nied']['stufe']; c = d['code']
@@ -1037,7 +1051,9 @@ def hinweise(d):
     elif W is not None and W >= 28: h.append('hoher Hitzestress (WBGT %d °C) – Sport nur morgens oder abends, viel trinken' % round(W))
     fm = d.get('frost_min', d['tmin'])   # Frost: vorsichtig nach dem kältesten Talort
     L = d.get('lage') or {}
-    if L.get('glaette') == 'glatteis': h.insert(0, 'Glatteis möglich')
+    N = d.get('nied') or {}
+    if L.get('gefr'): h.insert(0, 'Gefrierender Regen – Glatteisgefahr!')   # 07.12.2026 (Kingman, Schritt 1)
+    elif L.get('glaette') == 'glatteis': h.insert(0, 'Glatteis möglich')
     elif L.get('glaette') in ('naesse', 'reif'): h.append('Glätte möglich')
     if L.get('nebel') == 'wahrscheinlich': h.append('morgens Nebel in den Tälern')
     kt = kratzen_text(d)   # 02.12.2026: Kratzen nach der eigenen Einstufung, nicht mehr nach dem kältesten Ort
@@ -1049,7 +1065,10 @@ def hinweise(d):
     if d['boe'] >= 65: h.append('Sturmböen bis %d km/h' % round(d['boe']))   # DWD: Sturmböen ab 65 km/h
     elif d['boe'] >= 45: h.append('Windböen bis %d km/h' % round(d['boe']))
     if d['regen'] >= 10: h.append('viel Regen (%.0f l/m²)' % d['regen'])
+    if N.get('mix') and not L.get('gefr'): h.append('Regen und Schneeregen')
     H = d.get('hoch')
+    if (N.get('matsch') or N.get('nacht_matsch')) and not (N.get('schnee_tal') or N.get('nacht_schnee') or (H and H.get('schnee'))):
+        h.insert(1 if h else 0, 'auf den Höhen etwas Schnee und Schneematsch')
     if H and H['schnee']: h.insert(0, 'Schnee auf den Höhen – Glätte möglich')
     elif L.get('glaette_hoch') in ('naesse', 'reif', 'glatteis') and L.get('glaette') == 'keine': h.append('Glätte auf den Höhen möglich')
     elif H and H['tmin'] <= 0 < d['tmin']: h.append('Frost auf den Höhen bis %d °C' % H['tmin'])
@@ -1219,6 +1238,7 @@ def tipp(d):
     if d['schnee'] >= 1: return 'Schnee im Odenwald – warm anziehen, auf den Höhen kann es glatt werden. ⛄'
     if w == 'Gewitter': return 'Bei Gewitter Wanderungen lieber verschieben und rechtzeitig Schutz suchen.'
     gl = (d.get('lage') or {}).get('glaette', 'keine')
+    if (d.get('lage') or {}).get('gefr'): return 'Achtung: Gefrierender Regen – Glatteisgefahr! Nur losfahren, wenn es sein muss, und vorsichtig gehen! 🧊'
     if gl == 'glatteis': return 'Achtung, Glatteis möglich – morgens langsam fahren und vorsichtig gehen! 🧊'
     if gl in ('naesse', 'schnee', 'reif'): return 'Morgens Scheiben kratzen einplanen und auf Glätte achten! 🧊'
     if kratzen_stufe(d) == 'ueberall': return 'Morgens Scheiben kratzen einplanen! 🧊'

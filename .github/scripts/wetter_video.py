@@ -46,7 +46,10 @@ def warn_txt(warn):
 
 
 def art(d):
-    w = wort_tag(d)
+    w = wort_tag(d); N = d.get('nied') or {}
+    # 07.12.2026 (Kingman, Schritt 1): Niederschlagsart nach Temperatur – gefrierender Regen bzw. Schneeregen statt „Schnee“
+    if N.get('gefr') and w in ('Regen', 'Nieselregen', 'Schauer', 'Schnee', 'Flocken'): return 'gefrierenden Regen'
+    if N.get('mix') and w in ('Regen', 'Nieselregen', 'Schnee', 'Flocken'): return 'Regen und Schneeregen'
     if w == 'neblig' and d.get('sonne', 0) >= 3: return 'nach Nebel am Morgen auch Sonne'
     return {'sonnig': 'viel Sonne', 'heiter bis wolkig': 'einen Mix aus Sonne und Wolken', 'bedeckt': 'viele Wolken',
             'neblig': 'Nebel', 'Nieselregen': 'Nieselregen', 'Regen': 'Regen', 'Schnee': 'leichten Schneefall' if d.get('schnee_stufe') == 'leicht' else 'Schnee',
@@ -513,7 +516,16 @@ def winter_saetze(d, wann, rnd):
     WA = warn_arten() if wann.rstrip(',') == 'Heute' else ''
     gewarnt_glatt = any(x in WA for x in ('glätte', 'glatteis', 'frost')); gewarnt_nebel = 'nebel' in WA
     morgens = {'Heute': 'heute früh', 'Morgen': 'morgen früh', 'Samstag': 'Samstagfrüh'}.get(wann.rstrip(','), 'morgens')
-    if L['glaette'] == 'glatteis':
+    N = d.get('nied') or {}
+    if L['glaette'] == 'glatteis' and N.get('gefr') and not N.get('nacht_gefr'):   # 07.12.2026: gefrierender Regen tagsüber
+        zeit = {'vm': 'am Vormittag', 'nm': 'am Nachmittag', 'ab': 'am Abend'}
+        wann_ = ' und '.join(zeit[k] for k in N.get('gefr_wann', []) if k in zeit) or 'tagsüber'
+        out.append(frisch(rnd, 'glatteis_t', ['Achtung: Gefrierender Regen – Glatteisgefahr! %s friert der Regen auf dem kalten Boden sofort fest. Fahrt langsam und passt auch zu Fuß gut auf!' % wann_.capitalize(),
+                                              'Ganz wichtig: %s fällt gefrierender Regen – Glatteisgefahr! Straßen und Gehwege werden spiegelglatt.' % wann_.capitalize()]))
+    elif L['glaette'] == 'glatteis' and N.get('nacht_gefr'):
+        out.append(frisch(rnd, 'glatteis', ['Achtung: Gefrierender Regen – Glatteisgefahr! %s können Straßen und Gehwege spiegelglatt sein – lasst euch Zeit.' % morgens.capitalize(),
+                                            'Ganz wichtig: %s droht Glatteis durch gefrierenden Regen. Fahrt langsam und passt auch zu Fuß gut auf!' % morgens.capitalize()]))
+    elif L['glaette'] == 'glatteis':
         out.append(frisch(rnd, 'glatteis', ['Achtung, %s droht Glatteis! Gefrierender Regen macht Straßen und Gehwege spiegelglatt – lasst euch Zeit.' % morgens,
                                             'Ganz wichtig: %s kann es Glatteis geben. Fahrt langsam und passt auch zu Fuß gut auf!' % morgens.capitalize()]))
     elif L['glaette'] == 'naesse':
@@ -543,6 +555,9 @@ def winter_saetze(d, wann, rnd):
         out.append(frisch(rnd, 'kaltluft', ['In der klaren Nacht sammelt sich die kalte Luft in den Tälern – im Mümlingtal wird es dann kälter als oben auf den Höhen.',
                                             'Typisch Odenwald: In der klaren Nacht sackt die Kaltluft in die Täler, da ist es unten frostiger als oben.',
                                             'Kleine Besonderheit: Nachts ist es diesmal in den Tälern kälter als auf den Höhen, weil sich die kalte Luft unten sammelt.']))
+    if (N.get('nacht_matsch') or N.get('matsch')) and not N.get('schnee_tal') and not N.get('nacht_schnee'):   # 07.12.2026: Höhen-Schneematsch
+        out.insert(1 if out else 0, frisch(rnd, 'matsch_h', ['Auf den Höhen, Richtung Beerfelden, gibt es %s etwas Schnee und Schneematsch.' % morgens,
+                                                             'Oben auf den Höhen kann %s etwas Schnee und Schneematsch liegen.' % morgens]))
     out = out[:2]   # höchstens zwei Hinweise: Glätte vor Nebel vor Kaltluft
     if len(out) == 2 and morgens.lower() in out[0].lower() and morgens.lower() in out[1].lower():   # Zeitangabe nur einmal sagen
         x = out[1]
