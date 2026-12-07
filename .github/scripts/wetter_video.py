@@ -3402,6 +3402,11 @@ def sprich(text, pfad, rate='+2%', woerter=None):
         return False
 
 
+def _wav_laenge(p):
+    import wave
+    with wave.open(p, 'rb') as w: return w.getnframes() / float(w.getframerate())
+
+
 def dauer(p):
     return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]).decode().strip())
 
@@ -3466,6 +3471,9 @@ def baue(segmente, heute, ziel, special, titel=None):
         for s in segmente:
             pad = s['audio'].replace('.mp3', '_p.wav')
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', s['audio'], '-af', 'apad=pad_dur=0.6', '-ar', '24000', '-ac', '1', pad], check=True)
+            # 07.12.2026 (Kingman: „Video nicht synchron mit der Stimme“): Länge exakt an der WAV messen, die wirklich in die Tonspur kommt –
+            # die MP3-Längenangabe ist nur geschätzt, die Abweichungen summierten sich über die Abschnitte (Mund/Untertitel liefen neben dem Ton)
+            s['dauer'] = os.path.getsize(pad) and _wav_laenge(pad)
             f.write("file '%s'\n" % pad)
     ton = os.path.join(tmp, 'ton.wav')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', liste, '-c', 'copy', ton], check=True)
