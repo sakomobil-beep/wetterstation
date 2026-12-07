@@ -239,7 +239,10 @@ def dwd_zusatz(was):
 
 def dwd_satz(rnd, was):
     """Hinweis auf eine amtliche DWD-Warnung – abwechslungsreich formuliert, Inhalt bleibt amtlich."""
-    return _dwd_satz(rnd, was) + dwd_zusatz(was)
+    z = dwd_zusatz(was); b = _dwd_satz(rnd, was)
+    if z.strip():   # 07.12.2026 (homogen): nicht „Seid vorsichtig! Also: vorsichtig fahren …“ – die Mahnung kommt dann nur im Zusatz
+        for t_ in (' Seid vorsichtig!', ' Passt auf euch auf!', ' Also Augen auf!'): b = b.replace(t_, '')
+    return b + z
 
 
 def _dwd_satz(rnd, was):
@@ -515,13 +518,17 @@ def winter_saetze(d, wann, rnd):
     # 23.11.2026 (Kingman): hat Max die DWD-Warnung vor Glätte/Frost bzw. Nebel schon am Anfang genannt, hier nicht nochmal warnen
     WA = warn_arten() if wann.rstrip(',') == 'Heute' else ''
     gewarnt_glatt = any(x in WA for x in ('glätte', 'glatteis', 'frost')); gewarnt_nebel = 'nebel' in WA
-    morgens = {'Heute': 'heute früh', 'Morgen': 'morgen früh', 'Samstag': 'Samstagfrüh'}.get(wann.rstrip(','), 'morgens')
+    wk_ = wann.rstrip(','); tagname = wk_[3:] if wk_.startswith('Am ') else wk_ if wk_ in TAGE else None   # 07.12.2026: „Am Dienstag“ → Dienstagfrüh
+    morgens = {'Heute': 'heute früh', 'Morgen': 'morgen früh'}.get(wk_, (tagname + 'früh') if tagname else 'morgens')
+    tagwort = {'Heute': 'heute', 'Morgen': 'morgen'}.get(wk_, ('am ' + tagname) if tagname else '')
     N = d.get('nied') or {}
     if L['glaette'] == 'glatteis' and N.get('gefr') and not N.get('nacht_gefr'):   # 07.12.2026: gefrierender Regen tagsüber
         zeit = {'vm': 'am Vormittag', 'nm': 'am Nachmittag', 'ab': 'am Abend'}
         wann_ = ' und '.join(zeit[k] for k in N.get('gefr_wann', []) if k in zeit) or 'tagsüber'
-        tag_ = {'Heute': 'heute', 'Morgen': 'morgen', 'Samstag': 'am Samstag'}.get(wann.rstrip(','), '')
-        if tag_: wann_ = tag_ + ' ' + wann_
+        tag_ = tagwort
+        if tag_.startswith('am ') and wann_ != 'tagsüber':   # „am Dienstagvormittag“ statt „am Dienstag am Vormittag“
+            wann_ = ' und '.join('am ' + tag_[3:] + {'vm': 'vormittag', 'nm': 'nachmittag', 'ab': 'abend'}[k] for k in N.get('gefr_wann', []) if k in zeit)
+        elif tag_: wann_ = tag_ + ' ' + wann_
         wann_ = wann_[0].upper() + wann_[1:]
         out.append(frisch(rnd, 'glatteis_t', ['Achtung: Gefrierender Regen – Glatteisgefahr! %s friert der Regen auf dem kalten Boden sofort fest. Fahrt langsam und passt auch zu Fuß gut auf!' % wann_,
                                               'Ganz wichtig: %s fällt gefrierender Regen – Glatteisgefahr! Straßen und Gehwege werden spiegelglatt.' % wann_]))
@@ -566,7 +573,7 @@ def winter_saetze(d, wann, rnd):
                                             'Typisch Odenwald: In der klaren Nacht sackt die Kaltluft in die Täler, da ist es unten frostiger als oben.',
                                             'Kleine Besonderheit: Nachts ist es diesmal in den Tälern kälter als auf den Höhen, weil sich die kalte Luft unten sammelt.']))
     if (N.get('nacht_matsch') or N.get('matsch')) and not N.get('schnee_tal') and not N.get('nacht_schnee'):   # 07.12.2026: Höhen-Schneematsch
-        zm = morgens if N.get('nacht_matsch') else {'Heute': 'heute', 'Morgen': 'morgen', 'Samstag': 'am Samstag'}.get(wann.rstrip(','), 'tagsüber')
+        zm = morgens if N.get('nacht_matsch') else (tagwort or 'tagsüber')
         out.insert(1 if out else 0, frisch(rnd, 'matsch_h', ['Auf den Höhen, Richtung Beerfelden, gibt es %s etwas Schnee und Schneematsch.' % zm,
                                                              'Oben auf den Höhen kann %s etwas Schnee und Schneematsch liegen.' % zm]))
     out = out[:2]   # höchstens zwei Hinweise: Glätte vor Nebel vor Kaltluft
@@ -780,9 +787,10 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=Fa
     N_ = d.get('nied') or {}
     if N_.get('schnee_tal') and (d.get('schnee') or 0) >= 1:   # (Wortschatz 3) Neuschnee im Tal nur, wenn die Einstufung Schnee im Tal sieht
         ex.append((1, frisch(rnd, 'neuschnee_t', ['Auch in den Tälern sind %s Neuschnee möglich.' % cm_txt(d['schnee']), 'In den Tälern kommen etwa %s Neuschnee zusammen.' % cm_txt(d['schnee'])], tage=3)))
-    if Wk != 'Heute':
-        se = saison_erst(d, rnd).strip()   # 07.12.2026 (Wortschatz 5); heute sagt es heute_vergleich
-        if se: ex.append((4, se))
+    se = saison_erst(d, rnd).strip()   # 07.12.2026 (Wortschatz 5)
+    if se:
+        if Wk == 'Heute': se = se.replace('Das wäre übrigens', 'Das ist übrigens').replace('Es wäre', 'Es ist').replace('Das wäre', 'Das ist'); d['_saison_gesagt'] = True
+        ex.append((4, se))
     if any('Eistag' in x for p_, x in ex if p_ == 4) and any(p_ == 2 for p_, x in ex):   # (2) Eistag nur einmal nennen
         ex = [e for e in ex if e[0] not in (2, 4)] + [(2, 'Ein echter Eistag – und zwar der erste %s: Es taut den ganzen Tag nicht.' % saison_wort(d['datum']))]
     ex = [x for _, x in sorted(ex, key=lambda e: e[0])[:2]]
@@ -1476,7 +1484,7 @@ def seit_vergleich(wert, art, heute, rnd, gemessen=False, min_tage=10):
 
 def heute_vergleich(d, heute, rnd):
     """Idee 3 im Morgenvideo: Höchstwert und Frost von heute gegen das eigene Archiv (höchstens ein Satz)."""
-    e = saison_erst(d, rnd)   # 07.12.2026 (Wortschatz 5): „der erste … in diesem Winter“ geht vor „seit …“
+    e = '' if d.get('_saison_gesagt') else saison_erst(d, rnd)   # 07.12.2026 (Wortschatz 5): „der erste … in diesem Winter“ geht vor „seit …“ (nicht doppelt)
     if e: return e.replace('Das wäre übrigens', 'Das ist übrigens').replace('Es wäre', 'Es ist').replace('Das wäre', 'Das ist')
     if (d.get('frost_min', d['tmin']) <= 0):
         t = seit_vergleich(None if d.get('frost_min', d['tmin']) > 0 else 0, 'frost', heute, rnd, min_tage=14)
