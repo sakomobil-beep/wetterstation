@@ -520,8 +520,11 @@ def winter_saetze(d, wann, rnd):
     if L['glaette'] == 'glatteis' and N.get('gefr') and not N.get('nacht_gefr'):   # 07.12.2026: gefrierender Regen tagsüber
         zeit = {'vm': 'am Vormittag', 'nm': 'am Nachmittag', 'ab': 'am Abend'}
         wann_ = ' und '.join(zeit[k] for k in N.get('gefr_wann', []) if k in zeit) or 'tagsüber'
-        out.append(frisch(rnd, 'glatteis_t', ['Achtung: Gefrierender Regen – Glatteisgefahr! %s friert der Regen auf dem kalten Boden sofort fest. Fahrt langsam und passt auch zu Fuß gut auf!' % wann_.capitalize(),
-                                              'Ganz wichtig: %s fällt gefrierender Regen – Glatteisgefahr! Straßen und Gehwege werden spiegelglatt.' % wann_.capitalize()]))
+        tag_ = {'Heute': 'heute', 'Morgen': 'morgen', 'Samstag': 'am Samstag'}.get(wann.rstrip(','), '')
+        if tag_: wann_ = tag_ + ' ' + wann_
+        wann_ = wann_[0].upper() + wann_[1:]
+        out.append(frisch(rnd, 'glatteis_t', ['Achtung: Gefrierender Regen – Glatteisgefahr! %s friert der Regen auf dem kalten Boden sofort fest. Fahrt langsam und passt auch zu Fuß gut auf!' % wann_,
+                                              'Ganz wichtig: %s fällt gefrierender Regen – Glatteisgefahr! Straßen und Gehwege werden spiegelglatt.' % wann_]))
     elif L['glaette'] == 'glatteis' and N.get('nacht_gefr'):
         out.append(frisch(rnd, 'glatteis', ['Achtung: Gefrierender Regen – Glatteisgefahr! %s können Straßen und Gehwege spiegelglatt sein – lasst euch Zeit.' % morgens.capitalize(),
                                             'Ganz wichtig: %s droht Glatteis durch gefrierenden Regen. Fahrt langsam und passt auch zu Fuß gut auf!' % morgens.capitalize()]))
@@ -556,8 +559,9 @@ def winter_saetze(d, wann, rnd):
                                             'Typisch Odenwald: In der klaren Nacht sackt die Kaltluft in die Täler, da ist es unten frostiger als oben.',
                                             'Kleine Besonderheit: Nachts ist es diesmal in den Tälern kälter als auf den Höhen, weil sich die kalte Luft unten sammelt.']))
     if (N.get('nacht_matsch') or N.get('matsch')) and not N.get('schnee_tal') and not N.get('nacht_schnee'):   # 07.12.2026: Höhen-Schneematsch
-        out.insert(1 if out else 0, frisch(rnd, 'matsch_h', ['Auf den Höhen, Richtung Beerfelden, gibt es %s etwas Schnee und Schneematsch.' % morgens,
-                                                             'Oben auf den Höhen kann %s etwas Schnee und Schneematsch liegen.' % morgens]))
+        zm = morgens if N.get('nacht_matsch') else {'Heute': 'heute', 'Morgen': 'morgen', 'Samstag': 'am Samstag'}.get(wann.rstrip(','), 'tagsüber')
+        out.insert(1 if out else 0, frisch(rnd, 'matsch_h', ['Auf den Höhen, Richtung Beerfelden, gibt es %s etwas Schnee und Schneematsch.' % zm,
+                                                             'Oben auf den Höhen kann %s etwas Schnee und Schneematsch liegen.' % zm]))
     out = out[:2]   # höchstens zwei Hinweise: Glätte vor Nebel vor Kaltluft
     if len(out) == 2 and morgens.lower() in out[0].lower() and morgens.lower() in out[1].lower():   # Zeitangabe nur einmal sagen
         x = out[1]
@@ -1366,7 +1370,12 @@ def kurz_gesagt(d, wann='heute'):
     """Idee 7: Merksatz zum Schluss – „Kurz gesagt: morgens frostig, nachmittags freundlich bei 4 Grad, abends klar und kalt.“
     Nur aus der gemeinsamen Einstufung (d['nied'], d['lage']) und den Tageswerten – sagt nichts, was dem übrigen Video widerspricht."""
     N = d.get('nied') or {}; L = lage(d)
-    def nass(x): return ('ein paar Flocken' if N.get(x) in ('schauer', 'regen', 'vereinzelt') else None) if wort_tag(d) == 'Flocken' else {'schauer': 'Schauer', 'regen': 'Regen', 'gewitter': 'Gewitter'}.get(N.get(x))
+    def nass(x):   # 07.12.2026: gefrierender Regen / Schneeregen aus der Einstufung
+        w_ = nass0(x)
+        if w_ in ('Schauer', 'Regen') and x in (N.get('gefr_wann') or []): return 'gefrierender Regen'
+        if w_ == 'Regen' and N.get('mix'): return 'Regen und Schneeregen'
+        return w_
+    def nass0(x): return ('ein paar Flocken' if N.get(x) in ('schauer', 'regen', 'vereinzelt') else None) if wort_tag(d) == 'Flocken' else {'schauer': 'Schauer', 'regen': 'Regen', 'gewitter': 'Gewitter'}.get(N.get(x))
     schnee = d.get('schnee', 0) >= 1 or wort_tag(d) == 'Schnee'
     if schnee: vm = 'Schnee' if N.get('vm') in ('schauer', 'regen') else None
     else: vm = nass('vm')
@@ -1387,7 +1396,7 @@ def kurz_gesagt(d, wann='heute'):
     if m.endswith('freundlich') and n.startswith('nachmittags freundlich'): m, n = 'den ganzen Tag freundlich', n.replace('nachmittags freundlich bei', 'bis')
     kopf = {'heute': 'Kurz gesagt', 'morgen': 'Kurz gesagt für morgen'}[wann]
     if vm and vm == nm == ab:   # 02.12.2026 (Kingman): dreimal dasselbe -> zusammenfassen statt „morgens Schauer, nachmittags Schauer, abends Schauer“
-        ganz = {'Schauer': 'den ganzen Tag über Schauer möglich', 'Regen': 'den ganzen Tag über Regen', 'Gewitter': 'den ganzen Tag über Gewitter möglich',
+        ganz = {'gefrierender Regen': 'den ganzen Tag über gefrierender Regen – Glatteisgefahr', 'Regen und Schneeregen': 'den ganzen Tag über Regen und Schneeregen', 'Schauer': 'den ganzen Tag über Schauer möglich', 'Regen': 'den ganzen Tag über Regen', 'Gewitter': 'den ganzen Tag über Gewitter möglich',
                 'Schnee': 'den ganzen Tag über Schnee', 'ein paar Flocken': 'den ganzen Tag über immer wieder ein paar Flocken'}.get(vm)
         if ganz: return '%s: %s, bei %s Grad.' % (kopf, ganz, zahl(d['tmax']))
     # 02.12.2026 (Kingman): zwei gleiche Abschnitte zusammenziehen – „morgens und nachmittags Regen bei 5 Grad, abends Schauer“
