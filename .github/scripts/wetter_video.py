@@ -614,6 +614,7 @@ def nacht_text(a, b, rnd):
         if hi is not None and hi < 0: s += ' Es gibt also verbreitet Frost.'
         elif lo < 0: s += ' Stellenweise gibt es leichten Frost.'
         elif lo == 0: s += ' Stellenweise geht es bis an den Gefrierpunkt.'
+        elif lo <= 3 and wo <= 30: s += ' Bei klarem Himmel ist Bodenfrost möglich.'   # 07.12.2026 (Wortschatz 1)
     s += winter_saetze(b, 'Morgen', rnd)
     s += kratz_satz(b, rnd, nacht_abschnitt=True)
     return frisch(rnd, 'abend_ueberg_nacht', ['Kommen wir zur Nacht. ', 'Und was bringt die Nacht? ', 'Werfen wir einen Blick auf die Nacht. ', 'Dann zur kommenden Nacht. '], tage=4) + s
@@ -640,6 +641,11 @@ def morgen_kurz(a, b, rnd, heute):
     return frisch(rnd, 'mw_ruhig', ['Wie’s morgen wird, verrate ich euch %s.' % abend,
                                     'Und wie’s morgen weitergeht, erfahrt ihr %s.' % abend,
                                     'Den Blick auf morgen gibt’s %s.' % abend], tage=3)
+
+
+def cm_txt(x):
+    """07.12.2026: Neuschnee-Menge gesprochen, als Spanne (Modelle sind bei Schnee unsicher)."""
+    return 'ein bis zwei Zentimeter' if x < 2 else 'zwei bis fünf Zentimeter' if x < 5 else 'fünf bis zehn Zentimeter' if x < 10 else 'mehr als zehn Zentimeter'
 
 
 def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=False, nur_nacht=False):
@@ -700,6 +706,23 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=Fa
     elif sf == 'vereinzelt':
         s += ' ' + frisch(rnd, 'vereinzelt', ['Meist bleibt es trocken, nur vereinzelt ist ein kurzer Schauer möglich.',
                                               'Ganz ausschließen lässt sich ein einzelner Schauer nicht, meistens bleibt es aber trocken.'])
+    # 07.12.2026 (Kingman, Wortschatz 2): Eistag = es taut den ganzen Tag nicht (Höchstwert in den Tälern unter 0 Grad)
+    if d['tmax'] < 0:
+        s += ' ' + frisch(rnd, 'eistag', ['Ein echter Eistag also – es taut den ganzen Tag nicht.', 'Das wird ein Eistag: Den ganzen Tag bleibt es unter null Grad.'], tage=3)
+    # (Wortschatz 7) Auflockerung im Tagesverlauf aus den Stundenwerten: vormittags grau/neblig, nachmittags trocken mit Sonne
+    St = {x['h']: x for x in d.get('stunden') or []}
+    vm_ = [St[h]['code'] for h in range(7, 12) if h in St]; nm_ = [St[h]['code'] for h in range(13, 17) if h in St]
+    if len(vm_) >= 4 and len(nm_) >= 3 and 'Nebel am Morgen' not in art(d):
+        grau = sum(c in (3, 45, 48) or c >= 51 for c in vm_) / len(vm_); hell = sum(c <= 2 for c in nm_) / len(nm_)
+        nm_trocken = (d.get('nied') or {}).get('nm', stufe(d)) in ('trocken', 'vereinzelt')
+        if grau >= 0.8 and hell >= 0.65 and nm_trocken:
+            s += ' ' + frisch(rnd, 'auflockern', ['Am Nachmittag lockert es auf, dann kommt auch mal die Sonne durch.', 'Im Laufe des Nachmittags zeigen sich Wolkenlücken – es heitert auf.',
+                                                  'Nach einem grauen Vormittag lockert es nachmittags auf.'], tage=3)
+        elif sum(c <= 2 for c in vm_) / len(vm_) >= 0.8 and sum(c in (3,) or c >= 51 for c in nm_) / len(nm_) >= 0.65:
+            s += ' ' + frisch(rnd, 'zuziehen', ['Am Nachmittag ziehen dann Wolken auf.', 'Später am Tag zieht es zu.'], tage=3)
+    N_ = d.get('nied') or {}
+    if N_.get('schnee_tal') and (d.get('schnee') or 0) >= 1:   # (Wortschatz 3) Neuschnee im Tal nur, wenn die Einstufung Schnee im Tal sieht
+        s += ' ' + frisch(rnd, 'neuschnee_t', ['Auch in den Tälern sind %s Neuschnee möglich.' % cm_txt(d['schnee']), 'In den Tälern kommen etwa %s Neuschnee zusammen.' % cm_txt(d['schnee'])], tage=3)
     i0 = len(s)   # 07.12.2026: Beginn Nacht-Teil (für nacht_vorn)
     if nachtfrost and round(d.get('frost_min', d['tmin'])) == 0:
         # 02.12.2026 (Kingman): genau 0 Grad am kältesten Ort ist kein „Frost“ – nur „bis an den Gefrierpunkt“
@@ -728,6 +751,9 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=Fa
                                          'In der Nacht rutschen die Werte auf %s Grad.' % n,
                                          'Nachts wird es mit %s Grad richtig frostig.' % n,
                                          'Und nachts? Frost, bis %s Grad.' % n])
+    elif nachtfrost and 0 < round(d.get('frost_min', d['tmin'])) <= 3 and d.get('nacht_klar'):   # 07.12.2026 (Wortschatz 1): wie im Facebook-Beitrag
+        tg_ = TAGE[d['datum'].weekday()]; zum = ('In der Nacht zum %s' % tg_) if Wk not in ('Heute',) else 'In der Nacht'
+        s += ' ' + frisch(rnd, 'bodenfrost', ['%s ist bei klarem Himmel Bodenfrost möglich.' % zum, '%s kann es in Bodennähe frieren – Bodenfrost ist drin.' % zum], tage=3)
     if nachtfrost: s += kratz_satz(d, rnd)   # 02.12.2026: Kratzen nur nach der Kratz-Einstufung
     i1 = len(s)
     H = d.get('hoch')   # Höhenlagen des Odenwaldkreises (Oberzent, Mossautal)
@@ -736,6 +762,9 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=Fa
             s += ' ' + rnd.choice(['Auf den Höhen, etwa rund um Beerfelden, kann es dabei schneien – da wird es glatt.',
                                     'Oben auf den Höhen, Richtung Oberzent, fällt das Ganze als Schnee. Also vorsichtig fahren!',
                                     'Und wer hoch hinaus muss: Auf den Odenwaldhöhen ist Schnee drin, bei rund %s Grad.' % zahl(H['tmax'])])
+            if (H.get('schnee_cm') or 0) >= 1: s += ' Dort sind %s Neuschnee drin.' % cm_txt(H['schnee_cm'])   # 07.12.2026 (Wortschatz 3)
+        elif H.get('tmax') is not None and H['tmax'] < 0 <= d['tmax']:   # 07.12.2026 (Wortschatz 2): Eistag nur oben
+            s += ' ' + frisch(rnd, 'eistag_h', ['Auf den Höhen wird es ein Eistag, dort taut es den ganzen Tag nicht.', 'Oben auf den Höhen bleibt es ganztags unter null Grad.'], tage=3)
         elif hoch_temp and d['tmax'] - H['tmax'] >= 2:   # entfällt, wenn gleich danach die Kreiskarte die Orte nennt
             s += ' ' + rnd.choice(['Auf den Höhen, etwa in Oberzent, sind es nur rund %s Grad.' % zahl(H['tmax']),
                                     'Oben auf den Höhen wird es mit etwa %s Grad %s frischer als in den Tälern.' % (zahl(H['tmax']), 'deutlich' if d['tmax'] - H['tmax'] >= 4 else 'etwas'),
