@@ -882,7 +882,7 @@ def homogen(text):
     S = [x for x in _re.split(r'(?<=[.!?])\s+', text.strip()) if x]
     out, hoehen, glatt, gesehen = [], 0, 0, set()
     for x in S:
-        k = x.lower(); wichtig = any(w in k for w in ('achtung', 'vorsicht', 'glatteis', 'gefrierend', 'warnung'))
+        k = x.lower(); wichtig = any(w in k for w in ('achtung', 'vorsicht', 'glatteis', 'gefrierend', 'warnung', 'spiegelglatt', 'ganz wichtig'))
         if k in gesehen: continue
         h = k.count('auf den höhen') + k.count('oben auf den höhen') * 0
         if h and hoehen >= 2 and not wichtig and 'schnee' not in k: print('Homogen: gestrichen (Höhen 3x):', x); continue
