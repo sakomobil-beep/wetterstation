@@ -1,0 +1,18 @@
+{
+ "Reichelsheim": {
+  "id": "IREICH180",
+  "km": 0.28,
+  "gewaehlt": "2026-12-03T01:22+01:00"
+ },
+ "Lützelbach": {
+  "id": "ILTZEL16",
+  "km": 0,
+  "gewaehlt": "2026-12-04T20:53+01:00",
+  "fest": true
+ },
+ "Brombachtal": {
+  "id": "IBROMB4",
+  "km": 1.55,
+  "gewaehlt": "2026-12-03T08:11+01:00"
+ }
+}

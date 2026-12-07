@@ -1,0 +1,4 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": { "namespace": "android_app", "package_name": "de.wetterbadkoenig.odenwetter", "sha256_cert_fingerprints": ["00:70:27:14:80:AE:63:CC:03:28:98:71:B6:C0:97:B3:A8:BA:07:47:31:B4:18:12:C2:47:96:DE:BD:4F:6F:F5"] }
+}]

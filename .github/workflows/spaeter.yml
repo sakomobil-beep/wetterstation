@@ -1,0 +1,50 @@
+name: Später starten (Postzeit-Schutz)
+
+# 01.12.2026 (Kingman): Drückt Kingman im Control Center (WC) einen Knopf kurz vor oder nach einer Postzeit
+# (10 Min. davor bis 15 Min. danach) und wählt „Automatisch danach“, startet dieser Ablauf den gewünschten
+# Ablauf erst nach dem Schutzfenster. Grund: Speichern ins Repo während einer Postzeit kann das Veröffentlichen
+# der Website abbrechen (so fiel am 01.12.2026 die Mittagskarte aus). Dieser Ablauf selbst speichert nichts.
+on:
+  workflow_dispatch:
+    inputs:
+      ablauf:
+        description: 'Dateiname des Ablaufs, z. B. hand-post.yml'
+        required: true
+      eingaben:
+        description: 'Eingaben als JSON, z. B. {"typ":"frost","art":"post"}'
+        required: false
+        default: '{}'
+      um:
+        description: 'Startzeit als Unix-Zeit (Sekunden)'
+        required: true
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: spaeter-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  warten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Warten und starten
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          ABLAUF: ${{ inputs.ablauf }}
+          EINGABEN: ${{ inputs.eingaben }}
+          UM: ${{ inputs.um }}
+        run: |
+          [[ "$ABLAUF" =~ ^[a-z0-9-]+\.yml$ ]] || { echo "Ungültiger Ablauf"; exit 1; }
+          [ "$ABLAUF" = "spaeter.yml" ] && { echo "Nicht sich selbst"; exit 1; }
+          case "$UM" in ''|*[!0-9]*) echo "Ungültige Zeit"; exit 1;; esac
+          w=$(( UM - $(date +%s) ))
+          [ $w -gt 2400 ] && w=2400
+          if [ $w -gt 0 ]; then echo "Warte $w Sekunden bis $(TZ=Europe/Berlin date -d @$UM +%H:%M) Uhr"; sleep $w; fi
+          echo "$EINGABEN" | jq -e 'type=="object"' >/dev/null || { echo "Eingaben sind kein JSON"; exit 1; }
+          echo "$EINGABEN" | gh workflow run "$ABLAUF" --ref main --json
+          echo "Gestartet: $ABLAUF $(TZ=Europe/Berlin date +%H:%M)"

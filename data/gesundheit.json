@@ -1,0 +1,430 @@
+{
+ "stand": "2026-12-07T03:04",
+ "wochen": [
+  {
+   "woche": "01.12.–07.12.2026",
+   "start": "2026-12-01",
+   "ende": "2026-12-07",
+   "erstellt": "2026-12-07T03:04",
+   "posts_ist": 72,
+   "posts_soll": 87,
+   "station_online": 100.0,
+   "warnungen": 0,
+   "posts": [
+    {
+     "name": "Morgenvideo",
+     "soll": 7,
+     "fb": 6,
+     "fb_soll": 7,
+     "th": 6,
+     "th_soll": 7
+    },
+    {
+     "name": "Morgen-Story / Morgenbild",
+     "soll": 7,
+     "fb": 6,
+     "fb_soll": 7,
+     "th": 6,
+     "th_soll": 7
+    },
+    {
+     "name": "Mittagskarte",
+     "soll": 7,
+     "fb": 5,
+     "fb_soll": 7,
+     "th": 5,
+     "th_soll": 7
+    },
+    {
+     "name": "Mittags-Story",
+     "soll": 7,
+     "fb": 6,
+     "fb_soll": 7,
+     "th": null
+    },
+    {
+     "name": "Wetterwissen",
+     "soll": 5,
+     "fb": 4,
+     "fb_soll": 5,
+     "th": 4,
+     "th_soll": 5
+    },
+    {
+     "name": "Abendvideo",
+     "soll": 6,
+     "fb": 5,
+     "fb_soll": 6,
+     "th": 5,
+     "th_soll": 6
+    },
+    {
+     "name": "Abend-Story / Abendbild",
+     "soll": 7,
+     "fb": 6,
+     "fb_soll": 7,
+     "th": 6,
+     "th_soll": 7
+    },
+    {
+     "name": "Wochenausblick",
+     "soll": 1,
+     "fb": 1,
+     "fb_soll": 1,
+     "th": 1,
+     "th_soll": 1
+    }
+   ],
+   "ablauf_fehler": [
+    {
+     "name": "Facebook-Story nachreichen (von Hand)",
+     "anzahl": 1
+    },
+    {
+     "name": "Website-Stand automatisch",
+     "anzahl": 1
+    },
+    {
+     "name": "pages build and deployment",
+     "anzahl": 1
+    },
+    {
+     "name": "Facebook-Vorhersage + Video",
+     "anzahl": 1
+    }
+   ],
+   "abdeckung": {
+    "Breuberg": 100.0,
+    "Höchst i. Odw.": 100.0,
+    "Michelstadt": 98.0,
+    "Mossautal": 99.3,
+    "Oberzent": 100.0,
+    "Reichelsheim": 100.0,
+    "Brombachtal": 100.0,
+    "Lützelbach": 100.0,
+    "Bad König": 100.0
+   },
+   "luecken": [],
+   "luft_ok": true,
+   "hinweise": [
+    {
+     "tag": "2026-12-01",
+     "text": "Mittagskarte auf Facebook/Instagram nicht gepostet"
+    },
+    {
+     "tag": "2026-12-01",
+     "text": "Mittagskarte auf Threads nicht gepostet"
+    },
+    {
+     "tag": "2026-12-07",
+     "text": "Morgenvideo auf Facebook/Instagram nicht gepostet"
+    },
+    {
+     "tag": "2026-12-07",
+     "text": "Morgenvideo auf Threads nicht gepostet"
+    },
+    {
+     "tag": "2026-12-07",
+     "text": "Morgen-Story / Morgenbild auf Facebook/Instagram nicht gepostet"
+    },
+    {
+     "tag": "2026-12-07",
+     "text": "Morgen-Story / Morgenbild auf Threads nicht gepostet"
+    },
+    {
+     "tag": "2026-12-07",
+     "text": "Mittagskarte auf Facebook/Instagram nicht gepostet"
+    },
+    {
+     "tag": "2026-12-07",
+     "text": "Mittagskarte auf Threads nicht gepostet"
+    },
+    {
+     "tag": "2026-12-07",
+     "text": "Mittags-Story auf Facebook/Instagram nicht gepostet"
+    },
+    {
+     "tag": "2026-12-07",
+     "text": "Wetterwissen auf Facebook/Instagram nicht gepostet"
+    },
+    {
+     "tag": "2026-12-07",
+     "text": "Wetterwissen auf Threads nicht gepostet"
+    },
+    {
+     "tag": "2026-12-07",
+     "text": "Abendvideo auf Facebook/Instagram nicht gepostet"
+    },
+    {
+     "tag": "2026-12-07",
+     "text": "Abendvideo auf Threads nicht gepostet"
+    }
+   ]
+  },
+  {
+   "woche": "23.11.–29.11.2026",
+   "start": "2026-11-23",
+   "ende": "2026-11-29",
+   "erstellt": "2026-11-29T22:29",
+   "posts_ist": 87,
+   "posts_soll": 87,
+   "station_online": 100.0,
+   "warnungen": 1,
+   "posts": [
+    {
+     "name": "Morgenvideo",
+     "soll": 7,
+     "fb": 7,
+     "fb_soll": 7,
+     "th": 7,
+     "th_soll": 7
+    },
+    {
+     "name": "Morgen-Story / Morgenbild",
+     "soll": 7,
+     "fb": 7,
+     "fb_soll": 7,
+     "th": 7,
+     "th_soll": 7
+    },
+    {
+     "name": "Mittagskarte",
+     "soll": 7,
+     "fb": 7,
+     "fb_soll": 7,
+     "th": 7,
+     "th_soll": 7
+    },
+    {
+     "name": "Mittags-Story",
+     "soll": 7,
+     "fb": 7,
+     "fb_soll": 7,
+     "th": null
+    },
+    {
+     "name": "Wetterwissen",
+     "soll": 5,
+     "fb": 5,
+     "fb_soll": 5,
+     "th": 5,
+     "th_soll": 5
+    },
+    {
+     "name": "Abendvideo",
+     "soll": 6,
+     "fb": 6,
+     "fb_soll": 6,
+     "th": 6,
+     "th_soll": 6
+    },
+    {
+     "name": "Abend-Story / Abendbild",
+     "soll": 7,
+     "fb": 7,
+     "fb_soll": 7,
+     "th": 7,
+     "th_soll": 7
+    },
+    {
+     "name": "Wochenausblick",
+     "soll": 1,
+     "fb": 1,
+     "fb_soll": 1,
+     "th": 1,
+     "th_soll": 1
+    }
+   ],
+   "ablauf_fehler": [
+    {
+     "name": "Vorhersage lernen",
+     "anzahl": 9
+    },
+    {
+     "name": "pages build and deployment",
+     "anzahl": 2
+    }
+   ],
+   "abdeckung": {
+    "Breuberg": 100.0,
+    "Höchst i. Odw.": 100.0,
+    "Bad König": 100.0,
+    "Michelstadt": 100.0,
+    "Mossautal": 100.0,
+    "Oberzent": 100.0,
+    "Reichelsheim": 100.0,
+    "Brombachtal": 100.0,
+    "Lützelbach": 100.0
+   },
+   "luecken": [],
+   "luft_ok": true,
+   "hinweise": [
+    {
+     "tag": "",
+     "text": "Ablauf „Vorhersage lernen“ 9× fehlgeschlagen"
+    }
+   ]
+  },
+  {
+   "woche": "16.11.–22.11.2026",
+   "start": "2026-11-16",
+   "ende": "2026-11-22",
+   "erstellt": "2026-11-22T22:26",
+   "posts_ist": 65,
+   "posts_soll": 65,
+   "station_online": 99.2,
+   "warnungen": 6,
+   "posts": [
+    {
+     "name": "Morgenvideo",
+     "soll": 7,
+     "fb": 7,
+     "fb_soll": 7,
+     "th": 3,
+     "th_soll": 3
+    },
+    {
+     "name": "Morgen-Story / Morgenbild",
+     "soll": 7,
+     "fb": 7,
+     "fb_soll": 7,
+     "th": 3,
+     "th_soll": 3
+    },
+    {
+     "name": "Mittagskarte",
+     "soll": 7,
+     "fb": 7,
+     "fb_soll": 7,
+     "th": 3,
+     "th_soll": 3
+    },
+    {
+     "name": "Mittags-Story",
+     "soll": 7,
+     "fb": 7,
+     "fb_soll": 7,
+     "th": null
+    },
+    {
+     "name": "Wetterwissen",
+     "soll": 5,
+     "fb": 5,
+     "fb_soll": 5,
+     "th": 1,
+     "th_soll": 1
+    },
+    {
+     "name": "Abendvideo",
+     "soll": 6,
+     "fb": 6,
+     "fb_soll": 6,
+     "th": 3,
+     "th_soll": 3
+    },
+    {
+     "name": "Abend-Story / Abendbild",
+     "soll": 7,
+     "fb": 7,
+     "fb_soll": 7,
+     "th": 4,
+     "th_soll": 4
+    },
+    {
+     "name": "Wochenausblick",
+     "soll": 1,
+     "fb": 1,
+     "fb_soll": 1,
+     "th": 1,
+     "th_soll": 1
+    }
+   ],
+   "ablauf_fehler": [
+    {
+     "name": "Vorhersage lernen",
+     "anzahl": 13
+    },
+    {
+     "name": "Facebook-Vorhersage + Video",
+     "anzahl": 4
+    },
+    {
+     "name": "Widget-Daten",
+     "anzahl": 3
+    },
+    {
+     "name": "Wettervideo neu erstellen (ohne Posten)",
+     "anzahl": 2
+    },
+    {
+     "name": "Facebook/Instagram-Statistik testen (ohne Posten)",
+     "anzahl": 1
+    }
+   ],
+   "abdeckung": {
+    "Breuberg": 100.0,
+    "Höchst i. Odw.": 100.0,
+    "Bad König": 100.0,
+    "Michelstadt": 100.0,
+    "Mossautal": 100.0,
+    "Oberzent": 100.0,
+    "Reichelsheim": 100.0,
+    "Brombachtal": 100.0,
+    "Lützelbach": 100.0
+   },
+   "luecken": [
+    {
+     "ort": "Breuberg",
+     "von": "18.11. 22:20",
+     "bis": "19.11. 01:20",
+     "stunden": 3.0
+    },
+    {
+     "ort": "Höchst i. Odw.",
+     "von": "18.11. 22:20",
+     "bis": "19.11. 01:20",
+     "stunden": 3.0
+    },
+    {
+     "ort": "Michelstadt",
+     "von": "18.11. 22:20",
+     "bis": "19.11. 01:20",
+     "stunden": 3.0
+    },
+    {
+     "ort": "Mossautal",
+     "von": "18.11. 22:20",
+     "bis": "19.11. 01:20",
+     "stunden": 3.0
+    },
+    {
+     "ort": "Oberzent",
+     "von": "18.11. 22:20",
+     "bis": "19.11. 01:20",
+     "stunden": 3.0
+    },
+    {
+     "ort": "Lützelbach",
+     "von": "21.11. 16:25",
+     "bis": "21.11. 19:30",
+     "stunden": 3.1
+    }
+   ],
+   "luft_ok": true,
+   "hinweise": [
+    {
+     "tag": "",
+     "text": "Ablauf „Vorhersage lernen“ 13× fehlgeschlagen"
+    },
+    {
+     "tag": "",
+     "text": "Ablauf „Facebook-Vorhersage + Video“ 4× fehlgeschlagen"
+    },
+    {
+     "tag": "",
+     "text": "Ablauf „Widget-Daten“ 3× fehlgeschlagen"
+    }
+   ]
+  }
+ ]
+}

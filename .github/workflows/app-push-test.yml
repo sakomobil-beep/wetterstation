@@ -1,0 +1,26 @@
+name: App-Push Test
+# Test-Benachrichtigung an alle App-Abos (29.11.2026) – startet aus der Zentrale (Reiter „📱 App“).
+on:
+  workflow_dispatch:
+    inputs:
+      text:
+        description: 'Text der Test-Nachricht'
+        required: false
+        default: 'Test: Benachrichtigungen funktionieren 👍'
+permissions:
+  contents: write
+concurrency: { group: app-push, cancel-in-progress: false }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Test-Push senden
+        env:
+          TEXT: ${{ inputs.text }}
+        run: |
+          git config user.name "wetter-bot"; git config user.email "actions@users.noreply.github.com"
+          python -c "import os,sys,time; sys.path.insert(0,'.github/scripts'); import app_push as a; a.melde('test-%d'%time.time(), ['unwetter','warn','video','morgen'], '📲 Odenwald-Wetter mit Max', os.environ.get('TEXT') or 'Test', './'); a.hochladen(); a.senden()"
