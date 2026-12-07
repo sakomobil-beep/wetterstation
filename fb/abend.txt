@@ -2,7 +2,7 @@ Guten Abend Odenwald! 🌙 Abendausblick – hier kommt das Wetter für morgen:
 
 🌃 Heute Nacht: in den Tälern um -4 °C – Frost!, auf den Höhen um -4 °C.
 
-📅 Morgen (Dienstag): 🌧️ Regen, Täler -4 bis 1 °C
+📅 Morgen (Dienstag): 🧊 Gefrierender Regen, Täler -4 bis 1 °C
 ⛰️ Höhen (Oberzent, Mossautal): -4 bis -1 °C
 🕒 Vormittag örtlich Schauer möglich, Nachmittag örtlich Schauer möglich, Abend nass
 ☁️ Kaum Sonne
@@ -10,8 +10,7 @@ Guten Abend Odenwald! 🌙 Abendausblick – hier kommt das Wetter für morgen:
 🌧️ Regenmenge: etwa 1,5 l/m²
 👉 Tipp: Achtung: Gefrierender Regen – Glatteisgefahr! Nur losfahren, wenn es sein muss, und vorsichtig gehen! 🧊
 
-📅 Übermorgen (Mittwoch): 🌧️ Regen, -2 bis 5 °C, Regenrisiko 100 %.
-📈 Danach: Do 🌦️ 8° · Fr 🌧️ 8° · Sa 🌦️ 4°
+🔭 Tendenz Mittwoch: milder, Regen und Schneeregen, auf den Höhen etwas Schnee und Schneematsch
 🚨 DWD: Amtliche Warnung vor Markanter Glätte
 🚨 DWD: Amtliche Warnung vor Frost
 
