@@ -1,86 +1,6 @@
 [
 {
 "d": "2026-12-04",
-"g": "null2",
-"k": "In der Nacht zum Samstag geht es in den "
-},
-{
-"d": "2026-12-04",
-"g": "frage",
-"k": "Was habt ihr am Wochenende vor? Schreibt"
-},
-{
-"d": "2026-12-04",
-"g": "folgen",
-"k": "Bevor’s ins Wochenende geht: Folgt uns, "
-},
-{
-"d": "2026-12-04",
-"g": "ueberg_heute2",
-"k": "Dann mal zum Wetter für heute. "
-},
-{
-"d": "2026-12-04",
-"g": "tag",
-"k": "Heute bekommen wir viele Wolken – und um"
-},
-{
-"d": "2026-12-04",
-"g": "verlauf_gleich",
-"k": "Die Temperatur ändert sich über den Tag "
-},
-{
-"d": "2026-12-04",
-"g": "gestern_gleich",
-"k": "Temperaturmäßig also ähnlich wie gestern"
-},
-{
-"d": "2026-12-04",
-"g": "ueberg_tipp",
-"k": "Übrigens, mein Tipp für heute: "
-},
-{
-"d": "2026-12-04",
-"g": "ueberg_morgen2",
-"k": "Und dann? "
-},
-{
-"d": "2026-12-04",
-"g": "tag",
-"k": "Morgen, am Samstag, wird es ziemlich gra"
-},
-{
-"d": "2026-12-04",
-"g": "null2",
-"k": "In der Nacht zum Samstag geht es in den "
-},
-{
-"d": "2026-12-04",
-"g": "frage",
-"k": "Was habt ihr am Wochenende vor? Schreibt"
-},
-{
-"d": "2026-12-04",
-"g": "folgen",
-"k": "Bevor’s ins Wochenende geht: Folgt uns, "
-},
-{
-"d": "2026-12-04",
-"g": "ueberg_heute2",
-"k": "Dann mal zum Wetter für heute. "
-},
-{
-"d": "2026-12-04",
-"g": "tag",
-"k": "Heute bekommen wir viele Wolken – und um"
-},
-{
-"d": "2026-12-04",
-"g": "verlauf_gleich",
-"k": "Die Temperatur ändert sich über den Tag "
-},
-{
-"d": "2026-12-04",
 "g": "gestern_gleich",
 "k": "Temperaturmäßig also ähnlich wie gestern"
 },
@@ -1998,5 +1918,85 @@
 "d": "2026-12-07",
 "g": "folgen",
 "k": "Ihr schaut gerade zum ersten Mal zu? Dan"
+},
+{
+"d": "2026-12-07",
+"g": "abend_gruss",
+"k": "Schön, dass ihr einschaltet: Max hier mi"
+},
+{
+"d": "2026-12-07",
+"g": "dwd",
+"k": "Erst das Wichtige: Der Deutsche Wetterdi"
+},
+{
+"d": "2026-12-07",
+"g": "seit_kalt",
+"k": "So kalt war es tagsüber seit dem 6. Janu"
+},
+{
+"d": "2026-12-07",
+"g": "nacht_trocken",
+"k": "Die Nacht bleibt trocken und meist bedec"
+},
+{
+"d": "2026-12-07",
+"g": "nacht_temp",
+"k": "In den Tälern sinken die Werte auf minus"
+},
+{
+"d": "2026-12-07",
+"g": "glatteis_t",
+"k": "Ganz wichtig: Morgen am Vormittag fällt "
+},
+{
+"d": "2026-12-07",
+"g": "nebel_m",
+"k": "Morgen früh ist in den Tälern stellenwei"
+},
+{
+"d": "2026-12-07",
+"g": "matsch_h",
+"k": "Oben auf den Höhen kann morgen etwas Sch"
+},
+{
+"d": "2026-12-07",
+"g": "kratzen",
+"k": "Wer früh losmuss: Zeit zum Kratzen einpl"
+},
+{
+"d": "2026-12-07",
+"g": "abend_ueberg_nacht",
+"k": "Und was bringt die Nacht? "
+},
+{
+"d": "2026-12-07",
+"g": "abend_ueberg_morgen",
+"k": "Schauen wir auf morgen. "
+},
+{
+"d": "2026-12-07",
+"g": "tag",
+"k": "Morgen gibt es gefrierenden Regen, und b"
+},
+{
+"d": "2026-12-07",
+"g": "folgen_abend",
+"k": "Folgt ihr uns eigentlich schon? Dann ver"
+},
+{
+"d": "2026-12-07",
+"g": "abend_ende",
+"k": "So viel für heute aus dem Studio."
+},
+{
+"d": "2026-12-07",
+"g": "abend_gute_nacht",
+"k": "Kommt gut durch die Nacht – bis morgen f"
+},
+{
+"d": "2026-12-07",
+"g": "abend_live",
+"k": "Alle Live-Werte gibt es auf wetter-badko"
 }
 ]
