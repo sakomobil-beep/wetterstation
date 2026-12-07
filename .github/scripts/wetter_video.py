@@ -1396,6 +1396,7 @@ def kurz_gesagt(d, wann='heute'):
         w_ = nass0(x)
         if w_ in ('Schauer', 'Regen') and x in (N.get('gefr_wann') or []): return 'gefrierender Regen'
         if w_ == 'Regen' and N.get('mix'): return 'Regen und Schneeregen'
+        if w_ == 'Schauer' and N.get('mix'): return 'Schauer, teils Schneeregen'   # 07.12.2026 (Kingman: Punkt 2)
         return w_
     def nass0(x): return ('ein paar Flocken' if N.get(x) in ('schauer', 'regen', 'vereinzelt') else None) if wort_tag(d) == 'Flocken' else {'schauer': 'Schauer', 'regen': 'Regen', 'gewitter': 'Gewitter'}.get(N.get(x))
     schnee = d.get('schnee', 0) >= 1 or wort_tag(d) == 'Schnee'
@@ -1422,9 +1423,9 @@ def kurz_gesagt(d, wann='heute'):
                 'Schnee': 'den ganzen Tag über Schnee', 'ein paar Flocken': 'den ganzen Tag über immer wieder ein paar Flocken'}.get(vm)
         if ganz: return '%s: %s, bei %s Grad.' % (kopf, ganz, zahl(d['tmax']))
     # 02.12.2026 (Kingman): zwei gleiche Abschnitte zusammenziehen – „morgens und nachmittags Regen bei 5 Grad, abends Schauer“
-    if vm and vm == nm: return '%s: morgens und nachmittags %s bei %s Grad, %s.' % (kopf, vm, zahl(d['tmax']), a_)
-    if nm and nm == ab: return '%s: %s, nachmittags und abends %s bei %s Grad.' % (kopf, m, nm, zahl(d['tmax']))
-    return '%s: %s, %s, %s.' % (kopf, m, n, a_)
+    if vm and vm == nm: return ('%s: morgens und nachmittags %s bei %s Grad, %s.' % (kopf, vm, zahl(d['tmax']), a_)).replace('teils Schneeregen bei', 'teils Schneeregen, bei')
+    if nm and nm == ab: return ('%s: %s, nachmittags und abends %s bei %s Grad.' % (kopf, m, nm, zahl(d['tmax']))).replace('teils Schneeregen bei', 'teils Schneeregen, bei')
+    return ('%s: %s, %s, %s.' % (kopf, m, n, a_)).replace('teils Schneeregen bei', 'teils Schneeregen, bei')
 
 
 def wetterlage_text(tag=None, rnd=None):
