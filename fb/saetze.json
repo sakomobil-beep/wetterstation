@@ -1,96 +1,6 @@
 [
 {
 "d": "2026-12-03",
-"g": "seit_warm",
-"k": "So mild war es seit dem 21. November nic"
-},
-{
-"d": "2026-12-03",
-"g": "nacht_trocken",
-"k": "Die Nacht bleibt trocken und meist bedec"
-},
-{
-"d": "2026-12-03",
-"g": "nacht_temp",
-"k": "In den Tälern kühlt es ab auf 0 bis 2 Gr"
-},
-{
-"d": "2026-12-03",
-"g": "kratzen_nein",
-"k": "Weil die Wolken dicht bleiben, müsst ihr"
-},
-{
-"d": "2026-12-03",
-"g": "abend_ueberg_nacht",
-"k": "Kommen wir zur Nacht. "
-},
-{
-"d": "2026-12-03",
-"g": "abend_ueberg_morgen",
-"k": "Schauen wir auf morgen. "
-},
-{
-"d": "2026-12-03",
-"g": "tag",
-"k": "Morgen wird es ungemütlich: viele Wolken"
-},
-{
-"d": "2026-12-03",
-"g": "tag",
-"k": "Dann wird es ziemlich grau, bei rund 5 G"
-},
-{
-"d": "2026-12-03",
-"g": "frost",
-"k": "Achtung, in der Nacht zum Samstag gibt e"
-},
-{
-"d": "2026-12-03",
-"g": "folgen_abend",
-"k": "Kennt ihr jemanden im Odenwald, der wiss"
-},
-{
-"d": "2026-12-03",
-"g": "abend_ende",
-"k": "Das war euer Odenwald-Wetter am Abend."
-},
-{
-"d": "2026-12-03",
-"g": "abend_gute_nacht",
-"k": "Habt einen schönen Abend – morgen früh g"
-},
-{
-"d": "2026-12-03",
-"g": "abend_live",
-"k": "Alle Live-Werte gibt es auf wetter-badko"
-},
-{
-"d": "2026-12-03",
-"g": "r_nass",
-"k": "Na ja, "
-},
-{
-"d": "2026-12-03",
-"g": "ueberg_heute2",
-"k": "Dann mal zum Wetter für heute. "
-},
-{
-"d": "2026-12-03",
-"g": "tag",
-"k": "Heute wird es wechselhaft mit Schauern, "
-},
-{
-"d": "2026-12-03",
-"g": "schauerzeit",
-"k": "Schauer gibt es am ehesten am Vormittag "
-},
-{
-"d": "2026-12-03",
-"g": "nebel_w",
-"k": "Heute früh gibt es in den Tälern Nebel b"
-},
-{
-"d": "2026-12-03",
 "g": "alltag",
 "k": "Den Regenschirm also besser griffbereit "
 },
@@ -1998,5 +1908,95 @@
 "d": "2026-12-07",
 "g": "schluss_nebel",
 "k": "Nebel hin oder her – macht was Schönes a"
+},
+{
+"d": "2026-12-07",
+"g": "dwd",
+"k": "Kurz vorweg: Vom Deutschen Wetterdienst "
+},
+{
+"d": "2026-12-07",
+"g": "ueberg_heute2",
+"k": "Kommen wir zum Wetter für heute. "
+},
+{
+"d": "2026-12-07",
+"g": "tag",
+"k": "Heute wird es neblig und trüb, bei rund "
+},
+{
+"d": "2026-12-07",
+"g": "nebel_w",
+"k": "Im Mümlingtal hängt heute früh der Nebel"
+},
+{
+"d": "2026-12-07",
+"g": "verlauf",
+"k": "Der Verlauf: am Morgen %s Grad, mittags "
+},
+{
+"d": "2026-12-07",
+"g": "gestern_gleich",
+"k": "Kaum anders als gestern."
+},
+{
+"d": "2026-12-07",
+"g": "klima_kalt",
+"k": "Normal wären um diese Zeit eher 4 Grad."
+},
+{
+"d": "2026-12-07",
+"g": "seit_kalt",
+"k": "Damit wird das der kälteste Tag seit dem"
+},
+{
+"d": "2026-12-07",
+"g": "ueberg_tipp",
+"k": "Mein Tipp für heute: "
+},
+{
+"d": "2026-12-07",
+"g": "ueberg_morgen2",
+"k": "So, und jetzt der Blick nach vorn. "
+},
+{
+"d": "2026-12-07",
+"g": "tag",
+"k": "Morgen, am Dienstag, wird es ungemütlich"
+},
+{
+"d": "2026-12-07",
+"g": "frost2",
+"k": "Frostig wird es in der Nacht zum Diensta"
+},
+{
+"d": "2026-12-07",
+"g": "kratzen",
+"k": "Wer früh losmuss: Zeit zum Kratzen einpl"
+},
+{
+"d": "2026-12-07",
+"g": "glaette_r",
+"k": "Morgens kann Reif auf Brücken und Nebens"
+},
+{
+"d": "2026-12-07",
+"g": "nebel_w",
+"k": "Morgens gibt es in den Tälern Nebel, obe"
+},
+{
+"d": "2026-12-07",
+"g": "frage",
+"k": "Aus welchem Ort im Odenwald schaut ihr z"
+},
+{
+"d": "2026-12-07",
+"g": "folgen",
+"k": "Neue Woche, neue Follower? Wenn ihr uns "
+},
+{
+"d": "2026-12-07",
+"g": "schluss_nebel",
+"k": "Warm einpacken und vorsichtig fahren – b"
 }
 ]
