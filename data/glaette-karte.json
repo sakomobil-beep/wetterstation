@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-08T21:11+01:00",
+ "stand": "2026-12-08T21:19+01:00",
  "nacht": {
   "von": "2026-12-08T18:00",
   "bis": "2026-12-09T10:00",
@@ -15,8 +15,8 @@
    "arten": {
     "keine": 0,
     "reif": 0,
-    "naesse": 45,
-    "schnee": 55,
+    "naesse": 30,
+    "schnee": 70,
     "glatteis": 0
    },
    "name": "Bad König"
@@ -137,7 +137,7 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 100,
-   "tmin": -0.8,
+   "tmin": -0.7,
    "arten": {
     "keine": 0,
     "reif": 0,
@@ -155,8 +155,8 @@
    "arten": {
     "keine": 0,
     "reif": 0,
-    "naesse": 45,
-    "schnee": 55,
+    "naesse": 30,
+    "schnee": 70,
     "glatteis": 0
    },
    "name": "Brensbach"
