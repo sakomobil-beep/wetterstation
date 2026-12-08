@@ -1,46 +1,6 @@
 [
 {
 "d": "2026-12-07",
-"g": "seit_kalt",
-"k": "Damit wird das der kälteste Tag seit dem"
-},
-{
-"d": "2026-12-07",
-"g": "ueberg_tipp",
-"k": "Mein Tipp für heute: "
-},
-{
-"d": "2026-12-07",
-"g": "ueberg_morgen2",
-"k": "So, und jetzt der Blick nach vorn. "
-},
-{
-"d": "2026-12-07",
-"g": "tag",
-"k": "Morgen, am Dienstag, wird es ungemütlich"
-},
-{
-"d": "2026-12-07",
-"g": "frost2",
-"k": "Frostig wird es in der Nacht zum Diensta"
-},
-{
-"d": "2026-12-07",
-"g": "kratzen",
-"k": "Wer früh losmuss: Zeit zum Kratzen einpl"
-},
-{
-"d": "2026-12-07",
-"g": "glaette_r",
-"k": "Morgens kann Reif auf Brücken und Nebens"
-},
-{
-"d": "2026-12-07",
-"g": "nebel_w",
-"k": "Morgens gibt es in den Tälern Nebel, obe"
-},
-{
-"d": "2026-12-07",
 "g": "frage",
 "k": "Aus welchem Ort im Odenwald schaut ihr z"
 },
@@ -1936,28 +1896,73 @@
 },
 {
 "d": "2026-12-08",
-"g": "abend_gruss",
-"k": "Guten Abend aus dem Studio in Bad König!"
-},
-{
-"d": "2026-12-08",
 "g": "dwd",
-"k": "Ein Hinweis vorab: Für unsere Gegend gel"
+"k": "Bevor es losgeht – vom Deutschen Wetterd"
 },
 {
 "d": "2026-12-08",
-"g": "nacht_temp",
-"k": "In den Tälern geht es runter auf minus 2"
+"g": "r_kalt",
+"k": "Brrr! "
+},
+{
+"d": "2026-12-08",
+"g": "ueberg_heute2",
+"k": "Dann mal zum Wetter für heute. "
+},
+{
+"d": "2026-12-08",
+"g": "tag",
+"k": "Was bringt der Tag heute? Gefrierenden R"
+},
+{
+"d": "2026-12-08",
+"g": "schauerzeit",
+"k": "Schauer gibt es am ehesten am Abend – ni"
 },
 {
 "d": "2026-12-08",
 "g": "glatteis_t",
-"k": "Ganz wichtig: Morgen am Vormittag und am"
+"k": "Ganz wichtig: Heute am Vormittag und am "
 },
 {
 "d": "2026-12-08",
-"g": "dwd_schnee",
-"k": "In der nacht ist leichter Schneefall mög"
+"g": "nebel_m",
+"k": "Heute früh ist in den Tälern stellenweis"
+},
+{
+"d": "2026-12-08",
+"g": "nebel_gefr2",
+"k": "Der Nebel gefriert dabei – Raureif macht"
+},
+{
+"d": "2026-12-08",
+"g": "matsch_h",
+"k": "Schnee gibt es heute nur oben auf den Hö"
+},
+{
+"d": "2026-12-08",
+"g": "verlauf",
+"k": "Zum Anziehen: morgens %s Grad, mittags %"
+},
+{
+"d": "2026-12-08",
+"g": "gestern_waermer",
+"k": "Damit wird es rund 3 Grad wärmer als ges"
+},
+{
+"d": "2026-12-08",
+"g": "kein_ausflug",
+"k": "Der Odenwald ist morgen auch noch da. Wa"
+},
+{
+"d": "2026-12-08",
+"g": "tag",
+"k": "Am Mittwoch heißt es Jacke an – gefriere"
+},
+{
+"d": "2026-12-08",
+"g": "frost",
+"k": "In der Nacht zum Mittwoch wird es frosti"
 },
 {
 "d": "2026-12-08",
@@ -1966,37 +1971,32 @@
 },
 {
 "d": "2026-12-08",
-"g": "abend_ueberg_nacht",
-"k": "Werfen wir einen Blick auf die Nacht. "
+"g": "glatteis_t",
+"k": "Achtung: Gefrierender Regen – Glatteisge"
 },
 {
 "d": "2026-12-08",
-"g": "abend_ueberg_morgen",
-"k": "Was bringt der nächste Tag? "
+"g": "dwd_schnee",
+"k": "Mittwochfrüh ist leichter Schneefall mög"
 },
 {
 "d": "2026-12-08",
-"g": "tag",
-"k": "Morgen wird es ungemütlich: gefrierenden"
+"g": "mw_nacht",
+"k": "Kurz noch zur kommenden Nacht: "
 },
 {
 "d": "2026-12-08",
-"g": "folgen_abend",
+"g": "mw_ruhig",
+"k": "Und wie’s morgen weitergeht, erfahrt ihr"
+},
+{
+"d": "2026-12-08",
+"g": "frage",
+"k": "Regnet es bei euch schon? Schreibt mir e"
+},
+{
+"d": "2026-12-08",
+"g": "folgen",
 "k": "Noch kein Follower? Ein Klick auf Folgen"
-},
-{
-"d": "2026-12-08",
-"g": "abend_ende",
-"k": "Das war es für heute von mir."
-},
-{
-"d": "2026-12-08",
-"g": "abend_gute_nacht",
-"k": "Gute Nacht, Odenwald – bis morgen früh!"
-},
-{
-"d": "2026-12-08",
-"g": "abend_live",
-"k": "Wer nachts mal nachschauen will: wetter-"
 }
 ]
