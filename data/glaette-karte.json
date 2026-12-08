@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-08T14:01+01:00",
+ "stand": "2026-12-08T14:08+01:00",
  "nacht": {
   "von": "2026-12-08T18:00",
   "bis": "2026-12-09T10:00",
@@ -11,12 +11,12 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 100,
-   "tmin": -0.3,
+   "tmin": -0.4,
    "arten": {
     "keine": 0,
     "reif": 0,
-    "naesse": 30,
-    "schnee": 70,
+    "naesse": 45,
+    "schnee": 55,
     "glatteis": 0
    },
    "name": "Bad König"
@@ -43,8 +43,8 @@
    "arten": {
     "keine": 0,
     "reif": 0,
-    "naesse": 30,
-    "schnee": 70,
+    "naesse": 45,
+    "schnee": 55,
     "glatteis": 0
    },
    "name": "Höchst"
@@ -67,7 +67,7 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 100,
-   "tmin": -0.3,
+   "tmin": -0.4,
    "arten": {
     "keine": 0,
     "reif": 0,
@@ -109,7 +109,7 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 100,
-   "tmin": -1.2,
+   "tmin": -1.3,
    "arten": {
     "keine": 0,
     "reif": 0,
@@ -123,7 +123,7 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 100,
-   "tmin": -0.8,
+   "tmin": -0.9,
    "arten": {
     "keine": 0,
     "reif": 0,
@@ -137,7 +137,7 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 100,
-   "tmin": -0.7,
+   "tmin": -0.8,
    "arten": {
     "keine": 0,
     "reif": 0,
@@ -151,12 +151,12 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 100,
-   "tmin": -0.6,
+   "tmin": -0.7,
    "arten": {
     "keine": 0,
     "reif": 0,
-    "naesse": 30,
-    "schnee": 70,
+    "naesse": 45,
+    "schnee": 55,
     "glatteis": 0
    },
    "name": "Brensbach"
