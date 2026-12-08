@@ -577,6 +577,10 @@ def main():
         if M.get('uw3_erstellt') == j.get('erstellt'): return
         if (jetzt - dt.datetime.fromisoformat(j['erstellt'])).total_seconds() > 3 * 3600: return
         story_beide(M, 'uw3_story', 'special-story.jpg', j.get('erstellt'), jetzt, 'Unwetter-Story gepostet', 'UNWETTER: ' + '; '.join(j.get('warn', [])[:2]) + '. Das Video mit Max folgt.', 'warning')
+        if os.path.exists(os.path.join(FB, 'special-post.jpg')) and j.get('text') and M.get('uw3_post') != j.get('erstellt'):   # 08.12.2026: zusätzlich als Bildbeitrag (FB + IG)
+            try:
+                if senden('special-post.jpg', j['text'] + '\n\n🎬 Das Video mit Max folgt in Kürze.', 'uw3'): M['uw3_post'] = j.get('erstellt'); M['uw3_post_zeit'] = jetzt.isoformat(timespec='minutes')
+            except Exception as e: print('Unwetter-Bildbeitrag nicht gepostet:', e)
         if M.get('uw3_threads') != j.get('erstellt'):   # Threads kennt keine Stories → Unwetter-Story als Bildpost (19.11.2026)
             if threads('special-story.jpg', '⚠️ UNWETTER im Odenwald: ' + '; '.join(j.get('warn', [])[:2]) + '. Das Video mit Max folgt.'): M['uw3_threads'] = j.get('erstellt')
         if M.get('uw3_story') == j.get('erstellt') or M.get('fb_uw3_story') == j.get('erstellt'):

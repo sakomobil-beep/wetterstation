@@ -11,7 +11,8 @@ Seit 18.11.2026 (Ablauf dwd-warnung.yml, angestoßen vom Cloudflare-Worker):
   wird es bei jedem Lauf erneut versucht – solange die Warnung gilt, bis 30 Minuten vor ihrem Ende.
 - Ist ein schon gebautes Bild (warn2.json / uw3.json) noch nicht fertig gepostet und betrifft dieselben Warnungen,
   wird es nicht neu gebaut – so wird nur die fehlende Plattform nachgeholt, nie doppelt gepostet.
-- Stufe 3/4: zuerst das Story-Bild (fb/special-story.jpg + uw3.json, sofort gepostet), das Video mit Max danach."""
+- Stufe 3/4: zuerst das Story-Bild (fb/special-story.jpg + uw3.json, sofort gepostet), das Video mit Max danach.
+- Seit 08.12.2026 bei Stufe 3/4 zusätzlich ein Bildbeitrag (fb/special-post.jpg, 4:5) – wie bei Stufe 2 (Kingman: Bild hatte die meiste Reichweite)."""
 import json, os, sys, datetime as dt
 from zoneinfo import ZoneInfo
 
@@ -111,7 +112,8 @@ def main():
         try:
             import uw_story
             uw_story.bauen(neu3, info3, st3, jetzt.date(), os.path.join(FB, 'special-story.jpg'))
-            json.dump({'erstellt': jetzt.isoformat(timespec='minutes'), 'warn': neu3, 'stufe': st3, 'merk': merk3},
+            uw_story.feed(os.path.join(FB, 'special-story.jpg'), os.path.join(FB, 'special-post.jpg'), st3)   # 08.12.2026: auch als Bildbeitrag
+            json.dump({'erstellt': jetzt.isoformat(timespec='minutes'), 'warn': neu3, 'stufe': st3, 'merk': merk3, 'text': uw_story.text(neu3, info3, st3, jetzt.date())},
                       open(os.path.join(FB, 'uw3.json'), 'w', encoding='utf-8'), ensure_ascii=False)
         except Exception as e: print('Unwetter-Story nicht gebaut:', e)
     print('Neu Stufe 3/4:', neu3, '| neu Stufe 2:', neu2)

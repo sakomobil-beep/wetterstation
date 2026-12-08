@@ -23,6 +23,11 @@ def zeitraum(I, heute):
     if v and b: return '%s, %s Uhr – %s, %s Uhr' % (tag(v), f(v), tag(b), f(b))   # „Di 17.11., 22 Uhr – Mi 18.11., 3 Uhr“
     return ('bis %s, %s Uhr' % (tag(b), f(b))) if b else ''
 
+def kurz_titel(t):
+    """08.12.2026 (Kingman): lange DWD-Titel kürzen, z. B. „VORABINFORMATION UNWETTER vor GLATTEIS“ → „VORABINFO: UNWETTER DURCH GLATTEIS“."""
+    return re.sub(r'^(VORABINFORMATION|Vorabinformation) ((?:EXTREMES )?UNWETTER|(?:Extremes )?Unwetter) (vor|VOR) ', lambda m: ('VORABINFO: ' if m.group(1).isupper() else 'Vorabinfo: ') + m.group(2) + (' DURCH ' if m.group(1).isupper() else ' durch '), t)
+
+
 def bauen(warn, info, stufe, heute, pfad):
     W, H = 1080, 1920
     c = FARBE.get(min(max(stufe, 2), 4))
@@ -36,9 +41,13 @@ def bauen(warn, info, stufe, heute, pfad):
     w0 = warn[0] if warn else ''
     I = info.get(w0) or next(iter(info.values()), {}) if info else {}
     titel = re.sub(r'^Amtliche (UNWETTERWARNUNG|Unwetterwarnung|WARNUNG|Warnung) vor ', '', w0.split(' für ')[0], flags=re.I).upper()
-    titel = re.sub(r'(EXTREM|SCHWER|HEFTIG|STARK)EM\b', r'\1ES', titel).replace('ORKANARTIGEN', 'ORKANARTIGE')
-    for z in textwrap.wrap(titel, 15)[:3]:
-        d.text((W // 2, y), z, font=F(84, True), fill=(220, 120, 240) if stufe >= 4 else (255, 90, 80) if stufe == 3 else (255, 160, 40), anchor='mm'); y += 105
+    titel = kurz_titel(re.sub(r'(EXTREM|SCHWER|HEFTIG|STARK)EM\b', r'\1ES', titel).replace('ORKANARTIGEN', 'ORKANARTIGE'))
+    # 08.12.2026: nie mitten im Wort umbrechen – lieber kleinere Schrift (84 → min. 56), höchstens 3 Zeilen
+    for gr in range(84, 55, -4):
+        zeilen = textwrap.wrap(titel, max(10, int(15 * 84 / gr)), break_long_words=False)
+        if len(zeilen) <= 3 and all(d.textlength(z, font=F(gr, True)) <= W - 80 for z in zeilen): break
+    for z in zeilen[:3]:
+        d.text((W // 2, y), z, font=F(gr, True), fill=(220, 120, 240) if stufe >= 4 else (255, 90, 80) if stufe == 3 else (255, 160, 40), anchor='mm'); y += int(gr * 1.25)
     y += 30
     zr = zeitraum(I, heute)
     if zr:
@@ -54,7 +63,9 @@ def bauen(warn, info, stufe, heute, pfad):
         d.text((W // 2, y + 20), z, font=F(gf, True), fill='white', anchor='mm'); y += gf + 14
     y += 40
     txt = re.sub(r'\s+', ' ', I.get('text') or '').strip()
-    for z in textwrap.wrap(txt, 36)[:5]:
+    tz = textwrap.wrap(txt, 36)
+    if len(tz) > 6: tz = tz[:6]; tz[-1] = tz[-1].rstrip(' ,.;') + ' …'   # 08.12.2026: nicht mehr mitten im Satz abschneiden
+    for z in tz:
         d.text((W // 2, y), z, font=F(38), fill=(225, 225, 230), anchor='mm'); y += 52
     rr = re.sub(r'\s+', ' ', I.get('rat') or '').strip()
     teile = re.split(r'\s*Handlungsempfehlungen:\s*', rr, maxsplit=1)   # DWD: „Gefahr durch: a; b. Handlungsempfehlungen: x; y“
@@ -98,7 +109,7 @@ def text(warn, info, stufe, heute):
     """Kurzer Beitragstext zur Warnung."""
     w0 = warn[0]; I = info.get(w0) or {}
     titel = re.sub(r'^Amtliche (UNWETTERWARNUNG|Unwetterwarnung|WARNUNG|Warnung) vor ', '', w0.split(' für ')[0], flags=re.I)
-    titel = ' '.join(x.capitalize() if x.isupper() and len(x) > 2 else x for x in titel.split())
+    titel = kurz_titel(' '.join(x.capitalize() if x.isupper() and len(x) > 2 else x for x in titel.split()))
     zr = zeitraum(I, heute)
     geb = I.get('gebiet') or 'ganzer Odenwaldkreis'
     z = ['⚠️ DWD-Warnung für den Odenwald: %s (Stufe %d von 4)' % (titel, stufe), '']
