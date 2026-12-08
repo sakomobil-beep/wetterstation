@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-08T06:31+01:00",
+ "stand": "2026-12-08T06:41+01:00",
  "nacht": {
   "von": "2026-12-07T18:00",
   "bis": "2026-12-08T10:00",
@@ -8,15 +8,15 @@
  "regel": "Gemeinsame Einstufung: 4 Modelle, 18–10 Uhr, Stufe ab 30 % (Glatteis ab 20 %)",
  "gemeinden": {
   "Bad König": {
-   "stufe": "schnee",
-   "farbe": "rot",
-   "anteil": 60,
+   "stufe": "reif",
+   "farbe": "gelb",
+   "anteil": 45,
    "tmin": -4.0,
    "arten": {
-    "keine": 40,
+    "keine": 55,
     "reif": 30,
     "naesse": 0,
-    "schnee": 30,
+    "schnee": 15,
     "glatteis": 0
    },
    "name": "Bad König"
@@ -39,7 +39,7 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 60,
-   "tmin": -3.7,
+   "tmin": -3.6,
    "arten": {
     "keine": 40,
     "reif": 30,
@@ -50,29 +50,29 @@
    "name": "Höchst"
   },
   "Michelstadt": {
-   "stufe": "schnee",
-   "farbe": "rot",
-   "anteil": 30,
+   "stufe": "keine",
+   "farbe": "gruen",
+   "anteil": 15,
    "tmin": -3.6,
    "arten": {
-    "keine": 70,
+    "keine": 85,
     "reif": 0,
     "naesse": 0,
-    "schnee": 30,
+    "schnee": 15,
     "glatteis": 0
    },
    "name": "Michelstadt"
   },
   "Erbach": {
-   "stufe": "schnee",
-   "farbe": "rot",
-   "anteil": 60,
+   "stufe": "reif",
+   "farbe": "gelb",
+   "anteil": 45,
    "tmin": -3.8,
    "arten": {
-    "keine": 40,
+    "keine": 55,
     "reif": 30,
     "naesse": 0,
-    "schnee": 30,
+    "schnee": 15,
     "glatteis": 0
    },
    "name": "Erbach"
