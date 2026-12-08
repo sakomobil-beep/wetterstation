@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-08T13:11+01:00",
+ "stand": "2026-12-08T13:21+01:00",
  "datum": "2026-12-08",
  "stationen": 9,
  "waermster": {
@@ -16,7 +16,7 @@
  },
  "windigster": {
   "ort": "Mossautal",
-  "wert": 9.3
+  "wert": 13.0
  },
  "nacht": {
   "ort": "Oberzent",
@@ -36,7 +36,7 @@
    "boe": 5.5
   },
   "Michelstadt": {
-   "tmax": -0.1,
+   "tmax": 0.1,
    "tmin": -3.9,
    "regen": 0,
    "boe": 4.2
@@ -45,13 +45,13 @@
    "tmax": -1.4,
    "tmin": -5.4,
    "regen": 0,
-   "boe": 9.3
+   "boe": 13.0
   },
   "Oberzent": {
-   "tmax": -2.9,
+   "tmax": -2.8,
    "tmin": -6.1,
    "regen": 0,
-   "boe": 5.5
+   "boe": 7.2
   },
   "Reichelsheim": {
    "tmax": -0.8,
@@ -60,13 +60,13 @@
    "boe": 1.8
   },
   "Brombachtal": {
-   "tmax": -0.2,
+   "tmax": 0.0,
    "tmin": -4.2,
    "regen": 0,
    "boe": 4.0
   },
   "Lützelbach": {
-   "tmax": -0.7,
+   "tmax": -0.6,
    "tmin": -4.1,
    "regen": 0,
    "boe": 5.4
