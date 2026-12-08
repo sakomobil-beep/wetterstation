@@ -3,7 +3,7 @@
 Liest fb/daten.json (von fb_post.py), schreibt fb/wetter.mp4 (+ wetter.json) bzw. fb/special.mp4 (+ special.json).
 Stimme: Microsoft Neural-Stimme „Conrad“ (Tonhöhe +6 Hz) über edge-tts. Ohne edge-tts (Test) wird eine stumme Spur erzeugt.
 Eigene (KI-)Hintergrundbilder: einfach als .jpg/.png in den Ordner video/hintergruende/ legen – sie werden mitbenutzt."""
-import json, termine as TERMINE, os, sys, math, random, subprocess, asyncio, glob, tempfile, datetime as dt
+import json, re, termine as TERMINE, os, sys, math, random, subprocess, asyncio, glob, tempfile, datetime as dt
 from zoneinfo import ZoneInfo
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -576,7 +576,7 @@ def winter_saetze(d, wann, rnd):
     if dwd_sn and not N.get('schnee_tal') and not N.get('nacht_schnee'):   # 08.12.2026 (Kingman, Korrektur 2): amtliche DWD-Schneefallwarnung
         zs = morgens if N.get('nacht_dwd_schnee') else (tagwort or 'tagsüber')
         if N.get('nacht_dwd_schnee'): zs = 'in der Nacht' if wk_ in ('Heute', 'Morgen') else zs
-        out.insert(1 if out else 0, frisch(rnd, 'dwd_schnee', ['%s ist leichter Schneefall möglich, vor allem auf den Höhen – davor warnt auch der Deutsche Wetterdienst.' % zs.capitalize(),
+        out.insert(1 if out else 0, frisch(rnd, 'dwd_schnee', ['%s ist leichter Schneefall möglich, vor allem auf den Höhen – davor warnt auch der Deutsche Wetterdienst.' % (zs[0].upper() + zs[1:]),
                                                                'Der Deutsche Wetterdienst warnt %s vor leichtem Schneefall, vor allem oben auf den Höhen.' % zs]))
     elif (N.get('nacht_matsch') or N.get('matsch')) and not N.get('schnee_tal') and not N.get('nacht_schnee'):   # 07.12.2026: Höhen-Schneematsch
         zm = morgens if N.get('nacht_matsch') else (tagwort or 'tagsüber')
@@ -723,29 +723,31 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=Fa
     Wk = W.rstrip(',')
     adj = ADJ.get(w, 'wechselhaft')
     if w == 'neblig' and d.get('sonne', 0) >= 3: adj = 'nach Nebel am Morgen freundlich'
-    A = art(d)[0].upper() + art(d)[1:]
+    # 08.12.2026: nach Doppelpunkt/Gedankenstrich steht der Nominativ („gefrierender Regen“, nicht „gefrierenden Regen“)
+    an = re.sub(r'\b(gefrierend|leicht|kräftig|stark|anhaltend|einzeln)en (Regen|Schauer|Sprühregen|Schneeregen|Schneefall|Schnee)\b', r'\1er \2', art(d))
+    A = an[0].upper() + an[1:]
     opt = ['%s gibt es %s bei Höchstwerten um %s Grad.' % (W, art(d), t),
            '%s wird es %s, bei rund %s Grad.' % (W, adj, t),
            '%s erwarten wir %s – die Temperatur schafft es auf etwa %s Grad.' % (W, art(d), t),
            '%s: %s, und das Thermometer klettert auf %s Grad.' % (Wk, A, t),
            '%s zeigt sich das Wetter %s, die Höchstwerte liegen bei %s Grad.' % (W, adj, t),
            '%s haben wir %s, bei bis zu %s Grad.' % (W, art(d), t),
-           '%s heißt es: %s, bei etwa %s Grad.' % (W, art(d), t),
+           '%s heißt es: %s, bei etwa %s Grad.' % (W, an, t),
            '%s bekommen wir %s – und um die %s Grad.' % (W, art(d), t),
            '%s wird es %s. Die Temperatur: rund %s Grad.' % (W, adj, t)]
     if Wk in ('Heute', 'Morgen'):
         opt += ['Und wie wird es %s? %s, bei rund %s Grad.' % (Wk.lower(), A, t),
                 'Was bringt der Tag %s? %s, und das Thermometer zeigt bis zu %s Grad.' % (Wk.lower(), A, t)]
     if d['tmax'] < 0:   # 24.11.2026: eigene Sätze bei Dauerfrost – 07.12.2026: „Dauerfrost“ sagt jetzt der Eistag-Satz (keine Doppelung)
-        opt += ['%s heißt es Jacke an – %s, und nur rund %s Grad.' % (W, art(d), t),
-                '%s bleibt es eisig kalt: %s, höchstens %s Grad.' % (W, art(d), t)]
+        opt += ['%s heißt es Jacke an – %s, und nur rund %s Grad.' % (W, an, t),
+                '%s bleibt es eisig kalt: %s, höchstens %s Grad.' % (W, an, t)]
     elif d['tmax'] <= 10:   # 24.11.2026: „sind nicht drin“ ersetzt, mehr Abwechslung
         opt += ['%s wird es %s, und das Thermometer kommt über %s Grad nicht hinaus.' % (W, adj, t),
-                '%s bleibt es frisch: %s, mit höchstens %s Grad.' % (W, art(d), t),
+                '%s bleibt es frisch: %s, mit höchstens %s Grad.' % (W, an, t),
                 '%s gibt es %s, und bei %s Grad ist schon Schluss.' % (W, art(d), t),
-                '%s wird es ungemütlich: %s und nur um die %s Grad.' % (W, art(d), t),
-                '%s bleibt es kühl: %s, höchstens %s Grad.' % (W, art(d), t),
-                '%s heißt es Jacke an – %s, und nur rund %s Grad.' % (W, art(d), t)]
+                '%s wird es ungemütlich: %s und nur um die %s Grad.' % (W, an, t),
+                '%s bleibt es kühl: %s, höchstens %s Grad.' % (W, an, t),
+                '%s heißt es Jacke an – %s, und nur rund %s Grad.' % (W, an, t)]
         if 'sonn' in adj: opt.append('%s wird es %s – mehr als %s Grad schafft die Sonne aber nicht.' % (W, adj, t))
     # 27.11.2026 Idee 5: typische Wettersprecher-Wendungen
     if d['sonne'] < 1 and d['tmax'] < 15:
@@ -1551,7 +1553,8 @@ def kurz_gesagt(d, wann='heute'):
         if w_ == 'Schauer' and mx: return 'Schauer, teils Schneeregen'   # 07.12.2026 (Kingman: Punkt 2)
         return w_
     def nass0(x): return ('ein paar Flocken' if N.get(x) in ('schauer', 'regen', 'vereinzelt') else None) if wort_tag(d) == 'Flocken' else {'schauer': 'Schauer', 'regen': 'Regen', 'gewitter': 'Gewitter'}.get(N.get(x))
-    schnee = d.get('schnee', 0) >= 1 or wort_tag(d) == 'Schnee'
+    schnee = (d.get('schnee', 0) >= 1 and (N.get('schnee_tal') or not N)) or wort_tag(d) == 'Schnee'   # 08.12.2026: Kreis-Schnee (Höhen) ist kein Schnee im Tal
+    if N.get('gefr'): schnee = False   # 08.12.2026: gefrierender Regen geht vor
     if schnee: vm = 'Schnee' if N.get('vm') in ('schauer', 'regen') else None
     else: vm = nass('vm')
     if vm: m = 'morgens ' + vm
