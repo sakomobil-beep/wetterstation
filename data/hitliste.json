@@ -1,10 +1,10 @@
 {
- "stand": "2026-12-08T13:51+01:00",
+ "stand": "2026-12-08T14:01+01:00",
  "datum": "2026-12-08",
  "stationen": 9,
  "waermster": {
   "ort": "Bad König",
-  "wert": 0.6
+  "wert": 0.7
  },
  "kaeltester": {
   "ort": "Oberzent",
@@ -30,7 +30,7 @@
    "boe": 7.1
   },
   "Höchst": {
-   "tmax": 0.4,
+   "tmax": 0.6,
    "tmin": -3.3,
    "regen": 0,
    "boe": 5.5
@@ -42,7 +42,7 @@
    "boe": 4.2
   },
   "Mossautal": {
-   "tmax": -1.4,
+   "tmax": -1.3,
    "tmin": -5.4,
    "regen": 0,
    "boe": 13.0
@@ -54,7 +54,7 @@
    "boe": 7.2
   },
   "Reichelsheim": {
-   "tmax": -0.6,
+   "tmax": -0.3,
    "tmin": -4.4,
    "regen": 0,
    "boe": 1.8
@@ -72,7 +72,7 @@
    "boe": 5.4
   },
   "Bad König": {
-   "tmax": 0.6,
+   "tmax": 0.7,
    "tmin": -3.4,
    "regen": 0,
    "boe": 3.9
