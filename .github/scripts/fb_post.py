@@ -699,6 +699,13 @@ def lage_winter(days):
         schnee_t = N_.get('schnee_tal') or N_.get('nacht_schnee'); schnee_h = schnee_t or N_.get('schnee_hoch') or N_.get('matsch') or N_.get('nacht_matsch')
         if tal.get('glaette') == 'schnee' and not schnee_t: tal['glaette'] = 'naesse'
         if tal.get('glaette_hoch') == 'schnee' and not schnee_h: tal['glaette_hoch'] = 'naesse'
+        # 08.12.2026 (Kingman, Korrektur 3): „Glatteis“ (Tal und Höhen) nur bei echtem gefrierendem Regen laut Einstufung (MOSMIX/Modelle,
+        # gefrorener Boden) oder amtlicher DWD-Glatteiswarnung – sonst „überfrierende Nässe“.
+        V_ = (days[n - 1].get('nied') or {}) if n > 0 else {}
+        echt = bool(N_.get('nacht_gefr') or 'vm' in (N_.get('gefr_wann') or []) or 'ab' in (V_.get('gefr_wann') or []) or dwd_warn_zeit(('GLATTEIS',), vt, 18, 35))
+        for k_ in ('glaette', 'glaette_hoch'):
+            if tal.get(k_) == 'glatteis' and not echt and not N_.get('gefr'): tal[k_] = 'naesse'
+        tal['glatteis_dwd'] = dwd_warn_zeit(('GLATTEIS',), vt, 18, 35)
         d['lage'] = tal
         print('Lage %s: Nebel %s (%d %%, bis %s Uhr), Glätte Tal %s / Höhen %s, Kaltluft %s (%+d)' % (
             tag, tal['nebel'], tal['nebel_p'], tal['nebel_bis'], tal['glaette'], tal['glaette_hoch'], tal['kaltluft'], diff))
@@ -807,6 +814,82 @@ def stufe_aus(P, S, G):
     return 'schauer'
 
 
+# 08.12.2026 (Kingman, „BITTE JA“): DWD MOSMIX als zusätzliche Quelle für die Niederschlagsart (gefrierender Regen, Schnee, Schneeregen).
+# MOSMIX = statistisch nachbearbeitete DWD-Punktvorhersage (berücksichtigt Erfahrung an der Station). Tal: Michelstadt (K2507, 204 m),
+# Höhen: Michelstadt-Vielbrunn (10648, 453 m) und Beerfelden (K2667, 450 m). Fehlt MOSMIX, gilt die bisherige Regel.
+MOS_TAL = ['K2507']
+MOS_HOCH = ['10648', 'K2667']
+MOS = None
+MOS_GEFR = (56, 57, 66, 67)
+MOS_SCHNEE = tuple(range(70, 80)) + (85, 86)
+MOS_MIX = (68, 69, 83, 84)
+
+
+def mosmix():
+    """Lädt MOSMIX_L der drei Stationen. Ergebnis: {Station: {'YYYY-MM-DDTHH' (Ortszeit, Ende der Stunde): dict(t, rr, ww, P, S, Z)}}."""
+    global MOS
+    if MOS is not None: return MOS
+    MOS = {}
+    import zipfile, io, re
+    for sid in MOS_TAL + MOS_HOCH:
+        try:
+            url = 'https://opendata.dwd.de/weather/local_forecasts/mos/MOSMIX_L/single_stations/%s/kml/MOSMIX_L_LATEST_%s.kmz' % (sid, sid)
+            raw = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'wetter-badkoenig.de facebook-bot'}), timeout=40).read()
+            z = zipfile.ZipFile(io.BytesIO(raw)); kml = z.read(z.namelist()[0]).decode('utf-8', 'replace')
+            zeiten = re.findall(r'<dwd:TimeStep>([^<]+)</dwd:TimeStep>', kml)
+            def el(name):
+                m = re.search(r'elementName="%s">\s*<dwd:value>([^<]*)</dwd:value>' % name, kml)
+                if not m: return [None] * len(zeiten)
+                out = []
+                for v in m.group(1).split():
+                    try: out.append(None if v == '-' else float(v))
+                    except ValueError: out.append(None)
+                return (out + [None] * len(zeiten))[:len(zeiten)]
+            TTT, RR, WW, P, S, Z = el('TTT'), el('RR1c'), el('ww'), el('wwP'), el('wwS'), el('wwF')   # wwF = gefrierender Regen (wwZ wäre Sprühregen)
+            st = {}
+            for i, t in enumerate(zeiten):
+                lok = dt.datetime.strptime(t[:19], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=dt.timezone.utc).astimezone(TZ)
+                st[lok.strftime('%Y-%m-%dT%H')] = dict(t=None if TTT[i] is None else round(TTT[i] - 273.15, 1), rr=RR[i], ww=None if WW[i] is None else int(WW[i]),
+                                                       P=P[i], S=S[i], Z=Z[i])
+            MOS[sid] = st
+        except Exception as e:
+            print('MOSMIX %s nicht abrufbar:' % sid, e)
+    print('MOSMIX geladen:', {k: len(v) for k, v in MOS.items()})
+    return MOS
+
+
+def mos_art(stationen, tag, a, b):
+    """Niederschlagsart laut MOSMIX für die Stunden [a, b) des Tages (Stundenwert gilt für die Stunde davor).
+    Liefert None (keine Daten) oder dict(nass, gefr, schnee, mix, regen, p, tmin)."""
+    M = mosmix(); x = []
+    for sid in stationen:
+        st = M.get(sid) or {}
+        for h in range(a + 1, b + 1):
+            k = (dt.date.fromisoformat(tag) + dt.timedelta(days=h // 24)).isoformat() + 'T%02d' % (h % 24)
+            if k in st: x.append(st[k])
+    if not x: return None
+    nass = [v for v in x if (v['ww'] or 0) >= 50 or ((v['rr'] or 0) >= 0.1 and (v['P'] or 0) >= 40)]
+    gefr = any((v['ww'] or 0) in MOS_GEFR or ((v['Z'] or 0) >= 25 and (v['P'] or 0) >= 40) for v in x)
+    schnee = any((v['ww'] or 0) in MOS_SCHNEE or ((v['S'] or 0) >= 50 and (v['P'] or 0) >= 40) for v in x)
+    mix = any((v['ww'] or 0) in MOS_MIX for v in x)
+    ts = [v['t'] for v in x if v['t'] is not None]
+    return dict(nass=bool(nass) or gefr or schnee or mix, gefr=gefr, schnee=schnee, mix=mix, regen=bool(nass) and not (gefr or schnee or mix),
+                p=round(max((v['P'] or 0) for v in x)), tmin=min(ts) if ts else None)
+
+
+def dwd_warn_zeit(woerter, tag, a, b):
+    """True, wenn eine amtliche DWD-Warnung (Überschrift enthält eines der Wörter) den Abschnitt [a, b) Uhr des Tages überlappt."""
+    t0 = dt.datetime.fromisoformat(tag).replace(tzinfo=TZ) + dt.timedelta(hours=a); t1 = t0 + dt.timedelta(hours=b - a)
+    for w_, info in WARN_INFO.items():
+        if not any(x in w_.upper() for x in woerter): continue
+        try:
+            von = dt.datetime.fromisoformat(info['von']) if info.get('von') else None
+            bis = dt.datetime.fromisoformat(info['bis']) if info.get('bis') else None
+        except Exception: continue
+        if (von is None or von < t1) and (bis is None or bis > t0): return True
+    return False
+
+
 def niederschlag(days):
     """EINE Grundlage für alles, was über Regen gesagt/gezeigt wird (Max, Facebook, Instagram, Grafiken):
     Stundenwerte aller sechs Kreis-Orte × Modelle (gewichtet wie die Vorhersage).
@@ -843,6 +926,7 @@ def niederschlag(days):
             if not x: return dict(stufe='trocken', p=0, mm=0.0)
             P = max(v['p'] for v in x); S = sum(v['mm'] for v in x); G = max(v['g'] for v in x)
             nass = [v for v in x if v['p'] >= 30]
+            nass_h = [h for h, v in H_.items() if a <= h < b and v['p'] >= 30]
             # 07.12.2026 (Kingman, DWD: gefrierender Regen/Schneeregen): Niederschlagsart aus Temperatur + Schnee-Anteil
             gefr = any(v['tt'] is not None and v['tt'] <= 0.3 and v['sn_t'] < 0.5 for v in nass)          # Regen auf gefrorenen Boden im Tal
             # 08.12.2026 (Kingman: „Webseite sieht Schnee, obwohl andere Modelle ihn nicht sehen“): Schneeregen nur, wenn die Modelle
@@ -850,10 +934,38 @@ def niederschlag(days):
             mix = any(v['sn_t'] >= 0.5 and v['tt'] is not None and v['tt'] <= 1.5 for v in nass)   # 08.12.2026: ohne Temperatur kein Schneeregen   # mind. die Hälfte der Modelle
             matsch = any(v['sn_h'] >= 0.5 and v['th'] is not None and v['th'] <= 0.5 for v in nass)       # Höhen: mindestens die Hälfte der Modelle
             flocken_h = not matsch and any(v['sn_h'] > 0 and v['th'] is not None and v['th'] <= 1.0 for v in nass)   # nur einzelne Modelle → „örtlich ein paar Flocken“
-            return dict(stufe=stufe_aus(P, S, G), p=P, mm=round(S, 1),
-                        schnee_tal=bool(nass) and sum(v['sn_t'] for v in nass) / len(nass) >= 0.5,
-                        schnee_hoch=bool(nass) and sum(v['sn_h'] for v in nass) / len(nass) >= 0.5,
-                        gefr=gefr, mix=mix, matsch=matsch, flocken_h=flocken_h)
+            schnee_tal = bool(nass) and sum(v['sn_t'] for v in nass) / len(nass) >= 0.5
+            schnee_hoch = bool(nass) and sum(v['sn_h'] for v in nass) / len(nass) >= 0.5
+            # 08.12.2026 (Kingman, Korrektur 1): gefrierender Regen auch auf gefrorenem Boden – Regen bis ca. 1 °C nach einer Frostnacht
+            # (in den 6 Stunden davor im Tal höchstens −0,5 °C).
+            def frost_vorher(h):
+                w_ = [H_[j]['tt'] for j in range(h - 6, h) if j in H_ and H_[j]['tt'] is not None]
+                return bool(w_) and min(w_) <= -0.5
+            boden = any(H_[h]['tt'] is not None and H_[h]['tt'] <= 1.0 and H_[h]['sn_t'] < 0.5 and frost_vorher(h) for h in nass_h)
+            # 08.12.2026 (Kingman, „BITTE JA“): DWD MOSMIX hat bei der Niederschlagsart Vorrang vor der Temperaturregel.
+            mt = mh = None
+            try: mt = mos_art(MOS_TAL, tag, a, b); mh = mos_art(MOS_HOCH, tag, a, b)
+            except Exception as e: print('MOSMIX-Auswertung nicht möglich:', e)
+            quelle = 'modelle'
+            if mt and (nass or mt['nass']):
+                quelle = 'mosmix'
+                gefr = mt['gefr']
+                schnee_tal = mt['schnee'] and not mt['gefr'] and (schnee_tal or not nass)   # Schnee nur, wenn die Modelle nicht klar Regen rechnen
+                mix = not schnee_tal and not mt['gefr'] and (mt['mix'] or mt['schnee'])      # MOSMIX Schnee, Modelle Regen → Schneeregen
+            if mh and (nass or mh['nass']):
+                schnee_hoch = mh['schnee']; matsch = mh['schnee'] or (mh['mix'] and matsch); flocken_h = not matsch and mh['mix']
+            gefr = gefr or boden
+            # 08.12.2026 (Kingman, Korrektur 2): amtliche DWD-Warnungen fließen ein
+            dwd_gefr = dwd_warn_zeit(('GLATTEIS',), tag, a, b)
+            dwd_schnee = dwd_warn_zeit(('SCHNEEFALL', 'SCHNEEVERWEHUNG'), tag, a, b)
+            if dwd_gefr: gefr = True; schnee_tal = False; mix = False
+            if dwd_schnee and not schnee_tal: matsch = True; flocken_h = False; schnee_hoch = True
+            st = stufe_aus(P, S, G)
+            if st == 'trocken' and ((mt and mt['nass'] and mt['p'] >= 40) or (mh and mh['nass'] and mh['p'] >= 40) or dwd_gefr or dwd_schnee): st = 'vereinzelt'
+            return dict(stufe=st, p=P, mm=round(S, 1),
+                        schnee_tal=schnee_tal, schnee_hoch=schnee_hoch,
+                        gefr=gefr, mix=mix, matsch=matsch, flocken_h=flocken_h, boden=boden and not (mt and mt['gefr']),
+                        dwd_gefr=dwd_gefr, dwd_schnee=dwd_schnee, quelle=quelle)
         N = dict(tag=teil(6, 24), vm=teil(6, 12), nm=teil(12, 18), ab=teil(18, 24), nacht=teil(0, 6), fa=teil(16, 19), mi=teil(12, 19))
         d['nied'] = dict(stufe=N['tag']['stufe'], vm=N['vm']['stufe'], nm=N['nm']['stufe'], ab=N['ab']['stufe'],
                          p=N['tag']['p'], mm=N['tag']['mm'], schnee_tal=N['tag'].get('schnee_tal', False), schnee_hoch=N['tag'].get('schnee_hoch', False),
@@ -864,7 +976,11 @@ def niederschlag(days):
                          mix=not N['tag'].get('schnee_tal') and any(N[k].get('mix') or N[k].get('schnee_tal') for k in ('vm', 'nm', 'ab')),   # Tag = irgendein Abschnitt (gleiche Regel wie mix_wann)
                          matsch=N['tag'].get('matsch', False), flocken_h=N['tag'].get('flocken_h', False) and not N['nacht'].get('matsch', False),
                          nacht=N['nacht']['stufe'], nacht_gefr=N['nacht'].get('gefr', False), nacht_matsch=N['nacht'].get('matsch', False),
-                         nacht_schnee=N['nacht'].get('schnee_tal', False), nacht_mix=N['nacht'].get('mix', False))
+                         nacht_schnee=N['nacht'].get('schnee_tal', False), nacht_mix=N['nacht'].get('mix', False),
+                         # 08.12.2026: Herkunft – DWD-Warnung / gefrorener Boden / MOSMIX
+                         dwd_gefr_wann=[k for k in ('vm', 'nm', 'ab') if N[k].get('dwd_gefr')], nacht_dwd_gefr=N['nacht'].get('dwd_gefr', False),
+                         dwd_schnee_wann=[k for k in ('vm', 'nm', 'ab') if N[k].get('dwd_schnee')], nacht_dwd_schnee=N['nacht'].get('dwd_schnee', False),
+                         boden=any(N[k].get('boden') for k in ('nacht', 'vm', 'nm', 'ab')), quelle=N['tag'].get('quelle', 'modelle'))
         d['rp'], d['rp_vm'], d['rp_nm'], d['rp_ab'] = N['tag']['p'], N['vm']['p'], N['nm']['p'], N['ab']['p']
         d['regen'] = round(sum(v['mm'] for v in H_.values()), 1)
         st_ = d['nied']['stufe']; c = d['code']

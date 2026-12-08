@@ -2539,7 +2539,7 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
 
   <p class="foot" id="ortLinks">Wetter im Odenwald, live gemessen: <a href="michelstadt.html">Michelstadt</a> · <a href="hoechst.html">Höchst</a> · <a href="breuberg.html">Breuberg</a> · <a href="mossautal.html">Mossautal</a> · <a href="oberzent.html">Oberzent</a> · <a href="reichelsheim.html">Reichelsheim</a> · <a href="brombachtal.html">Brombachtal</a> · <a href="luetzelbach.html">Lützelbach</a></p>
   <!-- SEO-JETZT ANFANG --><p class="foot" id="seoJetzt" data-std="08.12.2026 16">Aktuell in Bad König (eigene Station, 15:56 Uhr): 0,6 °C, 84 % Luftfeuchte, windstill, Luftdruck 1034 hPa, Regen heute 0,0 l/m².</p><!-- SEO-JETZT ENDE -->
-  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 08.12.2026, 15:15 Uhr</span></p>
+  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 08.12.2026, 16:37 Uhr</span></p>
 
 </div>
 
@@ -4580,13 +4580,20 @@ function kaltGenug(d) {   /* 08.12.2026: Schnee auf den Höhen nur, wenn es im T
     var v = FC.hours.filter(function (h) { return h.t >= a && h.t <= b && h.temp !== null; }).map(function (h) { return h.temp; });
     return !v.length || minOf(v) <= 3; } catch (e) { return true; }
 }
+function dwdGefr(ds) { var N = typeof NIED !== 'undefined' ? NIED[ds] : null, M = typeof NIED !== 'undefined' ? NIED[addDays(ds, 1)] : null;   /* 08.12.2026: DWD-Glatteiswarnung am Tag oder in der Nacht danach */
+  return !!((N && (N.dwd_gefr_wann || []).length) || (M && M.nacht_dwd_gefr)); }
+function dwdSchneeSatz(ds) { var N = typeof NIED !== 'undefined' ? NIED[ds] : null, M = typeof NIED !== 'undefined' ? NIED[addDays(ds, 1)] : null;   /* 08.12.2026: DWD-Schneefallwarnung */
+  if (M && M.nacht_dwd_schnee && !M.nacht_schnee) return 'Nachts leichter Schneefall möglich, vor allem auf den Höhen (DWD-Warnung).';
+  if (N && (N.dwd_schnee_wann || []).length && !N.schnee_tal) return ({ vm: 'Am Morgen', nm: 'Tagsüber', ab: 'Am Abend' }[N.dwd_schnee_wann[0]] || 'Zeitweise') + ' leichter Schneefall möglich, vor allem auf den Höhen (DWD-Warnung).';
+  return null; }
 function niedTeil(ds, k) {
   if (typeof NIED === 'undefined') return null;
-  if (k === 'nacht') { var M = NIED[addDays(ds, 1)]; return M && M.nacht ? { st: M.nacht, gefr: !!M.nacht_gefr, mix: !!M.nacht_mix, schnee: !!M.nacht_schnee, matsch: !!M.nacht_matsch } : null; }
+  if (k === 'nacht') { var M = NIED[addDays(ds, 1)]; return M && M.nacht ? { st: M.nacht, gefr: !!M.nacht_gefr, mix: !!M.nacht_mix, schnee: !!M.nacht_schnee, matsch: !!M.nacht_matsch, dwd: !!M.nacht_dwd_gefr, dwdS: !!M.nacht_dwd_schnee } : null; }
   var N = NIED[ds]; if (!N || !k) return null;
-  return { st: N[k], gefr: (N.gefr_wann || []).indexOf(k) >= 0, mix: N.mix_wann ? N.mix_wann.indexOf(k) >= 0 : !!N.mix, schnee: !!N.schnee_tal, matsch: !!N.matsch };   /* 08.12.2026: Schneeregen je Tageszeit */
+  return { st: N[k], gefr: (N.gefr_wann || []).indexOf(k) >= 0, mix: N.mix_wann ? N.mix_wann.indexOf(k) >= 0 : !!N.mix, schnee: !!N.schnee_tal, matsch: !!N.matsch, dwd: (N.dwd_gefr_wann || []).indexOf(k) >= 0, dwdS: (N.dwd_schnee_wann || []).indexOf(k) >= 0 };   /* 08.12.2026: Schneeregen je Tageszeit; DWD-Warnungen je Abschnitt */
 }
 function niedIcon(ic, T, nacht, tlo) {   /* tlo: tiefster Wert im Abschnitt (08.12.2026: kein Schneeregen bei 4–5 °C) */
+  if (T && T.dwd) return 'gefrierender Regen';   /* 08.12.2026 (Kingman): amtliche DWD-Glatteiswarnung für diesen Abschnitt */
   if (!/^(rain|showers-day|showers-night|sleet|snow|snow-light|flocken|hail|thunderstorm)$/.test(ic)) return null;
   if (!T || ['schauer', 'regen', 'gewitter'].indexOf(T.st) < 0) return nacht ? 'bewölkt' : TEIL_TXT.cloudy;
   if (ic === 'thunderstorm' || ic === 'hail') return TEIL_TXT[ic];
@@ -4615,8 +4622,10 @@ function verlaufText(d) {
   var glN = glaetteNacht(ds);   /* 08.12.2026: Glätte in der Nacht nach der gemeinsamen Einstufung */
   if (nv.length >= 4) out.push('In der Nacht ' + himmel(na, true) + ', die Werte gehen auf ' + nf(Math.round(minOf(nv)), 0) + ' °C zurück' + (glN ? ', ' + glN : '') + '.');
   if (out.length) out[0] = out[0].charAt(0).toUpperCase() + out[0].slice(1);
-  var r = rainPhrase(d); out.push(/^Kein|^Trocken|^Niederschlagsfrei/.test(r) ? 'Niederschlagsfrei.' : r);
-  var gN = niedTeil(ds, 'nacht'); if ((d.nied && d.nied.gefr) || (gN && gN.gefr && ['schauer', 'regen', 'gewitter'].indexOf(gN.st) >= 0)) out.push('Achtung: Gefrierender Regen – Glatteisgefahr!');
+  var dS = dwdSchneeSatz(ds); if (dS) out.push(dS);
+  var r = rainPhrase(d); out.push(/^Kein|^Trocken|^Niederschlagsfrei/.test(r) ? (dS ? '' : 'Niederschlagsfrei.') : r);
+  var gN = niedTeil(ds, 'nacht'); if (dwdGefr(ds)) out.push('Achtung, DWD-Warnung: Glatteis durch gefrierenden Regen!');
+  else if ((d.nied && d.nied.gefr) || (gN && gN.gefr && ['schauer', 'regen', 'gewitter'].indexOf(gN.st) >= 0)) out.push('Achtung: Gefrierender Regen – Glatteisgefahr!');
   var fm = nv.length ? minOf(nv) : nachtOder(d); if (fm !== null && fm <= 0 && out.join(' ').indexOf('Glatteisgefahr') < 0) out.push('Frostgefahr.');   /* 08.12.2026: nur ein Glätte/Frost-Hinweis */
   var g = std(6, 22, 0, true).map   /* Böen wie das Feld oben über den ganzen Tag */(function (h) { return h.gust; }).filter(function (x) { return x !== null; });
   if (g.length) { var gl = Math.round(minOf(g)), gh = Math.round(maxOf(g)); out.push(gl === gh ? 'Böen um ' + gl + ' km/h.' : 'Böen zwischen ' + gl + ' und ' + gh + ' km/h.'); }
@@ -4873,11 +4882,14 @@ function rgKreisTag(ds) {
   var schneeH = hoch.some(function (x) { return /^(snow|snow-light|sleet)$/.test(x.d.icon); }), schneeT = tal.some(function (x) { return /^(snow|snow-light|sleet)$/.test(x.d.icon); });
   var NN = niedTeil(ds, 'nacht');
   if (N) { schneeT = !!N.schnee_tal; schneeH = !schneeT && (!!N.schnee_hoch || !!N.matsch || !!(NN && NN.matsch)); }   /* 07.12.2026: Schnee nur nach Einstufung */
-  if (N && (N.gefr || (NN && NN.gefr && ['schauer', 'regen', 'gewitter'].indexOf(NN.st) >= 0))) {   /* 08.12.2026: Glätte nur einmal – die Nacht wird mitgenannt */
+  var dS = dwdSchneeSatz(ds);
+  if (dwdGefr(ds)) out.push('Achtung, DWD-Warnung: Glatteis durch gefrierenden Regen!');   /* 08.12.2026 (Kingman): amtliche Warnung zuerst */
+  else if (N && (N.gefr || (NN && NN.gefr && ['schauer', 'regen', 'gewitter'].indexOf(NN.st) >= 0))) {   /* 08.12.2026: Glätte nur einmal – die Nacht wird mitgenannt */
     out.push('Achtung: Gefrierender Regen – Glatteisgefahr!');   /* doppelte Glätte-Hinweise räumt plausibel() auf */
   }
   var mw = N && N.mix_wann ? N.mix_wann : [], mwT = mw.length === 1 ? { vm: 'am Morgen', nm: 'tagsüber', ab: 'am Abend' }[mw[0]] : 'zeitweise';
   if (schneeT) out.push('Schneefall bis in die Täler möglich.');
+  else if (dS) out.push(dS);
   else if (schneeH && N) out.push('Auf den Höhen etwas Schnee und Schneematsch' + (N.stufe === 'regen' ? ', sonst verbreitet Regen' + (N.mix ? ', ' + mwT + ' auch Schneeregen.' : '.') : '.'));
   else if (N && N.mix && N.stufe === 'regen') out.push('Verbreitet Regen, ' + mwT + ' auch Schneeregen.');
   else if (N && N.flocken_h) out.push('Auf den Höhen örtlich ein paar Flocken möglich.');   /* 08.12.2026: nur einzelne Modelle sehen Schnee */

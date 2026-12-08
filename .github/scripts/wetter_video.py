@@ -572,7 +572,13 @@ def winter_saetze(d, wann, rnd):
         out.append(frisch(rnd, 'kaltluft', ['In der klaren Nacht sammelt sich die kalte Luft in den Tälern – im Mümlingtal wird es dann kälter als oben auf den Höhen.',
                                             'Typisch Odenwald: In der klaren Nacht sackt die Kaltluft in die Täler, da ist es unten frostiger als oben.',
                                             'Kleine Besonderheit: Nachts ist es diesmal in den Tälern kälter als auf den Höhen, weil sich die kalte Luft unten sammelt.']))
-    if (N.get('nacht_matsch') or N.get('matsch')) and not N.get('schnee_tal') and not N.get('nacht_schnee'):   # 07.12.2026: Höhen-Schneematsch
+    dwd_sn = N.get('nacht_dwd_schnee') or N.get('dwd_schnee_wann')
+    if dwd_sn and not N.get('schnee_tal') and not N.get('nacht_schnee'):   # 08.12.2026 (Kingman, Korrektur 2): amtliche DWD-Schneefallwarnung
+        zs = morgens if N.get('nacht_dwd_schnee') else (tagwort or 'tagsüber')
+        if N.get('nacht_dwd_schnee'): zs = 'in der Nacht' if wk_ in ('Heute', 'Morgen') else zs
+        out.insert(1 if out else 0, frisch(rnd, 'dwd_schnee', ['%s ist leichter Schneefall möglich, vor allem auf den Höhen – davor warnt auch der Deutsche Wetterdienst.' % zs.capitalize(),
+                                                               'Der Deutsche Wetterdienst warnt %s vor leichtem Schneefall, vor allem oben auf den Höhen.' % zs]))
+    elif (N.get('nacht_matsch') or N.get('matsch')) and not N.get('schnee_tal') and not N.get('nacht_schnee'):   # 07.12.2026: Höhen-Schneematsch
         zm = morgens if N.get('nacht_matsch') else (tagwort or 'tagsüber')
         # 08.12.2026 (Kingman): ausdrücklich dazusagen, dass der Schnee nur die Höhenlagen betrifft
         out.insert(1 if out else 0, frisch(rnd, 'matsch_h', ['Nur auf den Höhen, Richtung Beerfelden, gibt es %s etwas Schnee und Schneematsch – in den Tälern bleibt es bei Regen.' % zm,

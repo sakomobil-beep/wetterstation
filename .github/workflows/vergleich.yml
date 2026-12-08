@@ -40,7 +40,7 @@ jobs:
         run: |
           python3 .github/scripts/sperrzeit.py && { echo "Schutzfenster – später"; sleep 900; }
           git config user.name "wetter-bot"; git config user.email "actions@users.noreply.github.com"
-          git add data/vergleich-website.json data/vergleich.json
+          git add data/vergleich-website.json data/vergleich.json data/vergleich-mosmix.json
           git diff --cached --quiet && exit 0
           git commit -m "Vergleich Website vs. Max $(TZ=Europe/Berlin date +'%d.%m.%Y %H:%M')"
           for i in 1 2 3 4 5 6; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
