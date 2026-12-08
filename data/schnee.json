@@ -1,11 +1,11 @@
 {
- "stand": "2026-12-08T09:41+01:00",
+ "stand": "2026-12-08T11:41+01:00",
  "stationen": {
   "Annelsbach": {
    "id": "15171",
    "name": "Höchst-Annelsbach",
    "el": 219,
-   "datum": "2026-12-06",
+   "datum": "2026-12-07",
    "sh": 0,
    "nsh": 0
   },
@@ -13,7 +13,7 @@
    "id": "03284",
    "name": "Michelstadt",
    "el": 240,
-   "datum": "2026-12-06",
+   "datum": "2026-12-07",
    "sh": 0,
    "nsh": 0
   },
@@ -29,7 +29,7 @@
    "id": "03287",
    "name": "Michelstadt-Vielbrunn",
    "el": 453,
-   "datum": "2026-12-06",
+   "datum": "2026-12-07",
    "sh": 0,
    "nsh": null
   },
@@ -37,7 +37,7 @@
    "id": "00330",
    "name": "Oberzent-Beerfelden",
    "el": 455,
-   "datum": "2026-12-06",
+   "datum": "2026-12-07",
    "sh": 0,
    "nsh": 0
   }
