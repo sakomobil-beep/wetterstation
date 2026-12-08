@@ -1,116 +1,6 @@
 [
 {
 "d": "2026-12-06",
-"g": "tag",
-"k": "Heute bleibt es kühl: nach Nebel am Morg"
-},
-{
-"d": "2026-12-06",
-"g": "kaltluft",
-"k": "Kleine Besonderheit: Nachts ist es diesm"
-},
-{
-"d": "2026-12-06",
-"g": "verlauf",
-"k": "Am Morgen sind es %s Grad, mittags %s, a"
-},
-{
-"d": "2026-12-06",
-"g": "ueberg_tipp",
-"k": "Und jetzt mein Tipp: "
-},
-{
-"d": "2026-12-06",
-"g": "ueberg_morgen2",
-"k": "Schauen wir auf morgen. "
-},
-{
-"d": "2026-12-06",
-"g": "tag",
-"k": "Morgen, am Montag, kommen die Temperatur"
-},
-{
-"d": "2026-12-06",
-"g": "frost",
-"k": "In der Nacht zum Montag wird es frostig,"
-},
-{
-"d": "2026-12-06",
-"g": "kratzen",
-"k": "Also: morgens Scheiben kratzen!"
-},
-{
-"d": "2026-12-06",
-"g": "glaette_r",
-"k": "Achtet morgens auf Reifglätte, vor allem"
-},
-{
-"d": "2026-12-06",
-"g": "nebel_w",
-"k": "Morgens liegt in den Tälern Nebel bis et"
-},
-{
-"d": "2026-12-06",
-"g": "frage",
-"k": "Wie sieht es bei euch heute früh aus – N"
-},
-{
-"d": "2026-12-06",
-"g": "folgen",
-"k": "Damit ihr die nächste Unwetterwarnung ni"
-},
-{
-"d": "2026-12-06",
-"g": "schluss_nebel",
-"k": "Abblendlicht an, Abstand halten – und da"
-},
-{
-"d": "2026-12-06",
-"g": "dwd",
-"k": "Ein Hinweis vorab: Für unsere Gegend gel"
-},
-{
-"d": "2026-12-06",
-"g": "tag",
-"k": "Am Montag zeigt sich das Wetter neblig u"
-},
-{
-"d": "2026-12-06",
-"g": "frost",
-"k": "Achtung, in der Nacht zum Montag gibt es"
-},
-{
-"d": "2026-12-06",
-"g": "kratzen",
-"k": "Also: morgens Scheiben kratzen!"
-},
-{
-"d": "2026-12-06",
-"g": "glaette_r",
-"k": "Morgens kann Reif auf Brücken und Nebens"
-},
-{
-"d": "2026-12-06",
-"g": "nebel_w",
-"k": "Morgens gibt es in den Tälern Nebel bis "
-},
-{
-"d": "2026-12-06",
-"g": "tag",
-"k": "Am Dienstag zeigt sich das Wetter winter"
-},
-{
-"d": "2026-12-06",
-"g": "regenzeit",
-"k": "Den Schirm braucht ihr den ganzen Tag."
-},
-{
-"d": "2026-12-06",
-"g": "frost",
-"k": "In der Nacht zum Dienstag geht es runter"
-},
-{
-"d": "2026-12-06",
 "g": "kratzen",
 "k": "Plant morgens ein paar Minuten zum Schei"
 },
@@ -1998,5 +1888,115 @@
 "d": "2026-12-08",
 "g": "folgen",
 "k": "Kennt ihr jemanden im Odenwald, der imme"
+},
+{
+"d": "2026-12-08",
+"g": "dwd",
+"k": "Bevor es losgeht – vom Deutschen Wetterd"
+},
+{
+"d": "2026-12-08",
+"g": "r_kalt",
+"k": "Brrr! "
+},
+{
+"d": "2026-12-08",
+"g": "ueberg_heute2",
+"k": "Dann mal zum Wetter für heute. "
+},
+{
+"d": "2026-12-08",
+"g": "tag",
+"k": "Was bringt der Tag heute? Gefrierenden R"
+},
+{
+"d": "2026-12-08",
+"g": "eistag_h",
+"k": "Oben auf den Höhen bleibt es ganztags un"
+},
+{
+"d": "2026-12-08",
+"g": "glatteis_t",
+"k": "Achtung: Gefrierender Regen – Glatteisge"
+},
+{
+"d": "2026-12-08",
+"g": "nebel_m",
+"k": "Hier und da kann sich heute früh in den "
+},
+{
+"d": "2026-12-08",
+"g": "nebel_gefr2",
+"k": "Der Nebel gefriert dabei – Raureif macht"
+},
+{
+"d": "2026-12-08",
+"g": "flocken_h",
+"k": "Auf den Höhen sind örtlich ein paar Floc"
+},
+{
+"d": "2026-12-08",
+"g": "verlauf",
+"k": "Zum Anziehen: morgens %s Grad, mittags %"
+},
+{
+"d": "2026-12-08",
+"g": "gestern_waermer",
+"k": "Damit wird es rund 3 Grad wärmer als ges"
+},
+{
+"d": "2026-12-08",
+"g": "kein_ausflug",
+"k": "Der Odenwald ist morgen auch noch da. Wa"
+},
+{
+"d": "2026-12-08",
+"g": "tag",
+"k": "Am Mittwoch heißt es Jacke an – Regen un"
+},
+{
+"d": "2026-12-08",
+"g": "frost2",
+"k": "In der Nacht zum Mittwoch geht es in den"
+},
+{
+"d": "2026-12-08",
+"g": "kratzen",
+"k": "Eiskratzer also bereitlegen!"
+},
+{
+"d": "2026-12-08",
+"g": "hoch_ohne_zahl",
+"k": "Auf den Höhen ist es dagegen etwas frisc"
+},
+{
+"d": "2026-12-08",
+"g": "glaette_n",
+"k": "Vorsicht Mittwochfrüh: Die nassen Straße"
+},
+{
+"d": "2026-12-08",
+"g": "matsch_h",
+"k": "Nur auf den Höhen, Richtung Beerfelden, "
+},
+{
+"d": "2026-12-08",
+"g": "mw_nacht",
+"k": "Kurz noch zur kommenden Nacht: "
+},
+{
+"d": "2026-12-08",
+"g": "mw_ruhig",
+"k": "Und wie’s morgen weitergeht, erfahrt ihr"
+},
+{
+"d": "2026-12-08",
+"g": "frage",
+"k": "Regnet es bei euch schon? Schreibt mir e"
+},
+{
+"d": "2026-12-08",
+"g": "folgen",
+"k": "Helft mir, den ganzen Odenwald zu erreic"
 }
 ]
