@@ -1,5 +1,17 @@
 [
  {
+  "datum": "2026-12-08",
+  "datei": "2026-12-08.mp4",
+  "art": "morgen",
+  "erstellt": "2026-12-08T05:43+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Markanter Glätte",
+   "Amtliche Warnung vor Frost"
+  ],
+  "dauer": 181.0
+ },
+ {
   "datum": "2026-12-07",
   "datei": "2026-12-07-abend.mp4",
   "art": "abend",
@@ -133,34 +145,5 @@
   "special": false,
   "warn": [],
   "dauer": 128.1
- },
- {
-  "datum": "2026-12-01",
-  "datei": "2026-12-01-monat.mp4",
-  "art": "monat",
-  "erstellt": "2026-12-01T19:35+00:00",
-  "special": false,
-  "warn": [],
-  "dauer": 133.3
- },
- {
-  "datum": "2026-12-01",
-  "datei": "2026-12-01-abend.mp4",
-  "art": "abend",
-  "erstellt": "2026-12-01T18:07+00:00",
-  "special": false,
-  "warn": [],
-  "dauer": 87.3
- },
- {
-  "datum": "2026-12-01",
-  "datei": "2026-12-01.mp4",
-  "art": "morgen",
-  "erstellt": "2026-12-01T06:09+00:00",
-  "special": false,
-  "warn": [
-   "Amtliche Warnung vor Frost"
-  ],
-  "dauer": 140.0
  }
 ]
