@@ -3956,7 +3956,7 @@ function rainPhrase(d) {
     if (d.stufe === 'vereinzelt') return 'Meist trocken, vereinzelt ist ein kurzer Schauer möglich (bis ' + nf(p, 0) + ' %).';
     if (d.stufe === 'schauer') return 'Örtlich Schauer' + wann + mm + ', Wahrscheinlichkeit bis ' + nf(p, 0) + ' % – nicht überall nass.';
     if (d.stufe === 'gewitter') return 'Schauer und Gewitter' + wann + mm + ', Wahrscheinlichkeit bis ' + nf(p, 0) + ' %.';
-    return (d.nied.schnee_tal ? 'Schnee' : 'Regen') + wann + mm + ', Wahrscheinlichkeit bis ' + nf(p, 0) + ' %.' + (d.nied.schnee_hoch && !d.nied.schnee_tal ? ' Auf den Höhen als Schnee.' : '');
+    return (d.nied.schnee_tal ? 'Schnee' : 'Regen') + wann + mm + ', Wahrscheinlichkeit bis ' + nf(p, 0) + ' %.' + (d.nied.schnee_hoch && !d.nied.schnee_tal && kaltGenug(d) ? ' Auf den Höhen als Schnee.' : '');
   }
   if (r < 0.1 && (p === null || p < 20)) return 'Niederschlagsfrei.';
   if (r < 0.1) return 'Geringes Schauerrisiko (bis ' + nf(p, 0) + ' %).';
@@ -4527,20 +4527,25 @@ var TEIL_TXT = { 'clear-day': 'sonnig', 'partly-cloudy-day': 'wechselnd bewölkt
 /* 07.12.2026 (Kingman, Schritt 1): Niederschlagsart in den Abschnitten aus der Server-Einstufung (fb/daten.json → nied):
    Schnee nur, wenn die Einstufung Schnee im Tal sieht; bei 0–1 °C „Regen und Schneeregen“; bei Regen auf gefrorenem Boden „gefrierender Regen“.
    k = vm/nm/ab, für die Nacht (k = 'nacht') gelten die Nacht-Werte (0–6 Uhr) des Folgetags. */
+function kaltGenug(d) {   /* 08.12.2026: Schnee auf den Höhen nur, wenn es im Tal tagsüber auf 3 °C oder weniger runtergeht */
+  try { var a = parseYmd(d.date); a.setHours(6); var b = parseYmd(d.date); b.setHours(21);
+    var v = FC.hours.filter(function (h) { return h.t >= a && h.t <= b && h.temp !== null; }).map(function (h) { return h.temp; });
+    return !v.length || minOf(v) <= 3; } catch (e) { return true; }
+}
 function niedTeil(ds, k) {
   if (typeof NIED === 'undefined') return null;
   if (k === 'nacht') { var M = NIED[addDays(ds, 1)]; return M && M.nacht ? { st: M.nacht, gefr: !!M.nacht_gefr, mix: !!M.nacht_mix, schnee: !!M.nacht_schnee, matsch: !!M.nacht_matsch } : null; }
   var N = NIED[ds]; if (!N || !k) return null;
   return { st: N[k], gefr: (N.gefr_wann || []).indexOf(k) >= 0, mix: N.mix_wann ? N.mix_wann.indexOf(k) >= 0 : !!N.mix, schnee: !!N.schnee_tal, matsch: !!N.matsch };   /* 08.12.2026: Schneeregen je Tageszeit */
 }
-function niedIcon(ic, T, nacht) {
+function niedIcon(ic, T, nacht, tlo) {   /* tlo: tiefster Wert im Abschnitt (08.12.2026: kein Schneeregen bei 4–5 °C) */
   if (!/^(rain|showers-day|showers-night|sleet|snow|snow-light|flocken|hail|thunderstorm)$/.test(ic)) return null;
   if (!T || ['schauer', 'regen', 'gewitter'].indexOf(T.st) < 0) return nacht ? 'bewölkt' : TEIL_TXT.cloudy;
   if (ic === 'thunderstorm' || ic === 'hail') return TEIL_TXT[ic];
-  if (T.gefr) return 'gefrierender Regen (Glatteisgefahr)';
+  if (T.gefr) return 'gefrierender Regen';   /* 08.12.2026: Warnung steht einmal am Ende („Achtung: …“) */
   var sn = /^(snow|snow-light|sleet|flocken)$/.test(ic);
   if (sn && T.schnee) return TEIL_TXT[ic];
-  if (T.mix) return 'Regen und Schneeregen';
+  if (T.mix && (tlo === undefined || tlo === null || tlo <= 2)) return 'Regen und Schneeregen';
   return sn ? 'zeitweise Regen' : TEIL_TXT[ic];
 }
 function verlaufText(d) {
@@ -4550,7 +4555,8 @@ function verlaufText(d) {
   function spanne(hs) { var v = hs.map(function (h) { return h.temp; }).filter(function (x) { return x !== null; }); if (!v.length) return '';
     var lo = Math.round(minOf(v)), hi = Math.round(maxOf(v)); return lo === hi ? 'bei ' + nf(lo, 0) + ' °C' : 'bei Temperaturen von ' + nf(lo, 0) + ' bis ' + nf(hi, 0) + ' °C'; }
   function himmel(hs, nacht, k) { var x = summarize(ds, hs, nacht), ic = x.icon;
-    var nt = niedTeil(ds, k || (nacht && !k ? 'nacht' : null)); if (nt) { var r_ = niedIcon(ic, nt, nacht); if (r_) return r_; }
+    var tv_ = hs.map(function (h) { return h.temp; }).filter(function (v) { return v !== null && v !== undefined; });
+    var nt = niedTeil(ds, k || (nacht && !k ? 'nacht' : null)); if (nt) { var r_ = niedIcon(ic, nt, nacht, tv_.length ? minOf(tv_) : null); if (r_) return r_; }
     /* Regen nur, wenn ihn die gemeinsame Einstufung für diesen Abschnitt sieht */
     if (/^(rain|showers-day|showers-night|sleet|snow|snow-light|flocken|hail|thunderstorm)$/.test(ic) && (!k || !d.nied || ['schauer', 'regen', 'gewitter'].indexOf(d.nied[k]) < 0) && (d.nied || !k)) ic = nacht ? 'cloudy' : 'cloudy';
     if (nacht && ic === 'cloudy') return 'bewölkt';
@@ -4562,7 +4568,7 @@ function verlaufText(d) {
   if (out.length) out[0] = out[0].charAt(0).toUpperCase() + out[0].slice(1);
   var r = rainPhrase(d); out.push(/^Kein|^Trocken|^Niederschlagsfrei/.test(r) ? 'Niederschlagsfrei.' : r);
   var gN = niedTeil(ds, 'nacht'); if ((d.nied && d.nied.gefr) || (gN && gN.gefr && ['schauer', 'regen', 'gewitter'].indexOf(gN.st) >= 0)) out.push('Achtung: Gefrierender Regen – Glatteisgefahr!');
-  var fm = nv.length ? minOf(nv) : nachtOder(d); if (fm !== null && fm <= 0) out.push('Frostgefahr.');
+  var fm = nv.length ? minOf(nv) : nachtOder(d); if (fm !== null && fm <= 0 && out.join(' ').indexOf('Glatteisgefahr') < 0) out.push('Frostgefahr.');   /* 08.12.2026: nur ein Glätte/Frost-Hinweis */
   var g = std(6, 22, 0, true).map   /* Böen wie das Feld oben über den ganzen Tag */(function (h) { return h.gust; }).filter(function (x) { return x !== null; });
   if (g.length) { var gl = Math.round(minOf(g)), gh = Math.round(maxOf(g)); out.push(gl === gh ? 'Böen um ' + gl + ' km/h.' : 'Böen zwischen ' + gl + ' und ' + gh + ' km/h.'); }
   if (d.conf === 'gering') out.push('Unsichere Vorhersage – die Wettermodelle sind sich noch uneinig.');
@@ -4797,8 +4803,8 @@ function rgKreisTag(ds) {
   function std(liste, von, bis, off, ganz) { var a = parseYmd(addDays(ds, off || 0)); a.setHours(von); var b = parseYmd(addDays(ds, off || 0)); b.setHours(bis); var r = [];
     liste.forEach(function (x) { (x.d.alle || x.d.hours || []).forEach(function (h) { if (h.t >= a && h.t <= b && (ganz || !heute || h.t.getTime() >= jetzt)) r.push(h); }); }); return r; }
   function temps(hs) { return hs.map(function (h) { return h.temp; }).filter(function (v) { return v !== null && v !== undefined; }); }
-  function himmel(hs, nacht, k) { var ic = summarize(ds, hs, nacht).icon;
-    var nt = niedTeil(ds, k || (nacht ? 'nacht' : null)); if (nt) { var r_ = niedIcon(ic, nt, nacht); if (r_) return r_; }
+  function himmel(hs, nacht, k) { var ic = summarize(ds, hs, nacht).icon, tv_ = temps(hs);
+    var nt = niedTeil(ds, k || (nacht ? 'nacht' : null)); if (nt) { var r_ = niedIcon(ic, nt, nacht, tv_.length ? minOf(tv_) : null); if (r_) return r_; }
     if (/^(rain|showers-day|showers-night|sleet|snow|snow-light|flocken|hail|thunderstorm)$/.test(ic) && (!k || !N || ['schauer', 'regen', 'gewitter'].indexOf(N[k]) < 0)) ic = 'cloudy';
     if (nacht && ic === 'cloudy') return 'bewölkt';
     return TEIL_TXT[ic] || 'wechselnd bewölkt'; }
@@ -4817,10 +4823,15 @@ function rgKreisTag(ds) {
   var schneeH = hoch.some(function (x) { return /^(snow|snow-light|sleet)$/.test(x.d.icon); }), schneeT = tal.some(function (x) { return /^(snow|snow-light|sleet)$/.test(x.d.icon); });
   var NN = niedTeil(ds, 'nacht');
   if (N) { schneeT = !!N.schnee_tal; schneeH = !schneeT && (!!N.schnee_hoch || !!N.matsch || !!(NN && NN.matsch)); }   /* 07.12.2026: Schnee nur nach Einstufung */
-  if (N && (N.gefr || (NN && NN.gefr && ['schauer', 'regen', 'gewitter'].indexOf(NN.st) >= 0))) out.push('Achtung: Gefrierender Regen – Glatteisgefahr!');
+  if (N && (N.gefr || (NN && NN.gefr && ['schauer', 'regen', 'gewitter'].indexOf(NN.st) >= 0))) {   /* 08.12.2026: Glätte nur einmal – die Nacht wird mitgenannt */
+    var nGl = out.some(function (x) { return x.indexOf('Glätte möglich') >= 0; });
+    out = out.map(function (x) { return x.replace(', Glätte möglich.', '.'); });
+    out.push('Achtung: Gefrierender Regen – Glatteisgefahr' + (nGl ? ', auch in der Nacht kann es glatt bleiben!' : '!'));
+  }
+  var mw = N && N.mix_wann ? N.mix_wann : [], mwT = mw.length === 1 ? { vm: 'am Morgen', nm: 'tagsüber', ab: 'am Abend' }[mw[0]] : 'zeitweise';
   if (schneeT) out.push('Schneefall bis in die Täler möglich.');
-  else if (schneeH && N) out.push('Auf den Höhen etwas Schnee und Schneematsch' + (N.stufe === 'regen' ? ', sonst verbreitet ' + (N.mix ? 'Regen und Schneeregen.' : 'Regen.') : '.'));
-  else if (N && N.mix && N.stufe === 'regen') out.push('Verbreitet Regen, zeitweise auch Schneeregen.');
+  else if (schneeH && N) out.push('Auf den Höhen etwas Schnee und Schneematsch' + (N.stufe === 'regen' ? ', sonst verbreitet Regen' + (N.mix ? ', ' + mwT + ' auch Schneeregen.' : '.') : '.'));
+  else if (N && N.mix && N.stufe === 'regen') out.push('Verbreitet Regen, ' + mwT + ' auch Schneeregen.');
   else if (N && N.flocken_h) out.push('Auf den Höhen örtlich ein paar Flocken möglich.');   /* 08.12.2026: nur einzelne Modelle sehen Schnee */
   else if (schneeH) out.push('Auf den Höhen Schnee oder Schneeregen möglich.');
   else if (N && N.stufe) out.push({ trocken: 'Überwiegend trocken.', vereinzelt: 'Vereinzelt etwas Regen möglich, meist trocken.', schauer: 'Zeitweise Schauer.', regen: 'Verbreitet Regen.', gewitter: 'Schauer und Gewitter möglich.' }[N.stufe] || 'Überwiegend trocken.');

@@ -847,7 +847,7 @@ def niederschlag(days):
             gefr = any(v['tt'] is not None and v['tt'] <= 0.3 and v['sn_t'] < 0.5 for v in nass)          # Regen auf gefrorenen Boden im Tal
             # 08.12.2026 (Kingman: „Webseite sieht Schnee, obwohl andere Modelle ihn nicht sehen“): Schneeregen nur, wenn die Modelle
             # wirklich Schnee mitrechnen (gewichteter Anteil ≥ 0,5, also mindestens die Hälfte) UND es höchstens 1,5 °C hat – die Temperatur allein reicht nicht.
-            mix = any(v['sn_t'] >= 0.5 and (v['tt'] is None or v['tt'] <= 1.5) for v in nass)   # mind. die Hälfte der Modelle
+            mix = any(v['sn_t'] >= 0.5 and v['tt'] is not None and v['tt'] <= 1.5 for v in nass)   # 08.12.2026: ohne Temperatur kein Schneeregen   # mind. die Hälfte der Modelle
             matsch = any(v['sn_h'] >= 0.5 and v['th'] is not None and v['th'] <= 0.5 for v in nass)       # Höhen: mindestens die Hälfte der Modelle
             flocken_h = not matsch and any(v['sn_h'] > 0 and v['th'] is not None and v['th'] <= 1.0 for v in nass)   # nur einzelne Modelle → „örtlich ein paar Flocken“
             return dict(stufe=stufe_aus(P, S, G), p=P, mm=round(S, 1),
