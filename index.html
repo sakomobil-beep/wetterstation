@@ -3876,11 +3876,12 @@ function pickIcon(part, d) {
 }
 
 /* EINE Regen-Einstufung für Website, Max und Facebook/Instagram (fb/daten.json, aus den Stundenwerten des Odenwaldkreises) */
-var NIED = {}, NIED_H = {}, NIED_CM = {};
+var NIED = {}, NIED_H = {}, NIED_CM = {}, LAGE = {};   /* LAGE: Glätte-/Nebel-Einstufung vom Server (08.12.2026) */
 var NIED_TXT = { vm: 'am Vormittag', nm: 'am Nachmittag', ab: 'am Abend' };
 fetch('fb/daten.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
   (j.tage || []).forEach(function (t) {
     if (t.nied) NIED[t.datum] = t.nied;
+    if (t.lage) LAGE[t.datum] = t.lage;
     NIED_CM[t.datum] = Math.max(t.schnee || 0, (t.tal || {}).schnee_cm || 0);
     if (t.nied && t.stunden) t.stunden.forEach(function (x) { NIED_H[t.datum + 'T' + (x.h < 10 ? '0' : '') + x.h] = x; });
   });
@@ -4527,6 +4528,53 @@ var TEIL_TXT = { 'clear-day': 'sonnig', 'partly-cloudy-day': 'wechselnd bewölkt
 /* 07.12.2026 (Kingman, Schritt 1): Niederschlagsart in den Abschnitten aus der Server-Einstufung (fb/daten.json → nied):
    Schnee nur, wenn die Einstufung Schnee im Tal sieht; bei 0–1 °C „Regen und Schneeregen“; bei Regen auf gefrorenem Boden „gefrierender Regen“.
    k = vm/nm/ab, für die Nacht (k = 'nacht') gelten die Nacht-Werte (0–6 Uhr) des Folgetags. */
+/* 08.12.2026 (Kingman: „Algorithmus, damit immer ein plausibler Text dasteht“):
+   glaetteNacht – Glätte in der Nacht vor ds+1 nach der gemeinsamen Glätte-Einstufung (wie Max und die Glätte-Karte).
+   plausibel – prüft jeden fertigen Vorhersagetext automatisch: jedes Thema (Glätte/Frost, Schnee, Wind) nur einmal,
+   Schnee/Schneeregen nur bei passenden Temperaturen im selben Satz, Frost nur bei Werten ≤ 0 °C, keine doppelten Sätze. */
+function glaetteNacht(ds) {
+  var L = (typeof LAGE !== 'undefined') && LAGE[addDays(ds, 1)]; if (!L) return null;
+  var T = { reif: 'Glätte durch Reif möglich', naesse: 'Glätte durch überfrierende Nässe möglich', schnee: 'Schneeglätte möglich', glatteis: 'Glatteisgefahr' };
+  if (L.glaette && T[L.glaette]) return T[L.glaette];
+  if (L.glaette_hoch && T[L.glaette_hoch]) return 'auf den Höhen ' + T[L.glaette_hoch].replace(/^G/, 'G');
+  return '';
+}
+var GL_RE = /glatt|Glätte|Glatteis|Frostgefahr|Schneeglätte/;
+function plausibel(out) {
+  var log = [], res = [], gesehen = {}, achtung = -1, nachtGl = false;
+  function zahlen(x) { var m = x.match(/-?\d+(?=\s*°C)|-?\d+(?= bis -?\d+\s*°C)/g); return m ? m.map(Number) : []; }
+  out.forEach(function (x) {
+    if (!x) return;
+    var k = x.toLowerCase().replace(/\W+/g, ' ').trim();
+    if (gesehen[k]) { log.push('doppelt: ' + x); return; } gesehen[k] = 1;
+    var z = zahlen(x), lo = z.length ? Math.min.apply(null, z) : null, abschnitt = /^(Am Morgen|Im weiteren Tagesverlauf|Am Abend|In der Nacht)/.test(x);
+    if (abschnitt && lo !== null) {   /* Niederschlagsart passend zur Temperatur des Abschnitts */
+      if (lo > 2 && /Schneeregen/.test(x)) { x = x.replace(/Regen und Schneeregen|Schauer, teils Schneeregen|Schneeregen/, 'zeitweise Regen'); log.push('Schneeregen bei ' + lo + ' °C → Regen'); }
+      if (lo > 1 && /Schneefall|leichter Schnee|Schnee(?!regen|matsch)/.test(x) && !/Höhen/.test(x)) { x = x.replace(/leichter Schneefall|Schneefall|leichter Schnee|Schnee(?!regen|matsch)/, 'zeitweise Regen'); log.push('Schnee bei ' + lo + ' °C → Regen'); }
+      if (lo > 0 && /Frost bis/.test(x)) { x = x.replace(/Frost bis (-?\d+ °C)/, 'Tiefstwerte um $1'); }
+    }
+    if (/^Achtung/.test(x) && GL_RE.test(x)) achtung = res.length;
+    res.push(x);
+  });
+  /* Glätte/Frost nur einmal: gibt es eine Achtung-Warnung, verschwinden die übrigen Glätte-Hinweise (Nacht wird dort mitgenannt) */
+  var glIdx = res.map(function (x, i) { return GL_RE.test(x) ? i : -1; }).filter(function (i) { return i >= 0; });
+  if (glIdx.length > 1) {
+    var behalte = achtung >= 0 ? achtung : glIdx[0];
+    res = res.map(function (x, i) {
+      if (i === behalte || !GL_RE.test(x)) return x;
+      var y = x.replace(/ \(Glatteisgefahr\)/, '').replace(/,? (auf den Höhen )?(Glätte durch [^,.]+ möglich|Schneeglätte möglich|Glätte möglich|Glatteisgefahr)/, '');
+      if (y !== x && /^In der Nacht/.test(x)) nachtGl = true;
+      if (/^(Frostgefahr\.|Glätte[^.]*möglich\.)$/.test(y.trim())) { log.push('Glätte doppelt: ' + x); return ''; }
+      if (y !== x) log.push('Glätte doppelt gekürzt: ' + x);
+      return y;
+    }).filter(Boolean);
+    if (nachtGl && achtung >= 0) { var a = res.findIndex(function (x) { return /^Achtung/.test(x) && GL_RE.test(x); }); if (a >= 0 && res[a].indexOf('Nacht') < 0) res[a] = res[a].replace(/!$/, ', auch in der Nacht kann es glatt sein!'); }
+  }
+  /* Schnee auf den Höhen nur einmal */
+  var hs = 0; res = res.filter(function (x) { if (/Höhen/.test(x) && /Schnee|Flocken/.test(x) && !/^(Am |Im |In der)/.test(x)) { hs++; if (hs > 1) { log.push('Höhen-Schnee doppelt: ' + x); return false; } } return true; });
+  if (log.length && window.console) console.log('Vorhersagetext geprüft:', log);
+  return res;
+}
 function kaltGenug(d) {   /* 08.12.2026: Schnee auf den Höhen nur, wenn es im Tal tagsüber auf 3 °C oder weniger runtergeht */
   try { var a = parseYmd(d.date); a.setHours(6); var b = parseYmd(d.date); b.setHours(21);
     var v = FC.hours.filter(function (h) { return h.t >= a && h.t <= b && h.temp !== null; }).map(function (h) { return h.temp; });
@@ -4564,7 +4612,8 @@ function verlaufText(d) {
   var out = [], teile = [['Am Morgen', std(6, 10), 'vm'], ['Im weiteren Tagesverlauf', std(11, 16), 'nm'], ['Am Abend', std(17, 21), 'ab']];
   teile.forEach(function (t) { if (t[1].length >= 2) out.push(t[0] + ' ' + himmel(t[1], t[0] === 'Am Abend' && [9, 10, 11, 0, 1, 2].indexOf(new Date(t[1][0].t).getMonth()) >= 0, t[2]) + ' ' + spanne(t[1]) + '.'); });
   var na = std(22, 23).concat(std(0, 7, 1)), nv = na.map(function (h) { return h.temp; }).filter(function (x) { return x !== null; });
-  if (nv.length >= 4) out.push('In der Nacht ' + himmel(na, true) + ', die Werte gehen auf ' + nf(Math.round(minOf(nv)), 0) + ' °C zurück.');
+  var glN = glaetteNacht(ds);   /* 08.12.2026: Glätte in der Nacht nach der gemeinsamen Einstufung */
+  if (nv.length >= 4) out.push('In der Nacht ' + himmel(na, true) + ', die Werte gehen auf ' + nf(Math.round(minOf(nv)), 0) + ' °C zurück' + (glN ? ', ' + glN : '') + '.');
   if (out.length) out[0] = out[0].charAt(0).toUpperCase() + out[0].slice(1);
   var r = rainPhrase(d); out.push(/^Kein|^Trocken|^Niederschlagsfrei/.test(r) ? 'Niederschlagsfrei.' : r);
   var gN = niedTeil(ds, 'nacht'); if ((d.nied && d.nied.gefr) || (gN && gN.gefr && ['schauer', 'regen', 'gewitter'].indexOf(gN.st) >= 0)) out.push('Achtung: Gefrierender Regen – Glatteisgefahr!');
@@ -4572,7 +4621,7 @@ function verlaufText(d) {
   var g = std(6, 22, 0, true).map   /* Böen wie das Feld oben über den ganzen Tag */(function (h) { return h.gust; }).filter(function (x) { return x !== null; });
   if (g.length) { var gl = Math.round(minOf(g)), gh = Math.round(maxOf(g)); out.push(gl === gh ? 'Böen um ' + gl + ' km/h.' : 'Böen zwischen ' + gl + ' und ' + gh + ' km/h.'); }
   if (d.conf === 'gering') out.push('Unsichere Vorhersage – die Wettermodelle sind sich noch uneinig.');
-  return out.join(' ');
+  return plausibel(out).join(' ');
 }
 function tagMin(d) { var fw = d.date === todayStr() ? messFrueh() : null; if (fw === null) fw = fruehWert(d.hours); if (fw === null) fw = d.tmin; return fw; }
 function minTxt(d) {
@@ -4818,15 +4867,14 @@ function rgKreisTag(ds) {
     out.push(satz + '.');
   });
   var na = std(tage, 22, 23).concat(std(tage, 0, 7, 1)), nv = temps(na), tn = nv.length >= 4 ? minOf(nv) : mx(tage, 'tnacht', Math.min);
-  if (tn !== null) out.push('In der Nacht ' + (na.length ? himmel(na, true) + ', ' : '') + (Math.round(tn) < 0 ? 'Frost bis ' + nf(Math.round(tn), 0) + ' °C, Glätte möglich.' : Math.round(tn) === 0 ? 'Tiefstwerte um den Gefrierpunkt, Glätte möglich.' : 'Tiefstwerte um ' + nf(Math.round(tn), 0) + ' °C.'));
+  var glK = glaetteNacht(ds), glS = glK === null ? 'Glätte möglich' : glK;   /* 08.12.2026: Art der Glätte aus der Einstufung, ohne Einstufung wie bisher */
+  if (tn !== null) out.push('In der Nacht ' + (na.length ? himmel(na, true) + ', ' : '') + (Math.round(tn) < 0 ? 'Frost bis ' + nf(Math.round(tn), 0) + ' °C' + (glS ? ', ' + glS : '') + '.' : Math.round(tn) === 0 ? 'Tiefstwerte um den Gefrierpunkt' + (glS ? ', ' + glS : '') + '.' : 'Tiefstwerte um ' + nf(Math.round(tn), 0) + ' °C' + (glK ? ', ' + glK : '') + '.'));
   var pmax = mx(tage, 'prob', Math.max);
   var schneeH = hoch.some(function (x) { return /^(snow|snow-light|sleet)$/.test(x.d.icon); }), schneeT = tal.some(function (x) { return /^(snow|snow-light|sleet)$/.test(x.d.icon); });
   var NN = niedTeil(ds, 'nacht');
   if (N) { schneeT = !!N.schnee_tal; schneeH = !schneeT && (!!N.schnee_hoch || !!N.matsch || !!(NN && NN.matsch)); }   /* 07.12.2026: Schnee nur nach Einstufung */
   if (N && (N.gefr || (NN && NN.gefr && ['schauer', 'regen', 'gewitter'].indexOf(NN.st) >= 0))) {   /* 08.12.2026: Glätte nur einmal – die Nacht wird mitgenannt */
-    var nGl = out.some(function (x) { return x.indexOf('Glätte möglich') >= 0; });
-    out = out.map(function (x) { return x.replace(', Glätte möglich.', '.'); });
-    out.push('Achtung: Gefrierender Regen – Glatteisgefahr' + (nGl ? ', auch in der Nacht kann es glatt bleiben!' : '!'));
+    out.push('Achtung: Gefrierender Regen – Glatteisgefahr!');   /* doppelte Glätte-Hinweise räumt plausibel() auf */
   }
   var mw = N && N.mix_wann ? N.mix_wann : [], mwT = mw.length === 1 ? { vm: 'am Morgen', nm: 'tagsüber', ab: 'am Abend' }[mw[0]] : 'zeitweise';
   if (schneeT) out.push('Schneefall bis in die Täler möglich.');
@@ -4839,7 +4887,7 @@ function rgKreisTag(ds) {
   var gx = mx(tage, 'gust', Math.max);
   if (gx !== null && gx >= 50) out.push('Windig, auf den Höhen Böen bis ' + nf(gx, 0) + ' km/h.');
   var tx = mx(tal, 'tmax', Math.max), hx = mx(hoch, 'tmax', Math.max);
-  return { icon: best, tmax: tx !== null ? tx : hx, tmin: tn, text: out.join(' ') };
+  return { icon: best, tmax: tx !== null ? tx : hx, tmin: tn, text: plausibel(out).join(' ') };
 }
 /* Tendenz für den Kreis (17.11.2026): nach den sicheren Tagen nur eine grobe Richtung in Worten – aus der Vorhersage für Bad König
    (für die übrigen Orte reicht die Modellmischung nur 4 Tage), Höhen entsprechend kühler. Keine Zahlen, nichts geraten. */
