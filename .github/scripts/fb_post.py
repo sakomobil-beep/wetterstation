@@ -694,6 +694,11 @@ def lage_winter(days):
         if n == 0: nebel_live(tal, tag)
         N_ = d.get('nied') or {}   # 07.12.2026 (Kingman/DWD): gefrierender Regen laut Einstufung → überall Glatteis, auch tagsüber
         if N_.get('nacht_gefr') or N_.get('gefr'): tal['glaette'] = 'glatteis'; tal['gefr'] = True
+        # 08.12.2026 (Kingman: „Max hat Schnee erwähnt, obwohl die Karte keinen zeigt“): Schneeglätte im Tal nur, wenn die
+        # Niederschlags-Einstufung Schnee im Tal sieht – sonst überfrierende Nässe; auf den Höhen nur bei Schnee/Schneematsch dort.
+        schnee_t = N_.get('schnee_tal') or N_.get('nacht_schnee'); schnee_h = schnee_t or N_.get('schnee_hoch') or N_.get('matsch') or N_.get('nacht_matsch')
+        if tal.get('glaette') == 'schnee' and not schnee_t: tal['glaette'] = 'naesse'
+        if tal.get('glaette_hoch') == 'schnee' and not schnee_h: tal['glaette_hoch'] = 'naesse'
         d['lage'] = tal
         print('Lage %s: Nebel %s (%d %%, bis %s Uhr), Glätte Tal %s / Höhen %s, Kaltluft %s (%+d)' % (
             tag, tal['nebel'], tal['nebel_p'], tal['nebel_bis'], tal['glaette'], tal['glaette_hoch'], tal['kaltluft'], diff))

@@ -545,7 +545,7 @@ def winter_saetze(d, wann, rnd):
     elif L['glaette'] == 'reif':
         out.append(frisch(rnd, 'glaette_r', ['%s kann Reif auf Brücken und Nebenstraßen für Glätte sorgen.' % morgens.capitalize(),
                                              'Achtet %s auf Reifglätte, vor allem auf Brücken und in schattigen Ecken.' % morgens]))
-    elif L['glaette'] == 'schnee' and not (d.get('hoch') or {}).get('schnee'):
+    elif L['glaette'] == 'schnee' and not (d.get('hoch') or {}).get('schnee') and (N.get('schnee_tal') or N.get('nacht_schnee')):   # 08.12.2026: nur bei Schnee im Tal laut Einstufung
         out.append(frisch(rnd, 'glaette_s', ['Mit dem Schnee wird es %s auch in den Tälern glatt – lieber etwas früher losfahren.' % morgens]))
     elif L['glaette_hoch'] in ('naesse', 'reif', 'glatteis') and not (d.get('hoch') or {}).get('schnee'):
         out.append(frisch(rnd, 'glaette_h', ['Oben auf den Höhen, Richtung Beerfelden, kann es %s glatt sein.' % morgens]))
@@ -574,8 +574,9 @@ def winter_saetze(d, wann, rnd):
                                             'Kleine Besonderheit: Nachts ist es diesmal in den Tälern kälter als auf den Höhen, weil sich die kalte Luft unten sammelt.']))
     if (N.get('nacht_matsch') or N.get('matsch')) and not N.get('schnee_tal') and not N.get('nacht_schnee'):   # 07.12.2026: Höhen-Schneematsch
         zm = morgens if N.get('nacht_matsch') else (tagwort or 'tagsüber')
-        out.insert(1 if out else 0, frisch(rnd, 'matsch_h', ['Auf den Höhen, Richtung Beerfelden, gibt es %s etwas Schnee und Schneematsch.' % zm,
-                                                             'Oben auf den Höhen kann %s etwas Schnee und Schneematsch liegen.' % zm]))
+        # 08.12.2026 (Kingman): ausdrücklich dazusagen, dass der Schnee nur die Höhenlagen betrifft
+        out.insert(1 if out else 0, frisch(rnd, 'matsch_h', ['Nur auf den Höhen, Richtung Beerfelden, gibt es %s etwas Schnee und Schneematsch – in den Tälern bleibt es bei Regen.' % zm,
+                                                             'Schnee gibt es %s nur oben auf den Höhen, dort etwas Schneematsch – in den Tälern fällt Regen.' % zm]))
     elif N.get('flocken_h') and not N.get('schnee_tal') and not (d.get('hoch') or {}).get('schnee'):   # 08.12.2026: nur einzelne Modelle sehen Schnee oben
         out.append(frisch(rnd, 'flocken_h', ['Auf den Höhen sind örtlich ein paar Flocken möglich.', 'Oben auf den Höhen kann es örtlich auch mal ein paar Flocken geben.'], tage=3))
     out = out[:2]   # höchstens zwei Hinweise: Glätte vor Nebel vor Kaltluft
