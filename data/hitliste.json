@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-08T07:31+01:00",
+ "stand": "2026-12-08T07:41+01:00",
  "datum": "2026-12-08",
  "stationen": 9,
  "waermster": {
@@ -24,7 +24,7 @@
  },
  "orte": {
   "Breuberg": {
-   "tmax": -2.6,
+   "tmax": -2.5,
    "tmin": -3.2,
    "regen": 0,
    "boe": 7.1
@@ -72,7 +72,7 @@
    "boe": 5.0
   },
   "Bad König": {
-   "tmax": -2.5,
+   "tmax": -2.4,
    "tmin": -3.4,
    "regen": 0,
    "boe": 3.9
