@@ -840,19 +840,24 @@ def niederschlag(days):
             nass = [v for v in x if v['p'] >= 30]
             # 07.12.2026 (Kingman, DWD: gefrierender Regen/Schneeregen): Niederschlagsart aus Temperatur + Schnee-Anteil
             gefr = any(v['tt'] is not None and v['tt'] <= 0.3 and v['sn_t'] < 0.5 for v in nass)          # Regen auf gefrorenen Boden im Tal
-            mix = any(v['sn_t'] >= 0.15 or (v['tt'] is not None and v['tt'] <= 1.0) for v in nass)        # 0–1 °C: Schneeregen dabei
-            matsch = any(v['sn_h'] >= 0.3 and v['th'] is not None and v['th'] <= 0.5 for v in nass)        # Höhen: etwas Schnee/Schneematsch
+            # 08.12.2026 (Kingman: „Webseite sieht Schnee, obwohl andere Modelle ihn nicht sehen“): Schneeregen nur, wenn die Modelle
+            # wirklich Schnee mitrechnen (gewichteter Anteil ≥ 0,5, also mindestens die Hälfte) UND es höchstens 1,5 °C hat – die Temperatur allein reicht nicht.
+            mix = any(v['sn_t'] >= 0.5 and (v['tt'] is None or v['tt'] <= 1.5) for v in nass)   # mind. die Hälfte der Modelle
+            matsch = any(v['sn_h'] >= 0.5 and v['th'] is not None and v['th'] <= 0.5 for v in nass)       # Höhen: mindestens die Hälfte der Modelle
+            flocken_h = not matsch and any(v['sn_h'] > 0 and v['th'] is not None and v['th'] <= 1.0 for v in nass)   # nur einzelne Modelle → „örtlich ein paar Flocken“
             return dict(stufe=stufe_aus(P, S, G), p=P, mm=round(S, 1),
                         schnee_tal=bool(nass) and sum(v['sn_t'] for v in nass) / len(nass) >= 0.5,
                         schnee_hoch=bool(nass) and sum(v['sn_h'] for v in nass) / len(nass) >= 0.5,
-                        gefr=gefr, mix=mix, matsch=matsch)
+                        gefr=gefr, mix=mix, matsch=matsch, flocken_h=flocken_h)
         N = dict(tag=teil(6, 24), vm=teil(6, 12), nm=teil(12, 18), ab=teil(18, 24), nacht=teil(0, 6), fa=teil(16, 19), mi=teil(12, 19))
         d['nied'] = dict(stufe=N['tag']['stufe'], vm=N['vm']['stufe'], nm=N['nm']['stufe'], ab=N['ab']['stufe'],
                          p=N['tag']['p'], mm=N['tag']['mm'], schnee_tal=N['tag'].get('schnee_tal', False), schnee_hoch=N['tag'].get('schnee_hoch', False),
                          fa=N['fa']['stufe'], fa_schnee=N['fa'].get('schnee_tal', False),
                          mi=N['mi']['stufe'], mi_p=N['mi']['p'], mi_mm=N['mi']['mm'], mi_schnee=N['mi'].get('schnee_tal', False),
                          gefr=any(N[k].get('gefr') for k in ('vm', 'nm', 'ab')), gefr_wann=[k for k in ('vm', 'nm', 'ab') if N[k].get('gefr')],
-                         mix=N['tag'].get('mix', False) and not N['tag'].get('schnee_tal', False), matsch=N['tag'].get('matsch', False),
+                         mix=any(N[k].get('mix') for k in ('vm', 'nm', 'ab')) and not N['tag'].get('schnee_tal', False),
+                         mix_wann=[k for k in ('vm', 'nm', 'ab') if N[k].get('mix') and not N[k].get('schnee_tal')],   # 08.12.2026: je Tageszeit
+                         matsch=N['tag'].get('matsch', False), flocken_h=N['tag'].get('flocken_h', False) and not N['nacht'].get('matsch', False),
                          nacht=N['nacht']['stufe'], nacht_gefr=N['nacht'].get('gefr', False), nacht_matsch=N['nacht'].get('matsch', False),
                          nacht_schnee=N['nacht'].get('schnee_tal', False), nacht_mix=N['nacht'].get('mix', False))
         d['rp'], d['rp_vm'], d['rp_nm'], d['rp_ab'] = N['tag']['p'], N['vm']['p'], N['nm']['p'], N['ab']['p']

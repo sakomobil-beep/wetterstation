@@ -4531,7 +4531,7 @@ function niedTeil(ds, k) {
   if (typeof NIED === 'undefined') return null;
   if (k === 'nacht') { var M = NIED[addDays(ds, 1)]; return M && M.nacht ? { st: M.nacht, gefr: !!M.nacht_gefr, mix: !!M.nacht_mix, schnee: !!M.nacht_schnee, matsch: !!M.nacht_matsch } : null; }
   var N = NIED[ds]; if (!N || !k) return null;
-  return { st: N[k], gefr: (N.gefr_wann || []).indexOf(k) >= 0, mix: !!N.mix, schnee: !!N.schnee_tal, matsch: !!N.matsch };
+  return { st: N[k], gefr: (N.gefr_wann || []).indexOf(k) >= 0, mix: N.mix_wann ? N.mix_wann.indexOf(k) >= 0 : !!N.mix, schnee: !!N.schnee_tal, matsch: !!N.matsch };   /* 08.12.2026: Schneeregen je Tageszeit */
 }
 function niedIcon(ic, T, nacht) {
   if (!/^(rain|showers-day|showers-night|sleet|snow|snow-light|flocken|hail|thunderstorm)$/.test(ic)) return null;
@@ -4820,7 +4820,8 @@ function rgKreisTag(ds) {
   if (N && (N.gefr || (NN && NN.gefr && ['schauer', 'regen', 'gewitter'].indexOf(NN.st) >= 0))) out.push('Achtung: Gefrierender Regen – Glatteisgefahr!');
   if (schneeT) out.push('Schneefall bis in die Täler möglich.');
   else if (schneeH && N) out.push('Auf den Höhen etwas Schnee und Schneematsch' + (N.stufe === 'regen' ? ', sonst verbreitet ' + (N.mix ? 'Regen und Schneeregen.' : 'Regen.') : '.'));
-  else if (N && N.mix && N.stufe === 'regen') out.push('Verbreitet Regen und Schneeregen.');
+  else if (N && N.mix && N.stufe === 'regen') out.push('Verbreitet Regen, zeitweise auch Schneeregen.');
+  else if (N && N.flocken_h) out.push('Auf den Höhen örtlich ein paar Flocken möglich.');   /* 08.12.2026: nur einzelne Modelle sehen Schnee */
   else if (schneeH) out.push('Auf den Höhen Schnee oder Schneeregen möglich.');
   else if (N && N.stufe) out.push({ trocken: 'Überwiegend trocken.', vereinzelt: 'Vereinzelt etwas Regen möglich, meist trocken.', schauer: 'Zeitweise Schauer.', regen: 'Verbreitet Regen.', gewitter: 'Schauer und Gewitter möglich.' }[N.stufe] || 'Überwiegend trocken.');
   else if (pmax !== null) out.push(pmax >= 70 ? 'Verbreitet Regen.' : pmax >= 40 ? 'Zeitweise Regen möglich.' : 'Überwiegend trocken.');

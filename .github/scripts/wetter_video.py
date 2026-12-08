@@ -576,6 +576,8 @@ def winter_saetze(d, wann, rnd):
         zm = morgens if N.get('nacht_matsch') else (tagwort or 'tagsüber')
         out.insert(1 if out else 0, frisch(rnd, 'matsch_h', ['Auf den Höhen, Richtung Beerfelden, gibt es %s etwas Schnee und Schneematsch.' % zm,
                                                              'Oben auf den Höhen kann %s etwas Schnee und Schneematsch liegen.' % zm]))
+    elif N.get('flocken_h') and not N.get('schnee_tal') and not (d.get('hoch') or {}).get('schnee'):   # 08.12.2026: nur einzelne Modelle sehen Schnee oben
+        out.append(frisch(rnd, 'flocken_h', ['Auf den Höhen sind örtlich ein paar Flocken möglich.', 'Oben auf den Höhen kann es örtlich auch mal ein paar Flocken geben.'], tage=3))
     out = out[:2]   # höchstens zwei Hinweise: Glätte vor Nebel vor Kaltluft
     if len(out) == 2 and morgens.lower() in out[0].lower() and morgens.lower() in out[1].lower():   # Zeitangabe nur einmal sagen
         x = out[1]
@@ -1535,8 +1537,9 @@ def kurz_gesagt(d, wann='heute'):
     def nass(x):   # 07.12.2026: gefrierender Regen / Schneeregen aus der Einstufung
         w_ = nass0(x)
         if w_ in ('Schauer', 'Regen') and x in (N.get('gefr_wann') or []): return 'gefrierender Regen'
-        if w_ == 'Regen' and N.get('mix'): return 'Regen und Schneeregen'
-        if w_ == 'Schauer' and N.get('mix'): return 'Schauer, teils Schneeregen'   # 07.12.2026 (Kingman: Punkt 2)
+        mx = x in (N.get('mix_wann') if 'mix_wann' in N else (['vm', 'nm', 'ab'] if N.get('mix') else []))   # 08.12.2026: je Tageszeit
+        if w_ == 'Regen' and mx: return 'Regen und Schneeregen'
+        if w_ == 'Schauer' and mx: return 'Schauer, teils Schneeregen'   # 07.12.2026 (Kingman: Punkt 2)
         return w_
     def nass0(x): return ('ein paar Flocken' if N.get(x) in ('schauer', 'regen', 'vereinzelt') else None) if wort_tag(d) == 'Flocken' else {'schauer': 'Schauer', 'regen': 'Regen', 'gewitter': 'Gewitter'}.get(N.get(x))
     schnee = d.get('schnee', 0) >= 1 or wort_tag(d) == 'Schnee'
