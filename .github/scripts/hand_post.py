@@ -146,6 +146,11 @@ def main():
     text = sys.argv[3].strip() if len(sys.argv) > 3 else ''
     if typ == 'frost': e, grund = frost()
     elif typ == 'sonder': e, grund = sonder(sys.argv[4] if len(sys.argv) > 4 else '')
+    elif typ == 'unwetter':   # 08.12.2026: Unwetter-Warnbild (fb/special-post.jpg) nachträglich als Bildbeitrag, Text aus fb/uw3.json
+        try: u = json.load(open(os.path.join(FB, 'uw3.json'), encoding='utf-8'))
+        except Exception: u = {}
+        ok = os.path.exists(os.path.join(FB, 'special-post.jpg')) and u.get('text')
+        e, grund = (dict(key='uw3hand', bild='special-post.jpg', text=u.get('text'), titel='Unwetter-Warnbild'), '') if ok else (None, 'Kein Unwetter-Warnbild vorhanden.')
     else: raise SystemExit('Unbekannte Art: %s' % typ)
     jetzt = dt.datetime.now(TZ)
     if not e:

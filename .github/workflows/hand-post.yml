@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       typ:
-        description: 'frost oder sonder'
+        description: 'frost, sonder oder unwetter (Warnbild Stufe 3/4 nachträglich)'
         type: choice
-        options: [frost, sonder]
+        options: [frost, sonder, unwetter]
         required: true
       art:
         description: 'post (Bildbeitrag) oder story'
