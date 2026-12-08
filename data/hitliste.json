@@ -1,9 +1,9 @@
 {
- "stand": "2026-12-08T05:31+01:00",
+ "stand": "2026-12-08T05:41+01:00",
  "datum": "2026-12-08",
  "stationen": 9,
  "waermster": {
-  "ort": "Bad König",
+  "ort": "Breuberg",
   "wert": -2.9
  },
  "kaeltester": {
@@ -24,25 +24,25 @@
  },
  "orte": {
   "Breuberg": {
-   "tmax": -3.0,
+   "tmax": -2.9,
    "tmin": -3.2,
    "regen": 0,
    "boe": 7.1
   },
   "Höchst": {
-   "tmax": -3.0,
+   "tmax": -2.9,
    "tmin": -3.3,
    "regen": 0,
    "boe": 3.5
   },
   "Michelstadt": {
-   "tmax": -3.5,
+   "tmax": -3.4,
    "tmin": -3.9,
    "regen": 0,
    "boe": 0
   },
   "Mossautal": {
-   "tmax": -4.4,
+   "tmax": -4.3,
    "tmin": -5.4,
    "regen": 0,
    "boe": 6.1
@@ -60,7 +60,7 @@
    "boe": 1.8
   },
   "Brombachtal": {
-   "tmax": -3.5,
+   "tmax": -3.4,
    "tmin": -4.2,
    "regen": 0,
    "boe": 4.0
