@@ -30,8 +30,8 @@
  "warn2_titel": "Amtliche WARNUNG vor MARKANTER GLÄTTE",
  "uw_merk": {
   "glaette": {
-   "stufe": 2,
-   "bis": "2026-12-09T00:00:00+01:00"
+   "stufe": 3,
+   "bis": "2026-12-09T14:00:00+01:00"
   }
  },
  "th_abendvideo": "2026-12-07",
@@ -55,5 +55,14 @@
  "th_monat": "2026-12-01",
  "th_monat_zeit": "2026-12-01T21:10+01:00",
  "video": "2026-12-08",
- "video_zeit": "2026-12-08T07:08+01:00"
+ "video_zeit": "2026-12-08T07:08+01:00",
+ "uw3_story": "2026-12-08T10:48+01:00",
+ "uw3_story_zeit": "2026-12-08T10:50+01:00",
+ "fb_uw3_story": "2026-12-08T10:48+01:00",
+ "fb_uw3_story_zeit": "2026-12-08T10:50+01:00",
+ "uw3_threads": "2026-12-08T10:48+01:00",
+ "uw3_erstellt": "2026-12-08T10:48+01:00",
+ "special_zeit": "2026-12-08T10:50+01:00",
+ "th_special-story": "2026-12-08",
+ "th_special-story_zeit": "2026-12-08T10:51+01:00"
 }
