@@ -856,7 +856,7 @@ def niederschlag(days):
                          mi=N['mi']['stufe'], mi_p=N['mi']['p'], mi_mm=N['mi']['mm'], mi_schnee=N['mi'].get('schnee_tal', False),
                          gefr=any(N[k].get('gefr') for k in ('vm', 'nm', 'ab')), gefr_wann=[k for k in ('vm', 'nm', 'ab') if N[k].get('gefr')],
                          mix=any(N[k].get('mix') for k in ('vm', 'nm', 'ab')) and not N['tag'].get('schnee_tal', False),
-                         mix_wann=[k for k in ('vm', 'nm', 'ab') if N[k].get('mix') and not N[k].get('schnee_tal')],   # 08.12.2026: je Tageszeit
+                         mix_wann=[] if N['tag'].get('schnee_tal') else [k for k in ('vm', 'nm', 'ab') if N[k].get('mix') or N[k].get('schnee_tal')],   # 08.12.2026: je Tageszeit (Tag ohne Schnee → Schnee-Abschnitt = Schneeregen)
                          matsch=N['tag'].get('matsch', False), flocken_h=N['tag'].get('flocken_h', False) and not N['nacht'].get('matsch', False),
                          nacht=N['nacht']['stufe'], nacht_gefr=N['nacht'].get('gefr', False), nacht_matsch=N['nacht'].get('matsch', False),
                          nacht_schnee=N['nacht'].get('schnee_tal', False), nacht_mix=N['nacht'].get('mix', False))
