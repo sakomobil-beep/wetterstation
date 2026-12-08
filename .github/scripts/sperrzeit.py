@@ -10,7 +10,7 @@ TZ = ZoneInfo('Europe/Berlin')
 
 def postzeiten(tag):
     wd = tag.isoweekday() % 7   # 0 = Sonntag wie in JavaScript
-    L = [((8 if wd in (0, 6) else 7), 0, 'Morgenvideo'), (12, 0, 'Mittags-Story')]
+    L = [(7, 0, 'Morgenvideo'), (12, 0, 'Mittags-Story')]   # 08.12.2026: auch Sa/So 7 Uhr
     if 1 <= wd <= 5: L.append((15, 0, 'Wetterwissen'))
     L.append((19, 0, 'Abendvideo'))   # 08.12.2026: auch sonntags 19 Uhr (Wochenausblick gestrichen)
     if tag.day == 1: L.append((21, 7, 'Monatsrückblick'))

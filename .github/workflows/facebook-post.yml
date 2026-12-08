@@ -7,10 +7,8 @@ on:
     - cron: '20 10 * * *'   # 12 Uhr Sommerzeit: Mittagsbeitrag (Karte des Kreises) + neue Unwetterwarnung? -> Special-Video
     - cron: '20 11 * * *'   # 12 Uhr Winterzeit
     - cron: '20 15 * * *'   # Nachmittag: neue Unwetterwarnung? -> Special-Video
-    - cron: '20 5 * * 1-5'   # 7 Uhr Sommerzeit (Mo–Fr): Wettervideo auf Facebook
-    - cron: '20 6 * * 1-5'   # 7 Uhr Winterzeit (Mo–Fr)
-    - cron: '20 6 * * 0,6'   # 8 Uhr Sommerzeit (Sa/So): Wettervideo auf Facebook
-    - cron: '20 7 * * 0,6'   # 8 Uhr Winterzeit (Sa/So)
+    - cron: '20 5 * * *'   # 7 Uhr Sommerzeit (täglich): Wettervideo auf Facebook – seit 08.12.2026 auch Sa/So um 7 statt 8 Uhr
+    - cron: '20 6 * * *'   # 7 Uhr Winterzeit (täglich)
     - cron: '20 17 * * *'  # 19 Uhr Sommerzeit (täglich): Abendvideo aus dem Studio + Abend-Story
     - cron: '20 18 * * *'  # 19 Uhr Winterzeit (täglich) – seit 08.12.2026 auch sonntags statt Wochenausblick (Kingman: „zu ungenau“)
     - cron: '5,20,35,50 * * * *' # alle 15 Minuten, rund um die Uhr: Sondermeldungen / DWD-Warnungen prüfen
@@ -47,11 +45,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - uses: FedericoCarboni/setup-ffmpeg@v3
-        if: github.event_name != 'schedule' || contains(fromJSON('["30 4 * * *","30 5 * * *","20 10 * * *","20 11 * * *","20 15 * * *","20 17 * * 1-6","20 18 * * 1-6","20 5 * * 1-5","20 6 * * 1-5","20 6 * * 0,6","20 7 * * 0,6","20 18 * * 0","20 19 * * 0"]'), github.event.schedule)
+        if: github.event_name != 'schedule' || contains(fromJSON('["30 4 * * *","30 5 * * *","20 10 * * *","20 11 * * *","20 15 * * *","20 17 * * *","20 18 * * *","20 5 * * *","20 6 * * *"]'), github.event.schedule)
         timeout-minutes: 5
         continue-on-error: true   # fällt die ffmpeg-Einrichtung aus, wird trotzdem gepostet (Morgen: Video von 6:30 Uhr)
       - name: ffmpeg-Reserve (falls die Einrichtung oben ausfällt, 19.11.2026)
-        if: github.event_name != 'schedule' || contains(fromJSON('["30 4 * * *","30 5 * * *","20 10 * * *","20 11 * * *","20 15 * * *","20 17 * * 1-6","20 18 * * 1-6","20 5 * * 1-5","20 6 * * 1-5","20 6 * * 0,6","20 7 * * 0,6","20 18 * * 0","20 19 * * 0"]'), github.event.schedule)
+        if: github.event_name != 'schedule' || contains(fromJSON('["30 4 * * *","30 5 * * *","20 10 * * *","20 11 * * *","20 15 * * *","20 17 * * *","20 18 * * *","20 5 * * *","20 6 * * *"]'), github.event.schedule)
         run: command -v ffprobe >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
       - run: pip install pillow numpy edge-tts
       - name: Morgens – Bild, Text und Wettervideo
@@ -73,10 +71,10 @@ jobs:
           baue() { python .github/scripts/fb_post.py $ARG && { if git status --porcelain fb | grep -q daten.json; then python .github/scripts/wetter_video.py; fi; }; }
           baue || rueckfall
       - name: Kurz vor dem Posten – Bild, Text und Video frisch erstellen
-        if: contains(fromJSON('["20 5 * * 1-5","20 6 * * 1-5","20 6 * * 0,6","20 7 * * 0,6"]'), github.event.schedule)
+        if: contains(fromJSON('["20 5 * * *","20 6 * * *"]'), github.event.schedule)
         run: |
           H=$(TZ=Europe/Berlin date +%-H); D=$(TZ=Europe/Berlin date +%u); HEUTE=$(TZ=Europe/Berlin date +%F)
-          AB=7; [ "$D" -ge 6 ] && AB=8
+          AB=7   # 08.12.2026: auch am Wochenende 7 Uhr
           if [ "$H" -lt "$AB" ]; then echo "Noch nicht Posting-Zeit ($H Uhr)."; exit 0; fi
           if grep -q "\"video\": \"$HEUTE\"" fb/gepostet.json 2>/dev/null; then echo "Video heute schon gepostet."; exit 0; fi
           rueckfall() {   # frischer Bau gescheitert -> gespeicherten Stand (Video von 6:30 Uhr) behalten und posten
@@ -157,7 +155,7 @@ jobs:
         run: |
           if [ -z "$FB_PAGE_TOKEN" ]; then echo "Kein Auto-Posting eingerichtet."; exit 0; fi
           git pull --rebase -X theirs -q || true   # neuesten Merkzettel holen (gegen Doppelposts)
-          # Video (ab 7 Uhr, Sa/So ab 8 Uhr) und Abendbeitrag (ab 18 Uhr) – jeder Lauf versucht es,
+          # Video (ab 7 Uhr, seit 08.12.2026 auch Sa/So) und Abendbeitrag (ab 18 Uhr) – jeder Lauf versucht es,
           # fb_senden.py postet beides höchstens 1x pro Tag (falls GitHub den festen Termin verspätet oder auslässt)
           # Getrennte Zuständigkeit (16.11.2026): Warnungen postet nur die Viertelstunden-Prüfung, die festen
           # Beiträge die Post-Läufe. Die Prüfung holt feste Beiträge nur nach, wenn gerade kein Post-Lauf läuft.

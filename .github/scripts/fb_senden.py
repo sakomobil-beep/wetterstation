@@ -10,7 +10,7 @@ Aufruf:  fb_senden.py video  -> Video-Wetterbericht (fb/wetter.mp4) ab 7 Uhr, 1x
          fb_senden.py tag      -> Tagesbeitrag (fb/post.jpg + fb/post.json), höchstens 1x pro Tag (wird nicht mehr automatisch gepostet)
          fb_senden.py mittag   -> Mittagsbeitrag ab 12 Uhr (fb/mittag.jpg): Karte des Kreises mit dem Rest des Tages
          fb_senden.py abend    -> Abendvideo aus dem Studio ab 19 Uhr (fb/abendvideo.mp4), Text aus fb/abend.json; sonntags nicht
-         fb_senden.py story      -> Morgen-Story (fb/story.jpg) auf Facebook + Instagram, ab 7 Uhr (Sa/So 8 Uhr)
+         fb_senden.py story      -> Morgen-Story (fb/story.jpg) auf Facebook + Instagram, ab 7 Uhr (seit 08.12.2026 auch Sa/So)
          fb_senden.py mittagstory -> Mittags-Story (fb/mittagstory.jpg) auf Facebook + Instagram, ab 12 Uhr
          fb_senden.py abendstory -> Abend-Story mit dem Wetter für morgen (fb/abendstory.jpg) auf Facebook + Instagram, ab 19 Uhr
          fb_senden.py glaette  -> Glätte-Karte der Gemeinden (fb/glaette.jpg) – nur von Hand über das Control Center (GLAETTE_HAND=1), 1x pro Tag
@@ -380,7 +380,7 @@ def main():
             push('Abendvideo gepostet', 'Max aus dem Studio ist jetzt auf Facebook und Instagram online.', tags='crescent_moon,movie_camera')
     elif modus == 'video':
         jetzt = dt.datetime.now(TZ)
-        ab = 8 if jetzt.weekday() >= 5 else 7   # Wochenende erst ab 8 Uhr
+        ab = 7   # 08.12.2026: auch am Wochenende ab 7 Uhr
         if jetzt.hour < ab: print('Vor %d Uhr – Video kommt später.' % ab); return
         j = json.load(open(os.path.join(FB, 'wetter.json'), encoding='utf-8'))
         if j.get('datum') != heute: print('Video ist nicht von heute.'); return
@@ -397,7 +397,7 @@ def main():
         if video_senden('wetter.mp4', '\n'.join([kopf] + zeilen).strip() + ' #Wettervideo'):
             M['video'] = heute; M['video_zeit'] = jetzt.isoformat(timespec='minutes'); push('Wettervideo gepostet', kopf + '\nMax ist jetzt auf Facebook online.', tags='movie_camera,white_check_mark')
     elif modus == 'story':   # Facebook + Instagram: Story mit dem Wetter von heute, zusammen mit dem Morgenvideo
-        jetzt = dt.datetime.now(TZ); ab = 8 if jetzt.weekday() >= 5 else 7
+        jetzt = dt.datetime.now(TZ); ab = 7   # 08.12.2026: täglich 7 Uhr
         if jetzt.hour < ab: print('Vor %d Uhr – Story kommt später.' % ab); return
         if jetzt.hour >= 11: print('Story nur morgens (bis 11 Uhr).'); return
         try: j = json.load(open(os.path.join(FB, 'story.json'), encoding='utf-8'))
