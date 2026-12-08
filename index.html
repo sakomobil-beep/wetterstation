@@ -2538,8 +2538,8 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
   </div>
 
   <p class="foot" id="ortLinks">Wetter im Odenwald, live gemessen: <a href="michelstadt.html">Michelstadt</a> · <a href="hoechst.html">Höchst</a> · <a href="breuberg.html">Breuberg</a> · <a href="mossautal.html">Mossautal</a> · <a href="oberzent.html">Oberzent</a> · <a href="reichelsheim.html">Reichelsheim</a> · <a href="brombachtal.html">Brombachtal</a> · <a href="luetzelbach.html">Lützelbach</a></p>
-  <!-- SEO-JETZT ANFANG --><p class="foot" id="seoJetzt" data-std="08.12.2026 15">Aktuell in Bad König (eigene Station, 14:56 Uhr): 0,7 °C, 84 % Luftfeuchte, windstill, Luftdruck 1034 hPa, Regen heute 0,0 l/m².</p><!-- SEO-JETZT ENDE -->
-  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 08.12.2026, 14:23 Uhr</span></p>
+  <!-- SEO-JETZT ANFANG --><p class="foot" id="seoJetzt" data-std="08.12.2026 14">Aktuell in Bad König (eigene Station, 13:56 Uhr): 0,7 °C, 83 % Luftfeuchte, windstill, Luftdruck 1034 hPa, Regen heute 0,0 l/m².</p><!-- SEO-JETZT ENDE -->
+  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 08.12.2026, 15:20 Uhr</span></p>
 
 </div>
 
@@ -5201,6 +5201,15 @@ function alertsHtml(list) {
   list.forEach(function (a) { var k = (a.severity || '') + '|' + warnName(a); if (idx[k] === undefined) { idx[k] = gr.length; gr.push([]); } gr[idx[k]].push(a); });
   return gr.map(alertGroupHtml).join('');
 }
+/* 08.12.2026: Warnungen auf „Aktuell Odenwald“ genauso wie auf der Startseite – aufklappbar, gerade gültige und kommende */
+function owWarnZeigen() {
+  var box = $('owxWarn'); if (!box) return;
+  var now = Date.now(), list = (WS.alerts || []).filter(function (a) { return a && a.status !== 'test' && (!a.expires || new Date(a.expires).getTime() > now); })
+    .sort(function (a, b) { var ra = (SEV[a.severity] || SEV.minor).rank, rb = (SEV[b.severity] || SEV.minor).rank; return rb - ra || new Date(a.onset || a.effective) - new Date(b.onset || b.effective); });
+  if (!WS.loaded || !list.length) { box.innerHTML = ''; return; }
+  box.innerHTML = '<div class="ow-wbox"><div class="ow-wtit">Amtliche Warnungen für Odenwaldkreis</div>' + alertsHtml(list) +
+    '<div class="ow-wmeta">Quelle: Deutscher Wetterdienst · Stand ' + hhmm(WS.fetchedAt) + ' Uhr</div></div>';
+}
 function renderWarnings() {
   var now = Date.now();
   var list = WS.alerts.filter(function (a) {
@@ -5222,6 +5231,7 @@ function renderWarnings() {
   $('warnList').innerHTML = html; $('warnMeta').innerHTML = meta;
   if (typeof radarLage !== 'undefined' && radarLage) { radarLage.warn = list.map(function (a) { return (a.event_de || '') + ' ' + (a.headline_de || ''); }).join(' ').toUpperCase(); radarAuto(); }
   $('warnList2').innerHTML = html; $('warnMeta2').innerHTML = meta;
+  if (typeof owWarnZeigen === 'function') owWarnZeigen();
   $('warnCard2').hidden = !(WS.loaded && list.length);
 }
 
@@ -7356,8 +7366,7 @@ setInterval(function () { if (currentTab === 'odenwald' && !document.hidden) owL
       (R.length ? chip('🌧️', 'Meister Regen heute', R[0].r > 0 ? esc(kurz(R[0].name)) + ' ' + owNf(R[0].r, 1) + ' mm' : 'überall trocken') : '') +
       (P.length ? chip('🧭', 'Luftdruck', owNf(P.reduce(function (s, o) { return s + o.p; }, 0) / P.length, 0) + ' hPa' + (tm === null ? '' : tm > 1 ? ' ↗ steigt' : tm < -1 ? ' ↘ fällt' : ' → gleich')) : '');
     var W = warnJetzt();
-    $('owxWarn').innerHTML = W.map(function (w) { return '<div class="fcw" style="border-left-color:' + WFARBE[Math.min(4, w.st)] + '"><b>⚠️ DWD-Warnung Stufe ' + w.st + ': ' + esc(w.t.charAt(0) + w.t.slice(1).toLowerCase()) + '</b>' +
-      (w.x.bis ? ' <span>· bis ' + new Date(w.x.bis).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr</span>' : '') + '<small>' + esc(w.x.gebiet || 'ganzer Odenwaldkreis') + '</small></div>'; }).join('');
+    owWarnZeigen();   /* 08.12.2026 (Kingman: „so wie auf der Hauptseite, ausklappbar“): alle amtlichen Warnungen inkl. kommender */
     $('owTab').innerHTML = '<tr><th>Ort</th><th>Temperatur</th><th>gefühlt</th><th>zu gestern</th><th>Tief / Hoch heute</th><th>Taupunkt</th><th>Feuchte</th><th>Wind / Böe</th><th>Luftdruck</th><th>Regen heute</th><th>UV</th><th>Achtung</th><th>Messung</th></tr>' +
       d.orte.map(function (o) {
         var m = owMin(o), a = owAlt(o), th = tiefHoch(o.name), dg = o.t !== null && o.t !== undefined && o.t_gestern !== undefined ? o.t - o.t_gestern : null, gz = gefahren(o);
@@ -7469,7 +7478,7 @@ setInterval(function () { if (currentTab === 'odenwald' && !document.hidden) owL
   }
   var css = document.createElement('style');
   css.textContent = '.owx-max{display:flex;gap:12px;align-items:center;background:var(--card,#fff);border-radius:16px;padding:12px 16px;box-shadow:0 1px 3px rgba(0,0,0,.07);margin-bottom:14px;border-left:5px solid var(--accent)}' +
-    '.owx-max img{border-radius:50%;flex:none;background:#eef2f4}.owx-max p{margin:2px 0 0;font-size:14px;line-height:1.45}#owxWarn{display:grid;gap:8px;margin-bottom:12px}#owxWarn:empty{display:none}' +
+    '.owx-max img{border-radius:50%;flex:none;background:#eef2f4}.owx-max p{margin:2px 0 0;font-size:14px;line-height:1.45}.ow-wbox{background:var(--card,#fff);border-radius:16px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}.ow-wtit{font-size:15px;opacity:.75;margin-bottom:8px}.ow-wmeta{font-size:13px;opacity:.7;margin-top:8px}.ow-wbox details+details{margin-top:6px}#owxWarn{display:grid;gap:8px;margin-bottom:12px}#owxWarn:empty{display:none}' +
     '.ow-chips{grid-template-columns:repeat(6,1fr)!important}.owx-pf{display:inline-block;font-weight:700}.owx-wtag{color:#fff;font-size:12px;font-weight:700;border-radius:10px;padding:4px 10px;margin-bottom:6px;display:inline-block}' +
     '.owx-rb{display:grid;grid-template-columns:118px 1fr 64px;gap:8px;align-items:center;font-size:13px;margin:5px 0}.owx-rb i{display:block;height:10px;border-radius:6px;background:rgba(127,127,127,.13);overflow:hidden}' +
     '.owx-rb b{display:block;height:100%;background:#1f8fc0;border-radius:6px}.owx-rb em{font-style:normal;text-align:right;font-weight:600}' +
