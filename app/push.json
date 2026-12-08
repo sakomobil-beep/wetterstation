@@ -1,26 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "morgen-2026-12-04",
-   "themen": [
-    "morgen"
-   ],
-   "titel": "☀️ Guten Morgen, Odenwald!",
-   "text": "Heute 1 bis 6 Grad, meist trocken.",
-   "url": "./",
-   "zeit": "2026-12-04T07:15:07+01:00"
-  },
-  {
-   "id": "dwd-000.6bbdb5ce-a168-4486-be24-501f0e7f9381",
-   "themen": [
-    "warn"
-   ],
-   "titel": "⚠️ Wetterwarnung: Nebel",
-   "text": "Gültig heute 08:00 Uhr bis heute 10:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
-   "url": "./",
-   "zeit": "2026-12-04T08:08:40+01:00"
-  },
-  {
    "id": "wissen-2026-12-04",
    "themen": [
     "video"
@@ -300,6 +280,26 @@
    "text": "Gültig heute 16:00 Uhr bis morgen 10:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
    "url": "./",
    "zeit": "2026-12-08T12:41:29+01:00"
+  },
+  {
+   "id": "dwd-000.8d3e7fb0-ce94-48a3-a540-c072c7716a5b",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Markante Wetterwarnung: Markante Glätte",
+   "text": "Gültig morgen 06:00 Uhr bis morgen 14:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-12-08T12:53:19+01:00"
+  },
+  {
+   "id": "dwd-000.eb4aa8af-1adf-4914-9302-355131d745ec",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Wetterwarnung: Leichter Schneefall",
+   "text": "Gültig morgen 00:00 Uhr bis morgen 06:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-12-08T12:53:19+01:00"
   }
  ]
 }
