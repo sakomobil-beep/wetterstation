@@ -1,231 +1,6 @@
 [
 {
 "d": "2026-12-07",
-"g": "frost2",
-"k": "In der Nacht zum Dienstag geht es in den"
-},
-{
-"d": "2026-12-07",
-"g": "kratzen",
-"k": "Wer früh losmuss: Zeit zum Kratzen einpl"
-},
-{
-"d": "2026-12-07",
-"g": "glaette_r",
-"k": "Achtet morgens auf Reifglätte, vor allem"
-},
-{
-"d": "2026-12-07",
-"g": "nebel_w",
-"k": "Morgens gibt es in den Tälern Nebel, obe"
-},
-{
-"d": "2026-12-07",
-"g": "mw_nacht",
-"k": "Und für heute Nacht: "
-},
-{
-"d": "2026-12-07",
-"g": "mw_wechsel",
-"k": "Morgen wird’s nass und ungemütlich – meh"
-},
-{
-"d": "2026-12-07",
-"g": "frage",
-"k": "Aus welchem Ort im Odenwald schaut ihr z"
-},
-{
-"d": "2026-12-07",
-"g": "folgen",
-"k": "Ihr schaut gerade zum ersten Mal zu? Dan"
-},
-{
-"d": "2026-12-07",
-"g": "schluss_nebel",
-"k": "Warm einpacken und vorsichtig fahren – b"
-},
-{
-"d": "2026-12-07",
-"g": "wissen_intro",
-"k": "Wetterwissen mit Max – schön, dass ihr d"
-},
-{
-"d": "2026-12-07",
-"g": "wissen_ende",
-"k": "Habt ihr das gewusst? Schreibt’s mir in "
-},
-{
-"d": "2026-12-07",
-"g": "wissen_thema",
-"k": "Unser Thema heute: %s"
-},
-{
-"d": "2026-12-07",
-"g": "abend_gruss",
-"k": "N’Abend, Odenwald! Kaffee steht bereit –"
-},
-{
-"d": "2026-12-07",
-"g": "dwd",
-"k": "Erst das Wichtige: Der Deutsche Wetterdi"
-},
-{
-"d": "2026-12-07",
-"g": "seit_kalt",
-"k": "So kalt war es tagsüber seit dem 6. Janu"
-},
-{
-"d": "2026-12-07",
-"g": "nacht_trocken",
-"k": "Die Nacht bleibt trocken und meist bedec"
-},
-{
-"d": "2026-12-07",
-"g": "nacht_temp",
-"k": "In den Tälern sinken die Werte auf minus"
-},
-{
-"d": "2026-12-07",
-"g": "glaette_r",
-"k": "Morgen früh kann Reif auf Brücken und Ne"
-},
-{
-"d": "2026-12-07",
-"g": "nebel_m",
-"k": "Morgen früh ist in den Tälern stellenwei"
-},
-{
-"d": "2026-12-07",
-"g": "kratzen",
-"k": "Plant morgens ein paar Minuten zum Schei"
-},
-{
-"d": "2026-12-07",
-"g": "abend_ueberg_nacht",
-"k": "Kommen wir zur Nacht. "
-},
-{
-"d": "2026-12-07",
-"g": "abend_ueberg_morgen",
-"k": "Jetzt der Blick nach vorn. "
-},
-{
-"d": "2026-12-07",
-"g": "tag",
-"k": "Morgen gibt es Regen, und bei 1 Grad ist"
-},
-{
-"d": "2026-12-07",
-"g": "tag",
-"k": "Dann: Regen, und das Thermometer kletter"
-},
-{
-"d": "2026-12-07",
-"g": "frost",
-"k": "In der Nacht zum Mittwoch friert es, bis"
-},
-{
-"d": "2026-12-07",
-"g": "kratzen",
-"k": "Eiskratzer also bereitlegen!"
-},
-{
-"d": "2026-12-07",
-"g": "glatteis",
-"k": "Ganz wichtig: Morgens kann es Glatteis g"
-},
-{
-"d": "2026-12-07",
-"g": "alltag",
-"k": "Tipp: Gartenmöbel und Mülltonnen lieber "
-},
-{
-"d": "2026-12-07",
-"g": "folgen_abend",
-"k": "Kennt ihr jemanden im Odenwald, der wiss"
-},
-{
-"d": "2026-12-07",
-"g": "abend_ende",
-"k": "Das war euer Odenwald-Wetter am Abend."
-},
-{
-"d": "2026-12-07",
-"g": "abend_gute_nacht",
-"k": "Habt einen schönen Abend – morgen früh g"
-},
-{
-"d": "2026-12-07",
-"g": "abend_live",
-"k": "Alle Live-Werte gibt es auf wetter-badko"
-},
-{
-"d": "2026-12-07",
-"g": "abend_gruss",
-"k": "Schön, dass ihr einschaltet: Max hier mi"
-},
-{
-"d": "2026-12-07",
-"g": "dwd",
-"k": "Erst das Wichtige: Der Deutsche Wetterdi"
-},
-{
-"d": "2026-12-07",
-"g": "seit_kalt",
-"k": "So kalt war es tagsüber seit dem 6. Janu"
-},
-{
-"d": "2026-12-07",
-"g": "nacht_trocken",
-"k": "Die Nacht bleibt trocken und meist bedec"
-},
-{
-"d": "2026-12-07",
-"g": "nacht_temp",
-"k": "In den Tälern sinken die Werte auf minus"
-},
-{
-"d": "2026-12-07",
-"g": "glatteis_t",
-"k": "Ganz wichtig: Am vormittag fällt gefrier"
-},
-{
-"d": "2026-12-07",
-"g": "nebel_m",
-"k": "Morgen früh ist in den Tälern stellenwei"
-},
-{
-"d": "2026-12-07",
-"g": "matsch_h",
-"k": "Oben auf den Höhen kann morgen früh etwa"
-},
-{
-"d": "2026-12-07",
-"g": "kratzen",
-"k": "Wer früh losmuss: Zeit zum Kratzen einpl"
-},
-{
-"d": "2026-12-07",
-"g": "abend_ueberg_nacht",
-"k": "Und was bringt die Nacht? "
-},
-{
-"d": "2026-12-07",
-"g": "abend_ueberg_morgen",
-"k": "Schauen wir auf morgen. "
-},
-{
-"d": "2026-12-07",
-"g": "tag",
-"k": "Morgen gibt es gefrierenden Regen, und b"
-},
-{
-"d": "2026-12-07",
-"g": "tag",
-"k": "Dann: Regen und Schneeregen, und das The"
-},
-{
-"d": "2026-12-07",
 "g": "frost",
 "k": "In der Nacht zum Mittwoch friert es, bis"
 },
@@ -2118,5 +1893,110 @@
 "d": "2026-12-08",
 "g": "folgen",
 "k": "Noch kein Follower? Ein Klick auf Folgen"
+},
+{
+"d": "2026-12-08",
+"g": "dwd",
+"k": "Ein Hinweis vorab: Für unsere Gegend gel"
+},
+{
+"d": "2026-12-08",
+"g": "r_kalt",
+"k": "Puh, das wird frisch. "
+},
+{
+"d": "2026-12-08",
+"g": "ueberg_heute2",
+"k": "Und nun zum Tag. "
+},
+{
+"d": "2026-12-08",
+"g": "tag",
+"k": "Was bringt der Tag heute? Gefrierender R"
+},
+{
+"d": "2026-12-08",
+"g": "schauerzeit",
+"k": "Schauer gibt es am ehesten am Abend – ni"
+},
+{
+"d": "2026-12-08",
+"g": "glatteis_t",
+"k": "Ganz wichtig: Heute am Abend fällt gefri"
+},
+{
+"d": "2026-12-08",
+"g": "nebel_m",
+"k": "Heute früh ist in den Tälern stellenweis"
+},
+{
+"d": "2026-12-08",
+"g": "nebel_gefr2",
+"k": "Der Nebel gefriert dabei – Raureif macht"
+},
+{
+"d": "2026-12-08",
+"g": "matsch_h",
+"k": "Schnee gibt es heute nur oben auf den Hö"
+},
+{
+"d": "2026-12-08",
+"g": "verlauf",
+"k": "Zum Anziehen: morgens %s Grad, mittags %"
+},
+{
+"d": "2026-12-08",
+"g": "gestern_waermer",
+"k": "Das sind etwa 3 Grad mehr als gestern."
+},
+{
+"d": "2026-12-08",
+"g": "kein_ausflug",
+"k": "Wer heute nicht fahren muss, lässt das A"
+},
+{
+"d": "2026-12-08",
+"g": "tag",
+"k": "Am Mittwoch heißt es Jacke an – gefriere"
+},
+{
+"d": "2026-12-08",
+"g": "frost2",
+"k": "In der Nacht zum Mittwoch geht es in den"
+},
+{
+"d": "2026-12-08",
+"g": "kratzen",
+"k": "Also: morgens Scheiben kratzen!"
+},
+{
+"d": "2026-12-08",
+"g": "glatteis_t",
+"k": "Achtung: Gefrierender Regen – Glatteisge"
+},
+{
+"d": "2026-12-08",
+"g": "dwd_schnee",
+"k": "Mittwochfrüh ist leichter Schneefall mög"
+},
+{
+"d": "2026-12-08",
+"g": "mw_nacht",
+"k": "Kurz noch zur kommenden Nacht: "
+},
+{
+"d": "2026-12-08",
+"g": "mw_ruhig",
+"k": "Und wie’s morgen weitergeht, erfahrt ihr"
+},
+{
+"d": "2026-12-08",
+"g": "frage",
+"k": "Wie kalt war es heute Morgen bei euch? S"
+},
+{
+"d": "2026-12-08",
+"g": "folgen",
+"k": "Kennt ihr jemanden im Odenwald, der imme"
 }
 ]
