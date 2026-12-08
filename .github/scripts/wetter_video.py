@@ -284,7 +284,7 @@ KEIN_AUSFLUG = {   # 17.11.2026, zweite Fassung: allgemein gehalten – kein „
     'gewitter': ['Bei Gewitter gilt: nicht in den Wald und nicht auf die Höhen. Den Ausflug holen wir nach.',
                  'Heute kann es blitzen und krachen. Plant draußen lieber nichts, was sich nicht schnell abbrechen lässt.',
                  'Ein Ausflug bei Gewitter? Bitte nicht. Heute bleibt ihr besser in der Nähe von einem Dach.'],
-    'winter': ['Straßen und Wege können heute glatt sein. Wer nicht fahren muss, lässt das Auto stehen – der Ausflug kann warten.',
+    'winter': ['Wer heute nicht fahren muss, lässt das Auto stehen – der Ausflug kann warten.',   # 08.12.2026: ohne „glatt“ (steht schon in der Warnung)
                'Heute ist jeder Weg ein kleines Abenteuer. Bleibt lieber daheim und trinkt was Warmes.',
                'So schön der Winter im Odenwald ist: Heute bitte keine Ausflüge auf die Höhen.',
                'Habt ihr heute eine Fahrt geplant? Überlegt, ob sie wirklich sein muss – sicher ist sicher.'],
@@ -3975,6 +3975,44 @@ NASS_WORTE = ('Schirm', 'nass werden', 'wird es heute nass', 'wieder Regen', 'Re
 TROCKEN_WORTE = ('heute trocken', 'wieder trocken', 'Es bleibt trocken', 'bleibt es trocken', 'Dabei bleibt es meist trocken')
 
 
+GLAETTE_W = ('glatt', 'Glätte', 'Glatteis', 'rutschig')
+
+
+def entwiederholen(segs):
+    """08.12.2026 (Kingman: „Er plappert heute früh oft dasselbe“): Kontrolle über das GANZE Video, nicht nur je Abschnitt.
+    - Glätte höchstens zweimal je Tag (Warnsätze mit „Achtung/Ganz wichtig“, „Kurz gesagt“ und der DWD-Hinweis bleiben immer, zählen aber mit)
+    - der Fahr-Tipp beim DWD-Hinweis entfällt, wenn später eine ausführliche Glatteis-Warnung kommt
+    - „auf den Höhen“ höchstens dreimal im ganzen Video
+    - (fast) gleiche Sätze nur einmal"""
+    import re
+    schutz = tuple(a for v in GRAFIK_ANFANG.values() for a in v)
+    alle = ' '.join(sg.get('text', '') for sg in segs)
+    warn_spaeter = any(w in alle for w in ('Glatteisgefahr', 'Achtung, morgen früh droht Glatteis', 'Glatteis durch gefrierenden Regen'))
+    glatt, hoehen, gesehen, weg = {}, 0, set(), []
+    tag0 = next((sg['tag'] for sg in segs if sg.get('tag')), None)
+    for sg in segs:
+        tag = (sg.get('tag') or tag0 or {}).get('datum'); neu = []
+        for x in re.split(r'(?<=[.!?])\s+', sg.get('text', '').strip()):
+            if not x: continue
+            k = re.sub(r'\W+', ' ', x.lower()).strip()[:60]
+            fest = x.startswith(schutz) or x.startswith('Kurz gesagt') or 'Deutsche Wetterdienst' in x or 'Deutschen Wetterdienst' in x
+            warnung = any(w in x for w in ('Achtung', 'Ganz wichtig', 'Vorsicht'))
+            if x.startswith('Also: vorsichtig fahren') and warn_spaeter and sg.get('art') == 'intro': weg.append(x); continue
+            if k in gesehen and not fest: weg.append(x); continue
+            ist_glatt = any(w in x for w in GLAETTE_W)
+            if ist_glatt:
+                n = glatt.get(tag, 0)
+                if n >= 2 and not (fest or warnung): weg.append(x); continue
+                glatt[tag] = n + 1
+            if 'auf den höhen' in x.lower():
+                if hoehen >= 3 and not (fest or warnung or 'Schnee' in x): weg.append(x); continue
+                hoehen += 1
+            gesehen.add(k); neu.append(x)
+        sg['text'] = ' '.join(neu)
+    if weg: print('Wiederholungen gestrichen:\n  ' + '\n  '.join(weg))
+    return weg
+
+
 def pruefen(segs):
     """Selbstkontrolle vor dem Rendern: Passt jeder Satz über Regen, Nebel, Glätte und Kaltluft zur Einstufung des Tages?
     Widersprüchliche Sätze werden entfernt (Grafik-Sätze bleiben, damit die Tafeln stimmen), dazu eine Push-Nachricht."""
@@ -4067,6 +4105,7 @@ def main():
     WARN_DATEN[0] = (roh, stufe_von, daten.get('warn_info') or {})
     segs = skript_unwetter(warn, roh, daten.get('warn_info') or {}, heute) if nur_special and roh and stufe_von.get(roh[0], 0) >= 3 else \
         skript_abend(days, warn, heute, daten.get('orte') or {}) if abends else skript_woche(days, warn, heute) if wochen else skript(days, warn, heute, nur_special)
+    entwiederholen(segs)   # 08.12.2026: Wiederholungen über das ganze Video
     pruefen(segs)
     special = nur_special   # das Morgenvideo ist immer das normale Video
     name = 'abendvideo' if abends else ('special-test' if test else 'special') if nur_special else 'woche' if wochen else 'wetter'
