@@ -1,10 +1,10 @@
 {
- "stand": "2026-12-08T14:08+01:00",
+ "stand": "2026-12-08T14:11+01:00",
  "datum": "2026-12-08",
  "stationen": 9,
  "waermster": {
   "ort": "Bad König",
-  "wert": 0.7
+  "wert": 0.8
  },
  "kaeltester": {
   "ort": "Oberzent",
@@ -72,7 +72,7 @@
    "boe": 5.4
   },
   "Bad König": {
-   "tmax": 0.7,
+   "tmax": 0.8,
    "tmin": -3.4,
    "regen": 0,
    "boe": 3.9
