@@ -1,10 +1,10 @@
 {
- "stand": "2026-12-08T12:21+01:00",
+ "stand": "2026-12-08T12:31+01:00",
  "datum": "2026-12-08",
  "stationen": 9,
  "waermster": {
-  "ort": "Michelstadt",
-  "wert": -0.2
+  "ort": "Bad König",
+  "wert": -0.1
  },
  "kaeltester": {
   "ort": "Oberzent",
@@ -66,13 +66,13 @@
    "boe": 4.0
   },
   "Lützelbach": {
-   "tmax": -1.2,
+   "tmax": -1.1,
    "tmin": -4.1,
    "regen": 0,
    "boe": 5.4
   },
   "Bad König": {
-   "tmax": -0.2,
+   "tmax": -0.1,
    "tmin": -3.4,
    "regen": 0,
    "boe": 3.9
