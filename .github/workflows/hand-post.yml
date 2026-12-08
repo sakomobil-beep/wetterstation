@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       typ:
-        description: 'frost, sonder oder unwetter (Warnbild Stufe 3/4 nachträglich)'
+        description: 'frost, sonder, unwetter (Warnbild Stufe 3/4 nachträglich) oder unwettervideo (Video mit Max, 08.12.2026)'
         type: choice
-        options: [frost, sonder, unwetter]
+        options: [frost, sonder, unwetter, unwettervideo]
         required: true
       art:
         description: 'post (Bildbeitrag) oder story'
@@ -47,7 +47,9 @@ jobs:
           ART: ${{ inputs.art }}
           SONDER: ${{ inputs.sonder_typ }}
           HAND_TEXT: ${{ inputs.text }}
-        run: python .github/scripts/hand_post.py "$TYP" "$ART" "$HAND_TEXT" "$SONDER"
+        run: |
+          if [ "$TYP" = "unwettervideo" ]; then echo "Unwetter-Video: kein Bild vorzubereiten"; exit 0; fi
+          python .github/scripts/hand_post.py "$TYP" "$ART" "$HAND_TEXT" "$SONDER"
       - name: Speichern
         run: |
           git config user.name "wetter-bot"; git config user.email "actions@users.noreply.github.com"
@@ -69,7 +71,7 @@ jobs:
         run: |
           if [ -z "$FB_PAGE_TOKEN" ]; then echo "Kein Auto-Posting eingerichtet."; exit 0; fi
           git pull --rebase -X theirs -q || true
-          python .github/scripts/fb_senden.py hand || echo "Nicht gepostet"
+          if [ "${{ inputs.typ }}" = "unwettervideo" ]; then SPECIAL_HAND=1 python .github/scripts/fb_senden.py special || echo "Nicht gepostet"; else python .github/scripts/fb_senden.py hand || echo "Nicht gepostet"; fi
           git add fb/gepostet.json $(ls fb/hand-ergebnis.json 2>/dev/null) 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -q -m "Facebook: gepostet $(TZ=Europe/Berlin date +'%d.%m. %H:%M')"

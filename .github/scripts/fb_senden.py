@@ -548,9 +548,22 @@ def main():
         jetzt = dt.datetime.now(TZ)
         try: j = json.load(open(os.path.join(FB, 'special.json'), encoding='utf-8'))
         except Exception: return
-        if not j.get('autopost'): print('Kein Unwetter-Special zum Posten.'); return
+        hand = os.environ.get('SPECIAL_HAND') == '1'
+        # 08.12.2026 (Kingman): Das Unwetter-Video mit Max wird NICHT mehr automatisch gepostet – es wird weiter gebaut und
+        # liegt in der Zentrale (Max › ⚠️ Unwetter) zum Selbstposten bereit. Automatisch gehen nur Story + Warnbild raus.
+        if not hand:
+            if j.get('erstellt') and M.get('special_bereit') != j.get('erstellt') and j.get('stufe', 0) >= 3:
+                M['special_bereit'] = j.get('erstellt')
+                push('Unwetter-Video liegt bereit', 'Max hat ein Unwetter-Video gebaut – posten per Knopf in der Zentrale (Max › ⚠️ Unwetter).', tags='movie_camera')
+                json.dump(M, open(MERK, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            print('Unwetter-Video wird nicht automatisch gepostet (Selbstpost in der Zentrale).'); return
+        if not j.get('autopost') and not hand: print('Kein Unwetter-Special zum Posten.'); return
+        if hand and M.get('special_erstellt') == j.get('erstellt'): print('Schon gepostet.'); ergebnis('special', 'post', False, 'Dieses Unwetter-Video ist schon gepostet.'); return
         try:   # 18.11.2026: höchstens 3 Stunden alt (wie die Warn-Story) – vorher zählte nur das Datum, ein Special vom Vortag konnte noch rausgehen
-            if (jetzt - dt.datetime.fromisoformat(j['erstellt'])).total_seconds() > 3 * 3600: print('Unwetter-Special ist älter als 3 Stunden – wird nicht mehr gepostet.'); return
+            if (jetzt - dt.datetime.fromisoformat(j['erstellt'])).total_seconds() > (24 if hand else 3) * 3600:
+                print('Unwetter-Special ist zu alt – wird nicht mehr gepostet.'); 
+                if hand: ergebnis('special', 'post', False, 'Das Video ist älter als 24 Stunden – bitte neu erstellen.')
+                return
         except Exception: print('Unwetter-Special ohne gültige Erstellzeit – übersprungen.'); return
         if M.get('special_erstellt') == j.get('erstellt'): print('Unwetter-Special schon gepostet.'); return
         try: u3 = json.load(open(os.path.join(FB, 'uw3.json'), encoding='utf-8'))
@@ -564,25 +577,27 @@ def main():
                          'Live-Werte & Radar 👉 https://wetter-badkoenig.de', '#Odenwald #Odenwaldkreis #BadKönig #Unwetter #Wetterwarnung #Wettervideo'])
         if video_senden('special.mp4', txt):
             M['special_erstellt'] = j.get('erstellt'); M['special'] = heute; M['special_zeit'] = jetzt.isoformat(timespec='minutes')
+            if hand: ergebnis('special', 'post', True, '', feed_wo())
             uw_merken(M, u3.get('merk'))
             if M.get('uw3_erstellt') and M.get('uw3_erstellt') == u3.get('erstellt'): print('Unwetter-Story ist schon vorab gepostet.')
             elif os.path.exists(os.path.join(FB, 'special-story.jpg')):   # Story mit Warnung, Zeitraum und DWD-Hinweisen (15.11.2026)
                 story_beide(M, 'special_story', 'special-story.jpg', j.get('erstellt'), jetzt, 'Unwetter-Story gepostet', 'Story zur Unwetterwarnung.', 'warning')
                 if M.get('uw3_threads') != u3.get('erstellt') and threads('special-story.jpg', '⚠️ Unwetterwarnung für den Odenwald: ' + '; '.join((j.get('warn') or [])[:2]) + '.'): M['uw3_threads'] = u3.get('erstellt')   # 19.11.2026
             push('Unwetter-Special gepostet', 'Max warnt jetzt auf Facebook und Instagram: ' + '; '.join((j.get('warn') or [])[:2]), prio='high', tags='warning,movie_camera')
+        elif hand: ergebnis('special', 'post', False, NICHT_ONLINE)
     elif modus == 'uw3story':   # DWD-Stufe 3/4: Story sofort, das Video mit Max folgt (18.11.2026)
         jetzt = dt.datetime.now(TZ)
         try: j = json.load(open(os.path.join(FB, 'uw3.json'), encoding='utf-8'))
         except Exception: return
         if M.get('uw3_erstellt') == j.get('erstellt'): return
         if (jetzt - dt.datetime.fromisoformat(j['erstellt'])).total_seconds() > 3 * 3600: return
-        story_beide(M, 'uw3_story', 'special-story.jpg', j.get('erstellt'), jetzt, 'Unwetter-Story gepostet', 'UNWETTER: ' + '; '.join(j.get('warn', [])[:2]) + '. Das Video mit Max folgt.', 'warning')
+        story_beide(M, 'uw3_story', 'special-story.jpg', j.get('erstellt'), jetzt, 'Unwetter-Story gepostet', 'UNWETTER: ' + '; '.join(j.get('warn', [])[:2]) + '.', 'warning')
         if os.path.exists(os.path.join(FB, 'special-post.jpg')) and j.get('text') and M.get('uw3_post') != j.get('erstellt'):   # 08.12.2026: zusätzlich als Bildbeitrag (FB + IG)
             try:
-                if senden('special-post.jpg', j['text'] + '\n\n🎬 Das Video mit Max folgt in Kürze.', 'uw3'): M['uw3_post'] = j.get('erstellt'); M['uw3_post_zeit'] = jetzt.isoformat(timespec='minutes')
+                if senden('special-post.jpg', j['text'], 'uw3'): M['uw3_post'] = j.get('erstellt'); M['uw3_post_zeit'] = jetzt.isoformat(timespec='minutes')
             except Exception as e: print('Unwetter-Bildbeitrag nicht gepostet:', e)
         if M.get('uw3_threads') != j.get('erstellt'):   # Threads kennt keine Stories → Unwetter-Story als Bildpost (19.11.2026)
-            if threads('special-story.jpg', '⚠️ UNWETTER im Odenwald: ' + '; '.join(j.get('warn', [])[:2]) + '. Das Video mit Max folgt.'): M['uw3_threads'] = j.get('erstellt')
+            if threads('special-story.jpg', '⚠️ UNWETTER im Odenwald: ' + '; '.join(j.get('warn', [])[:2]) + '.'): M['uw3_threads'] = j.get('erstellt')
         if M.get('uw3_story') == j.get('erstellt') or M.get('fb_uw3_story') == j.get('erstellt'):
             M['uw3_erstellt'] = j.get('erstellt'); uw_merken(M, j.get('merk'))
             if not str(M.get('special_zeit', '')).startswith(jetzt.date().isoformat()): M['special_zeit'] = jetzt.isoformat(timespec='minutes')   # Tagesplan der Zentrale

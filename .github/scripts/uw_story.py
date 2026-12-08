@@ -23,6 +23,15 @@ def zeitraum(I, heute):
     if v and b: return '%s, %s Uhr – %s, %s Uhr' % (tag(v), f(v), tag(b), f(b))   # „Di 17.11., 22 Uhr – Mi 18.11., 3 Uhr“
     return ('bis %s, %s Uhr' % (tag(b), f(b))) if b else ''
 
+def nominativ(t):
+    """08.12.2026: DWD-Titel stehen nach „vor“ im Dativ – auf dem Bild im Nominativ („EXTREMEN ORKANBÖEN“ → „EXTREME ORKANBÖEN“)."""
+    for a, b in (('EXTREMEN ', 'EXTREME '), ('ORKANARTIGEN ', 'ORKANARTIGE '), ('SCHWEREN ', 'SCHWERE '), ('STARKEN ', 'STARKE '),
+                 ('HEFTIGEM ', 'HEFTIGER '), ('STARKEM SCHNEEFALL', 'STARKER SCHNEEFALL'), ('SCHWEREM GEWITTER', 'SCHWERES GEWITTER'),
+                 ('STARKEM GEWITTER', 'STARKES GEWITTER'), ('EXTREMEM ', 'EXTREMES '), ('LEICHTEM ', 'LEICHTER '), ('STRENGEM ', 'STRENGER ')):
+        t = re.sub(r'\b' + a, b, t)
+    return t
+
+
 def kurz_titel(t):
     """08.12.2026 (Kingman): lange DWD-Titel kürzen, z. B. „VORABINFORMATION UNWETTER vor GLATTEIS“ → „VORABINFO: UNWETTER DURCH GLATTEIS“."""
     return re.sub(r'^(VORABINFORMATION|Vorabinformation) ((?:EXTREMES )?UNWETTER|(?:Extremes )?Unwetter) (vor|VOR) ', lambda m: ('VORABINFO: ' if m.group(1).isupper() else 'Vorabinfo: ') + m.group(2) + (' DURCH ' if m.group(1).isupper() else ' durch '), t)
@@ -41,6 +50,7 @@ def bauen(warn, info, stufe, heute, pfad):
     w0 = warn[0] if warn else ''
     I = info.get(w0) or next(iter(info.values()), {}) if info else {}
     titel = re.sub(r'^Amtliche (UNWETTERWARNUNG|Unwetterwarnung|WARNUNG|Warnung) vor ', '', w0.split(' für ')[0], flags=re.I).upper()
+    titel = nominativ(titel)
     titel = kurz_titel(re.sub(r'(EXTREM|SCHWER|HEFTIG|STARK)EM\b', r'\1ES', titel).replace('ORKANARTIGEN', 'ORKANARTIGE'))
     # 08.12.2026: nie mitten im Wort umbrechen – lieber kleinere Schrift (84 → min. 56), höchstens 3 Zeilen
     for gr in range(84, 55, -4):
@@ -90,7 +100,7 @@ def bauen(warn, info, stufe, heute, pfad):
                 d.text((110, y), ('• ' if i == 0 else '  ') + z, font=F(36), fill='white'); y += 48
             y += 12
     d.rectangle([0, H - 170, W, H], fill=(10, 12, 20))
-    d.text((W // 2, H - 110), 'Max erklärt alles im Video' if stufe >= 3 else 'Live-Werte & Radar online', font=F(40, True), fill=(255, 200, 60), anchor='mm')
+    d.text((W // 2, H - 110), 'Live-Werte & Radar online', font=F(40, True), fill=(255, 200, 60), anchor='mm')   # 08.12.2026: Unwetter-Video ist Selbstpost – kein Video-Hinweis mehr
     d.text((W // 2, H - 55), 'wetter-badkoenig.de · Quelle: DWD', font=F(34), fill=(200, 200, 210), anchor='mm')
     im.save(pfad, quality=90)
 
