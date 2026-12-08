@@ -13,12 +13,12 @@ import datetime as dt
 BW, BH = 1080, 1350
 C = dict(pink=(255, 60, 170), cyan=(40, 220, 255), gelb=(255, 210, 40), gruen=(60, 240, 140), lila=(170, 90, 255), rot=(255, 70, 60), orange=(255, 140, 30))
 ZEILEN = [
-    ('orange', 'MORGENVIDEO', 'Mo–Fr 7 Uhr · Sa/So 8 Uhr', 'Temperatur, Regen, Wind – der ganze Tag'),
+    ('orange', 'MORGENVIDEO', 'täglich 7 Uhr', 'Temperatur, Regen, Wind – der ganze Tag'),
     ('lila', 'STORIES', 'morgens · mittags · abends', 'das Wichtigste auf einen Blick'),
     ('gruen', 'MITTAGSKARTE', '12 Uhr', 'der Nachmittag im Kreis'),
     ('cyan', 'WETTERWISSEN', 'Mo–Fr 15 Uhr', 'Wetter verstehen – mit echten Messwerten'),
-    ('lila', 'ABENDVIDEO', 'Mo–Sa 19 Uhr', 'das Wetter für morgen'),
-    ('gelb', 'WOCHENAUSBLICK', 'So 20 Uhr', '7 Tage voraus'),
+    ('lila', 'ABENDVIDEO', 'täglich 19 Uhr', 'das Wetter für morgen'),
+    ('gelb', 'GLÄTTE-KARTE', 'bei Frost · abends', '12 Gemeinden auf einen Blick'),
     ('rot', 'UNWETTER-WARNUNG', 'sofort · Tag und Nacht', 'DWD-Warnungen + Sondervideo'),
 ]
 
