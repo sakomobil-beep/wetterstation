@@ -1,26 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "abend-2026-12-02",
-   "themen": [
-    "video"
-   ],
-   "titel": "🌙 Abendvideo: So wird morgen",
-   "text": "Max mit dem Wetter für morgen im Odenwald.",
-   "url": "./#heute",
-   "zeit": "2026-12-02T19:15:06+01:00"
-  },
-  {
-   "id": "video-2026-12-03",
-   "themen": [
-    "video"
-   ],
-   "titel": "🎬 Max ist da: Das Wetter für heute",
-   "text": "Das neue Morgenvideo für den ganzen Odenwald – jetzt ansehen!",
-   "url": "./#heute",
-   "zeit": "2026-12-03T07:17:49+01:00"
-  },
-  {
    "id": "morgen-2026-12-03",
    "themen": [
     "morgen"
@@ -299,6 +279,26 @@
    "text": "Max mit dem Wetter für morgen im Odenwald.",
    "url": "./#heute",
    "zeit": "2026-12-07T19:19:28+01:00"
+  },
+  {
+   "id": "video-2026-12-08",
+   "themen": [
+    "video"
+   ],
+   "titel": "🎬 Max ist da: Das Wetter für heute",
+   "text": "Das neue Morgenvideo für den ganzen Odenwald – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-08T07:14:53+01:00"
+  },
+  {
+   "id": "morgen-2026-12-08",
+   "themen": [
+    "morgen"
+   ],
+   "titel": "☀️ Guten Morgen, Odenwald!",
+   "text": "Heute -5 bis 1 Grad. Regen vormittags und nachmittags und abends. Vorsicht, Glätte möglich!",
+   "url": "./",
+   "zeit": "2026-12-08T07:14:53+01:00"
   }
  ]
 }
