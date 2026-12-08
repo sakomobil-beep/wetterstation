@@ -1,0 +1,46 @@
+name: Vergleich Website vs. Max (Genauigkeit)
+# 08.12.2026 (Kingman: Schritt 2, „Ja mach das“): täglich nach dem Abendvideo die Website-Vorhersage für morgen festhalten
+# und alle abgeschlossenen Tage gegen die Messwerte auswerten (Website-Rechnung im Browser vs. Server-Rechnung von Max).
+on:
+  schedule:
+    - cron: '40 17 * * *'   # 19:40 Uhr Sommerzeit
+    - cron: '40 18 * * *'   # 19:40 Uhr Winterzeit
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: vergleich
+  cancel-in-progress: false
+jobs:
+  vergleich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nur einmal am Abend (19–21 Uhr)
+        id: zeit
+        run: |
+          H=$(TZ=Europe/Berlin date +%-H)
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$H" -lt 19 ] || [ "$H" -ge 21 ]; }; then echo "los=0" >> "$GITHUB_OUTPUT"; else echo "los=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v4
+        if: steps.zeit.outputs.los == '1'
+        with: { node-version: '20' }
+      - name: Website-Vorhersage für morgen festhalten
+        if: steps.zeit.outputs.los == '1'
+        run: |
+          npm i --no-save --silent puppeteer-core@23
+          CHROME=$(command -v google-chrome || command -v chromium-browser) node .github/scripts/vergleich_website.js || echo "Website-Wert heute nicht erfasst"
+      - name: Auswerten
+        if: steps.zeit.outputs.los == '1'
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python3 .github/scripts/vergleich.py
+      - name: Speichern
+        if: steps.zeit.outputs.los == '1'
+        run: |
+          python3 .github/scripts/sperrzeit.py && { echo "Schutzfenster – später"; sleep 900; }
+          git config user.name "wetter-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/vergleich-website.json data/vergleich.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Vergleich Website vs. Max $(TZ=Europe/Berlin date +'%d.%m.%Y %H:%M')"
+          for i in 1 2 3 4 5 6; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
