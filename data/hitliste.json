@@ -1,10 +1,10 @@
 {
- "stand": "2026-12-08T11:25+01:00",
+ "stand": "2026-12-08T11:31+01:00",
  "datum": "2026-12-08",
  "stationen": 9,
  "waermster": {
   "ort": "Bad König",
-  "wert": -0.6
+  "wert": -0.5
  },
  "kaeltester": {
   "ort": "Oberzent",
@@ -66,13 +66,13 @@
    "boe": 4.0
   },
   "Lützelbach": {
-   "tmax": -1.8,
+   "tmax": -1.5,
    "tmin": -4.1,
    "regen": 0,
    "boe": 5.0
   },
   "Bad König": {
-   "tmax": -0.6,
+   "tmax": -0.5,
    "tmin": -3.4,
    "regen": 0,
    "boe": 3.9
