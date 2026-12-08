@@ -1408,8 +1408,10 @@ def skript_unwetter(warn, roh, info, heute):
         seg.append(dict(art='special', bg='sturm', karte='%s\n%s\n%s' % (w, zeit, gebiet),
                         text=start + 'Der Deutsche Wetterdienst warnt: %s. %s%s' % (w.split(' für ')[0], zeit + ' ' if zeit else '', '' if gebiet == 'ganzer Odenwaldkreis' else 'Betroffen: %s. ' % gebiet)
                              + _kurz(I.get('text'), 3)))
-        if I.get('rat') and i == 0:
-            seg.append(dict(art='special', bg='sturm', karte='Hinweise des DWD:\n' + _kurz(I['rat'], 3), text='Der Wetterdienst rät: ' + _kurz(I['rat'], 3)))
+        if I.get('rat') and i == 0:   # 08.12.2026 (Kingman): Handlungsempfehlungen nicht vorlesen – Verweis auf den DWD (gilt für alle Warnvideos)
+            seg.append(dict(art='special', bg='sturm', karte='Handlungsempfehlungen\ndes Deutschen Wetterdienstes:\nwww.dwd.de',
+                            text=rnd.choice(['Die Handlungsempfehlungen des Deutschen Wetterdienstes findet ihr unter dwd.de.',
+                                             'Was ihr jetzt beachten solltet, findet ihr in den Handlungsempfehlungen des Deutschen Wetterdienstes unter dwd.de.'])))
     seg.append(dict(art='outro', bg='schloss', text=rnd.choice(['Passt auf euch auf!', 'Kommt gut durch und passt auf euch auf!']) + ' Aktuelle Infos auf wetter-badkoenig.de.'))
     fx = special_fx(['gewitter'] if any('gewitter' in x.lower() for x in roh) else ['sturm'], warn, {}) if True else None
     for x in seg:
