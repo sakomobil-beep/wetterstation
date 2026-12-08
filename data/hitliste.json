@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-08T05:11+01:00",
+ "stand": "2026-12-08T05:21+01:00",
  "datum": "2026-12-08",
  "stationen": 9,
  "waermster": {
@@ -30,7 +30,7 @@
    "boe": 7.1
   },
   "Höchst": {
-   "tmax": -3.1,
+   "tmax": -3.0,
    "tmin": -3.3,
    "regen": 0,
    "boe": 3.5
@@ -42,7 +42,7 @@
    "boe": 0
   },
   "Mossautal": {
-   "tmax": -4.5,
+   "tmax": -4.4,
    "tmin": -5.4,
    "regen": 0,
    "boe": 6.1
@@ -54,13 +54,13 @@
    "boe": 5.5
   },
   "Reichelsheim": {
-   "tmax": -4.0,
+   "tmax": -3.9,
    "tmin": -4.4,
    "regen": 0,
    "boe": 1.8
   },
   "Brombachtal": {
-   "tmax": -3.6,
+   "tmax": -3.5,
    "tmin": -4.2,
    "regen": 0,
    "boe": 4.0
