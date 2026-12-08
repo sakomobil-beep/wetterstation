@@ -2539,7 +2539,7 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
 
   <p class="foot" id="ortLinks">Wetter im Odenwald, live gemessen: <a href="michelstadt.html">Michelstadt</a> · <a href="hoechst.html">Höchst</a> · <a href="breuberg.html">Breuberg</a> · <a href="mossautal.html">Mossautal</a> · <a href="oberzent.html">Oberzent</a> · <a href="reichelsheim.html">Reichelsheim</a> · <a href="brombachtal.html">Brombachtal</a> · <a href="luetzelbach.html">Lützelbach</a></p>
   <!-- SEO-JETZT ANFANG --><p class="foot" id="seoJetzt" data-std="08.12.2026 10">Aktuell in Bad König (eigene Station, 09:56 Uhr): −1,6 °C, 84 % Luftfeuchte, windstill, Luftdruck 1036 hPa, Regen heute 0,0 l/m².</p><!-- SEO-JETZT ENDE -->
-  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 08.12.2026, 09:35 Uhr</span></p>
+  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 08.12.2026, 11:05 Uhr</span></p>
 
 </div>
 
@@ -7181,21 +7181,61 @@ function owZeichnen() {
   owKarte(); owVerlauf();
   Array.prototype.forEach.call(document.querySelectorAll('#owTab tr[data-ow]'), function (tr) { tr.onclick = function () { OW.sel = OW.sel === tr.dataset.ow ? null : tr.dataset.ow; owZeichnen(); }; });
 }
+/* 08.12.2026 (Kingman: „Regenradar in die kleinen Anzeigen … in Michelstadt war gerade Eisregen“): DWD-Radar (Bright Sky, RADOLAN,
+   5-Min.-Schritte, ca. 1 h zurück und 2 h Vorhersage) je Ort, alle 5 Min. Niederschlag am Ort ersetzt das Modell-Symbol; die Art
+   bestimmt die gemessene Temperatur der Station: bis 0 °C Eisregen (roter Rand = Glätte), bis 1,5 °C Schneeregen, sonst Regen. */
+var OWR = { at: 0, busy: false, d: {} };
+function owRadarLaden() {
+  if (OWR.busy || Date.now() - OWR.at < 300000 || !OW.d || !OW.d.orte) return;
+  OWR.busy = true; OWR.at = Date.now();
+  Promise.all(OW.d.orte.filter(function (o) { return o.lat && o.lon; }).map(function (o) {
+    return fetchJson(bsUrl('/radar', { lat: o.lat, lon: o.lon, distance: 1000, format: 'plain', tz: 'Europe/Berlin' })).then(function (j) {
+      OWR.d[o.name] = ((j && j.radar) || []).map(function (r) {
+        var g = r.precipitation_5 || [[0]], m = g[1] && g[1][1] !== undefined ? g[1][1] : (g[0] && g[0][0]) || 0, mx = 0;
+        g.forEach(function (z) { (Array.isArray(z) ? z : [z]).forEach(function (v) { if (v > mx) mx = v; }); });
+        return { t: new Date(r.timestamp).getTime(), mitte: m, max: mx };
+      }).sort(function (a, b) { return a.t - b.t; });
+    }).catch(function () {});
+  })).then(function () { OWR.busy = false; if ($('owMap')) owKarte(); });
+}
+function owRadar(o) {
+  var L = OWR.d[o.name]; if (!L || !L.length) return null;
+  var zeit = new Date(OW.d.stand).getTime(), live = Math.abs(Date.now() - zeit) < 1800000;
+  var nah = L.filter(function (r) { return r.t <= zeit + 150000 && r.t >= zeit - 600000; });   /* die letzten 10 Minuten bis zum Messzeitpunkt */
+  if (!nah.length) return null;
+  var nass = function (r) { return r.mitte >= 1 || r.max >= 3; }, jetzt = nah.filter(nass);
+  if (jetzt.length) {
+    var mmh = Math.max.apply(null, jetzt.map(function (r) { return r.mitte; })) * 12 / 100, t = o.t;
+    var art = t !== null && t !== undefined && t <= 0 ? 'eis' : t !== null && t !== undefined && t <= 1.5 ? 'mix' : 'regen';
+    var st = mmh >= 4 ? 'starker ' : mmh < 0.5 ? 'leichter ' : '';
+    return art === 'eis' ? { ic: 'rain', eis: true, t: 'Eisregen (Radar)', p: '🧊 Eisregen · Radar', f: '#c92a2a' }
+         : art === 'mix' ? { ic: 'sleet', t: 'Schneeregen (Radar)', p: (st ? st.trim() + 'er ' : '') + 'Schneeregen · Radar', f: '#7048e8' }
+         : { ic: 'rain', t: st + 'Regen (Radar)', p: st + 'Regen · Radar', f: '#1971c2' };
+  }
+  if (live) {   /* trocken: kommt laut Radar-Vorhersage in den nächsten 60 Minuten etwas? */
+    var bald = L.filter(function (r) { return r.t > Date.now() && r.t <= Date.now() + 3600000 && nass(r); })[0];
+    if (bald) { var min = Math.max(5, Math.round((bald.t - Date.now()) / 300000) * 5); return { bald: true, p: (o.t !== null && o.t <= 0 ? 'Niederschlag' : 'Regen') + ' in ca. ' + min + ' Min.', f: '#5c7cfa' }; }
+  }
+  return null;
+}
 function owKarte() {
+  owRadarLaden();
   var d = OW.d, k = OW.k, poly = RG_OUTLINE.map(function (p) { var q = rgXY(p[0], p[1]); return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ');
   var einh = { t: '°', g: ' km/h', r: ' mm', rh: ' %' }[k], dez = { t: 1, g: 0, r: 1, rh: 0 }[k];
   var marks = d.orte.map(function (o) {
     var p = rgXY(o.lon, o.lat), off = OW_POS[o.name] || [10, -16], v = o[k], a = owAlt(o), sel = OW.sel === o.name;
     var wx = owWx(o), nm = o.name.replace(' i. Odw.', ''), wt = owNf(v, dez) + einh;   // Stil C: helle Karte mit Farbstreifen (19.11.2026)
+    var rd = a ? null : owRadar(o); if (rd && !rd.bald) wx = [rd.ic, rd.t];   /* 08.12.2026: Radar schlägt Modell-Symbol */
     var tx = wx ? 26 : 13, bw = Math.round(tx + Math.max(wt.length * 7, nm.length * 4.3) + 8), bh = 28;
     var bx = p[0] + off[0] - (wx && off[0] < 0 ? 18 : 0), by = p[1] + off[1], f = a ? '#9aa5ab' : owFarbe(k, v);
     var ax = Math.max(bx, Math.min(bx + bw, p[0])), ay = Math.max(by, Math.min(by + bh, p[1]));
     var r = 7, kp = 'M' + (bx + r) + ',' + by + 'h' + (bw - 2 * r) + 'a' + r + ',' + r + ' 0 0 1 ' + r + ',' + r + 'v' + (bh - 2 * r) + 'a' + r + ',' + r + ' 0 0 1 -' + r + ',' + r + 'h-' + (bw - 2 * r) + 'a' + r + ',' + r + ' 0 0 1 -' + r + ',-' + r + 'v-' + (bh - 2 * r) + 'a' + r + ',' + r + ' 0 0 1 ' + r + ',-' + r + 'z';
     return '<g class="dm-keep" data-ow="' + esc(o.name) + '" style="cursor:pointer"><circle cx="' + p[0].toFixed(0) + '" cy="' + p[1].toFixed(0) + '" r="4" fill="#12252E" stroke="#fff" stroke-width="1.5"/>' +
       '<line x1="' + p[0].toFixed(1) + '" y1="' + p[1].toFixed(1) + '" x2="' + ax.toFixed(1) + '" y2="' + ay.toFixed(1) + '" stroke="#12252E" stroke-width="1.2" opacity=".55"/>' +
-      '<path class="owk-k" d="' + kp + '" fill="#fff" fill-opacity=".95" stroke="' + (sel ? '#ffd400' : 'rgba(18,37,46,.18)') + '" stroke-width="' + (sel ? 3.5 : 1) + '"/>' +
+      '<path class="owk-k" d="' + kp + '" fill="#fff" fill-opacity=".95" stroke="' + (sel ? '#ffd400' : rd && rd.eis ? '#e03131' : 'rgba(18,37,46,.18)') + '" stroke-width="' + (sel ? 3.5 : rd && rd.eis ? 2 : 1) + '"/>' +
       '<rect x="' + (bx + 4).toFixed(0) + '" y="' + (by + 4).toFixed(0) + '" width="4" height="' + (bh - 8) + '" rx="2" fill="' + f + '"/>' +
-      (wx ? '<svg x="' + (bx + 8).toFixed(0) + '" y="' + (by + 4).toFixed(0) + '" width="19" height="19" viewBox="0 0 48 48"><title>' + wx[1] + '</title>' + wxIcon(owIcName(wx[0])).replace(/^<svg[^>]*>|<\/svg>$/g, '') + '</svg>' : '') +
+      (wx ? '<svg x="' + (bx + 8).toFixed(0) + '" y="' + (by + 4).toFixed(0) + '" width="19" height="19" viewBox="0 0 48 48"><title>' + wx[1] + '</title>' + wxIcon(owIcName(wx[0])).replace(/^<svg[^>]*>|<\/svg>$/g, '') + (rd && rd.eis ? '<path d="M38 30 l5 5 -5 5 -5 -5z" fill="#4dabf7" stroke="#1864ab" stroke-width="1.5"/>' : '') + '</svg>' : '') +
+      (rd ? (function () { var pw = rd.p.length * 4.3 + 12, px = bx + bw / 2 - pw / 2; return '<rect x="' + px.toFixed(1) + '" y="' + (by + bh + 1.5) + '" width="' + pw.toFixed(1) + '" height="11" rx="5.5" fill="' + rd.f + '"/><text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by + bh + 9.3) + '" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">' + rd.p + '</text>'; })() : '') +
       '<text x="' + (bx + tx).toFixed(0) + '" y="' + (by + 14).toFixed(0) + '" font-size="13" font-weight="700" fill="#12252E" class="owk-v">' + wt + '</text>' +
       '<text x="' + (bx + tx).toFixed(0) + '" y="' + (by + 23.5).toFixed(0) + '" font-size="7.5" fill="#5F5E5A" class="owk-n">' + esc(nm) + '</text></g>';
   }).join('');
@@ -7203,6 +7243,7 @@ function owKarte() {
     '<image href="data/odenwald-relief.png" x="20" y="30.9" width="300" height="469.2" preserveAspectRatio="none" clip-path="url(#owClip)"/>' + owFluss() + '<polygon points="' + poly + '" fill="none" stroke="#12252E" stroke-width="2.2" stroke-dasharray="6 4" stroke-linejoin="round"/>' + marks + '</svg>';
   var da = {}; d.orte.forEach(function (o) { var w = owWx(o); if (w) da[o.wx] = w; });
   var lg = Object.keys(da).map(function (key) { return '<span>' + owIc(da[key]) + ' ' + da[key][1] + '</span>'; }).join('');
+  if (d.orte.some(function (o) { return !owAlt(o) && owRadar(o); })) lg += '<span><i style="display:inline-block;width:10px;height:10px;border-radius:5px;background:#1971c2;margin-right:4px"></i>Radar (Niederschlag jetzt)' + (d.orte.some(function (o) { var r = !owAlt(o) && owRadar(o); return r && r.eis; }) ? ' · <b style="color:#c92a2a">roter Rand = Glätte</b>' : '') + '</span>';
   if (lg) $('owMap').insertAdjacentHTML('beforeend', '<div class="ow-leg ow-wxleg">' + lg + '</div>');
   Array.prototype.forEach.call(document.querySelectorAll('#owMap g[data-ow]'), function (g) { g.onclick = function () { OW.sel = OW.sel === g.dataset.ow ? null : g.dataset.ow; owZeichnen(); }; });
 }
