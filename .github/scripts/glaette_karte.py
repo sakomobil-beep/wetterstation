@@ -144,7 +144,7 @@ def post_text(karte, nacht_wort):
     if gruen: z.append('🟢 Voraussichtlich keine Glätte: %s' % liste(gruen))
     k = min(karte, key=lambda n: karte[n]['tmin'])
     z += ['', '❄️ Am kältesten wird es voraussichtlich in %s mit %s °C.' % (NAME.get(k, k), fz(karte[k]['tmin']))]
-    z.append('🚗 Morgens etwas mehr Zeit einplanen und vorsichtig fahren!' if rot else '🚗 Morgens lieber ein paar Minuten zum Scheibenkratzen einplanen.')
+    z.append('🚗 Morgens etwas mehr Zeit einplanen und vorsichtig fahren!' if rot else '🚗 Morgens lieber ein paar Minuten mehr einplanen.')
     z += ['', 'Die Karte zeigt jede Gemeinde im Odenwaldkreis – berechnet für jede Gemeinde aus vier Wettermodellen.',
           'Live-Werte & Vorhersage 👉 https://wetter-badkoenig.de', '#BadKönig #Odenwald #Wetter #Glätte #Odenwaldkreis']
     return '\n'.join(z)

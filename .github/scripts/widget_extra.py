@@ -99,9 +99,7 @@ def frost(D, now):
     teile = []
     if tmin is not None and tmin <= 0: teile.append('Frost bis %s °C' % str(tmin).replace('-', '−'))
     if g and g != 'keine': teile.append('Glatteis-Gefahr' if g == 'glatteis' else 'Glätte möglich')
-    K = (t.get('nacht') or {}).get('kratzen')   # 02.12.2026: Kratz-Einstufung (fb_post.nacht_kratzen)
-    if K == 'ueberall': teile.append('Scheiben kratzen')
-    elif K == 'stellenweise': teile.append('stellenweise Scheiben kratzen')
+    # 08.12.2026 (Kingman): ohne Scheibenkratzen
     if not teile: return None
     vor = 'Heute früh' if ziel == now.date() else 'Nacht auf ' + ('morgen' if False else ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'][ziel.weekday()])
     return vor + ': ' + ', '.join(teile)
@@ -115,8 +113,6 @@ def max_satz(D, now, warn, regen, fr):
         return pick(['Heute gilt eine amtliche Warnung – lieber vorsichtig unterwegs sein.', 'Achtung, der DWD warnt für Bad König – passt gut auf euch auf!'])
     if regen and regen['nass']:
         return pick(['Heute bleibt der Schirm griffbereit.', 'Regenjacke nicht vergessen – es bleibt nass.', 'Ein Tag für drinnen – draußen ist es nass.'])
-    if fr and 'Scheiben kratzen' in fr and 'stellenweise' not in fr:   # 02.12.2026: Kratzen nur nach der Kratz-Einstufung
-        return pick(['Es wird frostig – morgens Zeit zum Scheibenkratzen einplanen.', 'Mütze und Handschuhe raus, es wird kalt!'])
     if fr:
         return pick(['Mütze und Handschuhe raus, es wird kalt!', 'Nachts wird es frostig – warm anziehen!'])
     if regen and 'ab ca.' in regen['text']:

@@ -268,11 +268,10 @@ def extras(o, alle, vh, nacht):
     # 5) heute Nacht
     no = (nacht or {}).get('orte', {}).get(kn) or (nacht or {}).get('orte', {}).get(n)
     if no and (jetzt.hour >= 12 or jetzt.hour < 5):
-        kp = no.get('kratzen_p', 0)
-        kr = 'Scheibenkratzen eher nicht nötig' if kp < 30 else 'Scheibenkratzen möglich (%d %%)' % kp if kp < 60 else 'Morgens Scheiben kratzen (%d %%)' % kp
+        kr = 'Frost' if no['tmin'] < 0 else 'kein Frost'   # 08.12.2026 (Kingman): ohne Scheibenkratzen
         rg = {'trocken': 'trocken', 'vereinzelt': 'meist trocken', 'schauer': 'zeitweise Schauer', 'regen': 'Regen', 'gewitter': 'Gewitter'}.get(nacht.get('regen'), '')
         teile['nacht'] = ('<section class="card nachtk"><h2>🌙 Heute Nacht in %s</h2><div class="werte"><div><small>Tiefstwert</small><b>%s °C</b></div><div><small>Wolken</small><b class="kl">%d %%</b></div>'
-                          '<div><small>Niederschlag</small><b class="kl">%s</b></div><div><small>Auto morgens</small><b class="kl">%s</b></div></div></section>') % (e(kn), k(no['tmin'], 0), no.get('wolken', 0), rg or '–', kr)
+                          '<div><small>Niederschlag</small><b class="kl">%s</b></div><div><small>Nacht</small><b class="kl">%s</b></div></div></section>') % (e(kn), k(no['tmin'], 0), no.get('wolken', 0), rg or '–', kr)
     # 6) 7 Tage
     if vh:
         tg = []

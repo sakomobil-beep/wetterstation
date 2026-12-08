@@ -307,14 +307,13 @@ def kein_ausflug(rnd):
 def frage_fuer(d, heute, rnd):
     """Frage an die Zuschauer zum Schluss – passend zum Wetter, gleiche Frage frühestens nach 10 Tagen."""
     w = wort_tag(d); opt = []
-    if kratzen_stufe(d) != 'keins': opt += ['Wer musste heute früh schon Scheiben kratzen? Schreibt’s in die Kommentare!',
-                                                  'Wie kalt war es heute Morgen bei euch? Schreibt mir eure Temperatur und euren Ort!']
+    if kratzen_stufe(d) != 'keins': opt += ['Wie kalt war es heute Morgen bei euch? Schreibt mir eure Temperatur und euren Ort!']   # 08.12.2026: ohne Scheibenkratzen
     if w in ('Regen', 'Schauer', 'Nieselregen', 'Gewitter') or nass_tag(d): opt += ['Regnet es bei euch schon? Schreibt mir euren Ort in die Kommentare!',
                                                                                      'Was macht ihr an so einem Regentag? Verratet es mir in den Kommentaren!']
     if w == 'Schnee' or d.get('schnee', 0) >= 1: opt += ['Liegt bei euch schon Schnee? Schreibt mir euren Ort – und gern ein Foto!']
     if w == 'neblig' or lage(d)['nebel'] == 'wahrscheinlich': opt += ['Wie dicht ist der Nebel bei euch? Schreibt euren Ort in die Kommentare!']
     trueb = w == 'neblig' or lage(d)['nebel'] != 'keiner' or lage(d)['glaette'] != 'keine'
-    if trueb: opt += ['Wie kommt ihr heute in den Tag – mit Licht an und Eiskratzer? Schreibt’s mir!',
+    if trueb: opt += ['Wie kommt ihr heute in den Tag – mit Licht an? Schreibt’s mir!',
                       'Wie sieht es bei euch heute früh aus – Nebel, Reif oder schon Sonne? Schreibt mir euren Ort!']
     if (w in ('sonnig', 'heiter bis wolkig') or d.get('sonne', 0) >= 5) and not trueb: opt += ['Was habt ihr bei dem schönen Wetter heute vor? Schreibt’s mir!',
                                                                              'Scheint bei euch schon die Sonne? Schreibt mir euren Ort!']
@@ -596,6 +595,8 @@ def winter_saetze(d, wann, rnd):
 def kratz_satz(d, rnd, nacht_abschnitt=False):
     """02.12.2026 (Kingman): Scheibenkratzen nur nach der eigenen Einstufung (fb_post.nacht_kratzen) – nicht mehr,
     sobald irgendein Ort 0 Grad hat. Im Nacht-Abschnitt sagt Max bei Frost unter Wolken auch, dass kaum gekratzt werden muss."""
+    return ''   # 08.12.2026 (Kingman): Scheibenkratzen raus aus Bildern, Storys und Max
+
     st = kratzen_stufe(d); N = d.get('nacht') or {}
     if st == 'ueberall':
         return ' ' + frisch(rnd, 'kratzen', ['Also: morgens Scheiben kratzen!', 'Wer früh losmuss: Zeit zum Kratzen einplanen.', 'Eiskratzer also bereitlegen!',
@@ -1012,7 +1013,7 @@ def woche(tage, rnd):
     if not nass: t += ' Dabei bleibt es meist trocken.'
     elif len(nass) == 3: t += ' Nass wird es leider an allen drei Tagen.'
     else: t += ' Regen gibt es vor allem am %s.' % liste(nass)
-    if frost: t += ' Frost in der Nacht auf %s' % liste(frost) + (' – also Kratzer bereitlegen.' if any(kratzen_stufe(d) == 'ueberall' for d in vorn if d['tmin'] <= 0) else '.')
+    if frost: t += ' Frost in der Nacht auf %s.' % liste(frost)
     sn = [d for d in vorn if d.get('hoch') and d['hoch']['schnee']]
     if sn: t += ' Auf den Höhen kann es am %s schneien.' % liste([TAGE[d['datum'].weekday()] for d in sn])
     hx = sum(d['tmax'] for d in hinten) / 2

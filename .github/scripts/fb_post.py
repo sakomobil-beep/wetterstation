@@ -3,7 +3,7 @@
 Ausgabe: fb/post.txt, fb/post.json (Tagesbild post.jpg seit 15.11.2026 entfallen)
 Quellen: Präzisions-Vorhersage wie auf der Website (0–48 h DWD ICON-D2 + MOSMIX, lernende Korrektur mit Messwerten der Station IBADKN33), danach DWD ICON (Open-Meteo),
 amtliche Warnungen des DWD (Bright Sky)."""
-import json, os, sys, math, statistics, time, textwrap, urllib.request, datetime as dt
+import json, os, re, sys, math, statistics, time, textwrap, urllib.request, datetime as dt
 import subprocess
 from zoneinfo import ZoneInfo
 from PIL import Image, ImageDraw, ImageFont
@@ -1182,11 +1182,9 @@ def hinweise(d):
     elif L.get('glaette') == 'glatteis': h.insert(0, 'Glatteis möglich')
     elif L.get('glaette') in ('naesse', 'reif'): h.append('Glätte möglich')
     if L.get('nebel') == 'wahrscheinlich': h.append('morgens Nebel in den Tälern')
-    kt = kratzen_text(d)   # 02.12.2026: Kratzen nach der eigenen Einstufung, nicht mehr nach dem kältesten Ort
-    if round(fm) < 0: h.append('Frost bis %d °C' % fm + (' – Scheiben kratzen!' if kratzen_stufe(d) == 'ueberall' else ''))
-    elif round(fm) == 0: h.append('Nachts stellenweise bis an den Gefrierpunkt' + (' – Scheiben kratzen!' if kratzen_stufe(d) == 'ueberall' else ''))   # 04.12.2026: 0 Grad ist kein Frost (wie bei Max)
-    if kt and kratzen_stufe(d) == 'stellenweise': h.append(kt)
-    elif kt and fm > 0: h.append(kt)
+    # 08.12.2026 (Kingman): Scheibenkratzen raus aus Bildern, Storys und Max
+    if round(fm) < 0: h.append('Frost bis %d °C' % fm)
+    elif round(fm) == 0: h.append('Nachts stellenweise bis an den Gefrierpunkt')
     elif fm <= 3 and d.get('nacht_klar'): h.append('Bodenfrost möglich')   # nur klare, windstille Nacht
     if d['boe'] >= 65: h.append('Sturmböen bis %d km/h' % round(d['boe']))   # DWD: Sturmböen ab 65 km/h
     elif d['boe'] >= 45: h.append('Windböen bis %d km/h' % round(d['boe']))
@@ -1366,9 +1364,7 @@ def tipp(d):
     gl = (d.get('lage') or {}).get('glaette', 'keine')
     if (d.get('lage') or {}).get('gefr'): return 'Achtung: Gefrierender Regen – Glatteisgefahr! Nur losfahren, wenn es sein muss, und vorsichtig gehen! 🧊'
     if gl == 'glatteis': return 'Achtung, Glatteis möglich – morgens langsam fahren und vorsichtig gehen! 🧊'
-    if gl in ('naesse', 'schnee', 'reif'): return 'Morgens Scheiben kratzen einplanen und auf Glätte achten! 🧊'
-    if kratzen_stufe(d) == 'ueberall': return 'Morgens Scheiben kratzen einplanen! 🧊'
-    if kratzen_stufe(d) == 'stellenweise': return kratzen_text(d).replace('Scheiben kratzen', 'morgens Scheiben kratzen einplanen') + ' 🧊'
+    if gl in ('naesse', 'schnee', 'reif'): return 'Morgens auf Glätte achten und etwas mehr Zeit einplanen! 🧊'   # 08.12.2026: ohne Scheibenkratzen
     if d.get('nied', {}).get('stufe') == 'regen' or d['rp'] >= 70: return 'Ein guter Tag für drinnen – oder mit Regenjacke raus. ☔'
     if d['sonne'] >= 5 and d['rp'] < 30: return 'Ideales Wetter für eine Runde im Odenwald – raus an die frische Luft! 🥾'
     if d['rp'] < 30: return 'Für einen Spaziergang passt es, eine Jacke sollte aber mit.'
@@ -1646,8 +1642,8 @@ def mittagskarte(days, warn, path):
         while fz1 > 16 and dr.textlength(z1, font=font(fz1, True)) > 250: fz1 -= 1
         dr.text((750, yb + 138), z1, font=font(fz1, True), fill=(225, 232, 250), anchor='mm')
         ks = kratzen_stufe(m); L = m.get('lage') or {}
-        z2 = 'Scheiben kratzen!' if ks == 'ueberall' else 'stellenweise kratzen' if ks == 'stellenweise' else ('Glätte möglich' if L.get('glaette', 'keine') != 'keine' else 'kein Kratzen nötig')
-        dr.text((750, yb + 172), z2, font=font(22, True), fill=(255, 245, 200) if ks != 'keins' else (190, 205, 235), anchor='mm')
+        z2 = 'Glätte möglich' if L.get('glaette', 'keine') != 'keine' else 'Nachtfrost' if (NA or {}).get('tal_min') is not None and NA['tal_min'] < 0 else ''   # 08.12.2026: ohne Kratzen
+        if z2: dr.text((750, yb + 172), z2, font=font(22, True), fill=(255, 245, 200), anchor='mm')
         kasten(900, yb, 1160, yb + hb, 'MORGEN · ' + TAGE[m['datum'].weekday()][:2].upper())
         icon(dr, 955, yb + 100, 70, m['code'], auf_weiss=True)
         dr.text((1005, yb + 86), '%d°' % m['tmax'], font=font(50, True), fill=(214, 88, 36), anchor='lm')
@@ -1778,8 +1774,8 @@ def abendstory_info(days, warn, path, k):
     while fz > 18 and dr.textlength(z1, font=font(fz, True)) > 440: fz -= 1
     dr.text((800, y0 + 212), z1, font=font(fz, True), fill=(225, 232, 250), anchor='mm')
     ks = kratzen_stufe(m); L = m.get('lage') or {}
-    z2 = 'Morgens Scheiben kratzen!' if ks == 'ueberall' else 'stellenweise kratzen' if ks == 'stellenweise' else ('Glätte möglich' if L.get('glaette', 'keine') != 'keine' else 'kein Kratzen nötig')
-    dr.text((800, y0 + 254), z2, font=font(27, True), fill=(255, 235, 160) if ks != 'keins' or L.get('glaette', 'keine') != 'keine' else (190, 205, 235), anchor='mm')
+    z2 = 'Glätte möglich' if L.get('glaette', 'keine') != 'keine' else 'Nachtfrost' if (NA or {}).get('tal_min') is not None and NA['tal_min'] < 0 else ''   # 08.12.2026: ohne Kratzen
+    dr.text((800, y0 + 254), z2, font=font(27, True), fill=(255, 235, 160), anchor='mm')
     # 2) Nachtkarte
     y1 = y0 + h0 + 20; hk = 720
     dr.rounded_rectangle([40, y1, W - 40, y1 + hk], radius=28, fill=(225, 232, 245))
@@ -1832,9 +1828,7 @@ def abendstory_info(days, warn, path, k):
         for i, z in enumerate(zl): dr.text((800, y3 + 90 + i * 34), z, font=fz, fill=(255, 230, 230), anchor='mm')
     else:
         kasten(560, y3, 1040, y3 + h3, 'GUT ZU WISSEN')
-        tips = []
-        if ks == 'ueberall': tips.append('Morgens Scheiben kratzen')
-        elif ks == 'stellenweise': tips.append('Stellenweise Scheiben kratzen')
+        tips = []   # 08.12.2026: ohne Scheibenkratzen
         if L.get('glaette', 'keine') != 'keine': tips.append('Glätte möglich – langsam fahren')
         if L.get('nebel', 'keiner') != 'keiner': tips.append('Morgens Nebel möglich')
         if m['rp'] >= 40: tips.append('Schirm für morgen einpacken')
@@ -1932,12 +1926,9 @@ def morgenstory_info(days, warn, path, k):
         dr.text((cx, y2 + 170), '%d°' % tt, font=font(31, True), fill=t_farbe(tt), anchor='mm')
         dr.text((cx, y2 + 204), '%d %%' % x['rp'], font=font(21, True), fill=(43, 123, 214) if x['rp'] >= 30 else (165, 175, 190), anchor='mm')
     # 4) Gut zu wissen | Am Nachmittag
-    y3 = y2 + h2 + 20; h3 = 290
+    y3 = y2 + h2 + 20; h3 = 240 if warn else 290   # 08.12.2026 (Kingman, Variante 2): bei Warnung 3 Tipps, Balken + Hinweis untereinander
     kasten(40, y3, 1040, y3 + h3, 'GUT ZU WISSEN FÜR DEN VORMITTAG')
-    ks = kratzen_stufe(d)
-    tips = []
-    if ks == 'ueberall': tips.append('Heute früh Scheiben kratzen')
-    elif ks == 'stellenweise': tips.append('Stellenweise Scheiben kratzen')
+    tips = []   # 08.12.2026: ohne Scheibenkratzen
     if L.get('glaette', 'keine') != 'keine': tips.append('Glätte möglich – vorsichtig fahren')
     if L.get('nebel', 'keiner') != 'keiner': tips.append('Nebel möglich bis etwa %d Uhr' % L.get('nebel_bis', 10))
     tips.append('Bis Mittag trocken – kein Schirm nötig' if rpv < 30 else 'Schirm einpacken')
@@ -1945,13 +1936,17 @@ def morgenstory_info(days, warn, path, k):
     fe = d.get('fenster') or {}
     if fe.get('sonnig') and fe.get('von') is not None: tips.append(('Sonne erst am Nachmittag (ca. %d–%d Uhr)' if fe['von'] >= 12 else 'Sonnig etwa %d–%d Uhr') % (fe['von'], fe['bis']))
     if live and live.get('temp') is not None and live['temp'] < 3: tips.append('Frisch – warm anziehen')
-    for i, t_ in enumerate(tips[:4]):
+    for i, t_ in enumerate(tips[:3 if warn else 4]):
         yy = y3 + 96 + i * 50
         dr.ellipse([80, yy - 8, 96, yy + 8], fill=(245, 175, 40))
         dr.text((112, yy), t_, font=font(30, True), fill=dunkel, anchor='lm')
     if warn:
-        dr.rounded_rectangle([40, y3 + h3 + 14, 1040, y3 + h3 + 70], radius=20, fill=(200, 45, 45))
-        dr.text((540, y3 + h3 + 42), 'DWD: ' + warn[0][:60], font=font(26, True), fill=weiss, anchor='mm')
+        dr.rounded_rectangle([40, y3 + h3 + 14, 1040, y3 + h3 + 66], radius=20, fill=(200, 45, 45))
+        wt = re.sub(r'^(VORABINFORMATION|Vorabinformation) ((?:EXTREMES )?UNWETTER|(?:Extremes )?Unwetter) (vor|VOR) ', lambda m_: 'VORABINFO: ' + m_.group(2).upper() + ' DURCH ', warn[0])   # 08.12.2026: kürzer
+        wt = re.sub(r'^Amtliche (UNWETTERWARNUNG|Unwetterwarnung|WARNUNG|Warnung) vor ', '', wt)
+        fw = 26
+        while fw > 18 and dr.textlength('DWD: ' + wt, font=font(fw, True)) > 960: fw -= 1
+        dr.text((540, y3 + h3 + 40), 'DWD: ' + wt, font=font(fw, True), fill=weiss, anchor='mm')
     dr.text((W / 2, H - 100), 'Mehr zum Nachmittag ab 12 Uhr in der Mittagsstory ›', font=font(28, True), fill=(30, 60, 110), anchor='mm')
     dr.text((W / 2, H - 52), 'wetter-badkoenig.de', font=font(48, True), fill=(20, 45, 95), anchor='mm')
     im.save(path, quality=90)
