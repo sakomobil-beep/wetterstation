@@ -204,7 +204,7 @@ def main():
     beitrag = '\n'.join(['🚨 STOPP! Nicht weiterscrollen, Odenwald! 🚨', '',
                          'Hier ist Max – euer Wettersprecher aus Bad König – mit dem Wetter für den GANZEN Odenwald, von unserer EIGENEN Wetterstation! 🌦️', '',
                          '🔥 Bis zu 6 Wetter-Beiträge am Tag, 7 Tage die Woche:',
-                         '🌅 Morgenvideo – Mo–Fr 7 Uhr, Sa/So 8 Uhr', '📱 Stories – morgens & abends', '🗺️ Mittagskarte – 12 Uhr',
+                         '🌅 Morgenvideo – täglich 7 Uhr', '📱 Stories – morgens & abends', '🗺️ Mittagskarte – 12 Uhr',
                          '💡 Wetterwissen – Mo–Fr 15 Uhr', '🌙 Abendvideo – täglich 19 Uhr',
                          '⚠️ Unwetter-Warnungen – sofort, Tag und Nacht', '📊 Live-Werte aus dem ganzen Odenwald: https://wetter-badkoenig.de', '',
                          '👉 JETZT FOLGEN – auf Facebook, Instagram und Threads – und ihr habt immer das aktuelle Wetter!', '',

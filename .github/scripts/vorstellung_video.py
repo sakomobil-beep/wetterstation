@@ -33,7 +33,7 @@ TEILE = [
     ('folgen', 'Also: Folgt uns auf Facebook, Instagram und Threads, dann habt ihr immer das aktuelle Wetter. Ich bin Max, bis bald!',
      ('Jetzt folgen!', 'immer aktuelles Wetter', 'Facebook · Instagram · Threads', (110, 30, 50))),
 ]
-LISTE = ['Morgenvideo', 'Stories über den Tag', 'Mittagskarte', 'Wetterwissen', 'Abendvideo & Wochenausblick', 'Unwetter-Warnungen']
+LISTE = ['Morgenvideo', 'Stories über den Tag', 'Mittagskarte', 'Wetterwissen', 'Abendvideo', 'Unwetter-Warnungen']
 
 
 def untertitel(text, zt_rel, dauer_):
@@ -105,7 +105,7 @@ def main():
     ff.stdin.close(); ff.wait()
     beitrag = '\n'.join(['👋 Darf ich vorstellen: Max – euer Wettersprecher aus Bad König!', '',
                          'Mit unserer eigenen Wetterstation gibt’s jeden Tag das Wetter für den ganzen Odenwald – von Michelstadt bis Beerfelden, von Erbach bis Breuberg:',
-                         '🌅 Morgenvideo – Mo–Fr 7 Uhr, Sa/So 8 Uhr', '📱 Stories – morgens, mittags, abends', '🗺️ Mittagskarte – 12 Uhr',
+                         '🌅 Morgenvideo – täglich 7 Uhr', '📱 Stories – morgens, mittags, abends', '🗺️ Mittagskarte – 12 Uhr',
                          '💡 Wetterwissen – Mo–Fr 15 Uhr', '🌙 Abendvideo – täglich 19 Uhr', '⚠️ Unwetter-Warnungen – rund um die Uhr', '',
                          '👉 Folgt uns auf Facebook, Instagram und Threads – dann habt ihr immer das aktuelle Wetter!',
                          '🌦️ Live-Werte: https://wetter-badkoenig.de', '', '#Odenwald #BadKönig #Wetter #Wetterstation #MaxErklärt'])
