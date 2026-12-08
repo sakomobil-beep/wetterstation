@@ -1,111 +1,6 @@
 [
 {
 "d": "2026-12-07",
-"g": "tag",
-"k": "Am Dienstag zeigt sich das Wetter wechse"
-},
-{
-"d": "2026-12-07",
-"g": "schauerzeit",
-"k": "Örtlich sind am Abend Schauer möglich."
-},
-{
-"d": "2026-12-07",
-"g": "frost2",
-"k": "In der Nacht zum Dienstag geht es in den"
-},
-{
-"d": "2026-12-07",
-"g": "kratzen",
-"k": "Plant morgens ein paar Minuten zum Schei"
-},
-{
-"d": "2026-12-07",
-"g": "glatteis",
-"k": "Ganz wichtig: Morgens kann es Glatteis g"
-},
-{
-"d": "2026-12-07",
-"g": "nebel_w",
-"k": "Morgens liegt in den Tälern Nebel bis et"
-},
-{
-"d": "2026-12-07",
-"g": "frage",
-"k": "Wie kalt war es heute Morgen bei euch? S"
-},
-{
-"d": "2026-12-07",
-"g": "folgen",
-"k": "Wer uns folgt, weiß morgens als Erster B"
-},
-{
-"d": "2026-12-07",
-"g": "schluss_nebel",
-"k": "Nebel hin oder her – macht was Schönes a"
-},
-{
-"d": "2026-12-07",
-"g": "dwd",
-"k": "Kurz vorweg: Vom Deutschen Wetterdienst "
-},
-{
-"d": "2026-12-07",
-"g": "ueberg_heute2",
-"k": "Kommen wir zum Wetter für heute. "
-},
-{
-"d": "2026-12-07",
-"g": "tag",
-"k": "Heute wird es neblig und trüb, bei rund "
-},
-{
-"d": "2026-12-07",
-"g": "nebel_w",
-"k": "Im Mümlingtal hängt heute früh der Nebel"
-},
-{
-"d": "2026-12-07",
-"g": "verlauf",
-"k": "Der Verlauf: am Morgen %s Grad, mittags "
-},
-{
-"d": "2026-12-07",
-"g": "gestern_gleich",
-"k": "Kaum anders als gestern."
-},
-{
-"d": "2026-12-07",
-"g": "klima_kalt",
-"k": "Normal wären um diese Zeit eher 4 Grad."
-},
-{
-"d": "2026-12-07",
-"g": "seit_kalt",
-"k": "Damit wird das der kälteste Tag seit dem"
-},
-{
-"d": "2026-12-07",
-"g": "ueberg_tipp",
-"k": "Mein Tipp für heute: "
-},
-{
-"d": "2026-12-07",
-"g": "ueberg_morgen2",
-"k": "So, und jetzt der Blick nach vorn. "
-},
-{
-"d": "2026-12-07",
-"g": "tag",
-"k": "Morgen, am Dienstag, wird es ungemütlich"
-},
-{
-"d": "2026-12-07",
-"g": "frost2",
-"k": "Frostig wird es in der Nacht zum Diensta"
-},
-{
-"d": "2026-12-07",
 "g": "kratzen",
 "k": "Wer früh losmuss: Zeit zum Kratzen einpl"
 },
@@ -1938,6 +1833,111 @@
 "d": "2026-12-08",
 "g": "matsch_h",
 "k": "Nur auf den Höhen, Richtung Beerfelden, "
+},
+{
+"d": "2026-12-08",
+"g": "verlauf",
+"k": "Zum Anziehen: morgens %s Grad, mittags %"
+},
+{
+"d": "2026-12-08",
+"g": "gestern_waermer",
+"k": "Damit wird es rund 3 Grad wärmer als ges"
+},
+{
+"d": "2026-12-08",
+"g": "kein_ausflug",
+"k": "Der Odenwald ist morgen auch noch da. Wa"
+},
+{
+"d": "2026-12-08",
+"g": "tag",
+"k": "Am Mittwoch heißt es Jacke an – Regen un"
+},
+{
+"d": "2026-12-08",
+"g": "frost",
+"k": "In der Nacht zum Mittwoch wird es frosti"
+},
+{
+"d": "2026-12-08",
+"g": "kratzen",
+"k": "Also: morgens Scheiben kratzen!"
+},
+{
+"d": "2026-12-08",
+"g": "glaette_n",
+"k": "Mittwochfrüh heißt es aufpassen – Nässe "
+},
+{
+"d": "2026-12-08",
+"g": "matsch_h",
+"k": "Nur auf den Höhen, Richtung Beerfelden, "
+},
+{
+"d": "2026-12-08",
+"g": "mw_nacht",
+"k": "Kurz noch zur kommenden Nacht: "
+},
+{
+"d": "2026-12-08",
+"g": "mw_ruhig",
+"k": "Und wie’s morgen weitergeht, erfahrt ihr"
+},
+{
+"d": "2026-12-08",
+"g": "frage",
+"k": "Regnet es bei euch schon? Schreibt mir e"
+},
+{
+"d": "2026-12-08",
+"g": "folgen",
+"k": "Das Wetter kommt hier direkt von unserer"
+},
+{
+"d": "2026-12-08",
+"g": "dwd",
+"k": "Bevor es losgeht – vom Deutschen Wetterd"
+},
+{
+"d": "2026-12-08",
+"g": "r_kalt",
+"k": "Brrr! "
+},
+{
+"d": "2026-12-08",
+"g": "ueberg_heute2",
+"k": "Dann mal zum Wetter für heute. "
+},
+{
+"d": "2026-12-08",
+"g": "tag",
+"k": "Was bringt der Tag heute? Einzelne Schau"
+},
+{
+"d": "2026-12-08",
+"g": "schauerzeit",
+"k": "Ein Schirm schadet nicht, am Abend kann "
+},
+{
+"d": "2026-12-08",
+"g": "eistag_h",
+"k": "Auf den Höhen wird es ein Eistag, da tau"
+},
+{
+"d": "2026-12-08",
+"g": "nebel_m",
+"k": "Hier und da kann sich heute früh in den "
+},
+{
+"d": "2026-12-08",
+"g": "nebel_gefr",
+"k": "Der Nebel gefriert dabei – Raureif macht"
+},
+{
+"d": "2026-12-08",
+"g": "flocken_h",
+"k": "Auf den Höhen sind örtlich ein paar Floc"
 },
 {
 "d": "2026-12-08",
