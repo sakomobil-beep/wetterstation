@@ -1,6 +1,41 @@
 [
 {
 "d": "2026-12-05",
+"g": "glaette_r",
+"k": "Achtet morgens auf Reifglätte, vor allem"
+},
+{
+"d": "2026-12-05",
+"g": "kaltluft",
+"k": "Kleine Besonderheit: Nachts ist es diesm"
+},
+{
+"d": "2026-12-05",
+"g": "alltag",
+"k": "Für den Spaziergang: Mütze und Handschuh"
+},
+{
+"d": "2026-12-05",
+"g": "frage",
+"k": "Wer musste heute früh schon Scheiben kra"
+},
+{
+"d": "2026-12-05",
+"g": "folgen",
+"k": "Noch kein Follower? Ein Klick auf Folgen"
+},
+{
+"d": "2026-12-05",
+"g": "dwd",
+"k": "Bevor es losgeht – vom Deutschen Wetterd"
+},
+{
+"d": "2026-12-05",
+"g": "ueberg_heute2",
+"k": "Und nun zum Tag. "
+},
+{
+"d": "2026-12-05",
 "g": "tag",
 "k": "Heute kommen die Temperaturen kaum aus d"
 },
@@ -1891,88 +1926,28 @@
 },
 {
 "d": "2026-12-08",
+"g": "abend_gruss",
+"k": "Guten Abend aus dem Studio in Bad König!"
+},
+{
+"d": "2026-12-08",
 "g": "dwd",
-"k": "Wichtig zuerst: Der Deutsche Wetterdiens"
+"k": "Ein Hinweis vorab: Für unsere Gegend gel"
 },
 {
 "d": "2026-12-08",
-"g": "r_kalt",
-"k": "Tja, der Winter klopft an. "
+"g": "seit_kalt",
+"k": "Das war der kälteste Tag seit dem 6. Jan"
 },
 {
 "d": "2026-12-08",
-"g": "ueberg_heute2",
-"k": "Schauen wir, was der Tag bringt. "
-},
-{
-"d": "2026-12-08",
-"g": "tag",
-"k": "Was bringt der Tag heute? Gefrierenden R"
-},
-{
-"d": "2026-12-08",
-"g": "eistag_h",
-"k": "Oben auf den Höhen bleibt es ganztags un"
-},
-{
-"d": "2026-12-08",
-"g": "glatteis_t",
-"k": "Achtung: Gefrierender Regen – Glatteisge"
-},
-{
-"d": "2026-12-08",
-"g": "nebel_m",
-"k": "Hier und da kann sich heute früh in den "
-},
-{
-"d": "2026-12-08",
-"g": "nebel_gefr2",
-"k": "Der Nebel gefriert dabei – Raureif macht"
-},
-{
-"d": "2026-12-08",
-"g": "flocken_h",
-"k": "Auf den Höhen sind örtlich ein paar Floc"
-},
-{
-"d": "2026-12-08",
-"g": "verlauf",
-"k": "Am Morgen sind es %s Grad, mittags %s, a"
-},
-{
-"d": "2026-12-08",
-"g": "gestern_waermer",
-"k": "Das sind etwa 3 Grad mehr als gestern."
-},
-{
-"d": "2026-12-08",
-"g": "kein_ausflug",
-"k": "Wer heute nicht fahren muss, lässt das A"
-},
-{
-"d": "2026-12-08",
-"g": "tag",
-"k": "Am Mittwoch heißt es Jacke an – Regen un"
-},
-{
-"d": "2026-12-08",
-"g": "frost2",
-"k": "In der Nacht zum Mittwoch geht es in den"
-},
-{
-"d": "2026-12-08",
-"g": "kratzen",
-"k": "Eiskratzer also bereitlegen!"
-},
-{
-"d": "2026-12-08",
-"g": "hoch_ohne_zahl",
-"k": "Auf den Höhen ist es dagegen etwas frisc"
+"g": "nacht_temp",
+"k": "In den Tälern kühlt es ab auf minus 2 bi"
 },
 {
 "d": "2026-12-08",
 "g": "glaette_n",
-"k": "Vorsicht Mittwochfrüh: Die nassen Straße"
+"k": "Vorsicht morgen früh: Die nassen Straßen"
 },
 {
 "d": "2026-12-08",
@@ -1981,22 +1956,47 @@
 },
 {
 "d": "2026-12-08",
-"g": "mw_nacht",
-"k": "Kurz noch zur kommenden Nacht: "
+"g": "kratzen",
+"k": "Eiskratzer also bereitlegen!"
 },
 {
 "d": "2026-12-08",
-"g": "mw_ruhig",
-"k": "Und wie’s morgen weitergeht, erfahrt ihr"
+"g": "abend_ueberg_nacht",
+"k": "Werfen wir einen Blick auf die Nacht. "
 },
 {
 "d": "2026-12-08",
-"g": "frage",
-"k": "Regnet es bei euch schon? Schreibt mir e"
+"g": "abend_ueberg_morgen",
+"k": "Was bringt der nächste Tag? "
 },
 {
 "d": "2026-12-08",
-"g": "folgen",
-"k": "Kennt ihr jemanden im Odenwald, der imme"
+"g": "tag",
+"k": "Morgen gibt es Regen und Schneeregen, un"
+},
+{
+"d": "2026-12-08",
+"g": "alltag",
+"k": "Alles, was im Garten locker steht, besse"
+},
+{
+"d": "2026-12-08",
+"g": "folgen_abend",
+"k": "Noch kein Follower? Ein Klick auf Folgen"
+},
+{
+"d": "2026-12-08",
+"g": "abend_ende",
+"k": "Das war der Tag in Zahlen."
+},
+{
+"d": "2026-12-08",
+"g": "abend_gute_nacht",
+"k": "Schlaft gut – morgen früh bin ich mit de"
+},
+{
+"d": "2026-12-08",
+"g": "abend_live",
+"k": "Wer nachts mal nachschauen will: wetter-"
 }
 ]
