@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-08T01:41+01:00",
+ "stand": "2026-12-08T01:51+01:00",
  "nacht": {
   "von": "2026-12-07T18:00",
   "bis": "2026-12-08T10:00",
@@ -64,30 +64,30 @@
    "name": "Michelstadt"
   },
   "Erbach": {
-   "stufe": "schnee",
+   "stufe": "glatteis",
    "farbe": "rot",
-   "anteil": 60,
+   "anteil": 100,
    "tmin": -3.5,
    "arten": {
-    "keine": 40,
+    "keine": 0,
     "reif": 30,
     "naesse": 0,
     "schnee": 30,
-    "glatteis": 0
+    "glatteis": 40
    },
    "name": "Erbach"
   },
   "Mossautal": {
-   "stufe": "schnee",
+   "stufe": "glatteis",
    "farbe": "rot",
-   "anteil": 60,
+   "anteil": 100,
    "tmin": -4.6,
    "arten": {
-    "keine": 40,
+    "keine": 0,
     "reif": 30,
     "naesse": 0,
     "schnee": 30,
-    "glatteis": 0
+    "glatteis": 40
    },
    "name": "Mossautal"
   },
