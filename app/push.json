@@ -1,16 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "morgen-2026-12-03",
-   "themen": [
-    "morgen"
-   ],
-   "titel": "☀️ Guten Morgen, Odenwald!",
-   "text": "Heute 1 bis 5 Grad. Regen vormittags und nachmittags und abends.",
-   "url": "./",
-   "zeit": "2026-12-03T07:17:49+01:00"
-  },
-  {
    "id": "wissen-2026-12-03",
    "themen": [
     "video"
@@ -299,6 +289,16 @@
    "text": "Heute -5 bis 1 Grad. Regen vormittags und nachmittags und abends. Vorsicht, Glätte möglich!",
    "url": "./",
    "zeit": "2026-12-08T07:14:53+01:00"
+  },
+  {
+   "id": "dwd-000.b560bc0a-a3e6-4bc4-9e3e-29db59207018",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Markante Wetterwarnung: Markante Glätte",
+   "text": "Gültig heute 06:00 Uhr bis morgen 00:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-12-08T08:40:15+01:00"
   }
  ]
 }
