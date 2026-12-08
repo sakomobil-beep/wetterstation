@@ -1,16 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "abend-2026-12-03",
-   "themen": [
-    "video"
-   ],
-   "titel": "🌙 Abendvideo: So wird morgen",
-   "text": "Max mit dem Wetter für morgen im Odenwald.",
-   "url": "./#heute",
-   "zeit": "2026-12-03T19:13:50+01:00"
-  },
-  {
    "id": "video-2026-12-04",
    "themen": [
     "video"
@@ -299,7 +289,17 @@
    "titel": "⚠️ UNWETTERWARNUNG: Vorabinformation Glatteis",
    "text": "Gültig morgen 07:00 Uhr bis morgen 14:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
    "url": "./",
-   "zeit": "2026-12-08T10:21:14+01:00"
+   "zeit": "2026-12-08T10:48:12+01:00"
+  },
+  {
+   "id": "dwd-000.7a48f350-2af0-4d49-af93-50c3eab35e35",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Wetterwarnung: Frost",
+   "text": "Gültig heute 11:00 Uhr bis heute 16:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-12-08T10:48:12+01:00"
   }
  ]
 }
