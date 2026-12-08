@@ -7204,7 +7204,7 @@ function owRadar(o) {
   var nah = L.filter(function (r) { return r.t <= zeit + 150000 && r.t >= zeit - 600000; });   /* die letzten 10 Minuten bis zum Messzeitpunkt */
   if (!nah.length) return null;
   var nass = function (r) { return r.mitte >= 1 || r.max >= 3; }, jetzt = nah.filter(nass);
-  if (jetzt.length) {
+  if (jetzt.length >= Math.min(2, nah.length)) {   /* mind. 2 der letzten Radarbilder nass – einzelne Störpixel zählen nicht */
     var mmh = Math.max.apply(null, jetzt.map(function (r) { return r.mitte; })) * 12 / 100, t = o.t;
     var art = t !== null && t !== undefined && t <= 0 ? 'eis' : t !== null && t !== undefined && t <= 1.5 ? 'mix' : 'regen';
     var st = mmh >= 4 ? 'starker ' : mmh < 0.5 ? 'leichter ' : '';
