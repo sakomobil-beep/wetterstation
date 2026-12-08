@@ -1,71 +1,6 @@
 [
 {
 "d": "2026-12-07",
-"g": "frost",
-"k": "In der Nacht zum Mittwoch friert es, bis"
-},
-{
-"d": "2026-12-07",
-"g": "kratzen",
-"k": "Eiskratzer also bereitlegen!"
-},
-{
-"d": "2026-12-07",
-"g": "glatteis",
-"k": "Ganz wichtig: Morgens kann es Glatteis g"
-},
-{
-"d": "2026-12-07",
-"g": "alltag",
-"k": "Tipp: Gartenmöbel und Mülltonnen lieber "
-},
-{
-"d": "2026-12-07",
-"g": "folgen_abend",
-"k": "Folgt ihr uns eigentlich schon? Dann ver"
-},
-{
-"d": "2026-12-07",
-"g": "abend_ende",
-"k": "So viel für heute aus dem Studio."
-},
-{
-"d": "2026-12-07",
-"g": "abend_gute_nacht",
-"k": "Kommt gut durch die Nacht – bis morgen f"
-},
-{
-"d": "2026-12-07",
-"g": "abend_live",
-"k": "Alle Live-Werte gibt es auf wetter-badko"
-},
-{
-"d": "2026-12-07",
-"g": "dwd",
-"k": "Wichtig zuerst: Der Deutsche Wetterdiens"
-},
-{
-"d": "2026-12-07",
-"g": "ueberg_heute2",
-"k": "Kommen wir zum Wetter für heute. "
-},
-{
-"d": "2026-12-07",
-"g": "tag",
-"k": "Heute bleibt es den ganzen Tag frostig, "
-},
-{
-"d": "2026-12-07",
-"g": "nebel_w",
-"k": "Heute früh liegt in den Tälern Nebel bis"
-},
-{
-"d": "2026-12-07",
-"g": "verlauf",
-"k": "Der Verlauf: am Morgen %s Grad, mittags "
-},
-{
-"d": "2026-12-07",
 "g": "klima_kalt",
 "k": "Normal wären um diese Zeit eher 4 Grad."
 },
@@ -1998,5 +1933,70 @@
 "d": "2026-12-08",
 "g": "folgen",
 "k": "Kennt ihr jemanden im Odenwald, der imme"
+},
+{
+"d": "2026-12-08",
+"g": "abend_gruss",
+"k": "Guten Abend aus dem Studio in Bad König!"
+},
+{
+"d": "2026-12-08",
+"g": "dwd",
+"k": "Ein Hinweis vorab: Für unsere Gegend gel"
+},
+{
+"d": "2026-12-08",
+"g": "nacht_temp",
+"k": "In den Tälern geht es runter auf minus 2"
+},
+{
+"d": "2026-12-08",
+"g": "glatteis_t",
+"k": "Ganz wichtig: Morgen am Vormittag und am"
+},
+{
+"d": "2026-12-08",
+"g": "dwd_schnee",
+"k": "In der Nacht ist leichter Schneefall mög"
+},
+{
+"d": "2026-12-08",
+"g": "kratzen",
+"k": "Also: morgens Scheiben kratzen!"
+},
+{
+"d": "2026-12-08",
+"g": "abend_ueberg_nacht",
+"k": "Werfen wir einen Blick auf die Nacht. "
+},
+{
+"d": "2026-12-08",
+"g": "abend_ueberg_morgen",
+"k": "Jetzt der Blick nach vorn. "
+},
+{
+"d": "2026-12-08",
+"g": "tag",
+"k": "Morgen wird es ungemütlich: gefrierender"
+},
+{
+"d": "2026-12-08",
+"g": "folgen_abend",
+"k": "Kennt ihr jemanden im Odenwald, der wiss"
+},
+{
+"d": "2026-12-08",
+"g": "abend_ende",
+"k": "Das war es für heute von mir."
+},
+{
+"d": "2026-12-08",
+"g": "abend_gute_nacht",
+"k": "Macht’s gut und gute Nacht – wir sehen u"
+},
+{
+"d": "2026-12-08",
+"g": "abend_live",
+"k": "Wer nachts mal nachschauen will: wetter-"
 }
 ]

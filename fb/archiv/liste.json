@@ -1,6 +1,22 @@
 [
  {
   "datum": "2026-12-08",
+  "datei": "2026-12-08-abend.mp4",
+  "art": "abend",
+  "erstellt": "2026-12-08T18:08+00:00",
+  "special": false,
+  "warn": [
+   "Vorabinformation Unwetter vor Glatteis",
+   "Amtliche Warnung vor Markanter Glätte",
+   "Amtliche Warnung vor Frost für Bad König, Erbach, Lützelbach, Michelstadt, Mossautal, Oberzent, Reichelsheim",
+   "Amtliche Warnung vor Glätte",
+   "Amtliche Warnung vor Leichtem Schneefall",
+   "Amtliche Warnung vor Frost für Breuberg, Brensbach, Brombachtal, Fränkisch-Crumbach, Höchst"
+  ],
+  "dauer": 124.7
+ },
+ {
+  "datum": "2026-12-08",
   "datei": "2026-12-08-special.mp4",
   "art": "special",
   "erstellt": "2026-12-08T09:55+00:00",
