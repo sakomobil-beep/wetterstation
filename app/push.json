@@ -1,16 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "wissen-2026-12-03",
-   "themen": [
-    "video"
-   ],
-   "titel": "💡 Neue Folge Wetterwissen",
-   "text": "Max erklärt das Wetter – jetzt ansehen!",
-   "url": "./#heute",
-   "zeit": "2026-12-03T15:05:16+01:00"
-  },
-  {
    "id": "abend-2026-12-03",
    "themen": [
     "video"
@@ -299,6 +289,17 @@
    "text": "Gültig heute 06:00 Uhr bis morgen 00:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
    "url": "./",
    "zeit": "2026-12-08T08:46:20+01:00"
+  },
+  {
+   "id": "dwd-000.1c152196-13f2-40d0-ae06-0a7422bc4eea",
+   "themen": [
+    "warn",
+    "unwetter"
+   ],
+   "titel": "⚠️ UNWETTERWARNUNG: Vorabinformation Glatteis",
+   "text": "Gültig morgen 07:00 Uhr bis morgen 14:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-12-08T10:21:14+01:00"
   }
  ]
 }
