@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-08T02:31+01:00",
+ "stand": "2026-12-08T02:41+01:00",
  "datum": "2026-12-08",
  "stationen": 9,
  "waermster": {
@@ -37,7 +37,7 @@
   },
   "Michelstadt": {
    "tmax": -3.5,
-   "tmin": -3.8,
+   "tmin": -3.9,
    "regen": 0,
    "boe": 0
   },
@@ -73,9 +73,9 @@
   },
   "Bad König": {
    "tmax": -2.9,
-   "tmin": -3.3,
+   "tmin": -3.4,
    "regen": 0,
-   "boe": 2.4
+   "boe": 3.9
   }
  }
 }
