@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-08T22:41+01:00",
+ "stand": "2026-12-08T22:51+01:00",
  "nacht": {
   "von": "2026-12-08T18:00",
   "bis": "2026-12-09T10:00",
@@ -53,12 +53,12 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 100,
-   "tmin": -0.4,
+   "tmin": -0.3,
    "arten": {
     "keine": 0,
     "reif": 0,
-    "naesse": 30,
-    "schnee": 70,
+    "naesse": 45,
+    "schnee": 55,
     "glatteis": 0
    },
    "name": "Michelstadt"
@@ -95,7 +95,7 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 100,
-   "tmin": -2.0,
+   "tmin": -1.9,
    "arten": {
     "keine": 0,
     "reif": 0,
