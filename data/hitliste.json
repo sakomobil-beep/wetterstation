@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-08T08:42+01:00",
+ "stand": "2026-12-08T08:48+01:00",
  "datum": "2026-12-08",
  "stationen": 9,
  "waermster": {
@@ -24,7 +24,7 @@
  },
  "orte": {
   "Breuberg": {
-   "tmax": -2.4,
+   "tmax": -2.3,
    "tmin": -3.2,
    "regen": 0,
    "boe": 7.1
@@ -36,25 +36,25 @@
    "boe": 3.5
   },
   "Michelstadt": {
-   "tmax": -3.0,
+   "tmax": -2.9,
    "tmin": -3.9,
    "regen": 0,
    "boe": 2.1
   },
   "Mossautal": {
-   "tmax": -4.3,
+   "tmax": -4.1,
    "tmin": -5.4,
    "regen": 0,
    "boe": 9.3
   },
   "Oberzent": {
-   "tmax": -5.2,
+   "tmax": -5.0,
    "tmin": -6.1,
    "regen": 0,
    "boe": 5.5
   },
   "Reichelsheim": {
-   "tmax": -3.3,
+   "tmax": -3.2,
    "tmin": -4.4,
    "regen": 0,
    "boe": 1.8
