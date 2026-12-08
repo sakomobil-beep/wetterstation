@@ -1,16 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "wissen-2026-12-04",
-   "themen": [
-    "video"
-   ],
-   "titel": "💡 Neue Folge Wetterwissen",
-   "text": "Max erklärt das Wetter – jetzt ansehen!",
-   "url": "./#heute",
-   "zeit": "2026-12-04T15:04:48+01:00"
-  },
-  {
    "id": "abend-2026-12-04",
    "themen": [
     "video"
@@ -300,6 +290,16 @@
    "text": "Gültig morgen 00:00 Uhr bis morgen 06:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
    "url": "./",
    "zeit": "2026-12-08T12:59:26+01:00"
+  },
+  {
+   "id": "wissen-2026-12-08",
+   "themen": [
+    "video"
+   ],
+   "titel": "💡 Neue Folge Wetterwissen",
+   "text": "Max erklärt das Wetter – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-08T15:02:06+01:00"
   }
  ]
 }
