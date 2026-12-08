@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-08T06:41+01:00",
+ "stand": "2026-12-08T07:21+01:00",
  "nacht": {
   "von": "2026-12-07T18:00",
   "bis": "2026-12-08T10:00",
@@ -22,29 +22,29 @@
    "name": "Bad König"
   },
   "Breuberg": {
-   "stufe": "schnee",
-   "farbe": "rot",
-   "anteil": 60,
+   "stufe": "reif",
+   "farbe": "gelb",
+   "anteil": 45,
    "tmin": -4.2,
    "arten": {
-    "keine": 40,
+    "keine": 55,
     "reif": 30,
     "naesse": 0,
-    "schnee": 30,
+    "schnee": 15,
     "glatteis": 0
    },
    "name": "Breuberg"
   },
   "Höchst i.Odw.": {
-   "stufe": "schnee",
-   "farbe": "rot",
-   "anteil": 60,
-   "tmin": -3.6,
+   "stufe": "reif",
+   "farbe": "gelb",
+   "anteil": 45,
+   "tmin": -3.7,
    "arten": {
-    "keine": 40,
+    "keine": 55,
     "reif": 30,
     "naesse": 0,
-    "schnee": 30,
+    "schnee": 15,
     "glatteis": 0
    },
    "name": "Höchst"
@@ -78,24 +78,10 @@
    "name": "Erbach"
   },
   "Mossautal": {
-   "stufe": "schnee",
-   "farbe": "rot",
-   "anteil": 60,
-   "tmin": -4.9,
-   "arten": {
-    "keine": 40,
-    "reif": 30,
-    "naesse": 0,
-    "schnee": 30,
-    "glatteis": 0
-   },
-   "name": "Mossautal"
-  },
-  "Oberzent": {
    "stufe": "reif",
    "farbe": "gelb",
    "anteil": 45,
-   "tmin": -4.8,
+   "tmin": -4.9,
    "arten": {
     "keine": 55,
     "reif": 30,
@@ -103,74 +89,88 @@
     "schnee": 15,
     "glatteis": 0
    },
+   "name": "Mossautal"
+  },
+  "Oberzent": {
+   "stufe": "reif",
+   "farbe": "gelb",
+   "anteil": 30,
+   "tmin": -4.8,
+   "arten": {
+    "keine": 70,
+    "reif": 30,
+    "naesse": 0,
+    "schnee": 0,
+    "glatteis": 0
+   },
    "name": "Oberzent"
   },
   "Brombachtal": {
-   "stufe": "schnee",
-   "farbe": "rot",
-   "anteil": 60,
+   "stufe": "reif",
+   "farbe": "gelb",
+   "anteil": 45,
    "tmin": -4.4,
    "arten": {
-    "keine": 40,
+    "keine": 55,
     "reif": 30,
     "naesse": 0,
-    "schnee": 30,
+    "schnee": 15,
     "glatteis": 0
    },
    "name": "Brombachtal"
   },
   "Reichelsheim (Odenwald)": {
-   "stufe": "schnee",
-   "farbe": "rot",
-   "anteil": 60,
+   "stufe": "reif",
+   "farbe": "gelb",
+   "anteil": 45,
    "tmin": -3.8,
    "arten": {
-    "keine": 40,
+    "keine": 55,
     "reif": 30,
     "naesse": 0,
-    "schnee": 30,
+    "schnee": 15,
     "glatteis": 0
    },
    "name": "Reichelsheim"
   },
   "Fränkisch-Crumbach": {
-   "stufe": "schnee",
-   "farbe": "rot",
-   "anteil": 60,
+   "stufe": "reif",
+   "farbe": "gelb",
+   "anteil": 45,
    "tmin": -3.7,
    "arten": {
-    "keine": 40,
+    "keine": 55,
     "reif": 30,
     "naesse": 0,
-    "schnee": 30,
+    "schnee": 15,
     "glatteis": 0
    },
    "name": "Fränkisch-Crumbach"
   },
   "Brensbach": {
-   "stufe": "schnee",
-   "farbe": "rot",
-   "anteil": 60,
+   "stufe": "reif",
+   "farbe": "gelb",
+   "anteil": 45,
    "tmin": -3.8,
    "arten": {
-    "keine": 40,
+    "keine": 55,
     "reif": 30,
     "naesse": 0,
-    "schnee": 30,
+    "schnee": 15,
     "glatteis": 0
    },
    "name": "Brensbach"
   },
   "Lützelbach": {
-   "stufe": "schnee",
-   "farbe": "rot",
-   "anteil": 60,
+   "stufe": "reif",
+   "farbe": "gelb",
+   "anteil": 45,
    "tmin": -4.2,
    "arten": {
-    "keine": 40,
+    "keine": 55,
     "reif": 30,
     "naesse": 0,
-    "schnee": 30,
+    "schnee": 15,
     "glatteis": 0
    },
    "name": "Lützelbach"
