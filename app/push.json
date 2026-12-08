@@ -1,26 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "abend-2026-12-04",
-   "themen": [
-    "video"
-   ],
-   "titel": "🌙 Abendvideo: So wird morgen",
-   "text": "Max mit dem Wetter für morgen im Odenwald.",
-   "url": "./#heute",
-   "zeit": "2026-12-04T19:15:22+01:00"
-  },
-  {
-   "id": "video-2026-12-05",
-   "themen": [
-    "video"
-   ],
-   "titel": "🎬 Max ist da: Das Wetter für heute",
-   "text": "Das neue Morgenvideo für den ganzen Odenwald – jetzt ansehen!",
-   "url": "./#heute",
-   "zeit": "2026-12-05T08:15:26+01:00"
-  },
-  {
    "id": "morgen-2026-12-05",
    "themen": [
     "morgen"
@@ -300,6 +280,26 @@
    "text": "Max erklärt das Wetter – jetzt ansehen!",
    "url": "./#heute",
    "zeit": "2026-12-08T15:02:06+01:00"
+  },
+  {
+   "id": "dwd-000.018564f3-9e7a-4a17-88bb-ca7aae13d434",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Wetterwarnung: Glätte",
+   "text": "Gültig heute 15:19 Uhr bis morgen 00:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-12-08T15:21:18+01:00"
+  },
+  {
+   "id": "dwd-000.2f3d0074-45ff-44c5-8055-6dc2485876ab",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Wetterwarnung: Leichter Schneefall",
+   "text": "Gültig morgen 02:00 Uhr bis morgen 08:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-12-08T15:21:18+01:00"
   }
  ]
 }
