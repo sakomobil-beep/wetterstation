@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-08T03:01+01:00",
+ "stand": "2026-12-08T03:08+01:00",
  "datum": "2026-12-08",
  "stationen": 9,
  "waermster": {
@@ -8,26 +8,26 @@
  },
  "kaeltester": {
   "ort": "Oberzent",
-  "wert": -6.0
+  "wert": -6.1
  },
  "nassester": {
   "ort": "Breuberg",
   "wert": 0
  },
  "windigster": {
-  "ort": "Mossautal",
-  "wert": 6.1
+  "ort": "Breuberg",
+  "wert": 7.1
  },
  "nacht": {
   "ort": "Oberzent",
-  "wert": -6.0
+  "wert": -6.1
  },
  "orte": {
   "Breuberg": {
    "tmax": -3.1,
    "tmin": -3.2,
    "regen": 0,
-   "boe": 2.7
+   "boe": 7.1
   },
   "Höchst": {
    "tmax": -3.1,
@@ -42,14 +42,14 @@
    "boe": 0
   },
   "Mossautal": {
-   "tmax": -5.2,
+   "tmax": -5.0,
    "tmin": -5.4,
    "regen": 0,
    "boe": 6.1
   },
   "Oberzent": {
    "tmax": -5.4,
-   "tmin": -6.0,
+   "tmin": -6.1,
    "regen": 0,
    "boe": 5.5
   },
