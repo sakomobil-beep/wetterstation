@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-08T08:01+01:00",
+ "stand": "2026-12-08T08:08+01:00",
  "datum": "2026-12-08",
  "stationen": 9,
  "waermster": {
@@ -54,7 +54,7 @@
    "boe": 5.5
   },
   "Reichelsheim": {
-   "tmax": -3.4,
+   "tmax": -3.3,
    "tmin": -4.4,
    "regen": 0,
    "boe": 1.8
