@@ -1990,7 +1990,7 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
     <p class="note" id="tvMsg" hidden>Das Video wird gerade erstellt – schau gleich nochmal vorbei.</p>
   </section>
   <section class="chart" aria-label="Videothek">
-    <div class="hist-head"><div><div class="label">Alle Wetterberichte der letzten 7 Tage – morgens, abends, Wochenausblick und Monatsrückblick</div><h2 class="fc-h2">📼 Videothek</h2></div></div>
+    <div class="hist-head"><div><div class="label">Alle Wetterberichte der letzten 7 Tage – morgens, abends und Monatsrückblick</div><h2 class="fc-h2">📼 Videothek</h2></div></div>
     <div class="vt-grid" id="vtGrid"></div>
   </section>
   <section class="chart tv" id="wwCard" aria-label="Wetterwissen mit Max" hidden>
@@ -8812,7 +8812,7 @@ function odwHtml(V,I){
  h+='<div class="tq-card"><b style="font-size:.92rem">Täler-Höchstwert der letzten '+B.length+' Tage · Max\' Vorhersage gegen gemessen</b><div class="tq-bars" style="grid-template-columns:repeat('+B.length+',minmax(0,1fr));margin-top:10px">'+
  B.map(function(x){var d=new Date(x.d+'T12:00'),ok=nass(x.v)==nassI(x.i);return '<div class="tq-bar"><div class="p"><i style="height:'+ht(x.v.tal_max)+'px;background:#b5d4f4" title="vorhergesagt '+x.v.tal_max+'°"></i><i style="height:'+ht(x.i.tal_max)+'px;background:#185fa5" title="gemessen '+f(x.i.tal_max)+'°"></i></div><span class="'+(ok?'tq-ok':'tq-bad')+'">'+(ok?'✔':'✘')+'</span><span>'+TG[d.getDay()]+' '+d.getDate()+'.</span></div>'}).join('')+
  '</div><div class="tq-leg"><span><i style="background:#b5d4f4"></i>Max\' Vorhersage</span><span><i style="background:#185fa5"></i>gemessen</span><span class="tq-ok">✔ / ✘ Regen richtig</span></div></div>';
- h+='<p class="tq-note">Verglichen wird, was Max im letzten Video vor dem Tag vorhergesagt hat (Abendvideo um 19 Uhr, sonntags Wochenausblick), mit dem Mittel der Odenwald-Stationen: Täler = '+(g.i.tal_stationen||[]).join(', ')+'; Höhen = '+(g.i.hoch_stationen||[]).join(', ')+'. Regen gilt als gefallen ab 0,5 mm im Mittel oder 1 mm an einer Station. Treffer = Höchst- und Tiefstwert (Täler und Höhen) höchstens 2 bzw. 2,5 Grad daneben und Regen ja/nein richtig. Auswertung seit 03.12.2026, es zählen die letzten 14 Tage.</p>';
+ h+='<p class="tq-note">Verglichen wird, was Max im letzten Video vor dem Tag vorhergesagt hat (Abendvideo um 19 Uhr), mit dem Mittel der Odenwald-Stationen: Täler = '+(g.i.tal_stationen||[]).join(', ')+'; Höhen = '+(g.i.hoch_stationen||[]).join(', ')+'. Regen gilt als gefallen ab 0,5 mm im Mittel oder 1 mm an einer Station. Treffer = Höchst- und Tiefstwert (Täler und Höhen) höchstens 2 bzw. 2,5 Grad daneben und Regen ja/nein richtig. Auswertung seit 03.12.2026, es zählen die letzten 14 Tage.</p>';
  return h}
 function tqHtml(T){
  var TG=['So','Mo','Di','Mi','Do','Fr','Sa'],L=[];

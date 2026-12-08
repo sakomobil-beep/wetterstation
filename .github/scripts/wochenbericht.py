@@ -53,9 +53,8 @@ SOLL = [
     ('Mittagskarte', 'mittag', 'th_mittag', ALLE),
     ('Mittags-Story', 'mittagstory', None, ALLE),
     ('Wetterwissen', 'wissen', 'th_wissen', range(5)),
-    ('Abendvideo', 'abend', 'th_abendvideo', range(6)),
+    ('Abendvideo', 'abend', 'th_abendvideo', ALLE),   # 08.12.2026: auch sonntags
     ('Abend-Story / Abendbild', 'abendstory', 'th_abendstory', ALLE),
-    ('Wochenausblick', 'woche', 'th_woche', [6]),
 ]
 posts, hinweise = [], []
 soll_n = ist_n = 0

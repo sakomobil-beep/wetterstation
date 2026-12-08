@@ -12,7 +12,7 @@ def postzeiten(tag):
     wd = tag.isoweekday() % 7   # 0 = Sonntag wie in JavaScript
     L = [((8 if wd in (0, 6) else 7), 0, 'Morgenvideo'), (12, 0, 'Mittags-Story')]
     if 1 <= wd <= 5: L.append((15, 0, 'Wetterwissen'))
-    L.append((19, 0, 'Abendvideo') if wd != 0 else (20, 0, 'Wochenausblick'))
+    L.append((19, 0, 'Abendvideo'))   # 08.12.2026: auch sonntags 19 Uhr (Wochenausblick gestrichen)
     if tag.day == 1: L.append((21, 7, 'Monatsrückblick'))
     if tag.month == 12 and tag.day == 30: L.append((18, 0, 'Jahresrückblick'))
     return [(dt.datetime.combine(tag, dt.time(h, m), TZ), n) for h, m, n in L]

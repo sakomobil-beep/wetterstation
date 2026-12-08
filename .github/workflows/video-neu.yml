@@ -7,10 +7,10 @@ on:
   workflow_dispatch:
     inputs:
       art:
-        description: 'Welches Video? (tag = Morgenvideo, woche = Wochenausblick, thema = Themenvideo Max erklärt, mittag = Mittagsbeitrag mit der Kreiskarte, abend = Abendvideo aus dem Studio, special-test = Probe-Special bei extremem Gewitter (fb/special-test.mp4, nie gepostet), monat = Monatsrückblick, wissen = Wetterwissen mit Max)'
+        description: 'Welches Video? (tag = Morgenvideo, thema = Themenvideo Max erklärt, mittag = Mittagsbeitrag mit der Kreiskarte, abend = Abendvideo aus dem Studio, special-test = Probe-Special bei extremem Gewitter (fb/special-test.mp4, nie gepostet), monat = Monatsrückblick, wissen = Wetterwissen mit Max)'
         default: 'tag'
         type: choice
-        options: [tag, stories, woche, thema, mittag, abend, monat, wissen, premiere, polarwirbel, vulkan, sommer, special-test, warnbild, vorstellung, vorstellung2, vorstellung3, glatteis-test]
+        options: [tag, stories, thema, mittag, abend, monat, wissen, premiere, polarwirbel, vulkan, sommer, special-test, warnbild, vorstellung, vorstellung2, vorstellung3, glatteis-test]
       bdkng:
         description: 'Probe: BDKNG-Partner-Hinweis am Schluss (nur Probevideo, 05.12.2026)'
         default: false

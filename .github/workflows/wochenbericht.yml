@@ -1,10 +1,10 @@
 name: Wochenbericht (Gesundheit)
 
-# 22.11.2026: jeden Sonntag nach dem Wochenausblick – Posts, fehlgeschlagene Abläufe und Datenlücken der Woche.
+# 22.11.2026: jeden Sonntag nach dem Abendvideo (bis 06.12.2026: nach dem Wochenausblick) – Posts, fehlgeschlagene Abläufe und Datenlücken der Woche.
 # Liest nur, schreibt nur data/gesundheit.json. Push nur, wenn es Hinweise gibt.
 on:
   schedule:
-    - cron: '40 20 * * 0'   # Sonntag 21:40 Uhr Winterzeit / 22:40 Uhr Sommerzeit (nach dem Wochenausblick um 20 Uhr)
+    - cron: '40 20 * * 0'   # Sonntag 21:40 Uhr Winterzeit / 22:40 Uhr Sommerzeit (nach dem Abendvideo um 19 Uhr)
   workflow_dispatch:
     inputs:
       push:

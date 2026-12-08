@@ -363,9 +363,8 @@ def main():
         time.sleep(int(os.environ.get('FB_WARTEN', '90')))
         if frisch_gepostet('tag', heute): return
         if senden('post.jpg', j['text'], 'tag'): M['tag'] = heute
-    elif modus == 'abend':   # Abendvideo aus dem Studio, Mo–Sa ab 19 Uhr; der ausführliche Abendtext ist die Beschreibung
+    elif modus == 'abend':   # Abendvideo aus dem Studio, täglich ab 19 Uhr (seit 08.12.2026 auch sonntags, Wochenausblick gestrichen); der ausführliche Abendtext ist die Beschreibung
         jetzt = dt.datetime.now(TZ)
-        if jetzt.weekday() == 6: print('Sonntags kommt der Wochenausblick – kein Abendvideo.'); return
         if jetzt.hour < 19: print('Abendvideo erst ab 19 Uhr.'); return
         j = json.load(open(os.path.join(FB, 'abend.json'), encoding='utf-8'))
         if not j.get('erstellt', '').startswith(heute): print('Abendtext ist nicht von heute – übersprungen.'); return

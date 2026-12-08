@@ -651,7 +651,7 @@ def morgen_kurz(a, b, rnd, heute):
     elif b['tmax'] - a['tmax'] >= 5: was = 'deutlich milder'
     elif a['tmax'] - b['tmax'] >= 5: was = 'deutlich kälter'
     elif b.get('sonne', 0) >= 5 and a.get('sonne', 0) < 2: was = 'deutlich freundlicher'
-    abend = 'heute Abend um 20 Uhr im Wochenausblick' if heute.weekday() == 6 else 'heute Abend um 19 Uhr im Abendausblick'
+    abend = 'heute Abend um 19 Uhr im Abendausblick'   # 08.12.2026: auch sonntags (Wochenausblick gestrichen)
     if was:
         return frisch(rnd, 'mw_wechsel', ['Morgen wird’s %s – mehr dazu %s.' % (was, abend),
                                           'Und morgen? Da wird’s %s. Alles Genaue gibt’s %s.' % (was, abend),
