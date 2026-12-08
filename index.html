@@ -2538,8 +2538,8 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
   </div>
 
   <p class="foot" id="ortLinks">Wetter im Odenwald, live gemessen: <a href="michelstadt.html">Michelstadt</a> · <a href="hoechst.html">Höchst</a> · <a href="breuberg.html">Breuberg</a> · <a href="mossautal.html">Mossautal</a> · <a href="oberzent.html">Oberzent</a> · <a href="reichelsheim.html">Reichelsheim</a> · <a href="brombachtal.html">Brombachtal</a> · <a href="luetzelbach.html">Lützelbach</a></p>
-  <!-- SEO-JETZT ANFANG --><p class="foot" id="seoJetzt" data-std="08.12.2026 19">Aktuell in Bad König (eigene Station, 18:56 Uhr): 0,5 °C, 86 % Luftfeuchte, windstill, Luftdruck 1033 hPa, Regen heute 0,0 l/m².</p><!-- SEO-JETZT ENDE -->
-  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 08.12.2026, 18:42 Uhr</span></p>
+  <!-- SEO-JETZT ANFANG --><p class="foot" id="seoJetzt" data-std="08.12.2026 18">Aktuell in Bad König (eigene Station, 17:56 Uhr): 0,5 °C, 86 % Luftfeuchte, windstill, Luftdruck 1033 hPa, Regen heute 0,0 l/m².</p><!-- SEO-JETZT ENDE -->
+  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 08.12.2026, 19:15 Uhr</span></p>
 
 </div>
 
@@ -7210,8 +7210,8 @@ function owZeichnen() {
    5-Min.-Schritte, ca. 1 h zurück und 2 h Vorhersage) je Ort, alle 5 Min. Niederschlag am Ort ersetzt das Modell-Symbol; die Art
    bestimmt die gemessene Temperatur der Station: bis 0 °C Eisregen (roter Rand = Glätte), bis 1,5 °C Schneeregen, sonst Regen. */
 var OWR = { at: 0, busy: false, d: {} };
-/* 08.12.2026 (Kingman): Radar nur noch im eigenen Reiter „📡 Radar“ – VORSCHAU mit ?radar=vorschau (bis zur Freigabe) */
-var OW_RADAR_TAB = /[?&]radar=vorschau/.test(location.search);
+/* 08.12.2026 (Kingman, „ja einbauen“): Radar nur noch im eigenen Reiter „📡 Radar“ – die anderen Reiter zeigen kein Radar mehr */
+var OW_RADAR_TAB = true;
 function owRadarKurz(rd) { return !rd ? 'trocken' : rd.bald ? rd.p.replace(/^(Regen|Niederschlag) /, '') : rd.eis ? 'Eisregen' : rd.ic === 'sleet' ? 'Schneeregen' : rd.mmh >= 4 ? 'starker Regen' : rd.mmh < 0.5 ? 'leichter Regen' : 'Regen'; }
 function owRadarLaden() {
   if (OWR.busy || Date.now() - OWR.at < 300000 || !OW.d || !OW.d.orte) return;
@@ -7546,7 +7546,8 @@ setInterval(function () { if (currentTab === 'odenwald' && !document.hidden) owL
     if (k === 'radar') {   /* 08.12.2026: Rangliste „Wo fällt gerade etwas?“ */
       $('owaTitel').textContent = 'Wo fällt gerade etwas?';
       var R = d.orte.map(function (o) { var r = owAlt(o) ? null : owRadar(o); return { o: o, r: r, s: !r ? 0 : r.bald ? 1 : r.eis ? 5 : r.ic === 'sleet' ? 4 : 2 + Math.min(1, (r.mmh || 0) / 4) }; });
-      R.sort(function (a, b) { return b.s - a.s || ((b.r && b.r.mmh) || 0) - ((a.r && a.r.mmh) || 0); });
+      var mi = function (x) { var m = x.r && x.r.bald && x.r.p.match(/(\d+) Min/); return m ? +m[1] : 0; };
+      R.sort(function (a, b) { return b.s - a.s || ((b.r && b.r.mmh) || 0) - ((a.r && a.r.mmh) || 0) || mi(a) - mi(b); });
       $('owaListe').innerHTML = R.map(function (x) {
         return '<div class="owa-z' + (OW.sel === x.o.name ? ' sel' : '') + '" data-ow="' + esc(x.o.name) + '"><span class="owa-nr">' + (!x.r ? '·' : x.r.bald ? '⏳' : x.r.eis ? '🧊' : x.r.ic === 'sleet' ? '🌨️' : '🌧️') + '</span><span>' + esc(x.o.name.replace(' i. Odw.', '')) +
           ' <small class="ow-mut">' + x.o.el + ' m</small></span><b style="background:' + (x.r ? x.r.f : '#9aa5ab') + '">' + (OWR.at && !(OWR.busy && !OWR.d[x.o.name]) ? owRadarKurz(x.r) : 'lädt …') + '</b></div>';
