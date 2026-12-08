@@ -580,8 +580,11 @@ def winter_saetze(d, wann, rnd):
     elif (N.get('nacht_matsch') or N.get('matsch')) and not N.get('schnee_tal') and not N.get('nacht_schnee'):   # 07.12.2026: Höhen-Schneematsch
         zm = morgens if N.get('nacht_matsch') else (tagwort or 'tagsüber')
         # 08.12.2026 (Kingman): ausdrücklich dazusagen, dass der Schnee nur die Höhenlagen betrifft
-        out.insert(1 if out else 0, frisch(rnd, 'matsch_h', ['Nur auf den Höhen, Richtung Beerfelden, gibt es %s etwas Schnee und Schneematsch – in den Tälern bleibt es bei Regen.' % zm,
-                                                             'Schnee gibt es %s nur oben auf den Höhen, dort etwas Schneematsch – in den Tälern fällt Regen.' % zm]))
+        # 08.12.2026 (Kingman): Tal-Teil nach der Einstufung – bei gefrierendem Regen nicht „bleibt es bei Regen“
+        tal_ = 'fällt gefrierender Regen' if (N.get('gefr') or N.get('nacht_gefr')) else 'fällt Schneeregen' if (N.get('mix') or N.get('nacht_mix')) else 'bleibt es bei Regen'
+        tal2 = 'gefrierender Regen' if (N.get('gefr') or N.get('nacht_gefr')) else 'Schneeregen' if (N.get('mix') or N.get('nacht_mix')) else 'Regen'
+        out.insert(1 if out else 0, frisch(rnd, 'matsch_h', ['Nur auf den Höhen, Richtung Beerfelden, gibt es %s etwas Schnee und Schneematsch – in den Tälern %s.' % (zm, tal_),
+                                                             'Schnee gibt es %s nur oben auf den Höhen, dort etwas Schneematsch – in den Tälern fällt %s.' % (zm, tal2)]))
     elif N.get('flocken_h') and not N.get('schnee_tal') and not (d.get('hoch') or {}).get('schnee'):   # 08.12.2026: nur einzelne Modelle sehen Schnee oben
         out.append(frisch(rnd, 'flocken_h', ['Auf den Höhen sind örtlich ein paar Flocken möglich.', 'Oben auf den Höhen kann es örtlich auch mal ein paar Flocken geben.'], tage=3))
     out = out[:2]   # höchstens zwei Hinweise: Glätte vor Nebel vor Kaltluft
@@ -845,7 +848,10 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=Fa
     if H:
         L_ = d.get('lage') or {}; glatt_schon = L_.get('glaette', 'keine') != 'keine' or L_.get('gefr')   # (2) Glätte nur einmal
         viele_zahlen = s.count('Grad') >= 3   # (6) Zahlen sparen
-        if H['schnee']:
+        hoehe_schon = bool(re.search(r'Höhen[^.!?]*Schnee|Schnee[^.!?]*Höhen', s))   # 08.12.2026 (Kingman): Höhen-Schnee nur einmal sagen
+        if H['schnee'] and hoehe_schon:
+            if (H.get('schnee_cm') or 0) >= 1: s += ' Auf den Höhen sind %s Neuschnee drin.' % cm_txt(H['schnee_cm'])
+        elif H['schnee']:
             s += ' ' + rnd.choice(['Auf den Höhen, etwa rund um Beerfelden, kann es dabei schneien%s.' % ('' if glatt_schon else ' – da wird es glatt'),
                                     'Oben auf den Höhen, Richtung Oberzent, fällt das Ganze als Schnee. Also vorsichtig fahren!',
                                     'Und wer hoch hinaus muss: Auf den Odenwaldhöhen ist Schnee drin, bei rund %s Grad.' % zahl(H['tmax'])])
@@ -871,6 +877,12 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=Fa
     ernst = L2.get('glaette') == 'glatteis' or L2.get('gefr') or N2.get('schnee_tal') or d.get('boe', 0) >= 65
     al = '' if ernst else alltag(d, wann, rnd)   # 27.11.2026 Idee 4
     tag_, nacht_, hoehen_, winter_ = s[:i0], s[i0:i1], s[i1:i2], s[i2:i3]
+    # 08.12.2026 (Kingman): Höhen-Schnee nur einmal – sagt es schon der Winter-Satz (mit Tal-Hinweis), fällt der allgemeine Höhen-Schneesatz weg
+    HS_ = r'Höhen[^.!?]*(Schnee|schneien)|(Schnee|schneien)[^.!?]*Höhen'
+    if re.search(HS_, winter_):
+        sz = re.split(r'(?<=[.!?])\s+', hoehen_.strip())
+        sz = [x for x in sz if x and not re.search(HS_, x) and x != 'Also vorsichtig fahren!']
+        hoehen_ = (' ' + ' '.join(sz).replace('Dort sind ', 'Auf den Höhen sind ')) if sz else ''
     if nur_nacht: return homogen((nacht_ + winter_).strip())
     if nacht_vorn and (nacht_.strip() or winter_.strip()):   # 07.12.2026: erst die Nacht davor, dann der Tag
         return homogen((nacht_ + winter_).strip() + ' ' + (tag_ + hoehen_ + al).strip())
