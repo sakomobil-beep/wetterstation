@@ -1,111 +1,6 @@
 [
 {
 "d": "2026-12-05",
-"g": "abend_ueberg_nacht",
-"k": "Werfen wir einen Blick auf die Nacht. "
-},
-{
-"d": "2026-12-05",
-"g": "abend_ueberg_morgen",
-"k": "Was bringt der nächste Tag? "
-},
-{
-"d": "2026-12-05",
-"g": "tag",
-"k": "Morgen erwarten wir nach Nebel am Morgen"
-},
-{
-"d": "2026-12-05",
-"g": "alltag",
-"k": "Wer rausgeht, packt sich am besten warm "
-},
-{
-"d": "2026-12-05",
-"g": "tag",
-"k": "Dann bleibt es kühl: Nebel, höchstens 2 "
-},
-{
-"d": "2026-12-05",
-"g": "frost",
-"k": "In der Nacht zum Montag geht es runter a"
-},
-{
-"d": "2026-12-05",
-"g": "kratzen",
-"k": "Wer früh losmuss: Zeit zum Kratzen einpl"
-},
-{
-"d": "2026-12-05",
-"g": "glaette_r",
-"k": "Achtet morgens auf Reifglätte, vor allem"
-},
-{
-"d": "2026-12-05",
-"g": "nebel_w",
-"k": "Im Mümlingtal hängt morgens der Nebel bi"
-},
-{
-"d": "2026-12-05",
-"g": "folgen_abend",
-"k": "Noch kein Follower? Ein Klick auf Folgen"
-},
-{
-"d": "2026-12-05",
-"g": "abend_ende",
-"k": "Und damit Feierabend hier im Studio."
-},
-{
-"d": "2026-12-05",
-"g": "abend_gute_nacht",
-"k": "Gute Nacht, Odenwald – bis morgen früh!"
-},
-{
-"d": "2026-12-05",
-"g": "abend_live",
-"k": "Wer nachts mal nachschauen will: wetter-"
-},
-{
-"d": "2026-12-05",
-"g": "dwd",
-"k": "Bevor es losgeht – vom Deutschen Wetterd"
-},
-{
-"d": "2026-12-05",
-"g": "ueberg_heute2",
-"k": "Dann mal zum Wetter für heute. "
-},
-{
-"d": "2026-12-05",
-"g": "tag",
-"k": "Heute kommen die Temperaturen kaum aus d"
-},
-{
-"d": "2026-12-05",
-"g": "verlauf",
-"k": "Am Morgen sind es %s Grad, mittags %s, a"
-},
-{
-"d": "2026-12-05",
-"g": "ueberg_tipp",
-"k": "Und wenn ihr noch nichts vorhabt: "
-},
-{
-"d": "2026-12-05",
-"g": "ueberg_morgen2",
-"k": "Kurzer Blick nach vorn. "
-},
-{
-"d": "2026-12-05",
-"g": "tag",
-"k": "Morgen, am Sonntag, wird es nach Nebel a"
-},
-{
-"d": "2026-12-05",
-"g": "frost2",
-"k": "In der Nacht zum Sonntag gibt es Frost: "
-},
-{
-"d": "2026-12-05",
 "g": "kratzen",
 "k": "Wer früh losmuss: Zeit zum Kratzen einpl"
 },
@@ -1968,6 +1863,111 @@
 "d": "2026-12-08",
 "g": "kratzen",
 "k": "Eiskratzer also bereitlegen!"
+},
+{
+"d": "2026-12-08",
+"g": "glaette_s",
+"k": "Mit dem Schnee wird es Mittwochfrüh auch"
+},
+{
+"d": "2026-12-08",
+"g": "matsch_h",
+"k": "Oben auf den Höhen kann am Mittwoch etwa"
+},
+{
+"d": "2026-12-08",
+"g": "mw_nacht",
+"k": "Kurz noch zur kommenden Nacht: "
+},
+{
+"d": "2026-12-08",
+"g": "mw_ruhig",
+"k": "Und wie’s morgen weitergeht, erfahrt ihr"
+},
+{
+"d": "2026-12-08",
+"g": "frage",
+"k": "Regnet es bei euch schon? Schreibt mir e"
+},
+{
+"d": "2026-12-08",
+"g": "folgen",
+"k": "Kennt ihr jemanden im Odenwald, der imme"
+},
+{
+"d": "2026-12-08",
+"g": "dwd",
+"k": "Wichtig zuerst: Der Deutsche Wetterdiens"
+},
+{
+"d": "2026-12-08",
+"g": "r_kalt",
+"k": "Tja, der Winter klopft an. "
+},
+{
+"d": "2026-12-08",
+"g": "ueberg_heute2",
+"k": "Schauen wir, was der Tag bringt. "
+},
+{
+"d": "2026-12-08",
+"g": "tag",
+"k": "Was bringt der Tag heute? Gefrierenden R"
+},
+{
+"d": "2026-12-08",
+"g": "eistag_h",
+"k": "Oben auf den Höhen bleibt es ganztags un"
+},
+{
+"d": "2026-12-08",
+"g": "glatteis_t",
+"k": "Achtung: Gefrierender Regen – Glatteisge"
+},
+{
+"d": "2026-12-08",
+"g": "nebel_m",
+"k": "Hier und da kann sich heute früh in den "
+},
+{
+"d": "2026-12-08",
+"g": "nebel_gefr2",
+"k": "Der Nebel gefriert dabei – Raureif macht"
+},
+{
+"d": "2026-12-08",
+"g": "verlauf",
+"k": "Am Morgen sind es %s Grad, mittags %s, a"
+},
+{
+"d": "2026-12-08",
+"g": "gestern_waermer",
+"k": "Das sind etwa 3 Grad mehr als gestern."
+},
+{
+"d": "2026-12-08",
+"g": "kein_ausflug",
+"k": "Straßen und Wege können heute glatt sein"
+},
+{
+"d": "2026-12-08",
+"g": "tag",
+"k": "Am Mittwoch heißt es Jacke an – Regen un"
+},
+{
+"d": "2026-12-08",
+"g": "frost2",
+"k": "In der Nacht zum Mittwoch geht es in den"
+},
+{
+"d": "2026-12-08",
+"g": "kratzen",
+"k": "Eiskratzer also bereitlegen!"
+},
+{
+"d": "2026-12-08",
+"g": "hoch_ohne_zahl",
+"k": "Auf den Höhen ist es dagegen etwas frisc"
 },
 {
 "d": "2026-12-08",
