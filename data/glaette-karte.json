@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T01:41+01:00",
+ "stand": "2026-12-09T01:51+01:00",
  "nacht": {
   "von": "2026-12-08T18:00",
   "bis": "2026-12-09T10:00",
@@ -78,7 +78,7 @@
    "name": "Erbach"
   },
   "Mossautal": {
-   "stufe": "schnee",
+   "stufe": "glatteis",
    "farbe": "rot",
    "anteil": 100,
    "tmin": -1.9,
@@ -86,13 +86,13 @@
     "keine": 0,
     "reif": 0,
     "naesse": 30,
-    "schnee": 70,
-    "glatteis": 0
+    "schnee": 30,
+    "glatteis": 40
    },
    "name": "Mossautal"
   },
   "Oberzent": {
-   "stufe": "schnee",
+   "stufe": "glatteis",
    "farbe": "rot",
    "anteil": 100,
    "tmin": -1.9,
@@ -100,8 +100,8 @@
     "keine": 0,
     "reif": 0,
     "naesse": 30,
-    "schnee": 70,
-    "glatteis": 0
+    "schnee": 30,
+    "glatteis": 40
    },
    "name": "Oberzent"
   },
@@ -120,7 +120,7 @@
    "name": "Brombachtal"
   },
   "Reichelsheim (Odenwald)": {
-   "stufe": "schnee",
+   "stufe": "glatteis",
    "farbe": "rot",
    "anteil": 100,
    "tmin": -0.9,
@@ -128,8 +128,8 @@
     "keine": 0,
     "reif": 0,
     "naesse": 30,
-    "schnee": 70,
-    "glatteis": 0
+    "schnee": 30,
+    "glatteis": 40
    },
    "name": "Reichelsheim"
   },
