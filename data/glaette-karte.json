@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T06:41+01:00",
+ "stand": "2026-12-09T07:21+01:00",
  "nacht": {
   "von": "2026-12-08T18:00",
   "bis": "2026-12-09T10:00",
@@ -10,11 +10,11 @@
   "Bad König": {
    "stufe": "schnee",
    "farbe": "rot",
-   "anteil": 70,
+   "anteil": 100,
    "tmin": -0.3,
    "arten": {
-    "keine": 30,
-    "reif": 0,
+    "keine": 0,
+    "reif": 30,
     "naesse": 0,
     "schnee": 70,
     "glatteis": 0
@@ -42,8 +42,8 @@
    "tmin": -0.3,
    "arten": {
     "keine": 0,
-    "reif": 0,
-    "naesse": 30,
+    "reif": 30,
+    "naesse": 0,
     "schnee": 70,
     "glatteis": 0
    },
