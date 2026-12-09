@@ -1,21 +1,6 @@
 [
 {
 "d": "2026-12-07",
-"g": "verlauf",
-"k": "Der Verlauf: am Morgen %s Grad, mittags "
-},
-{
-"d": "2026-12-07",
-"g": "klima_kalt",
-"k": "Normal wären um diese Zeit eher 4 Grad."
-},
-{
-"d": "2026-12-07",
-"g": "erst_eis",
-"k": "Das wäre übrigens der erste Eistag in di"
-},
-{
-"d": "2026-12-07",
 "g": "kein_ausflug",
 "k": "Habt ihr heute einen Ausflug vor? Versch"
 },
@@ -1998,5 +1983,20 @@
 "d": "2026-12-09",
 "g": "folgen",
 "k": "Ihr schaut gerade zum ersten Mal zu? Dan"
+},
+{
+"d": "2026-12-09",
+"g": "wissen_intro",
+"k": "Wetterwissen mit Max – schön, dass ihr d"
+},
+{
+"d": "2026-12-09",
+"g": "wissen_ende",
+"k": "Habt ihr das gewusst? Schreibt’s mir in "
+},
+{
+"d": "2026-12-09",
+"g": "wissen_thema",
+"k": "Unser Thema heute: %s"
 }
 ]
