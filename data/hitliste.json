@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T08:31+01:00",
+ "stand": "2026-12-09T08:41+01:00",
  "datum": "2026-12-09",
  "stationen": 9,
  "waermster": {
@@ -30,7 +30,7 @@
    "boe": 11.4
   },
   "Höchst": {
-   "tmax": 0.6,
+   "tmax": 0.7,
    "tmin": -0.3,
    "regen": 0,
    "boe": 7.2
@@ -54,13 +54,13 @@
    "boe": 21.9
   },
   "Reichelsheim": {
-   "tmax": -0.1,
+   "tmax": 0.0,
    "tmin": -0.8,
    "regen": 0,
    "boe": 7.2
   },
   "Brombachtal": {
-   "tmax": 0.0,
+   "tmax": 0.1,
    "tmin": -0.7,
    "regen": 0,
    "boe": 20.2
