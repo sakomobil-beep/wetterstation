@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T09:11+01:00",
+ "stand": "2026-12-09T09:21+01:00",
  "datum": "2026-12-09",
  "stationen": 9,
  "waermster": {
@@ -39,7 +39,7 @@
    "tmax": 0.4,
    "tmin": -0.6,
    "regen": 0,
-   "boe": 2.7
+   "boe": 6.8
   },
   "Mossautal": {
    "tmax": -0.6,
@@ -60,7 +60,7 @@
    "boe": 7.2
   },
   "Brombachtal": {
-   "tmax": 0.2,
+   "tmax": 0.3,
    "tmin": -0.7,
    "regen": 0,
    "boe": 20.2
@@ -75,7 +75,7 @@
    "tmax": 1.0,
    "tmin": -0.1,
    "regen": 0,
-   "boe": 3.2
+   "boe": 3.9
   }
  }
 }
