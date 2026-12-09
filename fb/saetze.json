@@ -1,76 +1,6 @@
 [
 {
 "d": "2026-12-07",
-"g": "kein_ausflug",
-"k": "Habt ihr heute einen Ausflug vor? Versch"
-},
-{
-"d": "2026-12-07",
-"g": "tag",
-"k": "Am Dienstag zeigt sich das Wetter nass, "
-},
-{
-"d": "2026-12-07",
-"g": "frost2",
-"k": "In der Nacht zum Dienstag geht es in den"
-},
-{
-"d": "2026-12-07",
-"g": "kratzen",
-"k": "Wer früh losmuss: Zeit zum Kratzen einpl"
-},
-{
-"d": "2026-12-07",
-"g": "eistag_h",
-"k": "Oben auf den Höhen bleibt es ganztags un"
-},
-{
-"d": "2026-12-07",
-"g": "glatteis_t",
-"k": "Ganz wichtig: Am Vormittag fällt gefrier"
-},
-{
-"d": "2026-12-07",
-"g": "nebel_m",
-"k": "Hier und da kann sich morgens in den Täl"
-},
-{
-"d": "2026-12-07",
-"g": "nebel_gefr",
-"k": "Bei Frost gefriert der Nebel: Es gibt Ra"
-},
-{
-"d": "2026-12-07",
-"g": "matsch_h",
-"k": "Auf den Höhen, Richtung Beerfelden, gibt"
-},
-{
-"d": "2026-12-07",
-"g": "mw_nacht",
-"k": "Ein Blick auf die Nacht: "
-},
-{
-"d": "2026-12-07",
-"g": "mw_wechsel",
-"k": "Morgen wird’s nass und ungemütlich – meh"
-},
-{
-"d": "2026-12-07",
-"g": "frage",
-"k": "Aus welchem Ort im Odenwald schaut ihr z"
-},
-{
-"d": "2026-12-07",
-"g": "folgen",
-"k": "Ein Daumen hoch und ein Follow – damit h"
-},
-{
-"d": "2026-12-07",
-"g": "abend_gruss",
-"k": "Schön, dass ihr einschaltet: Max hier mi"
-},
-{
-"d": "2026-12-07",
 "g": "dwd",
 "k": "Erst das Wichtige: Der Deutsche Wetterdi"
 },
@@ -1998,5 +1928,75 @@
 "d": "2026-12-09",
 "g": "wissen_thema",
 "k": "Unser Thema heute: %s"
+},
+{
+"d": "2026-12-09",
+"g": "dwd",
+"k": "Kurz vorweg: Vom Deutschen Wetterdienst "
+},
+{
+"d": "2026-12-09",
+"g": "ueberg_heute2",
+"k": "Kommen wir zum Wetter für heute. "
+},
+{
+"d": "2026-12-09",
+"g": "tag",
+"k": "Heute gibt es Regen und Schneeregen, und"
+},
+{
+"d": "2026-12-09",
+"g": "glaette_n",
+"k": "Vorsicht heute früh: Die nassen Straßen "
+},
+{
+"d": "2026-12-09",
+"g": "matsch_h",
+"k": "Nur auf den Höhen, Richtung Beerfelden, "
+},
+{
+"d": "2026-12-09",
+"g": "alltag",
+"k": "Wer viel unterwegs ist: Regenjacke einpa"
+},
+{
+"d": "2026-12-09",
+"g": "verlauf",
+"k": "Der Verlauf: am Morgen %s Grad, mittags "
+},
+{
+"d": "2026-12-09",
+"g": "gestern_waermer",
+"k": "Spürbar milder als gestern – gut 3 Grad "
+},
+{
+"d": "2026-12-09",
+"g": "ueberg_tipp",
+"k": "Was könnt ihr heute machen? "
+},
+{
+"d": "2026-12-09",
+"g": "tag",
+"k": "Am Donnerstag gibt es Regen bei Höchstwe"
+},
+{
+"d": "2026-12-09",
+"g": "alltag",
+"k": "Tipp: Gartenmöbel und Mülltonnen lieber "
+},
+{
+"d": "2026-12-09",
+"g": "mw_ruhig",
+"k": "Wie’s morgen wird, verrate ich euch heut"
+},
+{
+"d": "2026-12-09",
+"g": "frage",
+"k": "Passt meine Vorhersage bei euch? Sagt’s "
+},
+{
+"d": "2026-12-09",
+"g": "folgen",
+"k": "Bei Warnungen melden wir uns sofort – fo"
 }
 ]
