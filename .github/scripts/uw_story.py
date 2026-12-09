@@ -29,6 +29,7 @@ def nominativ(t):
                  ('HEFTIGEM ', 'HEFTIGER '), ('STARKEM SCHNEEFALL', 'STARKER SCHNEEFALL'), ('SCHWEREM GEWITTER', 'SCHWERES GEWITTER'),
                  ('STARKEM GEWITTER', 'STARKES GEWITTER'), ('EXTREMEM ', 'EXTREMES '), ('LEICHTEM ', 'LEICHTER '), ('STRENGEM ', 'STRENGER ')):
         t = re.sub(r'\b' + a, b, t)
+    t = re.sub(r'\b([A-ZÄÖÜ]+)ER (GLÄTTE|HITZE|KÄLTE|TROCKENHEIT)\b', r'\1E \2', t)   # 09.12.2026: „MARKANTER GLÄTTE“ → „MARKANTE GLÄTTE“
     return t
 
 
@@ -119,6 +120,7 @@ def text(warn, info, stufe, heute):
     """Kurzer Beitragstext zur Warnung."""
     w0 = warn[0]; I = info.get(w0) or {}
     titel = re.sub(r'^Amtliche (UNWETTERWARNUNG|Unwetterwarnung|WARNUNG|Warnung) vor ', '', w0.split(' für ')[0], flags=re.I)
+    titel = nominativ(titel)   # 09.12.2026: auch im Beitragstext Nominativ
     titel = kurz_titel(' '.join(x.capitalize() if x.isupper() and len(x) > 2 else x for x in titel.split()))
     zr = zeitraum(I, heute)
     geb = I.get('gebiet') or 'ganzer Odenwaldkreis'
