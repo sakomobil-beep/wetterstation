@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T03:31+01:00",
+ "stand": "2026-12-09T03:41+01:00",
  "datum": "2026-12-09",
  "stationen": 9,
  "waermster": {
@@ -36,19 +36,19 @@
    "boe": 3.5
   },
   "Michelstadt": {
-   "tmax": -0.3,
+   "tmax": -0.2,
    "tmin": -0.6,
    "regen": 0,
    "boe": 2.7
   },
   "Mossautal": {
-   "tmax": -1.1,
+   "tmax": -1.0,
    "tmin": -1.5,
    "regen": 0,
    "boe": 14.3
   },
   "Oberzent": {
-   "tmax": -2.2,
+   "tmax": -2.1,
    "tmin": -2.6,
    "regen": 0,
    "boe": 13.0
