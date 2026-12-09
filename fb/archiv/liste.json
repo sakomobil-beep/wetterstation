@@ -1,5 +1,16 @@
 [
  {
+  "datum": "2026-12-09",
+  "datei": "2026-12-09-special.mp4",
+  "art": "special",
+  "erstellt": "2026-12-09T01:23+00:00",
+  "special": true,
+  "warn": [
+   "Vorabinformation Unwetter vor Glatteis"
+  ],
+  "dauer": 44.5
+ },
+ {
   "datum": "2026-12-08",
   "datei": "2026-12-08-abend.mp4",
   "art": "abend",
@@ -145,32 +156,5 @@
   "special": false,
   "warn": [],
   "dauer": 141.8
- },
- {
-  "datum": "2026-12-02",
-  "datei": "2026-12-02-abend.mp4",
-  "art": "abend",
-  "erstellt": "2026-12-02T18:09+00:00",
-  "special": false,
-  "warn": [],
-  "dauer": 120.0
- },
- {
-  "datum": "2026-12-02",
-  "datei": "2026-12-02-monat.mp4",
-  "art": "monat",
-  "erstellt": "2026-12-02T14:41+00:00",
-  "special": false,
-  "warn": [],
-  "dauer": 132.7
- },
- {
-  "datum": "2026-12-02",
-  "datei": "2026-12-02.mp4",
-  "art": "morgen",
-  "erstellt": "2026-12-02T06:10+00:00",
-  "special": false,
-  "warn": [],
-  "dauer": 128.1
  }
 ]
