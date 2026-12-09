@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T05:08+01:00",
+ "stand": "2026-12-09T05:11+01:00",
  "datum": "2026-12-09",
  "stationen": 9,
  "waermster": {
@@ -66,13 +66,13 @@
    "boe": 12.2
   },
   "Lützelbach": {
-   "tmax": -0.2,
+   "tmax": -0.1,
    "tmin": -0.6,
    "regen": 0.1,
    "boe": 5.0
   },
   "Bad König": {
-   "tmax": 0.4,
+   "tmax": 0.5,
    "tmin": -0.1,
    "regen": 0,
    "boe": 2.7
