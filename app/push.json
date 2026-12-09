@@ -1,16 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "dwd-000.fc22d180-61eb-4cd0-923d-9c158496bb36",
-   "themen": [
-    "warn"
-   ],
-   "titel": "⚠️ Wetterwarnung: Frost",
-   "text": "Gültig heute 17:00 Uhr bis morgen 10:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
-   "url": "./",
-   "zeit": "2026-12-06T14:08:17+01:00"
-  },
-  {
    "id": "dwd-000.6aa050c3-112f-491c-bfbe-5e2e6262a2db",
    "themen": [
     "warn"
@@ -300,6 +290,16 @@
    "text": "Max erklärt das Wetter – jetzt ansehen!",
    "url": "./#heute",
    "zeit": "2026-12-09T15:04:49+01:00"
+  },
+  {
+   "id": "dwd-000.65f8307a-b248-43ea-8387-4c73797d8106",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Wetterwarnung: Windböen",
+   "text": "Gültig morgen 12:00 Uhr bis morgen 22:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-12-09T19:08:23+01:00"
   }
  ]
 }
