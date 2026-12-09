@@ -1,16 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "video-2026-12-06",
-   "themen": [
-    "video"
-   ],
-   "titel": "🎬 Max ist da: Das Wetter für heute",
-   "text": "Das neue Morgenvideo für den ganzen Odenwald – jetzt ansehen!",
-   "url": "./#heute",
-   "zeit": "2026-12-06T08:16:53+01:00"
-  },
-  {
    "id": "morgen-2026-12-06",
    "themen": [
     "morgen"
@@ -300,6 +290,16 @@
    "text": "Gültig heute 08:17 Uhr bis heute 10:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
    "url": "./",
    "zeit": "2026-12-09T08:21:13+01:00"
+  },
+  {
+   "id": "dwd-000.91257d3b-4862-4f81-a3c5-605ff9e89dcd",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Markante Wetterwarnung: Markante Glätte",
+   "text": "Gültig heute 06:00 Uhr bis heute 14:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-12-09T12:14:16+01:00"
   }
  ]
 }
