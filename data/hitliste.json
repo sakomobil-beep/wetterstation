@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T11:21+01:00",
+ "stand": "2026-12-09T11:31+01:00",
  "datum": "2026-12-09",
  "stationen": 9,
  "waermster": {
@@ -12,7 +12,7 @@
  },
  "nassester": {
   "ort": "Lützelbach",
-  "wert": 1.7
+  "wert": 1.8
  },
  "windigster": {
   "ort": "Mossautal",
@@ -68,11 +68,11 @@
   "Lützelbach": {
    "tmax": 0.7,
    "tmin": -0.6,
-   "regen": 1.7,
+   "regen": 1.8,
    "boe": 7.9
   },
   "Bad König": {
-   "tmax": 1.3,
+   "tmax": 1.4,
    "tmin": -0.1,
    "regen": 0,
    "boe": 3.9
