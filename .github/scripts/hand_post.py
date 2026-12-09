@@ -148,6 +148,9 @@ def main():
         except Exception: u = {}
         ok = os.path.exists(os.path.join(FB, 'special-post.jpg')) and u.get('text')
         e, grund = (dict(key='uw3hand', bild='special-post.jpg', text=u.get('text'), titel='Unwetter-Warnbild'), '') if ok else (None, 'Kein Unwetter-Warnbild vorhanden.')
+    elif typ == 'foto':   # 09.12.2026 (Kingman): eigenes Foto (fb/foto.jpg) als Bildbeitrag mit seinem Text
+        ok = os.path.exists(os.path.join(FB, 'foto.jpg')) and text
+        e, grund = (dict(key='foto-' + dt.datetime.now(TZ).strftime('%H%M'), bild='foto.jpg', text=text, titel='Foto'), '') if ok else (None, 'Kein Foto oder kein Text vorhanden.')
     else: raise SystemExit('Unbekannte Art: %s' % typ)
     jetzt = dt.datetime.now(TZ)
     if not e:

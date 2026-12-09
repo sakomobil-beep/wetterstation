@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       typ:
-        description: 'frost, sonder, unwetter (Warnbild Stufe 3/4 nachträglich) oder unwettervideo (Video mit Max, 08.12.2026)'
+        description: 'frost, sonder, unwetter (Warnbild Stufe 3/4 nachträglich) oder unwettervideo (Video mit Max, 08.12.2026) oder foto (fb/foto.jpg, 09.12.2026)'
         type: choice
-        options: [frost, sonder, unwetter, unwettervideo]
+        options: [frost, sonder, unwetter, unwettervideo, foto]
         required: true
       art:
         description: 'post (Bildbeitrag) oder story'
