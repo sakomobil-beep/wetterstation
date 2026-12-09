@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T07:41+01:00",
+ "stand": "2026-12-09T07:51+01:00",
  "nacht": {
   "von": "2026-12-08T18:00",
   "bis": "2026-12-09T10:00",
@@ -57,8 +57,8 @@
    "arten": {
     "keine": 0,
     "reif": 30,
-    "naesse": 0,
-    "schnee": 70,
+    "naesse": 15,
+    "schnee": 55,
     "glatteis": 0
    },
    "name": "Michelstadt"
