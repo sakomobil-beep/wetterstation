@@ -1599,6 +1599,7 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
 .wbgtt{font-size:.78rem;padding:5px 8px;border-radius:8px;background:rgba(127,127,127,.12)}
 </style>
 <style>#heroIc.mit-rd{display:flex;flex-direction:column;align-items:flex-end;gap:4px}#heroIc .hero-rd{font:700 11px/1 var(--font-body,system-ui);color:#fff;border-radius:9px;padding:4px 8px;white-space:nowrap}</style>
+<style>.owz-sh{margin:8px 0 4px;padding:8px 12px;border-radius:10px;background:rgba(77,171,247,.15);border:1px solid rgba(77,171,247,.45);font-size:14px}.ow-klick{margin:6px 0 0;font-size:13px}</style>
 </head>
 <body>
 <div class="sky" id="sky" aria-hidden="true"></div>
@@ -1926,6 +1927,7 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
         </div>
         <div class="ow-card ow-mapc">
           <div class="ow-btns" id="owBtns"><button data-k="t" class="on">🌡️ Temperatur</button><button data-k="g">💨 Wind</button><button data-k="r">🌧️ Regen heute</button><button data-k="rh">💧 Feuchte</button></div>
+          <p class="ow-hint ow-klick">👆 <b>Ort anklicken</b> für weitere Informationen (Werte, 48-Stunden-Verlauf, Ortsseite)</p>
           <div id="owMap"></div>
           <p class="ow-hint">Werte: eigene Station Bad König (direkt, jede Minute) und private Wetterstationen bei Weather Underground (Breuberg-Neustadt, Höchst, Michelstadt, Unter-Mossau, Beerfelden-Birkenhöhe; dazu Reichelsheim, Brombachtal, Lützelbach). Private Stationen alle 20 Minuten, eigene Station alle 10 Minuten; jede Messung wird archiviert. Die Wettersymbole werden aus den Messwerten jeder Station abgeleitet (Regenrate, Regen der letzten 30 Min., Temperatur, Feuchte, Sonnenstrahlung).</p>
         </div>
@@ -2539,8 +2541,8 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
   </div>
 
   <p class="foot" id="ortLinks">Wetter im Odenwald, live gemessen: <a href="michelstadt.html">Michelstadt</a> · <a href="hoechst.html">Höchst</a> · <a href="breuberg.html">Breuberg</a> · <a href="mossautal.html">Mossautal</a> · <a href="oberzent.html">Oberzent</a> · <a href="reichelsheim.html">Reichelsheim</a> · <a href="brombachtal.html">Brombachtal</a> · <a href="luetzelbach.html">Lützelbach</a></p>
-  <!-- SEO-JETZT ANFANG --><p class="foot" id="seoJetzt" data-std="09.12.2026 12">Aktuell in Bad König (eigene Station, 11:58 Uhr): 1,4 °C, 90 % Luftfeuchte, windstill, Luftdruck 1023 hPa, Regen heute 0,0 l/m².</p><!-- SEO-JETZT ENDE -->
-  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 09.12.2026, 09:37 Uhr</span></p>
+  <!-- SEO-JETZT ANFANG --><p class="foot" id="seoJetzt" data-std="09.12.2026 11">Aktuell in Bad König (eigene Station, 10:58 Uhr): 1,1 °C, 91 % Luftfeuchte, windstill, Luftdruck 1024 hPa, Regen heute 0,0 l/m².</p><!-- SEO-JETZT ENDE -->
+  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 09.12.2026, 12:15 Uhr</span></p>
 
 </div>
 
@@ -9388,7 +9390,10 @@ if (typeof currentTab !== 'undefined' && currentTab === 'glaette') window.gkLade
     ok.innerHTML = '<div class="owz-kopf"><div><b>' + esc(kurz(o.name)) + '</b> <small class="ow-mut">' + o.el + ' m</small><div class="ow-hint" style="margin:2px 0 0">' +
         (h === 0 ? 'gemessen ' + (o.zeit ? o.zeit.slice(11, 16) + ' Uhr' : '') + ' · ' + (o.quelle_url ? '<a href="' + esc(o.quelle_url) + '" target="_blank" rel="noopener">' + esc(o.quelle) + '</a>' + (o.quelle_wa ? ' · <a href="' + esc(o.quelle_wa) + '" target="_blank" rel="noopener">WhatsApp</a>' : '') : esc(o.quelle || '')) : h < 0 ? 'Rückblick · gemessen ' + zeitText(h) : 'Vorhersage · ' + zeitText(h)) + '</div></div><button aria-label="Schließen" id="owzZu">✕</button></div>' +
       '<div class="owz-gr"><b style="color:' + owFarbe('t', w.t) + '">' + owNf(w.t, 1) + ' °C</b><span class="ow-mut">' + (h === 0 ? 'jetzt' : h < 0 ? 'vor ' + (-h) + ' Std.' : 'in ' + h + ' Std.') + '</span></div>' +
-      '<div class="owz-w">' + W.map(function (x) { return '<div><small>' + x[0] + '</small><b>' + x[1] + '</b></div>'; }).join('') + '</div>' + kurve(o, k) + aus +
+      '<div class="owz-w">' + W.map(function (x) { return '<div><small>' + x[0] + '</small><b>' + x[1] + '</b></div>'; }).join('') + '</div>' +
+      (h === 0 && o.schnee > 0 && o.schnee_zeit && (Date.now() - new Date(o.schnee_zeit)) < 3 * 36e5 ?   /* 09.12.2026 (Kingman): Schneehöhe im Ortsfenster */
+        '<div class="owz-sh">❄️ <b>Schneehöhe jetzt: ' + owNf(o.schnee, 1) + ' cm</b> <span class="ow-mut">· Schneesensor, gemessen ' + new Date(o.schnee_zeit).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr</span></div>' : '') +
+      kurve(o, k) + aus +
       (SEITE[o.name] ? '<a class="owz-link" href="' + SEITE[o.name] + '">Ortsseite ' + esc(kurz(o.name)) + ' öffnen ›</a>' : '');
     ok.hidden = false;
     document.getElementById('owzZu').onclick = function () { OW.sel = null; owZeichnen(); };
@@ -9421,7 +9426,7 @@ if (typeof currentTab !== 'undefined' && currentTab === 'glaette') window.gkLade
     var S = R[0] || {}, O = R[1] || {}, teile = [];
     var live = ((O.orte || []).concat(O.extra || [])).filter(function (o) { return o.schnee > 0 && o.schnee_zeit && (Date.now() - new Date(o.schnee_zeit)) < 3 * 36e5; });
     if (test && !live.length) live = [{ name: 'Lützelbach', schnee: 4 }];
-    if (live.length) teile.push('❄️ <b>Schnee jetzt</b> ' + live.map(function (o) { return 'in ' + o.name + ' <b>' + String(o.schnee).replace('.', ',') + ' cm</b> (live)'; }).join(' · '));
+    if (live.length) teile.push('❄️ <b>Schneehöhe jetzt</b> ' + live.map   /* 09.12.2026 (Kingman): „Schneehöhe“ statt „Schnee“ */(function (o) { return 'in ' + o.name + ' <b>' + String(o.schnee).replace('.', ',') + ' cm</b> (live)'; }).join(' · '));
     var st = S.stationen || {}, heute = new Date(); heute.setHours(0, 0, 0, 0);
     var L = Object.keys(st).map(function (k) { return [k, st[k]]; }).filter(function (x) {
       var d = new Date(x[1].datum + 'T00:00:00'); return x[1].sh > 0 && ((heute - d) / 864e5 <= 2 || test);
@@ -9429,7 +9434,7 @@ if (typeof currentTab !== 'undefined' && currentTab === 'glaette') window.gkLade
     if (L.length) {
       var d = new Date(L[0][1].datum + 'T00:00:00'), t = (heute - d) / 864e5;
       var wann = t <= 0 ? 'heute früh' : t <= 1 ? 'gestern früh' : 'am ' + d.getDate() + '.' + (d.getMonth() + 1) + '. früh';
-      teile.push((teile.length ? '<b>' + wann + '</b>' : '❄️ <b>Schnee ' + wann + '</b>') + ' (DWD, 7 Uhr): ' + L.map(function (x) { return x[0] + ' <b>' + x[1].sh + ' cm</b>'; }).join(' · '));
+      teile.push((teile.length ? '<b>Schneehöhe ' + wann + '</b>' : '❄️ <b>Schneehöhe ' + wann + '</b>') + ' (DWD, 7 Uhr): ' + L.map(function (x) { return x[0] + ' <b>' + x[1].sh + ' cm</b>'; }).join(' · '));
     }
     if (!teile.length) return;
     el.innerHTML = teile.join(' · '); el.hidden = false;
