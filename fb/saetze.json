@@ -1,61 +1,6 @@
 [
 {
 "d": "2026-12-07",
-"g": "dwd",
-"k": "Erst das Wichtige: Der Deutsche Wetterdi"
-},
-{
-"d": "2026-12-07",
-"g": "seit_kalt",
-"k": "So kalt war es tagsüber seit dem 6. Janu"
-},
-{
-"d": "2026-12-07",
-"g": "nacht_trocken",
-"k": "Die Nacht bleibt trocken und meist bedec"
-},
-{
-"d": "2026-12-07",
-"g": "nacht_temp",
-"k": "In den Tälern sinken die Werte auf minus"
-},
-{
-"d": "2026-12-07",
-"g": "glatteis_t",
-"k": "Ganz wichtig: Morgen am Vormittag fällt "
-},
-{
-"d": "2026-12-07",
-"g": "nebel_m",
-"k": "Morgen früh ist in den Tälern stellenwei"
-},
-{
-"d": "2026-12-07",
-"g": "nebel_gefr2",
-"k": "Bei Frost gefriert der Nebel, es gibt Ra"
-},
-{
-"d": "2026-12-07",
-"g": "matsch_h",
-"k": "Auf den Höhen, Richtung Beerfelden, gibt"
-},
-{
-"d": "2026-12-07",
-"g": "kratzen",
-"k": "Eiskratzer also bereitlegen!"
-},
-{
-"d": "2026-12-07",
-"g": "abend_ueberg_nacht",
-"k": "Dann zur kommenden Nacht. "
-},
-{
-"d": "2026-12-07",
-"g": "abend_ueberg_morgen",
-"k": "Und wie geht’s morgen weiter? "
-},
-{
-"d": "2026-12-07",
 "g": "folgen",
 "k": "Neue Woche, neue Follower? Wenn ihr uns "
 },
@@ -1998,5 +1943,60 @@
 "d": "2026-12-09",
 "g": "folgen",
 "k": "Bei Warnungen melden wir uns sofort – fo"
+},
+{
+"d": "2026-12-09",
+"g": "abend_gruss",
+"k": "Guten Abend, Odenwald! Euer Max meldet s"
+},
+{
+"d": "2026-12-09",
+"g": "dwd",
+"k": "Kurz vorweg: Vom Deutschen Wetterdienst "
+},
+{
+"d": "2026-12-09",
+"g": "nacht_temp",
+"k": "In den Tälern kühlt es ab auf 1 bis 3 Gr"
+},
+{
+"d": "2026-12-09",
+"g": "abend_ueberg_nacht",
+"k": "Und was bringt die Nacht? "
+},
+{
+"d": "2026-12-09",
+"g": "abend_ueberg_morgen",
+"k": "Schauen wir auf morgen. "
+},
+{
+"d": "2026-12-09",
+"g": "tag",
+"k": "Morgen zeigt sich das Wetter nass, die H"
+},
+{
+"d": "2026-12-09",
+"g": "tendenz_gleich",
+"k": "Danach, am Freitag, bleibt es ähnlich."
+},
+{
+"d": "2026-12-09",
+"g": "folgen_abend",
+"k": "Das Wetter kommt direkt von unserer eige"
+},
+{
+"d": "2026-12-09",
+"g": "abend_ende",
+"k": "Und damit Feierabend hier im Studio."
+},
+{
+"d": "2026-12-09",
+"g": "abend_gute_nacht",
+"k": "Habt einen schönen Abend – morgen früh g"
+},
+{
+"d": "2026-12-09",
+"g": "abend_live",
+"k": "Alle Live-Werte gibt es auf wetter-badko"
 }
 ]
