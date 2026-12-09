@@ -1,24 +1,6 @@
 {
- "erstellt": "2026-12-09T05:52+01:00",
+ "erstellt": "2026-12-09T19:48+01:00",
  "meldungen": [
-  {
-   "typ": "schnee",
-   "titel": "Schneefall",
-   "emoji": "❄️",
-   "amtlich": true,
-   "stufe": "Stufe 1 – Wetterwarnung",
-   "bild": "sonder-schnee.jpg",
-   "text": "❄️ WETTER-SONDERMELDUNG für den Odenwald: Schneefall ❄️\n\n⚠️ Stufe 1 – Wetterwarnung\n📍 Gilt für: ganzer Odenwaldkreis\n• DWD: Amtliche WARNUNG vor LEICHTEM SCHNEEFALL\n• Bis zu 1 cm Neuschnee in 24 Stunden\n• Schneefall heute ab 7 Uhr\n🕒 Gültig von heute 02:00 Uhr bis heute 08:00 Uhr\n\n👉 Hinweis auf: Rutschgefahr. \n\nLive-Werte, Radar & Warnungen 👉 https://wetter-badkoenig.de\n#Odenwald #Odenwaldkreis #BadKönig #Wetter #Schnee #Unwetter"
-  },
-  {
-   "typ": "glaette",
-   "titel": "Glätte",
-   "emoji": "🧊",
-   "amtlich": true,
-   "stufe": "Stufe 3 – Unwetter",
-   "bild": "sonder-glaette.jpg",
-   "text": "🧊 WETTER-SONDERMELDUNG für den Odenwald: Glätte 🧊\n\n⚠️ Stufe 3 – Unwetter\n📍 Gilt für: ganzer Odenwaldkreis\n• DWD: VORABINFORMATION UNWETTER vor GLATTEIS\n• DWD: Amtliche WARNUNG vor MARKANTER GLÄTTE\n🕒 Gültig von heute 07:00 Uhr bis heute 14:00 Uhr\n\n👉 Dies ist ein Hinweis auf eine Wetterlage mit hohem Unwetterpotential. Er soll die rechtzeitige Vorbereitung von Schutzmaßnahmen ermöglichen.\n\nLive-Werte, Radar & Warnungen 👉 https://wetter-badkoenig.de\n#Odenwald #Odenwaldkreis #BadKönig #Wetter #Glätte #Unwetter"
-  },
   {
    "typ": "sturm",
    "titel": "Sturm",
