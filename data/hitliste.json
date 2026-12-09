@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T06:31+01:00",
+ "stand": "2026-12-09T06:41+01:00",
  "datum": "2026-12-09",
  "stationen": 9,
  "waermster": {
@@ -30,28 +30,28 @@
    "boe": 4.2
   },
   "Höchst": {
-   "tmax": 0.5,
+   "tmax": 0.6,
    "tmin": -0.3,
    "regen": 0,
    "boe": 7.2
   },
   "Michelstadt": {
-   "tmax": 0.1,
+   "tmax": 0.2,
    "tmin": -0.6,
    "regen": 0,
    "boe": 2.7
   },
   "Mossautal": {
-   "tmax": -0.7,
+   "tmax": -0.6,
    "tmin": -1.5,
    "regen": 0,
-   "boe": 16.6
+   "boe": 20.1
   },
   "Oberzent": {
-   "tmax": -1.7,
+   "tmax": -1.6,
    "tmin": -2.6,
    "regen": 0,
-   "boe": 13.0
+   "boe": 16.6
   },
   "Reichelsheim": {
    "tmax": -0.2,
