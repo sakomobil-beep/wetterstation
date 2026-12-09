@@ -100,8 +100,8 @@ def bauen(warn, info, stufe, heute, pfad):
                 d.text((110, y), ('• ' if i == 0 else '  ') + z, font=F(36), fill='white'); y += 48
             y += 12
     d.rectangle([0, H - 170, W, H], fill=(10, 12, 20))
-    d.text((W // 2, H - 110), 'Live-Werte & Radar online', font=F(40, True), fill=(255, 200, 60), anchor='mm')   # 08.12.2026: Unwetter-Video ist Selbstpost – kein Video-Hinweis mehr
-    d.text((W // 2, H - 55), 'wetter-badkoenig.de · Quelle: DWD', font=F(34), fill=(200, 200, 210), anchor='mm')
+    d.text((W // 2, H - 110), 'Quelle: Deutscher Wetterdienst · dwd.de', font=F(38, True), fill=(255, 200, 60), anchor='mm')   # 09.12.2026 (Kingman): Quelle deutlich nennen
+    d.text((W // 2, H - 55), 'wetter-badkoenig.de · Live-Werte & Radar', font=F(34), fill=(200, 200, 210), anchor='mm')
     im.save(pfad, quality=90)
 
 
@@ -126,6 +126,7 @@ def text(warn, info, stufe, heute):
     if zr: z.append('🕒 Gültig: ' + zr)
     z.append('📍 ' + geb)
     if I.get('text'): z += ['', re.sub(r'\s+', ' ', I['text']).strip()]
-    z += ['', 'Kommt gut durch! Live-Werte, Radar & alle Warnungen 👉 https://wetter-badkoenig.de',
+    z += ['', 'Quelle: Deutscher Wetterdienst – www.dwd.de',   # 09.12.2026 (Kingman)
+          '', 'Kommt gut durch! Live-Werte, Radar & alle Warnungen 👉 https://wetter-badkoenig.de',
           '#Odenwald #Odenwaldkreis #BadKönig #Wetter #Wetterwarnung #DWD']
     return '\n'.join(z)
