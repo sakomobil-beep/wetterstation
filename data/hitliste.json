@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T11:31+01:00",
+ "stand": "2026-12-09T11:41+01:00",
  "datum": "2026-12-09",
  "stationen": 9,
  "waermster": {
@@ -30,7 +30,7 @@
    "boe": 11.4
   },
   "Höchst": {
-   "tmax": 1.1,
+   "tmax": 1.2,
    "tmin": -0.3,
    "regen": 0,
    "boe": 9.3
@@ -54,7 +54,7 @@
    "boe": 21.9
   },
   "Reichelsheim": {
-   "tmax": 0.7,
+   "tmax": 0.8,
    "tmin": -0.8,
    "regen": 0,
    "boe": 7.2
@@ -66,7 +66,7 @@
    "boe": 20.2
   },
   "Lützelbach": {
-   "tmax": 0.7,
+   "tmax": 0.8,
    "tmin": -0.6,
    "regen": 1.8,
    "boe": 7.9
