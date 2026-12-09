@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T07:31+01:00",
+ "stand": "2026-12-09T07:41+01:00",
  "datum": "2026-12-09",
  "stationen": 9,
  "waermster": {
@@ -16,7 +16,7 @@
  },
  "windigster": {
   "ort": "Mossautal",
-  "wert": 23.8
+  "wert": 26.2
  },
  "nacht": {
   "ort": "Oberzent",
@@ -45,7 +45,7 @@
    "tmax": -0.6,
    "tmin": -1.5,
    "regen": 0,
-   "boe": 23.8
+   "boe": 26.2
   },
   "Oberzent": {
    "tmax": -1.6,
