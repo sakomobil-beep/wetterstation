@@ -1,16 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "dwd-000.d2a0c2d7-3ff7-400e-9844-c12bee1aa580",
-   "themen": [
-    "warn"
-   ],
-   "titel": "⚠️ Wetterwarnung: Nebel",
-   "text": "Gültig heute 05:36 Uhr bis heute 10:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
-   "url": "./",
-   "zeit": "2026-12-06T06:08:10+01:00"
-  },
-  {
    "id": "video-2026-12-06",
    "themen": [
     "video"
@@ -300,6 +290,16 @@
    "text": "Heute -1 bis 4 Grad. Regen vormittags und nachmittags und abends. Vorsicht, Glätte möglich!",
    "url": "./",
    "zeit": "2026-12-09T07:17:54+01:00"
+  },
+  {
+   "id": "dwd-000.0f7a6d4d-adaf-46e7-860a-61b3296e3484",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Wetterwarnung: Leichter Schneefall",
+   "text": "Gültig heute 08:17 Uhr bis heute 10:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-12-09T08:21:13+01:00"
   }
  ]
 }
