@@ -1,10 +1,10 @@
 {
- "stand": "2026-12-09T03:11+01:00",
+ "stand": "2026-12-09T03:21+01:00",
  "datum": "2026-12-09",
  "stationen": 9,
  "waermster": {
   "ort": "Breuberg",
-  "wert": 0.3
+  "wert": 0.4
  },
  "kaeltester": {
   "ort": "Oberzent",
@@ -24,7 +24,7 @@
  },
  "orte": {
   "Breuberg": {
-   "tmax": 0.3,
+   "tmax": 0.4,
    "tmin": 0.0,
    "regen": 0,
    "boe": 3.5
@@ -36,7 +36,7 @@
    "boe": 3.5
   },
   "Michelstadt": {
-   "tmax": -0.4,
+   "tmax": -0.3,
    "tmin": -0.6,
    "regen": 0,
    "boe": 2.7
@@ -48,7 +48,7 @@
    "boe": 14.3
   },
   "Oberzent": {
-   "tmax": -2.3,
+   "tmax": -2.2,
    "tmin": -2.6,
    "regen": 0,
    "boe": 13.0
@@ -63,7 +63,7 @@
    "tmax": -0.3,
    "tmin": -0.7,
    "regen": 0,
-   "boe": 4.0
+   "boe": 7.9
   },
   "Lützelbach": {
    "tmax": -0.4,
