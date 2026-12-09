@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T02:11+01:00",
+ "stand": "2026-12-09T02:21+01:00",
  "nacht": {
   "von": "2026-12-08T18:00",
   "bis": "2026-12-09T10:00",
@@ -25,7 +25,7 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 100,
-   "tmin": -0.8,
+   "tmin": -0.7,
    "arten": {
     "keine": 0,
     "reif": 0,
@@ -42,9 +42,9 @@
    "tmin": -0.4,
    "arten": {
     "keine": 0,
-    "reif": 30,
-    "naesse": 15,
-    "schnee": 55,
+    "reif": 0,
+    "naesse": 30,
+    "schnee": 70,
     "glatteis": 0
    },
    "name": "Höchst"
@@ -165,7 +165,7 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 100,
-   "tmin": -0.8,
+   "tmin": -0.7,
    "arten": {
     "keine": 0,
     "reif": 0,
