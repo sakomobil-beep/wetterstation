@@ -1,16 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "dwd-000.6aa050c3-112f-491c-bfbe-5e2e6262a2db",
-   "themen": [
-    "warn"
-   ],
-   "titel": "⚠️ Wetterwarnung: Nebel",
-   "text": "Gültig heute 20:00 Uhr bis morgen 08:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
-   "url": "./",
-   "zeit": "2026-12-06T20:08:12+01:00"
-  },
-  {
    "id": "woche-2026-12-06",
    "themen": [
     "video"
@@ -300,6 +290,16 @@
    "text": "Gültig morgen 12:00 Uhr bis morgen 22:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
    "url": "./",
    "zeit": "2026-12-09T19:08:23+01:00"
+  },
+  {
+   "id": "abend-2026-12-09",
+   "themen": [
+    "video"
+   ],
+   "titel": "🌙 Abendvideo: So wird morgen",
+   "text": "Max mit dem Wetter für morgen im Odenwald.",
+   "url": "./#heute",
+   "zeit": "2026-12-09T19:18:45+01:00"
   }
  ]
 }
