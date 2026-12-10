@@ -157,16 +157,17 @@ def einordnung(d, rnd):
     """Ordnet den Höchstwert gegenüber dem Klimamittel ein (nicht jeden Tag)."""
     dif = d['tmax'] - klima_tmax(d['datum'])
     zeit = '%s %s' % (MONATSTEIL[min(2, (d['datum'].day - 1) // 10)], MONATE[d['datum'].month - 1])
+    tg = zahl(d['tmax'])   # 10.12.2026 (Kingman): mit Zahl statt „das“ – der Satz kann hinter dem Regensatz stehen
     if dif >= 4:
-        return ' ' + frisch(rnd, 'klima_mild', ['Für %s ist das übrigens ungewöhnlich mild.' % zeit, 'Das sind einige Grad mehr, als um diese Zeit üblich ist.',
-                                                 'Normal wären jetzt eher %s Grad – also deutlich zu warm für die Jahreszeit.' % zahl(klima_tmax(d['datum'])),
-                                                 'Ganz schön mild für %s!' % zeit])
+        return ' ' + frisch(rnd, 'klima_mild', ['Für %s sind %s Grad übrigens ungewöhnlich mild.' % (zeit, tg), '%s Grad sind einige Grad mehr, als um diese Zeit üblich ist.' % tg,
+                                                 'Normal wären jetzt eher %s Grad – %s Grad sind also deutlich zu warm für die Jahreszeit.' % (zahl(klima_tmax(d['datum'])), tg),
+                                                 'Ganz schön mild für %s, diese %s Grad!' % (zeit, tg)])
     if dif <= -4:
-        return ' ' + frisch(rnd, 'klima_kalt', ['Für %s ist das ziemlich kalt.' % zeit, 'Normal wären um diese Zeit eher %s Grad.' % zahl(klima_tmax(d['datum'])),
-                                                 'Das ist deutlich kälter, als es um diese Jahreszeit üblich ist.'])
+        return ' ' + frisch(rnd, 'klima_kalt', ['Für %s sind %s Grad ziemlich kalt.' % (zeit, tg), 'Normal wären um diese Zeit eher %s Grad.' % zahl(klima_tmax(d['datum'])),
+                                                 '%s Grad sind deutlich kälter, als es um diese Jahreszeit üblich ist.' % tg])
     if abs(dif) <= 1.5 and rnd.random() < 0.25:
-        return ' ' + frisch(rnd, 'klima_normal', ['Das ist ganz normal für die Jahreszeit.', 'Für %s also genau im Durchschnitt.' % zeit,
-                                                   'Typisches Wetter für %s, würde ich sagen.' % zeit])
+        return ' ' + frisch(rnd, 'klima_normal', ['%s Grad sind ganz normal für die Jahreszeit.' % tg, 'Für %s liegen die Temperaturen genau im Durchschnitt.' % zeit,
+                                                   'Typische Temperaturen für %s, würde ich sagen.' % zeit])
     return ''
 
 
@@ -176,11 +177,11 @@ def vergleich_gestern(d, rnd):
     if not g or g.get('tmax') is None: return ''
     dif = round(d['tmax'] - g['tmax'])
     if dif >= 3:
-        return ' ' + frisch(rnd, 'gestern_waermer', ['Damit wird es rund %d Grad wärmer als gestern.' % dif, 'Das sind etwa %d Grad mehr als gestern.' % dif,
-                                                     'Spürbar milder als gestern – gut %d Grad mehr.' % dif])
+        return ' ' + frisch(rnd, 'gestern_waermer', ['Im Vergleich zu gestern wird es heute rund %d Grad wärmer.' % dif, 'Bei der Temperatur legen wir gegenüber gestern etwa %d Grad zu.' % dif,
+                                                     'Temperaturmäßig spürbar milder als gestern – gut %d Grad mehr.' % dif])   # 10.12.2026: ohne „Das/Damit“
     if dif <= -3:
-        return ' ' + frisch(rnd, 'gestern_kaelter', ['Das sind rund %d Grad weniger als gestern.' % -dif, ('Deutlich kühler als gestern, um etwa %d Grad.' if dif <= -4 else 'Kühler als gestern, um etwa %d Grad.') % -dif,
-                                                     'Im Vergleich zu gestern also ein ganzes Stück frischer.'])
+        return ' ' + frisch(rnd, 'gestern_kaelter', ['Im Vergleich zu gestern wird es heute rund %d Grad kälter.' % -dif, ('Temperaturmäßig deutlich kühler als gestern, um etwa %d Grad.' if dif <= -4 else 'Temperaturmäßig kühler als gestern, um etwa %d Grad.') % -dif,
+                                                     'Bei der Temperatur geht es gegenüber gestern um etwa %d Grad nach unten.' % -dif])   # 10.12.2026: ohne „Das“
     nass_heute = d['rp'] >= 50
     sf = stufe(d)
     if (g.get('regen') or 0) >= 2 and sf == 'trocken':
@@ -192,7 +193,7 @@ def vergleich_gestern(d, rnd):
         return ' ' + frisch(rnd, 'gestern_nass', ['Anders als gestern wird es heute nass.', 'Nach dem trockenen Tag gestern kommt heute wieder Regen.']
                             if sf != 'schauer' else ['Anders als gestern sind heute Schauer möglich.', 'Nach dem trockenen Tag gestern kann es heute örtlich Schauer geben.'])
     if abs(dif) <= 1 and rnd.random() < 0.3:
-        return ' ' + frisch(rnd, 'gestern_gleich', ['Temperaturmäßig also ähnlich wie gestern.', 'Kaum anders als gestern.'])
+        return ' ' + frisch(rnd, 'gestern_gleich', ['Temperaturmäßig ähnlich wie gestern.', 'Bei der Temperatur kaum anders als gestern.'])
     return ''
 
 
@@ -745,7 +746,7 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=Fa
     if d['tmax'] < 0:   # 24.11.2026: eigene Sätze bei Dauerfrost – 07.12.2026: „Dauerfrost“ sagt jetzt der Eistag-Satz (keine Doppelung)
         opt += ['%s heißt es Jacke an – %s, und nur rund %s Grad.' % (W, an, t),
                 '%s bleibt es eisig kalt: %s, höchstens %s Grad.' % (W, an, t)]
-    elif d['tmax'] <= 10:   # 24.11.2026: „sind nicht drin“ ersetzt, mehr Abwechslung
+    elif d['tmax'] <= 10 and d['tmax'] - klima_tmax(d['datum']) < 4:   # 24.11.2026; 10.12.2026 (Kingman): kein „frisch/kühl“, wenn es für die Jahreszeit deutlich zu mild ist
         opt += ['%s wird es %s, und das Thermometer kommt über %s Grad nicht hinaus.' % (W, adj, t),
                 '%s bleibt es frisch: %s, mit höchstens %s Grad.' % (W, an, t),
                 '%s gibt es %s, und bei %s Grad ist schon Schluss.' % (W, art(d), t),
