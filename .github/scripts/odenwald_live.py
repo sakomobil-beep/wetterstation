@@ -368,7 +368,7 @@ def wetter_symbol(o, jetzt):
 
 def archiv(orte, jetzt):
     """Messwert-Datenbank: jeder 10-Minuten-Wert jeder Station dauerhaft in data/odenwald-archiv/JJJJ-MM.json
-    (Format: {station: {zeit: [t, rh, w, g, r]}}), damit nichts verloren geht."""
+    (Format: {station: {zeit: [t, rh, w, g, r]}}, bei Schneesensor zusätzlich 6. Wert Schneehöhe in cm – 10.12.2026), damit nichts verloren geht."""
     d = os.path.join(os.path.dirname(DATEI), 'odenwald-archiv'); os.makedirs(d, exist_ok=True)
     f = os.path.join(d, jetzt.strftime('%Y-%m') + '.json')
     try: A = json.load(open(f, encoding='utf-8'))
@@ -376,7 +376,7 @@ def archiv(orte, jetzt):
     for o in orte:
         z = o.get('zeit')
         if not z or z[:7] != jetzt.strftime('%Y-%m') or o.get('t') is None: continue
-        A.setdefault(o['name'], {})[z[:16]] = [o.get('t'), o.get('rh'), o.get('w'), o.get('g'), o.get('r')]
+        A.setdefault(o['name'], {})[z[:16]] = [o.get('t'), o.get('rh'), o.get('w'), o.get('g'), o.get('r')] + ([o['schnee']] if o.get('schnee') is not None else [])   # 10.12.2026: Schneehöhe mit archivieren
     json.dump(A, open(f, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
 
@@ -425,6 +425,10 @@ def main():
             sm = (alt_o or {}).get('schnee_morgen')
             if sm is None and jetzt.hour >= 6: sm = o['schnee']
             if sm is not None: o['schnee_morgen'] = sm
+        # 10.12.2026 (Kingman): Schneehöhe um 7 Uhr merken – zum Vergleich mit den DWD-Morgenwerten (7 Uhr), über Mitternacht hinweg
+        s7 = dict((next((x for x in (alt.get('orte') or []) + (alt.get('extra') or []) if x.get('name') == n), None) or {}).get('schnee7') or {})
+        if jetzt.hour == 7 and heute not in s7 and o.get('schnee') is not None: s7[heute] = o['schnee']
+        if s7: o['schnee7'] = {k_: s7[k_] for k_ in sorted(s7)[-4:]}
         o['wx'] = wetter_symbol(o, jetzt)
         if ist_extra: o['extra'] = True
         if sid in QUELLE_INFO and not o.get('station_ersatz'): o.update(QUELLE_INFO[sid])
