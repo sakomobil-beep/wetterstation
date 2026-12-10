@@ -1,9 +1,9 @@
 {
- "stand": "2026-12-10T09:08+01:00",
+ "stand": "2026-12-10T10:08+01:00",
  "nacht": {
-  "von": "2026-12-09T18:00",
-  "bis": "2026-12-10T10:00",
-  "titel": "Nacht auf Donnerstag, 10. Dezember"
+  "von": "2026-12-10T18:00",
+  "bis": "2026-12-11T10:00",
+  "titel": "Nacht auf Freitag, 11. Dezember"
  },
  "regel": "Gemeinsame Einstufung: 4 Modelle, 18–10 Uhr, Stufe ab 30 % (Glatteis ab 20 %)",
  "gemeinden": {
@@ -11,7 +11,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 4.1,
+   "tmin": 2.2,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -25,7 +25,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 3.7,
+   "tmin": 1.8,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -39,7 +39,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 4.1,
+   "tmin": 2.3,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -53,7 +53,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 4.2,
+   "tmin": 2.4,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -67,7 +67,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 4.1,
+   "tmin": 2.2,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -78,14 +78,14 @@
    "name": "Erbach"
   },
   "Mossautal": {
-   "stufe": "keine",
-   "farbe": "gruen",
-   "anteil": 0,
-   "tmin": 2.6,
+   "stufe": "naesse",
+   "farbe": "rot",
+   "anteil": 40,
+   "tmin": 0.7,
    "arten": {
-    "keine": 100,
+    "keine": 60,
     "reif": 0,
-    "naesse": 0,
+    "naesse": 40,
     "schnee": 0,
     "glatteis": 0
    },
@@ -95,7 +95,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.4,
+   "tmin": 0.9,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -109,7 +109,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 3.2,
+   "tmin": 1.5,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -123,7 +123,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 3.3,
+   "tmin": 2.2,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -137,7 +137,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 3.7,
+   "tmin": 2.4,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -151,7 +151,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 4.0,
+   "tmin": 2.1,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -165,7 +165,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 3.6,
+   "tmin": 1.7,
    "arten": {
     "keine": 100,
     "reif": 0,
