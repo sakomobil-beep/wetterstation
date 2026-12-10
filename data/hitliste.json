@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-10T21:08+01:00",
+ "stand": "2026-12-10T22:08+01:00",
  "datum": "2026-12-10",
  "stationen": 9,
  "waermster": {
@@ -26,7 +26,7 @@
   "Breuberg": {
    "tmax": 10.0,
    "tmin": 4.4,
-   "regen": 11.4,
+   "regen": 12.7,
    "boe": 12.2
   },
   "Höchst": {
@@ -39,7 +39,7 @@
    "tmax": 9.1,
    "tmin": 3.4,
    "regen": 21.1,
-   "boe": 13.7
+   "boe": 19.0
   },
   "Mossautal": {
    "tmax": 8.4,
@@ -68,7 +68,7 @@
   "Lützelbach": {
    "tmax": 8.9,
    "tmin": 3.8,
-   "regen": 12.9,
+   "regen": 13.0,
    "boe": 18.0
   },
   "Bad König": {
