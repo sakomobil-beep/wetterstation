@@ -1,16 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "dwd-000.a4b42933-b5eb-4603-a79e-4c9021a6c526",
-   "themen": [
-    "warn"
-   ],
-   "titel": "⚠️ Wetterwarnung: Nebel",
-   "text": "Gültig heute 08:01 Uhr bis heute 10:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
-   "url": "./",
-   "zeit": "2026-12-07T08:08:09+01:00"
-  },
-  {
    "id": "dwd-000.550d40e8-226f-4bff-b68f-c1c2da18bdff",
    "themen": [
     "warn"
@@ -300,6 +290,16 @@
    "text": "Max erklärt das Wetter – jetzt ansehen!",
    "url": "./#heute",
    "zeit": "2026-12-10T15:04:23+01:00"
+  },
+  {
+   "id": "dwd-000.0db351cd-d3e2-4238-a9e1-40389d201582",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Wetterwarnung: Windböen",
+   "text": "Gültig morgen 00:00 Uhr bis morgen 03:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-12-10T19:08:27+01:00"
   }
  ]
 }
