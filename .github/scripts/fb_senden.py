@@ -617,6 +617,20 @@ def main():
         if M.get('warn2_story') == j.get('erstellt') or M.get('fb_warn2_story') == j.get('erstellt'):
             M['warn2_erstellt'] = j.get('erstellt'); M['warn2_zeit'] = jetzt.isoformat(timespec='minutes'); M['warn2_titel'] = '; '.join(j.get('warn', [])[:2])
             uw_merken(M, j.get('merk'))   # erst jetzt als erledigt merken (18.11.2026)
+    elif modus == 'pegelstory':   # 10.12.2026 (Kingman): Mümling-Meldestufe → Story (FB + IG) + Bildpost (FB, IG, Threads), rund um die Uhr
+        jetzt = dt.datetime.now(TZ)
+        try: j = json.load(open(os.path.join(FB, 'pegel.json'), encoding='utf-8'))
+        except Exception: return
+        if M.get('pegel_erstellt') == j.get('erstellt'): return
+        if (jetzt - dt.datetime.fromisoformat(j['erstellt'])).total_seconds() > 3 * 3600: print('Hochwasser-Info zu alt – nicht gepostet.'); return
+        story_beide(M, 'pegel_story', 'pegel-story.jpg', j.get('erstellt'), jetzt, 'Hochwasser-Story gepostet', j.get('titel', 'Mümling-Pegel') + '.', 'ocean')
+        if M.get('pegel_post') != j.get('erstellt'):
+            try:
+                if senden('pegel-post.jpg', j['text'], 'pegel'): M['pegel_post'] = j.get('erstellt'); M['pegel_post_zeit'] = jetzt.isoformat(timespec='minutes')
+            except Exception as e: print('Hochwasser-Bildpost nicht gepostet:', e)
+        if M.get('pegel_post') == j.get('erstellt') and (M.get('pegel_story') == j.get('erstellt') or M.get('fb_pegel_story') == j.get('erstellt')):
+            M['pegel_erstellt'] = j.get('erstellt'); M['pegel_zeit'] = jetzt.isoformat(timespec='minutes'); M['pegel_titel'] = j.get('titel', '')
+            push('Hochwasser-Info gepostet', j['text'].split('\n')[0][:200] + '\nStory + Bildpost sind online.', prio='high', tags='ocean,white_check_mark')
     elif modus == 'merkfehler':   # Merkzettel ließ sich nicht speichern (16.11.2026)
         push('Merkzettel nicht gespeichert', 'Facebook-Merkzettel konnte nicht gesichert werden – bitte prüfen, es droht ein Doppelpost.', prio='high', tags='warning')
         return

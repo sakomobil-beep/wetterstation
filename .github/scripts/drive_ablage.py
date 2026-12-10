@@ -24,7 +24,7 @@ ARTEN = {'wetter.mp4': 'Morgenvideo', 'abendvideo.mp4': 'Abendvideo', 'woche.mp4
          'special.mp4': 'Unwetter-Specials'}
 BILDER = {'story.jpg': 'Morgen-Story', 'mittagstory.jpg': 'Mittags-Story', 'abendstory.jpg': 'Abend-Story',
           'mittag.jpg': 'Mittagskarte', 'post.jpg': 'Tagesbild', 'special-story.jpg': 'Unwetter-Storys',
-          'warn2-story.jpg': 'Warn-Storys (Stufe 2)', 'warn2-post.jpg': 'Warn-Beiträge (Stufe 2)'}   # 15.11.2026
+          'warn2-story.jpg': 'Warn-Storys (Stufe 2)', 'warn2-post.jpg': 'Warn-Beiträge (Stufe 2)', 'pegel-story.jpg': 'Hochwasser-Storys (Mümling)', 'pegel-post.jpg': 'Hochwasser-Beiträge (Mümling)'}   # 15.11.2026
 PROBE_ORDNER = 'Probevideos'
 PROBE_ARTEN = dict(ARTEN, **{'special-test.mp4': 'Unwetter-Specials'})   # was als Probe abgelegt werden darf
 WURZEL_BILD = 'Wetterstation – Bilder'

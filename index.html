@@ -1609,6 +1609,11 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
 .pg-w{font-size:34px;font-weight:700;color:#1c7ed6;text-align:right}
 .pg-chips{display:flex;gap:8px;margin:10px 0 4px;flex-wrap:wrap;font-size:13px}.pg-chips span{background:rgba(127,127,127,.16);border-radius:8px;padding:4px 9px}
 .pg-quelle{font-size:12px;opacity:.75;margin:6px 0 0}
+.pg-leg{font-size:12px;opacity:.75;margin:2px 0 0}.pg-leg i{display:inline-block;width:18px;height:0;border-top:2.4px solid #1c7ed6;vertical-align:middle;margin:0 4px 0 10px}.pg-leg i:first-child{margin-left:0}.pg-leg i.v{border-top-style:dashed}.pg-leg i.r{width:6px;border-top:9px solid #4c9be0}
+.pg-eo{margin:12px 0 0}.pg-eo-bar{position:relative;height:12px;background:rgba(127,127,127,.15);border-radius:6px;margin:8px 0 3px}.pg-eo-bar .b1{position:absolute;top:0;bottom:0;background:rgba(28,126,214,.25);border-radius:6px}.pg-eo-bar .b2{position:absolute;top:0;bottom:0;background:rgba(28,126,214,.5);border-radius:6px}.pg-eo-bar .m{position:absolute;top:-5px;width:4px;height:22px;margin-left:-2px;background:currentColor;border-radius:2px}.pg-eo-sk{display:flex;justify-content:space-between;font-size:11px;opacity:.7}
+.pg-fz p{font-size:13px;margin:6px 0 10px}.pg-fz-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}.pg-fz-r div{background:rgba(28,126,214,.12);border-radius:10px;padding:7px 10px;text-align:center}.pg-fz-r span{color:#1c7ed6;font-weight:700}
+.pg-zwei{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.pg-zwei{grid-template-columns:1fr}}.pg-map{display:block;margin-top:8px;background:rgba(47,158,68,.08);border-radius:10px}
+.pg-hw{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.pg-hw th{text-align:left;padding:4px 0}.pg-hw td{padding:3px 6px 3px 0;border-top:1px solid rgba(127,127,127,.2);white-space:nowrap}.pg-hw td:last-child{width:42%}.pg-hw td div{height:9px;background:#e03131;border-radius:5px;opacity:.75}
 </style>
 </head>
 <body>
@@ -2217,10 +2222,10 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
     <section class="chart" aria-label="Mümling-Pegel">
       <div class="label">Odenwaldkreis · Mümling-Pegel</div>
       <h2 style="margin:4px 0">Mümling: Wasserstand jetzt</h2>
-      <p class="pg-sub">Amtliche Pegel des Landes Hessen, alle 15 Minuten neu. Die Mümling fließt von Michelstadt über Bad König und Höchst nach Breuberg. Kurve: letzte 7 Tage.</p>
+      <p class="pg-sub">Amtliche Pegel des Landes Hessen, alle 15 Minuten neu. Die Mümling fließt von Michelstadt über Bad König und Höchst nach Breuberg. Kurve: letzte 7 Tage und Vorhersage des HLNUG.</p>
       <div id="pgAmpel" class="pg-ampel">Pegel werden geladen …</div>
       <div id="pgKarten"></div>
-      <p class="pg-quelle" id="pgQuelle">Daten: Hessisches Landesamt für Naturschutz, Umwelt und Geologie (HLNUG), <a href="https://creativecommons.org/licenses/by/4.0/legalcode.de" target="_blank" rel="noopener">Lizenz CC BY 4.0</a> · Trend und Darstellung: wetter-badkoenig.de · <a href="https://www.hlnug.de/static/pegel/wiskiweb3/webpublic/#/overview/Wasserstand" target="_blank" rel="noopener">Aktuelle Wasserstände beim HLNUG</a></p>
+      <p class="pg-quelle" id="pgQuelle">Daten: Hessisches Landesamt für Naturschutz, Umwelt und Geologie (HLNUG), <a href="https://creativecommons.org/licenses/by/4.0/legalcode.de" target="_blank" rel="noopener">Lizenz CC BY 4.0</a> · Trend, Einordnung, Fließzeit und Darstellung: wetter-badkoenig.de · Regen: eigene Odenwald-Stationen · Flusslauf: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL) · <a href="https://www.hlnug.de/static/pegel/wiskiweb3/webpublic/#/overview/Wasserstand" target="_blank" rel="noopener">Aktuelle Wasserstände beim HLNUG</a></p>
     </section>
   </div>
 
@@ -2565,7 +2570,7 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
 
   <p class="foot" id="ortLinks">Wetter im Odenwald, live gemessen: <a href="michelstadt.html">Michelstadt</a> · <a href="hoechst.html">Höchst</a> · <a href="breuberg.html">Breuberg</a> · <a href="mossautal.html">Mossautal</a> · <a href="oberzent.html">Oberzent</a> · <a href="reichelsheim.html">Reichelsheim</a> · <a href="brombachtal.html">Brombachtal</a> · <a href="luetzelbach.html">Lützelbach</a></p>
   <!-- SEO-JETZT ANFANG --><p class="foot" id="seoJetzt" data-std="10.12.2026 22">Aktuell in Bad König (eigene Station, 21:58 Uhr): 8,7 °C, 92 % Luftfeuchte, Wind 2 km/h, Böen 2 km/h, Luftdruck 1004 hPa, Regen heute 16,8 l/m².</p><!-- SEO-JETZT ENDE -->
-  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 10.12.2026, 21:28 Uhr</span></p>
+  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 10.12.2026, 22:19 Uhr</span></p>
 
 </div>
 
@@ -9487,37 +9492,102 @@ var ws=document.getElementById('webStand');if(ws)ws.insertAdjacentHTML('beforebe
 <script>
 /* 10.12.2026 (Kingman): Mümling-Pegel (HLNUG, CC BY 4.0) – data/pegel.json */
 window.pgLaden = function () {
-  fetch('data/pegel.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (D) {
+  var holen = function (u) { return fetch(u + '?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }); };
+  Promise.all([holen('data/pegel.json'), window._pgLauf ? Promise.resolve(window._pgLauf) : holen('data/muemling-lauf.json').catch(function () { return []; })]).then(function (E) {
+    var D = E[0]; window._pgLauf = E[1];
     var P = D.pegel || [], nf = function (x) { return String(x).replace('.', ','); };
     var stufe = function (p) { return p.ms3 && p.w >= p.ms3 ? 3 : p.ms2 && p.w >= p.ms2 ? 2 : p.ms1 && p.w >= p.ms1 ? 1 : 0; };
+    var farbe = function (p) { return ['#2f9e44', '#f08c00', '#e03131', '#9c36b5'][stufe(p)]; };
     var max = Math.max.apply(null, P.map(stufe)), steigt = P.some(function (p) { return p.trend6 >= 10; }), faellt = P.every(function (p) { return p.trend6 !== null && p.trend6 <= -10; });
     var a = document.getElementById('pgAmpel');
     a.className = 'pg-ampel' + (max >= 2 ? ' g2' : max === 1 ? ' g1' : '');
     a.innerHTML = max >= 2 ? '🔴 <b>Hochwasser</b> – Meldestufe ' + max + ' erreicht. Bitte die Hinweise des HLNUG beachten.' :
       max === 1 ? '🟡 <b>Erhöhter Wasserstand</b> – Meldestufe 1 erreicht (Ausuferungen möglich).' :
       '🟢 <b>Kein Hochwasser</b> – beide Pegel unter Meldestufe 1.' + (steigt ? ' Nach dem Regen steigt die Mümling.' : faellt ? ' Die Mümling fällt wieder.' : '');
-    var tage = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
-    var svg = function (p) {
-      var V = p.verlauf || [], W = 520, H = 150; if (V.length < 2) return '';
-      var top = Math.max((p.ms1 || 0) + 10, Math.max.apply(null, V.map(function (x) { return x[1]; })) + 10);
-      var y = function (v) { return H - 20 - v / top * (H - 30); }, x = function (i) { return 40 + i * (W - 50) / (V.length - 1); };
-      var d = V.map(function (v, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v[1]).toFixed(1); }).join(' ');
-      var lab = V.map(function (v, i) { return v[0].slice(11, 13) === '00' ? '<text x="' + x(i).toFixed(1) + '" y="' + (H - 4) + '" font-size="11" fill="#868e96" text-anchor="middle">' + tage[new Date(v[0].slice(0, 10) + 'T12:00').getDay()] + '</text>' : ''; }).join('');
-      return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Wasserstand der letzten 7 Tage">' +
-        (p.ms1 ? '<line x1="40" x2="' + (W - 10) + '" y1="' + y(p.ms1) + '" y2="' + y(p.ms1) + '" stroke="#f08c00" stroke-dasharray="5 4"/><text x="' + (W - 12) + '" y="' + (y(p.ms1) - 5) + '" font-size="11" text-anchor="end" fill="#e67700">Meldestufe 1 · ' + p.ms1 + ' cm</text>' : '') +
-        '<path d="' + d + ' L' + x(V.length - 1) + ' ' + (H - 20) + ' L40 ' + (H - 20) + 'Z" fill="rgba(28,126,214,.15)"/><path d="' + d + '" fill="none" stroke="#1c7ed6" stroke-width="2.5"/>' +
-        '<circle cx="' + x(V.length - 1) + '" cy="' + y(V[V.length - 1][1]) + '" r="5" fill="#1c7ed6"/>' + lab +
-        '<text x="34" y="' + (y(0) + 4) + '" font-size="11" fill="#868e96" text-anchor="end">0</text><text x="34" y="' + (y(100) + 4) + '" font-size="11" fill="#868e96" text-anchor="end">100</text></svg>';
+    var tage = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'], MON = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+    var ms = function (k) { return new Date(k.length === 13 ? k + ':00' : k).getTime(); };
+    var uhr = function (iso) { return new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); };
+    /* Kurve: 7 Tage gemessen, HLNUG-Vorhersage gestrichelt, darunter (nur Michelstadt) Regen pro Stunde im Odenwald */
+    var svg = function (p, regen) {
+      var V = p.verlauf || [], F = p.vorhersage || []; if (V.length < 2) return '';
+      var W = window.innerWidth < 600 ? 360 : 560, PL = 34, PR = 8, CH = window.innerWidth < 600 ? 120 : 140, RH = regen ? 46 : 0, H = 14 + CH + (regen ? RH + 10 : 0) + 18;
+      var t0 = ms(V[0][0]), t1 = ms((F.length ? F[F.length - 1] : V[V.length - 1])[0]);
+      var x = function (k) { return PL + (ms(k) - t0) / Math.max(1, t1 - t0) * (W - PL - PR); };
+      var alle = V.map(function (v) { return v[1]; }).concat(F.map(function (v) { return v[1]; }));
+      var lo = Math.max(0, Math.floor((Math.min.apply(null, alle) - 15) / 20) * 20), hi = Math.max((p.ms1 || 0) + 10, Math.max.apply(null, alle) + 10);
+      var y = function (v) { return 14 + CH - (v - lo) / (hi - lo) * CH; };
+      var s = '', schritt = hi - lo > 160 ? 50 : 20;
+      for (var g = Math.ceil(lo / schritt) * schritt; g < hi; g += schritt) s += '<line x1="' + PL + '" x2="' + (W - PR) + '" y1="' + y(g).toFixed(1) + '" y2="' + y(g).toFixed(1) + '" stroke="rgba(127,127,127,.18)"/><text x="' + (PL - 5) + '" y="' + (y(g) + 4).toFixed(1) + '" font-size="11" fill="#868e96" text-anchor="end">' + g + '</text>';
+      if (p.ms1) s += '<line x1="' + PL + '" x2="' + (W - PR) + '" y1="' + y(p.ms1) + '" y2="' + y(p.ms1) + '" stroke="#f08c00" stroke-dasharray="6 4"/><text x="' + (PL + 5) + '" y="' + (y(p.ms1) - 5) + '" font-size="11" fill="#e67700">Meldestufe 1 · ' + p.ms1 + ' cm</text>';
+      V.forEach(function (v) { if (v[0].slice(11, 13) === '12') s += '<text x="' + x(v[0]).toFixed(1) + '" y="' + (H - 4) + '" font-size="11" fill="#868e96" text-anchor="middle">' + tage[new Date(v[0].slice(0, 10) + 'T12:00').getDay()] + ' ' + (+v[0].slice(8, 10)) + '.</text>'; });
+      F.forEach(function (v) { if (v[0].slice(11, 13) === '12') s += '<text x="' + x(v[0]).toFixed(1) + '" y="' + (H - 4) + '" font-size="11" fill="#868e96" text-anchor="middle">' + tage[new Date(v[0].slice(0, 10) + 'T12:00').getDay()] + ' ' + (+v[0].slice(8, 10)) + '.</text>'; });
+      var xl = x(V[V.length - 1][0]);
+      if (F.length) s += '<rect x="' + xl.toFixed(1) + '" y="14" width="' + (W - PR - xl).toFixed(1) + '" height="' + CH + '" fill="rgba(28,126,214,.06)"/>';
+      s += '<line x1="' + xl.toFixed(1) + '" x2="' + xl.toFixed(1) + '" y1="14" y2="' + (14 + CH) + '" stroke="currentColor" stroke-opacity=".5"/><text x="' + (xl - 4).toFixed(1) + '" y="' + (10 + CH) + '" font-size="11" fill="currentColor" opacity=".7" text-anchor="end">jetzt</text>';
+      var d = V.map(function (v, i) { return (i ? 'L' : 'M') + x(v[0]).toFixed(1) + ' ' + y(v[1]).toFixed(1); }).join(' ');
+      s += '<path d="' + d + ' L' + xl.toFixed(1) + ' ' + (14 + CH) + ' L' + PL + ' ' + (14 + CH) + 'Z" fill="rgba(28,126,214,.13)"/><path d="' + d + '" fill="none" stroke="#1c7ed6" stroke-width="2.4"/>';
+      if (F.length) {
+        var e = F[F.length - 1];
+        s += '<path d="M' + xl.toFixed(1) + ' ' + y(V[V.length - 1][1]).toFixed(1) + ' ' + F.map(function (v) { return 'L' + x(v[0]).toFixed(1) + ' ' + y(v[1]).toFixed(1); }).join(' ') + '" fill="none" stroke="#1c7ed6" stroke-width="2.4" stroke-dasharray="5 5"/>' +
+          '<text x="' + (x(e[0]) - 2).toFixed(1) + '" y="' + (y(e[1]) + 17).toFixed(1) + '" font-size="11" fill="#1c7ed6" text-anchor="end">Vorhersage</text>';
+      }
+      s += '<circle cx="' + xl.toFixed(1) + '" cy="' + y(V[V.length - 1][1]).toFixed(1) + '" r="4.5" fill="#1c7ed6"/>';
+      if (regen) {
+        var yb = 14 + CH + 10 + RH, R = (D.regen || []).filter(function (r) { return ms(r[0]) >= t0; }), mx = Math.max(3, Math.max.apply(null, R.map(function (r) { return r[1]; }).concat([0])));
+        s += '<text x="' + (PL - 5) + '" y="' + (yb - RH + 9) + '" font-size="10" fill="#868e96" text-anchor="end">mm/h</text><text x="' + (PL - 5) + '" y="' + (yb) + '" font-size="10" fill="#868e96" text-anchor="end">0</text>';
+        R.forEach(function (r) { var h = r[1] / mx * RH; s += '<rect x="' + x(r[0]).toFixed(1) + '" y="' + (yb - h).toFixed(1) + '" width="2.6" height="' + h.toFixed(1) + '" fill="#4c9be0"><title>' + r[0].slice(8, 10) + '.' + r[0].slice(5, 7) + '. ' + r[0].slice(11, 13) + ' Uhr: ' + nf(r[1]) + ' mm</title></rect>'; });
+        s += '<line x1="' + PL + '" x2="' + (W - PR) + '" y1="' + yb + '" y2="' + yb + '" stroke="rgba(127,127,127,.35)"/>';
+      }
+      return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Wasserstand der letzten 7 Tage mit Vorhersage">' + s + '</svg>' +
+        '<div class="pg-leg"><i></i>gemessen' + (F.length ? '<i class="v"></i>Vorhersage HLNUG' : '') + (regen ? '<i class="r"></i>Regen pro Stunde (Mittel der Odenwald-Stationen)' : '') + '</div>';
     };
-    document.getElementById('pgKarten').innerHTML = P.map(function (p) {
+    var einord = function (p) {
+      var S = p.stat; if (!S || S.p25 === undefined) return '';
+      var lo = S.p10 - 15, hi = S.p90 + 25, P_ = function (v) { return Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)); };
+      var urteil = p.w < S.p10 ? 'sehr niedrig' : p.w < S.p25 ? 'eher niedrig' : p.w <= S.p75 ? 'üblich' : p.w <= S.p90 ? 'eher hoch' : 'deutlich höher als sonst';
+      return { chip: '📊 ' + urteil.charAt(0).toUpperCase() + urteil.slice(1) + ' für ' + MON[S.monat - 1],
+        box: '<div class="pg-eo"><div style="font-size:13px"><b>Normal für ' + MON[S.monat - 1] + '?</b> Heute ' + p.w + ' cm – ' + urteil + '. Üblich sind ' + S.p25 + '–' + S.p75 + ' cm (alle ' + MON[S.monat - 1] + '-Tage seit ' + S.seit + ').</div>' +
+          '<div class="pg-eo-bar"><div class="b1" style="left:' + P_(S.p10) + '%;width:' + (P_(S.p90) - P_(S.p10)) + '%"></div><div class="b2" style="left:' + P_(S.p25) + '%;width:' + (P_(S.p75) - P_(S.p25)) + '%"></div><div class="m" style="left:' + P_(p.w) + '%"></div></div>' +
+          '<div class="pg-eo-sk"><span>niedrig</span><span>üblich</span><span>hoch</span></div></div>' };
+    };
+    var karte = function (p) {
       var tr = p.trend6 === null || p.trend6 === undefined ? '' : p.trend6 >= 10 ? '↗ steigt (+' + p.trend6 + ' cm in 6 Std.)' : p.trend6 >= 4 ? '↗ steigt leicht (+' + p.trend6 + ' cm in 6 Std.)' :
         p.trend6 <= -10 ? '↘ fällt (' + p.trend6 + ' cm in 6 Std.)' : p.trend6 <= -4 ? '↘ fällt leicht (' + p.trend6 + ' cm in 6 Std.)' : '→ gleichbleibend';
-      var ab = p.ms1 ? (p.w < p.ms1 ? '✅ ' + (p.ms1 - p.w) + ' cm unter Meldestufe 1' : '⚠️ Meldestufe ' + stufe(p) + ' erreicht') : '';
-      return '<div class="pg-k"><div class="pg-kopf"><div><b style="font-size:18px">' + p.name + '</b><div style="font-size:12px;opacity:.7">' + p.lage + ' · gemessen ' + new Date(p.zeit).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr</div></div>' +
+      var ab = p.ms1 ? (p.w < p.ms1 ? '✅ ' + (p.ms1 - p.w) + ' cm unter Meldestufe 1' : '⚠️ Meldestufe ' + stufe(p) + ' erreicht') : '', eo = einord(p);
+      return '<div class="pg-k"><div class="pg-kopf"><div><b style="font-size:18px">' + p.name + '</b><div style="font-size:12px;opacity:.7">' + p.lage + ' · gemessen ' + uhr(p.zeit) + ' Uhr</div></div>' +
         '<div><div class="pg-w">' + p.w + ' cm</div><div style="font-size:13px;text-align:right">' + tr + '</div></div></div>' +
         '<div class="pg-chips">' + (p.q !== null && p.q !== undefined ? '<span>Abfluss ' + nf(p.q) + ' m³/s</span>' : '') + (ab ? '<span>' + ab + '</span>' : '') +
-        (p.ms1 ? '<span>Meldestufen ' + [p.ms1, p.ms2, p.ms3].filter(Boolean).join(' / ') + ' cm' + (p.hhw ? ' · Höchststand bisher ' + p.hhw + ' cm' : '') + '</span>' : '') + '</div>' + svg(p) + '</div>';
+        (p.wt ? '<span>💧 Wasser ' + nf(p.wt.t) + ' °C</span>' : '') + (eo ? '<span>' + eo.chip + '</span>' : '') +
+        (p.ms1 ? '<span>Meldestufen ' + [p.ms1, p.ms2, p.ms3].filter(Boolean).join(' / ') + ' cm' + (p.hhw ? ' · Höchststand bisher ' + p.hhw + ' cm' : '') + '</span>' : '') + '</div>' +
+        svg(p, p.no === '24740606') + (eo ? eo.box : '') + '</div>';
+    };
+    var fl = D.fliess, flHtml = '';
+    if (fl && Date.now() < new Date(fl.hs).getTime() + 3 * 3600e3) {
+      var hsP = P.find(function (p) { return p.no === '24741303'; }), da = Date.now() > new Date(fl.hs).getTime() && hsP && hsP.trend6 >= 3;
+      flHtml = '<div class="pg-k pg-fz"><b>Wann kommt es in Bad König an?</b><p>Michelstadt ist seit etwa ' + uhr(fl.start) + ' Uhr um ' + fl.anstieg + ' cm gestiegen. Das Wasser braucht von dort ungefähr 2 Stunden bis Bad König und 4–5 Stunden bis Hainstadt (Schätzwert).</p>' +
+        '<div class="pg-fz-r"><div><b>Michelstadt</b><br>Anstieg ab ~' + uhr(fl.start) + ' Uhr</div><span>→ ' + fl.km_bk + ' km →</span><div><b>Bad König</b><br>spürbar ab ~' + uhr(fl.bk) + ' Uhr</div><span>→ ' + (fl.km_hs - fl.km_bk) + ' km →</span><div><b>Hainstadt</b><br>ab ~' + uhr(fl.hs) + ' Uhr' + (da ? '<br><small>✔ dort angekommen</small>' : '') + '</div></div></div>';
+    }
+    var mi = P.filter(function (p) { return p.no === '24740606'; }), re = P.filter(function (p) { return p.no !== '24740606'; });
+    /* Mini-Karte: Mümlinglauf (OpenStreetMap) mit Pegelpunkten in Ampelfarbe */
+    var lauf = window._pgLauf || [], la0 = 49.655, la1 = 49.865, lo0 = 8.96, lo1 = 9.16, KW = 330, KH = 320;
+    var K = function (la, lo) { return [((lo - lo0) / (lo1 - lo0) * KW).toFixed(1), ((la1 - la) / (la1 - la0) * KH).toFixed(1)]; };
+    var ks = lauf.map(function (sg) { return '<polyline fill="none" stroke="#4c9be0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" points="' + sg.map(function (q) { return K(q[0], q[1]).join(','); }).join(' ') + '"/>'; }).join('');
+    [['Bad König', 49.7418, 8.9944], ['Höchst', 49.7997, 8.9947]].forEach(function (o) { var k = K(o[1], o[2]); ks += '<circle cx="' + k[0] + '" cy="' + k[1] + '" r="4" fill="currentColor"/><text x="' + (+k[0] + 9) + '" y="' + (+k[1] + 4) + '" font-size="12" fill="currentColor">' + o[0] + '</text>'; });
+    var km = K(49.8312, 9.1451); ks += '<circle cx="' + km[0] + '" cy="' + km[1] + '" r="4" fill="currentColor"/><text x="' + (km[0] - 8) + '" y="' + (+km[1] + 18) + '" font-size="12" text-anchor="end" fill="currentColor">Main · Obernburg</text>';
+    var orte = { '24740606': [49.676628, 8.997295, 'Michelstadt', 1], '24741303': [49.841329, 9.051228, 'Hainstadt', -1] };
+    P.forEach(function (p) {
+      var o = orte[p.no]; if (!o) return; var k = K(o[0], o[1]), lx = +k[0] + 13 * o[3], an = o[3] < 0 ? 'end' : 'start', dy = o[3] < 0 ? 22 : 1;
+      ks += '<circle cx="' + k[0] + '" cy="' + k[1] + '" r="8" fill="' + farbe(p) + '" stroke="#fff" stroke-width="2.5"/><text x="' + lx + '" y="' + (+k[1] + dy) + '" font-size="13" font-weight="700" text-anchor="' + an + '" fill="currentColor">' + o[2] + '</text><text x="' + lx + '" y="' + (+k[1] + dy + 15) + '" font-size="12" font-weight="700" text-anchor="' + an + '" fill="#1c7ed6">' + p.w + ' cm</text>';
+    });
+    var kHtml = lauf.length ? '<div class="pg-k"><b>Die Mümling von Michelstadt bis zum Main</b><svg viewBox="0 0 ' + KW + ' ' + KH + '" width="100%" class="pg-map" role="img" aria-label="Karte der Mümling mit Pegeln">' + ks +
+      '<text x="' + (KW - 8) + '" y="200" font-size="12" text-anchor="end" fill="currentColor" opacity=".6">↑ Norden</text><text x="' + (KW - 8) + '" y="' + (KH - 8) + '" font-size="10" text-anchor="end" fill="currentColor" opacity=".6">Flusslauf © OpenStreetMap-Mitwirkende</text></svg><div class="pg-quelle">Punktfarbe = Ampel des Pegels</div></div>' : '';
+    /* Die größten Hochwasser seit 1985 (Tageshöchstwerte) */
+    var hw = P.filter(function (p) { return p.stat && p.stat.top && p.stat.top.length; }).map(function (p) {
+      var m = p.hhw || p.stat.top[0][1];
+      return '<table class="pg-hw"><tr><th colspan="3">' + p.name + '</th></tr>' + p.stat.top.map(function (t) { return '<tr><td>' + t[0].slice(8, 10) + '.' + t[0].slice(5, 7) + '.' + t[0].slice(0, 4) + '</td><td><b>' + t[1] + ' cm</b></td><td><div style="width:' + Math.round(t[1] / m * 100) + '%"></div></td></tr>'; }).join('') + '</table>';
     }).join('');
+    var hHtml = hw ? '<div class="pg-k"><b>Die größten Hochwasser seit ' + ((P[0].stat || {}).seit || 1985) + '</b>' + hw + '<div class="pg-quelle">Höchster Tageswert · zum Vergleich heute: ' + P.map(function (p) { return p.w + ' cm'; }).join(' / ') + '</div></div>' : '';
+    document.getElementById('pgKarten').innerHTML = mi.map(karte).join('') + flHtml + re.map(karte).join('') + '<div class="pg-zwei">' + kHtml + hHtml + '</div>';
     var q = document.getElementById('pgQuelle'); if (D.abruf && q && !q.dataset.st) { q.dataset.st = 1; q.insertAdjacentHTML('afterbegin', 'Stand: ' + new Date(D.abruf).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' Uhr · '); }
   }).catch(function () { var a = document.getElementById('pgAmpel'); if (a) a.textContent = 'Pegeldaten zurzeit nicht verfügbar.'; });
 };

@@ -42,6 +42,8 @@ jobs:
       - name: Warnungen prüfen (Stufe 2 Story, 3/4 Story + Special)
         id: uw
         run: python .github/scripts/unwetter_check.py || echo "neu=0" >> "$GITHUB_OUTPUT"
+      - name: Mümling-Pegel prüfen (Meldestufe → Story + Bildpost + App-Push, 10.12.2026)
+        run: python .github/scripts/pegel_alarm.py || echo "Pegel-Alarm nicht geprüft"
       - name: Speichern (Bilder)
         run: |
           git config user.name "wetter-bot"; git config user.email "actions@users.noreply.github.com"
@@ -54,6 +56,7 @@ jobs:
           git pull --rebase -X theirs -q || true
           python .github/scripts/fb_senden.py uw3story || echo "Unwetter-Story nicht gepostet"
           python .github/scripts/fb_senden.py warnstory || echo "Warn-Story nicht gepostet"
+          python .github/scripts/fb_senden.py pegelstory || echo "Hochwasser-Info nicht gepostet"
           python .github/scripts/fb_senden.py special || echo "Unwetter-Special nicht gepostet"
           # 01.12.2026: Monatsrückblick am 1. um 21 Uhr – dieser Ablauf wird stündlich zur Minute 7 zuverlässig geweckt
           python .github/scripts/fb_senden.py monat || echo "Monatsrückblick nicht gepostet"
