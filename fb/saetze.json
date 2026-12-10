@@ -1,71 +1,6 @@
 [
 {
 "d": "2026-12-08",
-"g": "kratzen",
-"k": "Eiskratzer also bereitlegen!"
-},
-{
-"d": "2026-12-08",
-"g": "abend_ueberg_nacht",
-"k": "Werfen wir einen Blick auf die Nacht. "
-},
-{
-"d": "2026-12-08",
-"g": "abend_ueberg_morgen",
-"k": "Was bringt der nächste Tag? "
-},
-{
-"d": "2026-12-08",
-"g": "tag",
-"k": "Morgen gibt es Regen und Schneeregen, un"
-},
-{
-"d": "2026-12-08",
-"g": "alltag",
-"k": "Alles, was im Garten locker steht, besse"
-},
-{
-"d": "2026-12-08",
-"g": "folgen_abend",
-"k": "Noch kein Follower? Ein Klick auf Folgen"
-},
-{
-"d": "2026-12-08",
-"g": "abend_ende",
-"k": "Das war der Tag in Zahlen."
-},
-{
-"d": "2026-12-08",
-"g": "abend_gute_nacht",
-"k": "Schlaft gut – morgen früh bin ich mit de"
-},
-{
-"d": "2026-12-08",
-"g": "abend_live",
-"k": "Wer nachts mal nachschauen will: wetter-"
-},
-{
-"d": "2026-12-08",
-"g": "dwd",
-"k": "Wichtig zuerst: Der Deutsche Wetterdiens"
-},
-{
-"d": "2026-12-08",
-"g": "r_kalt",
-"k": "Tja, der Winter klopft an. "
-},
-{
-"d": "2026-12-08",
-"g": "ueberg_heute2",
-"k": "Schauen wir, was der Tag bringt. "
-},
-{
-"d": "2026-12-08",
-"g": "tag",
-"k": "Was bringt der Tag heute? Gefrierenden R"
-},
-{
-"d": "2026-12-08",
 "g": "eistag_h",
 "k": "Oben auf den Höhen bleibt es ganztags un"
 },
@@ -1998,5 +1933,70 @@
 "d": "2026-12-10",
 "g": "folgen",
 "k": "Folgt ihr uns eigentlich schon? Dann ver"
+},
+{
+"d": "2026-12-10",
+"g": "abend_gruss",
+"k": "Feierabend im Odenwald – und Zeit für eu"
+},
+{
+"d": "2026-12-10",
+"g": "dwd",
+"k": "Erst das Wichtige: Der Deutsche Wetterdi"
+},
+{
+"d": "2026-12-10",
+"g": "seit_regen",
+"k": "Das war der meiste Regen an einem Tag se"
+},
+{
+"d": "2026-12-10",
+"g": "nacht_nass",
+"k": "Die Nacht wird nass, es regnet öfter."
+},
+{
+"d": "2026-12-10",
+"g": "nacht_temp",
+"k": "In den Tälern geht es runter auf 1 bis 2"
+},
+{
+"d": "2026-12-10",
+"g": "flocken_h",
+"k": "Auf den Höhen sind örtlich ein paar Floc"
+},
+{
+"d": "2026-12-10",
+"g": "abend_ueberg_nacht",
+"k": "Dann zur kommenden Nacht. "
+},
+{
+"d": "2026-12-10",
+"g": "abend_ueberg_morgen",
+"k": "Und wie geht’s morgen weiter? "
+},
+{
+"d": "2026-12-10",
+"g": "tag",
+"k": "Morgen heißt es: Regen, bei etwa 8 Grad."
+},
+{
+"d": "2026-12-10",
+"g": "folgen_abend",
+"k": "Bei Warnungen melden wir uns sofort – au"
+},
+{
+"d": "2026-12-10",
+"g": "abend_ende",
+"k": "Das war euer Odenwald-Wetter am Abend."
+},
+{
+"d": "2026-12-10",
+"g": "abend_gute_nacht",
+"k": "Kommt gut durch die Nacht – bis morgen f"
+},
+{
+"d": "2026-12-10",
+"g": "abend_live",
+"k": "Die aktuellen Messwerte findet ihr jeder"
 }
 ]
