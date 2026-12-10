@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-10T11:08+01:00",
+ "stand": "2026-12-10T13:08+01:00",
  "nacht": {
   "von": "2026-12-10T18:00",
   "bis": "2026-12-11T10:00",
@@ -39,7 +39,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.4,
+   "tmin": 2.3,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -67,7 +67,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.2,
+   "tmin": 2.1,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -78,28 +78,28 @@
    "name": "Erbach"
   },
   "Mossautal": {
-   "stufe": "naesse",
-   "farbe": "rot",
-   "anteil": 40,
-   "tmin": 0.7,
+   "stufe": "keine",
+   "farbe": "gruen",
+   "anteil": 15,
+   "tmin": 0.6,
    "arten": {
-    "keine": 60,
+    "keine": 85,
     "reif": 0,
-    "naesse": 40,
+    "naesse": 15,
     "schnee": 0,
     "glatteis": 0
    },
    "name": "Mossautal"
   },
   "Oberzent": {
-   "stufe": "keine",
-   "farbe": "gruen",
-   "anteil": 0,
-   "tmin": 0.9,
+   "stufe": "naesse",
+   "farbe": "rot",
+   "anteil": 40,
+   "tmin": 0.8,
    "arten": {
-    "keine": 100,
+    "keine": 60,
     "reif": 0,
-    "naesse": 0,
+    "naesse": 40,
     "schnee": 0,
     "glatteis": 0
    },
@@ -109,7 +109,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.5,
+   "tmin": 1.4,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -123,7 +123,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.2,
+   "tmin": 2.1,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -137,7 +137,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.4,
+   "tmin": 2.3,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -151,7 +151,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.1,
+   "tmin": 1.9,
    "arten": {
     "keine": 100,
     "reif": 0,
