@@ -1,91 +1,6 @@
 [
 {
 "d": "2026-12-07",
-"g": "folgen",
-"k": "Neue Woche, neue Follower? Wenn ihr uns "
-},
-{
-"d": "2026-12-07",
-"g": "dwd",
-"k": "Wichtig zuerst: Der Deutsche Wetterdiens"
-},
-{
-"d": "2026-12-07",
-"g": "ueberg_heute2",
-"k": "Was erwartet uns heute? "
-},
-{
-"d": "2026-12-07",
-"g": "tag",
-"k": "Was bringt der Tag heute? Viele Wolken, "
-},
-{
-"d": "2026-12-07",
-"g": "eistag",
-"k": "Ein echter Eistag also – es taut den gan"
-},
-{
-"d": "2026-12-07",
-"g": "erst_eis",
-"k": "Das wäre übrigens der erste Eistag in di"
-},
-{
-"d": "2026-12-07",
-"g": "nebel_w",
-"k": "Heute früh gibt es in den Tälern Nebel b"
-},
-{
-"d": "2026-12-07",
-"g": "nebel_gefr",
-"k": "Bei Frost gefriert der Nebel: Es gibt Ra"
-},
-{
-"d": "2026-12-07",
-"g": "verlauf",
-"k": "Der Verlauf: am Morgen %s Grad, mittags "
-},
-{
-"d": "2026-12-07",
-"g": "klima_kalt",
-"k": "Normal wären um diese Zeit eher 4 Grad."
-},
-{
-"d": "2026-12-07",
-"g": "seit_kalt",
-"k": "So kalt war es tagsüber zuletzt am 6. Ja"
-},
-{
-"d": "2026-12-07",
-"g": "kein_ausflug",
-"k": "Habt ihr heute eine Fahrt geplant? Überl"
-},
-{
-"d": "2026-12-07",
-"g": "tag",
-"k": "Am Dienstag zeigt sich das Wetter nass, "
-},
-{
-"d": "2026-12-07",
-"g": "frost2",
-"k": "In der Nacht zum Dienstag geht es in den"
-},
-{
-"d": "2026-12-07",
-"g": "kratzen",
-"k": "Wer früh losmuss: Zeit zum Kratzen einpl"
-},
-{
-"d": "2026-12-07",
-"g": "eistag_h",
-"k": "Oben auf den Höhen bleibt es ganztags un"
-},
-{
-"d": "2026-12-07",
-"g": "glatteis_t",
-"k": "Ganz wichtig: Am Dienstagvormittag fällt"
-},
-{
-"d": "2026-12-07",
 "g": "nebel_m",
 "k": "Dienstagfrüh ist in den Tälern stellenwe"
 },
@@ -1998,5 +1913,90 @@
 "d": "2026-12-09",
 "g": "abend_live",
 "k": "Alle Live-Werte gibt es auf wetter-badko"
+},
+{
+"d": "2026-12-10",
+"g": "dwd",
+"k": "Ein Hinweis vorab: Für unsere Gegend gil"
+},
+{
+"d": "2026-12-10",
+"g": "ueberg_heute2",
+"k": "Was erwartet uns heute? "
+},
+{
+"d": "2026-12-10",
+"g": "tag",
+"k": "Heute bleibt es frisch: Regen, mit höchs"
+},
+{
+"d": "2026-12-10",
+"g": "nebel_m",
+"k": "Heute früh ist in den Tälern stellenweis"
+},
+{
+"d": "2026-12-10",
+"g": "alltag",
+"k": "Alles, was im Garten locker steht, besse"
+},
+{
+"d": "2026-12-10",
+"g": "verlauf",
+"k": "Am Morgen sind es %s Grad, mittags %s, a"
+},
+{
+"d": "2026-12-10",
+"g": "gestern_waermer",
+"k": "Das sind etwa 5 Grad mehr als gestern."
+},
+{
+"d": "2026-12-10",
+"g": "klima_mild",
+"k": "Für Anfang Dezember ist das übrigens ung"
+},
+{
+"d": "2026-12-10",
+"g": "seit_warm",
+"k": "Damit wird das der wärmste Tag seit gut "
+},
+{
+"d": "2026-12-10",
+"g": "ueberg_tipp",
+"k": "Und wenn ihr noch nichts vorhabt: "
+},
+{
+"d": "2026-12-10",
+"g": "tag",
+"k": "Am Freitag bekommen wir Regen – und um d"
+},
+{
+"d": "2026-12-10",
+"g": "flocken_h",
+"k": "Oben auf den Höhen kann es örtlich auch "
+},
+{
+"d": "2026-12-10",
+"g": "alltag",
+"k": "Den Regenschirm also besser griffbereit "
+},
+{
+"d": "2026-12-10",
+"g": "mw_nacht",
+"k": "Ein Blick auf die Nacht: "
+},
+{
+"d": "2026-12-10",
+"g": "mw_ruhig",
+"k": "Den Blick auf morgen gibt’s heute Abend "
+},
+{
+"d": "2026-12-10",
+"g": "frage",
+"k": "Aus welchem Ort im Odenwald schaut ihr z"
+},
+{
+"d": "2026-12-10",
+"g": "folgen",
+"k": "Wer uns folgt, weiß morgens als Erster B"
 }
 ]
