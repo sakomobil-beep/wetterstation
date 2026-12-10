@@ -4014,11 +4014,18 @@ def entwiederholen(segs):
     alle = ' '.join(sg.get('text', '') for sg in segs)
     warn_spaeter = any(w in alle for w in ('Glatteisgefahr', 'Achtung, morgen früh droht Glatteis', 'Glatteis durch gefrierenden Regen'))
     glatt, hoehen, gesehen, weg = {}, 0, set(), []
+    fragen, vorsatz = set(), ''   # 10.12.2026 (Kingman): Überleitungsfrage je Tag nur einmal („Was erwartet uns heute? … Was bringt der Tag heute?“)
+    FRAGE = re.compile(r'^(?:So, )?(Was erwartet uns|Was bringt der Tag|Und wie wird es|Wie wird es) (heute|morgen)\?$')
     tag0 = next((sg['tag'] for sg in segs if sg.get('tag')), None)
     for sg in segs:
         tag = (sg.get('tag') or tag0 or {}).get('datum'); neu = []
         for x in re.split(r'(?<=[.!?])\s+', sg.get('text', '').strip()):
             if not x: continue
+            fm = FRAGE.match(x)
+            if fm:
+                if fm.group(2) in fragen: weg.append(x); vorsatz = fm.group(2).capitalize() + ': '; continue
+                fragen.add(fm.group(2))
+            if vorsatz: x = vorsatz + x; vorsatz = ''
             k = re.sub(r'\W+', ' ', x.lower()).strip()[:60]
             fest = x.startswith(schutz) or x.startswith('Kurz gesagt') or 'Deutsche Wetterdienst' in x or 'Deutschen Wetterdienst' in x
             warnung = any(w in x for w in ('Achtung', 'Ganz wichtig', 'Vorsicht'))
