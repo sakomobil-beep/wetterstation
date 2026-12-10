@@ -1600,6 +1600,16 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
 </style>
 <style>#heroIc.mit-rd{display:flex;flex-direction:column;align-items:flex-end;gap:4px}#heroIc .hero-rd{font:700 11px/1 var(--font-body,system-ui);color:#fff;border-radius:9px;padding:4px 8px;white-space:nowrap}</style>
 <style>.owz-sh{margin:8px 0 4px;padding:8px 12px;border-radius:10px;background:rgba(77,171,247,.15);border:1px solid rgba(77,171,247,.45);font-size:14px}.ow-klick{margin:6px 0 0;font-size:13px}</style>
+<style>
+.pg-sub{margin:0 0 14px;font-size:14px;opacity:.85}
+.pg-ampel{border-left:4px solid #2f9e44;background:rgba(47,158,68,.13);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:15px}
+.pg-ampel.g1{border-color:#f08c00;background:rgba(240,140,0,.14)}.pg-ampel.g2{border-color:#e03131;background:rgba(224,49,49,.14)}
+.pg-k{border:1px solid var(--line,rgba(127,127,127,.25));border-radius:14px;padding:14px 16px;margin:0 0 14px}
+.pg-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pg-w{font-size:34px;font-weight:700;color:#1c7ed6;text-align:right}
+.pg-chips{display:flex;gap:8px;margin:10px 0 4px;flex-wrap:wrap;font-size:13px}.pg-chips span{background:rgba(127,127,127,.16);border-radius:8px;padding:4px 9px}
+.pg-quelle{font-size:12px;opacity:.75;margin:6px 0 0}
+</style>
 </head>
 <body>
 <div class="sky" id="sky" aria-hidden="true"></div>
@@ -1628,6 +1638,7 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
       </div>
       <div class="navrow topics" aria-label="Themenseiten">
         <a id="nav-glaette" href="#glaette" data-tab="glaette">Glätte-Karte</a>
+        <a id="nav-pegel" href="#pegel" data-tab="pegel">Mümling-Pegel</a>
         <a id="nav-solar" href="#solar" data-tab="solar">Solarwetter</a>
         <a id="nav-winter" href="#winter" data-tab="winter">Winterprognose</a>
         <a id="nav-elnino" href="#elnino" data-tab="elnino">El Niño</a>
@@ -2201,6 +2212,18 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
   </section>
   </div>
 
+  <!-- Mümling-Pegel (10.12.2026, Kingman): Michelstadt + Hainstadt, Daten HLNUG (CC BY 4.0) über data/pegel.json (widget.yml) -->
+  <div id="panel-pegel" class="panel" hidden>
+    <section class="chart" aria-label="Mümling-Pegel">
+      <div class="label">Odenwaldkreis · Mümling-Pegel</div>
+      <h2 style="margin:4px 0">Mümling: Wasserstand jetzt</h2>
+      <p class="pg-sub">Amtliche Pegel des Landes Hessen, alle 15 Minuten neu. Die Mümling fließt von Michelstadt über Bad König und Höchst nach Breuberg. Kurve: letzte 7 Tage.</p>
+      <div id="pgAmpel" class="pg-ampel">Pegel werden geladen …</div>
+      <div id="pgKarten"></div>
+      <p class="pg-quelle" id="pgQuelle">Daten: Hessisches Landesamt für Naturschutz, Umwelt und Geologie (HLNUG), <a href="https://creativecommons.org/licenses/by/4.0/legalcode.de" target="_blank" rel="noopener">Lizenz CC BY 4.0</a> · Trend und Darstellung: wetter-badkoenig.de · <a href="https://www.hlnug.de/static/pegel/wiskiweb3/webpublic/#/overview/Wasserstand" target="_blank" rel="noopener">Aktuelle Wasserstände beim HLNUG</a></p>
+    </section>
+  </div>
+
   <!-- Glätte-Karte (30.11.2026): 12 Gemeinden, gemeinsame Glätte-Regel je Gemeinde; Daten aus data/glaette-karte.json + data/hitliste.json (glaette-karte.yml) -->
   <div id="panel-glaette" class="panel" hidden>
     <section class="chart" aria-label="Glätte-Karte für die kommende Nacht">
@@ -2542,7 +2565,7 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
 
   <p class="foot" id="ortLinks">Wetter im Odenwald, live gemessen: <a href="michelstadt.html">Michelstadt</a> · <a href="hoechst.html">Höchst</a> · <a href="breuberg.html">Breuberg</a> · <a href="mossautal.html">Mossautal</a> · <a href="oberzent.html">Oberzent</a> · <a href="reichelsheim.html">Reichelsheim</a> · <a href="brombachtal.html">Brombachtal</a> · <a href="luetzelbach.html">Lützelbach</a></p>
   <!-- SEO-JETZT ANFANG --><p class="foot" id="seoJetzt" data-std="10.12.2026 21">Aktuell in Bad König (eigene Station, 20:58 Uhr): 8,4 °C, 94 % Luftfeuchte, windstill, Luftdruck 1004 hPa, Regen heute 16,8 l/m².</p><!-- SEO-JETZT ENDE -->
-  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 10.12.2026, 16:59 Uhr</span></p>
+  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 10.12.2026, 21:28 Uhr</span></p>
 
 </div>
 
@@ -7646,7 +7669,7 @@ function fcWarnLaden() {
   }).catch(function () {});
 }
 /* ---------- Tabs ---------- */
-var TABS = ['aktuell', 'odenwald', 'grafiken', 'woche', 'vorhersage', 'video', 'statistik', 'klima', 'historie', 'station', 'solar', 'winter', 'webcams', 'elnino', 'polarwirbel', 'vulkane', 'sommer2026', 'glaette'];
+var TABS = ['aktuell', 'odenwald', 'grafiken', 'woche', 'vorhersage', 'video', 'statistik', 'klima', 'historie', 'station', 'solar', 'winter', 'webcams', 'elnino', 'polarwirbel', 'vulkane', 'sommer2026', 'glaette', 'pegel'];
 var currentTab = 'aktuell';
 HS.started = false;
 
@@ -7686,6 +7709,8 @@ function showTab(name) {
     try { if (localStorage.getItem('wcOk') === '1') wcStart(); } catch (e) {}
   } else if (name === 'glaette') {
     if (window.gkLaden) window.gkLaden();
+  } else if (name === 'pegel') {
+    if (window.pgLaden) window.pgLaden();
   } else if (name === 'solar') {
     if (window.solarStart) window.solarStart();
   } else if (name === 'station') {
@@ -9459,6 +9484,45 @@ if(ph){ph.insertAdjacentHTML('afterend','<a class="bk-zeile" id="bkZeile" href="
  /* 05.12.2026, 19:54 Uhr (Kingman): feste Zeile statt neuester Meldung */}
 var ws=document.getElementById('webStand');if(ws)ws.insertAdjacentHTML('beforebegin','<span class="bk-fuss">🤝 Partner: <a href="'+U+'" target="_blank" rel="noopener"><b>📰 BDKNG – Nachrichten aus Bad König</b></a></span><br>');
 })();</script>
+<script>
+/* 10.12.2026 (Kingman): Mümling-Pegel (HLNUG, CC BY 4.0) – data/pegel.json */
+window.pgLaden = function () {
+  fetch('data/pegel.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (D) {
+    var P = D.pegel || [], nf = function (x) { return String(x).replace('.', ','); };
+    var stufe = function (p) { return p.ms3 && p.w >= p.ms3 ? 3 : p.ms2 && p.w >= p.ms2 ? 2 : p.ms1 && p.w >= p.ms1 ? 1 : 0; };
+    var max = Math.max.apply(null, P.map(stufe)), steigt = P.some(function (p) { return p.trend6 >= 10; }), faellt = P.every(function (p) { return p.trend6 !== null && p.trend6 <= -10; });
+    var a = document.getElementById('pgAmpel');
+    a.className = 'pg-ampel' + (max >= 2 ? ' g2' : max === 1 ? ' g1' : '');
+    a.innerHTML = max >= 2 ? '🔴 <b>Hochwasser</b> – Meldestufe ' + max + ' erreicht. Bitte die Hinweise des HLNUG beachten.' :
+      max === 1 ? '🟡 <b>Erhöhter Wasserstand</b> – Meldestufe 1 erreicht (Ausuferungen möglich).' :
+      '🟢 <b>Kein Hochwasser</b> – beide Pegel unter Meldestufe 1.' + (steigt ? ' Nach dem Regen steigt die Mümling.' : faellt ? ' Die Mümling fällt wieder.' : '');
+    var tage = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+    var svg = function (p) {
+      var V = p.verlauf || [], W = 520, H = 150; if (V.length < 2) return '';
+      var top = Math.max((p.ms1 || 0) + 10, Math.max.apply(null, V.map(function (x) { return x[1]; })) + 10);
+      var y = function (v) { return H - 20 - v / top * (H - 30); }, x = function (i) { return 40 + i * (W - 50) / (V.length - 1); };
+      var d = V.map(function (v, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v[1]).toFixed(1); }).join(' ');
+      var lab = V.map(function (v, i) { return v[0].slice(11, 13) === '00' ? '<text x="' + x(i).toFixed(1) + '" y="' + (H - 4) + '" font-size="11" fill="#868e96" text-anchor="middle">' + tage[new Date(v[0].slice(0, 10) + 'T12:00').getDay()] + '</text>' : ''; }).join('');
+      return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Wasserstand der letzten 7 Tage">' +
+        (p.ms1 ? '<line x1="40" x2="' + (W - 10) + '" y1="' + y(p.ms1) + '" y2="' + y(p.ms1) + '" stroke="#f08c00" stroke-dasharray="5 4"/><text x="' + (W - 12) + '" y="' + (y(p.ms1) - 5) + '" font-size="11" text-anchor="end" fill="#e67700">Meldestufe 1 · ' + p.ms1 + ' cm</text>' : '') +
+        '<path d="' + d + ' L' + x(V.length - 1) + ' ' + (H - 20) + ' L40 ' + (H - 20) + 'Z" fill="rgba(28,126,214,.15)"/><path d="' + d + '" fill="none" stroke="#1c7ed6" stroke-width="2.5"/>' +
+        '<circle cx="' + x(V.length - 1) + '" cy="' + y(V[V.length - 1][1]) + '" r="5" fill="#1c7ed6"/>' + lab +
+        '<text x="34" y="' + (y(0) + 4) + '" font-size="11" fill="#868e96" text-anchor="end">0</text><text x="34" y="' + (y(100) + 4) + '" font-size="11" fill="#868e96" text-anchor="end">100</text></svg>';
+    };
+    document.getElementById('pgKarten').innerHTML = P.map(function (p) {
+      var tr = p.trend6 === null || p.trend6 === undefined ? '' : p.trend6 >= 10 ? '↗ steigt (+' + p.trend6 + ' cm in 6 Std.)' : p.trend6 >= 4 ? '↗ steigt leicht (+' + p.trend6 + ' cm in 6 Std.)' :
+        p.trend6 <= -10 ? '↘ fällt (' + p.trend6 + ' cm in 6 Std.)' : p.trend6 <= -4 ? '↘ fällt leicht (' + p.trend6 + ' cm in 6 Std.)' : '→ gleichbleibend';
+      var ab = p.ms1 ? (p.w < p.ms1 ? '✅ ' + (p.ms1 - p.w) + ' cm unter Meldestufe 1' : '⚠️ Meldestufe ' + stufe(p) + ' erreicht') : '';
+      return '<div class="pg-k"><div class="pg-kopf"><div><b style="font-size:18px">' + p.name + '</b><div style="font-size:12px;opacity:.7">' + p.lage + ' · gemessen ' + new Date(p.zeit).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr</div></div>' +
+        '<div><div class="pg-w">' + p.w + ' cm</div><div style="font-size:13px;text-align:right">' + tr + '</div></div></div>' +
+        '<div class="pg-chips">' + (p.q !== null && p.q !== undefined ? '<span>Abfluss ' + nf(p.q) + ' m³/s</span>' : '') + (ab ? '<span>' + ab + '</span>' : '') +
+        (p.ms1 ? '<span>Meldestufen ' + [p.ms1, p.ms2, p.ms3].filter(Boolean).join(' / ') + ' cm' + (p.hhw ? ' · Höchststand bisher ' + p.hhw + ' cm' : '') + '</span>' : '') + '</div>' + svg(p) + '</div>';
+    }).join('');
+    var q = document.getElementById('pgQuelle'); if (D.abruf && q && !q.dataset.st) { q.dataset.st = 1; q.insertAdjacentHTML('afterbegin', 'Stand: ' + new Date(D.abruf).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' Uhr · '); }
+  }).catch(function () { var a = document.getElementById('pgAmpel'); if (a) a.textContent = 'Pegeldaten zurzeit nicht verfügbar.'; });
+};
+if (typeof currentTab !== 'undefined' && currentTab === 'pegel') window.pgLaden();
+</script>
 </body>
 
 </html>
