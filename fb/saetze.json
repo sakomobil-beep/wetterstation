@@ -1,91 +1,6 @@
 [
 {
 "d": "2026-12-07",
-"g": "nebel_m",
-"k": "Dienstagfrüh ist in den Tälern stellenwe"
-},
-{
-"d": "2026-12-07",
-"g": "nebel_gefr2",
-"k": "Bei Frost gefriert der Nebel, es gibt Ra"
-},
-{
-"d": "2026-12-07",
-"g": "abend_live",
-"k": "Die aktuellen Messwerte findet ihr jeder"
-},
-{
-"d": "2026-12-07",
-"g": "abend_gruss",
-"k": "Schön, dass ihr einschaltet: Max hier mi"
-},
-{
-"d": "2026-12-07",
-"g": "dwd",
-"k": "Erst das Wichtige: Der Deutsche Wetterdi"
-},
-{
-"d": "2026-12-07",
-"g": "seit_kalt",
-"k": "So kalt war es tagsüber seit dem 6. Janu"
-},
-{
-"d": "2026-12-07",
-"g": "nacht_trocken",
-"k": "Die Nacht bleibt trocken und meist bedec"
-},
-{
-"d": "2026-12-07",
-"g": "nacht_temp",
-"k": "In den Tälern sinken die Werte auf minus"
-},
-{
-"d": "2026-12-07",
-"g": "glatteis_t",
-"k": "Ganz wichtig: Morgen am Vormittag fällt "
-},
-{
-"d": "2026-12-07",
-"g": "nebel_m",
-"k": "Morgen früh ist in den Tälern stellenwei"
-},
-{
-"d": "2026-12-07",
-"g": "nebel_gefr2",
-"k": "Bei Frost gefriert der Nebel, es gibt Ra"
-},
-{
-"d": "2026-12-07",
-"g": "matsch_h",
-"k": "Auf den Höhen, Richtung Beerfelden, gibt"
-},
-{
-"d": "2026-12-07",
-"g": "kratzen",
-"k": "Eiskratzer also bereitlegen!"
-},
-{
-"d": "2026-12-07",
-"g": "abend_ueberg_nacht",
-"k": "Dann zur kommenden Nacht. "
-},
-{
-"d": "2026-12-07",
-"g": "abend_ueberg_morgen",
-"k": "Und wie geht’s morgen weiter? "
-},
-{
-"d": "2026-12-07",
-"g": "tag",
-"k": "Morgen gibt es gefrierenden Regen, und b"
-},
-{
-"d": "2026-12-07",
-"g": "eistag_h",
-"k": "Auf den Höhen wird es ein Eistag, da tau"
-},
-{
-"d": "2026-12-07",
 "g": "folgen_abend",
 "k": "Wenn euch der Abendausblick gefällt: Fol"
 },
@@ -1998,5 +1913,90 @@
 "d": "2026-12-10",
 "g": "folgen",
 "k": "Wer uns folgt, weiß morgens als Erster B"
+},
+{
+"d": "2026-12-10",
+"g": "dwd",
+"k": "Ein Hinweis vorab: Für unsere Gegend gil"
+},
+{
+"d": "2026-12-10",
+"g": "ueberg_heute2",
+"k": "Was erwartet uns heute? "
+},
+{
+"d": "2026-12-10",
+"g": "tag",
+"k": "Was bringt der Tag heute? Regen, und das"
+},
+{
+"d": "2026-12-10",
+"g": "nebel_m",
+"k": "Heute früh ist in den Tälern stellenweis"
+},
+{
+"d": "2026-12-10",
+"g": "alltag",
+"k": "Alles, was im Garten locker steht, besse"
+},
+{
+"d": "2026-12-10",
+"g": "verlauf",
+"k": "Am Morgen sind es %s Grad, mittags %s, a"
+},
+{
+"d": "2026-12-10",
+"g": "gestern_waermer",
+"k": "Bei der Temperatur legen wir gegenüber g"
+},
+{
+"d": "2026-12-10",
+"g": "klima_mild",
+"k": "Für Anfang Dezember sind 9 Grad übrigens"
+},
+{
+"d": "2026-12-10",
+"g": "seit_warm",
+"k": "Damit wird das der wärmste Tag seit gut "
+},
+{
+"d": "2026-12-10",
+"g": "ueberg_tipp",
+"k": "Übrigens, mein Tipp für heute: "
+},
+{
+"d": "2026-12-10",
+"g": "tag",
+"k": "Am Freitag bekommen wir Regen – und um d"
+},
+{
+"d": "2026-12-10",
+"g": "flocken_h",
+"k": "Oben auf den Höhen kann es örtlich auch "
+},
+{
+"d": "2026-12-10",
+"g": "alltag",
+"k": "Den Regenschirm also besser griffbereit "
+},
+{
+"d": "2026-12-10",
+"g": "mw_nacht",
+"k": "Ein Blick auf die Nacht: "
+},
+{
+"d": "2026-12-10",
+"g": "mw_ruhig",
+"k": "Den Blick auf morgen gibt’s heute Abend "
+},
+{
+"d": "2026-12-10",
+"g": "frage",
+"k": "Wie sieht es bei euch heute früh aus – N"
+},
+{
+"d": "2026-12-10",
+"g": "folgen",
+"k": "Folgt ihr uns eigentlich schon? Dann ver"
 }
 ]
