@@ -1,81 +1,81 @@
 {
- "stand": "2026-12-09T23:08+01:00",
- "datum": "2026-12-09",
+ "stand": "2026-12-10T03:08+01:00",
+ "datum": "2026-12-10",
  "stationen": 9,
  "waermster": {
   "ort": "Bad König",
-  "wert": 4.2
+  "wert": 5.0
  },
  "kaeltester": {
   "ort": "Oberzent",
-  "wert": -2.6
+  "wert": 0.5
  },
  "nassester": {
-  "ort": "Brombachtal",
-  "wert": 6.9
+  "ort": "Breuberg",
+  "wert": 5.1
  },
  "windigster": {
   "ort": "Mossautal",
-  "wert": 32.0
+  "wert": 14.3
  },
  "nacht": {
   "ort": "Oberzent",
-  "wert": -2.6
+  "wert": 0.0
  },
  "orte": {
   "Breuberg": {
-   "tmax": 4.1,
-   "tmin": 0.0,
-   "regen": 4.6,
-   "boe": 11.4
+   "tmax": 4.8,
+   "tmin": 4.4,
+   "regen": 5.1,
+   "boe": 2.7
   },
   "Höchst": {
-   "tmax": 4.0,
-   "tmin": -0.3,
-   "regen": 5.1,
-   "boe": 16.6
-  },
-  "Michelstadt": {
-   "tmax": 3.5,
-   "tmin": -0.6,
-   "regen": 5.1,
-   "boe": 9.7
-  },
-  "Mossautal": {
-   "tmax": 3.1,
-   "tmin": -1.5,
-   "regen": 0.2,
-   "boe": 32.0
-  },
-  "Oberzent": {
-   "tmax": 1.0,
-   "tmin": -2.6,
-   "regen": 0.3,
-   "boe": 21.9
-  },
-  "Reichelsheim": {
-   "tmax": 3.5,
-   "tmin": -0.8,
-   "regen": 5.1,
+   "tmax": 4.9,
+   "tmin": 4.3,
+   "regen": 0,
    "boe": 7.2
   },
+  "Michelstadt": {
+   "tmax": 4.2,
+   "tmin": 3.4,
+   "regen": 0.8,
+   "boe": 3.2
+  },
+  "Mossautal": {
+   "tmax": 3.9,
+   "tmin": 3.4,
+   "regen": 0,
+   "boe": 14.3
+  },
+  "Oberzent": {
+   "tmax": 1.1,
+   "tmin": 0.5,
+   "regen": 0,
+   "boe": 5.5
+  },
+  "Reichelsheim": {
+   "tmax": 4.3,
+   "tmin": 3.6,
+   "regen": 0,
+   "boe": 3.6
+  },
   "Brombachtal": {
-   "tmax": 3.1,
-   "tmin": -0.7,
-   "regen": 6.9,
-   "boe": 28.1
+   "tmax": 3.7,
+   "tmin": 2.7,
+   "regen": 0.2,
+   "boe": 12.2
   },
   "Lützelbach": {
-   "tmax": 3.4,
-   "tmin": -0.6,
-   "regen": 4.4,
-   "boe": 13.7
+   "tmax": 4.2,
+   "tmin": 3.8,
+   "regen": 0,
+   "boe": 6.1
   },
   "Bad König": {
-   "tmax": 4.2,
-   "tmin": -0.1,
-   "regen": 4.4,
-   "boe": 8.9
+   "tmax": 5.0,
+   "tmin": 4.3,
+   "regen": 0,
+   "boe": 3.5
   }
  }
 }
