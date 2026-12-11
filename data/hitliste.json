@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-11T18:08+01:00",
+ "stand": "2026-12-11T20:08+01:00",
  "datum": "2026-12-11",
  "stationen": 9,
  "waermster": {
@@ -50,13 +50,13 @@
   "Oberzent": {
    "tmax": 6.5,
    "tmin": 0.8,
-   "regen": 1.8,
+   "regen": 2.0,
    "boe": 25.6
   },
   "Reichelsheim": {
    "tmax": 7.3,
    "tmin": 0.8,
-   "regen": 4.9,
+   "regen": 5.4,
    "boe": 11.2
   },
   "Brombachtal": {
@@ -68,7 +68,7 @@
   "Lützelbach": {
    "tmax": 8.0,
    "tmin": 2.1,
-   "regen": 2.1,
+   "regen": 2.9,
    "boe": 16.2
   },
   "Bad König": {
