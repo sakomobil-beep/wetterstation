@@ -1,21 +1,6 @@
 [
 {
 "d": "2026-12-08",
-"g": "eistag_h",
-"k": "Auf den Höhen wird es ein Eistag, da tau"
-},
-{
-"d": "2026-12-08",
-"g": "glatteis_t",
-"k": "Ganz wichtig: Heute am Nachmittag fällt "
-},
-{
-"d": "2026-12-08",
-"g": "nebel_m",
-"k": "Heute früh ist in den Tälern stellenweis"
-},
-{
-"d": "2026-12-08",
 "g": "nebel_gefr2",
 "k": "Der Nebel gefriert dabei – Raureif macht"
 },
@@ -1998,5 +1983,20 @@
 "d": "2026-12-11",
 "g": "folgen",
 "k": "Bevor’s ins Wochenende geht: Folgt uns, "
+},
+{
+"d": "2026-12-11",
+"g": "wissen_intro",
+"k": "Willkommen zu Wetterwissen mit Max!"
+},
+{
+"d": "2026-12-11",
+"g": "wissen_ende",
+"k": "Welches Wetter-Rätsel soll ich als Nächs"
+},
+{
+"d": "2026-12-11",
+"g": "wissen_thema",
+"k": "Heute geht es um die Frage: %s"
 }
 ]
