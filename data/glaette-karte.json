@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-11T20:08+01:00",
+ "stand": "2026-12-11T21:08+01:00",
  "nacht": {
   "von": "2026-12-11T18:00",
   "bis": "2026-12-12T10:00",
@@ -11,7 +11,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.3,
+   "tmin": 2.2,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -25,7 +25,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.2,
+   "tmin": 2.1,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -39,7 +39,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.5,
+   "tmin": 2.4,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -53,7 +53,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.1,
+   "tmin": 2.0,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -67,7 +67,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.1,
+   "tmin": 2.0,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -80,12 +80,12 @@
   "Mossautal": {
    "stufe": "naesse",
    "farbe": "rot",
-   "anteil": 30,
-   "tmin": 0.6,
+   "anteil": 45,
+   "tmin": 0.5,
    "arten": {
-    "keine": 70,
+    "keine": 55,
     "reif": 0,
-    "naesse": 30,
+    "naesse": 45,
     "schnee": 0,
     "glatteis": 0
    },
@@ -94,13 +94,13 @@
   "Oberzent": {
    "stufe": "naesse",
    "farbe": "rot",
-   "anteil": 30,
-   "tmin": 0.8,
+   "anteil": 45,
+   "tmin": 0.9,
    "arten": {
-    "keine": 70,
+    "keine": 55,
     "reif": 0,
     "naesse": 30,
-    "schnee": 0,
+    "schnee": 15,
     "glatteis": 0
    },
    "name": "Oberzent"
@@ -109,7 +109,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.5,
+   "tmin": 1.4,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -137,7 +137,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.0,
+   "tmin": 1.9,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -151,7 +151,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.9,
+   "tmin": 2.0,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -165,7 +165,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.0,
+   "tmin": 1.9,
    "arten": {
     "keine": 100,
     "reif": 0,
