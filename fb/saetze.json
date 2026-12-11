@@ -1,66 +1,6 @@
 [
 {
 "d": "2026-12-08",
-"g": "nebel_gefr2",
-"k": "Der Nebel gefriert dabei – Raureif macht"
-},
-{
-"d": "2026-12-08",
-"g": "flocken_h",
-"k": "Oben auf den Höhen kann es örtlich auch "
-},
-{
-"d": "2026-12-08",
-"g": "verlauf",
-"k": "Zum Anziehen: morgens %s Grad, mittags %"
-},
-{
-"d": "2026-12-08",
-"g": "gestern_waermer",
-"k": "Damit wird es rund 3 Grad wärmer als ges"
-},
-{
-"d": "2026-12-08",
-"g": "kein_ausflug",
-"k": "Der Odenwald ist morgen auch noch da. Wa"
-},
-{
-"d": "2026-12-08",
-"g": "tag",
-"k": "Am Mittwoch heißt es Jacke an – Regen un"
-},
-{
-"d": "2026-12-08",
-"g": "frost2",
-"k": "In der Nacht zum Mittwoch geht es in den"
-},
-{
-"d": "2026-12-08",
-"g": "kratzen",
-"k": "Also: morgens Scheiben kratzen!"
-},
-{
-"d": "2026-12-08",
-"g": "hoch_ohne_zahl",
-"k": "Auf den Höhen ist es dagegen etwas frisc"
-},
-{
-"d": "2026-12-08",
-"g": "glaette_n",
-"k": "Vorsicht Mittwochfrüh: Die nassen Straße"
-},
-{
-"d": "2026-12-08",
-"g": "matsch_h",
-"k": "Nur auf den Höhen, Richtung Beerfelden, "
-},
-{
-"d": "2026-12-08",
-"g": "mw_nacht",
-"k": "Kurz noch zur kommenden Nacht: "
-},
-{
-"d": "2026-12-08",
 "g": "mw_ruhig",
 "k": "Und wie’s morgen weitergeht, erfahrt ihr"
 },
@@ -1998,5 +1938,65 @@
 "d": "2026-12-11",
 "g": "wissen_thema",
 "k": "Heute geht es um die Frage: %s"
+},
+{
+"d": "2026-12-11",
+"g": "abend_gruss",
+"k": "N’Abend, Odenwald! Kaffee steht bereit –"
+},
+{
+"d": "2026-12-11",
+"g": "dwd",
+"k": "Wichtig zuerst: Der Deutsche Wetterdiens"
+},
+{
+"d": "2026-12-11",
+"g": "nacht_temp",
+"k": "In den Tälern kühlt es ab auf 1 bis 2 Gr"
+},
+{
+"d": "2026-12-11",
+"g": "abend_ueberg_nacht",
+"k": "Kommen wir zur Nacht. "
+},
+{
+"d": "2026-12-11",
+"g": "tag",
+"k": "Samstag gibt es Regen, und bei 4 Grad is"
+},
+{
+"d": "2026-12-11",
+"g": "schauerzeit",
+"k": "Ein Schirm schadet nicht, am Nachmittag "
+},
+{
+"d": "2026-12-11",
+"g": "alltag",
+"k": "Den Regenschirm also besser griffbereit "
+},
+{
+"d": "2026-12-11",
+"g": "tag",
+"k": "Sonntag bekommen wir Regen – und um die "
+},
+{
+"d": "2026-12-11",
+"g": "folgen_abend",
+"k": "Fürs Wochenende bestens informiert: Folg"
+},
+{
+"d": "2026-12-11",
+"g": "abend_ende",
+"k": "So viel für heute aus dem Studio."
+},
+{
+"d": "2026-12-11",
+"g": "abend_gute_nacht",
+"k": "Schlaft gut – morgen früh bin ich mit de"
+},
+{
+"d": "2026-12-11",
+"g": "abend_live",
+"k": "Live dabei seid ihr auf wetter-badkoenig"
 }
 ]
