@@ -1,26 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "dwd-000.5e625fc8-d87f-4244-8e9f-3ee9b666c058",
-   "themen": [
-    "warn"
-   ],
-   "titel": "⚠️ Markante Wetterwarnung: Markante Glätte",
-   "text": "Gültig morgen 06:00 Uhr bis 09.12. 00:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
-   "url": "./",
-   "zeit": "2026-12-07T13:20:01+01:00"
-  },
-  {
-   "id": "dwd-000.6a3a8dc7-ab76-41fc-b0a8-e0f191765497",
-   "themen": [
-    "warn"
-   ],
-   "titel": "⚠️ Wetterwarnung: Frost",
-   "text": "Gültig heute 16:00 Uhr bis morgen 11:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
-   "url": "./",
-   "zeit": "2026-12-07T13:20:02+01:00"
-  },
-  {
    "id": "dwd-000.174efbb3-f95a-4403-a24b-b7bd42835817",
    "themen": [
     "warn"
@@ -300,6 +280,26 @@
    "text": "Max mit dem Wetter für morgen im Odenwald.",
    "url": "./#heute",
    "zeit": "2026-12-10T19:17:52+01:00"
+  },
+  {
+   "id": "video-2026-12-11",
+   "themen": [
+    "video"
+   ],
+   "titel": "🎬 Max ist da: Das Wetter für heute",
+   "text": "Das neue Morgenvideo für den ganzen Odenwald – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-11T07:16:54+01:00"
+  },
+  {
+   "id": "morgen-2026-12-11",
+   "themen": [
+    "morgen"
+   ],
+   "titel": "☀️ Guten Morgen, Odenwald!",
+   "text": "Heute 2 bis 8 Grad. Regen vormittags und nachmittags und abends.",
+   "url": "./",
+   "zeit": "2026-12-11T07:16:54+01:00"
   }
  ]
 }
