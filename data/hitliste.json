@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-11T21:08+01:00",
+ "stand": "2026-12-11T22:08+01:00",
  "datum": "2026-12-11",
  "stationen": 9,
  "waermster": {
@@ -50,7 +50,7 @@
   "Oberzent": {
    "tmax": 6.5,
    "tmin": 0.8,
-   "regen": 2.3,
+   "regen": 2.5,
    "boe": 25.6
   },
   "Reichelsheim": {
@@ -74,7 +74,7 @@
   "Bad König": {
    "tmax": 8.8,
    "tmin": 1.9,
-   "regen": 1.2,
+   "regen": 1.6,
    "boe": 10.0
   }
  }
