@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-12T13:08+01:00",
+ "stand": "2026-12-12T14:08+01:00",
  "nacht": {
   "von": "2026-12-12T18:00",
   "bis": "2026-12-13T10:00",
@@ -94,12 +94,12 @@
   "Oberzent": {
    "stufe": "naesse",
    "farbe": "rot",
-   "anteil": 85,
+   "anteil": 45,
    "tmin": -0.4,
    "arten": {
-    "keine": 15,
+    "keine": 55,
     "reif": 0,
-    "naesse": 70,
+    "naesse": 30,
     "schnee": 15,
     "glatteis": 0
    },
