@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-12T08:08+01:00",
+ "stand": "2026-12-12T09:08+01:00",
  "datum": "2026-12-12",
  "stationen": 9,
  "waermster": {
@@ -61,20 +61,20 @@
   },
   "Brombachtal": {
    "tmax": 3.7,
-   "tmin": 1.8,
-   "regen": 0,
+   "tmin": 1.6,
+   "regen": 0.2,
    "boe": 16.2
   },
   "Lützelbach": {
    "tmax": 3.7,
    "tmin": 2.0,
-   "regen": 0.4,
+   "regen": 0.5,
    "boe": 6.5
   },
   "Bad König": {
    "tmax": 4.3,
    "tmin": 2.5,
-   "regen": 0.4,
+   "regen": 0.8,
    "boe": 3.5
   }
  }
