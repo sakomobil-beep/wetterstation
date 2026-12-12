@@ -1,5 +1,14 @@
 [
  {
+  "datum": "2026-12-12",
+  "datei": "2026-12-12.mp4",
+  "art": "morgen",
+  "erstellt": "2026-12-12T06:09+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 140.0
+ },
+ {
   "datum": "2026-12-11",
   "datei": "2026-12-11-abend.mp4",
   "art": "abend",
@@ -170,26 +179,5 @@
    "Amtliche Warnung vor Nebel für Breuberg"
   ],
   "dauer": 157.2
- },
- {
-  "datum": "2026-12-05",
-  "datei": "2026-12-05-abend.mp4",
-  "art": "abend",
-  "erstellt": "2026-12-05T18:07+00:00",
-  "special": false,
-  "warn": [
-   "Amtliche Warnung vor Frost",
-   "Amtliche Warnung vor Glätte"
-  ],
-  "dauer": 128.8
- },
- {
-  "datum": "2026-12-05",
-  "datei": "2026-12-05.mp4",
-  "art": "morgen",
-  "erstellt": "2026-12-05T07:09+00:00",
-  "special": false,
-  "warn": [],
-  "dauer": 137.5
  }
 ]

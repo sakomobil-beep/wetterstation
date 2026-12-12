@@ -1,86 +1,6 @@
 [
 {
 "d": "2026-12-08",
-"g": "mw_ruhig",
-"k": "Und wie’s morgen weitergeht, erfahrt ihr"
-},
-{
-"d": "2026-12-08",
-"g": "frage",
-"k": "Regnet es bei euch schon? Schreibt mir e"
-},
-{
-"d": "2026-12-08",
-"g": "folgen",
-"k": "Das Wetter kommt hier direkt von unserer"
-},
-{
-"d": "2026-12-08",
-"g": "wissen_intro",
-"k": "Hallo Odenwald! Hier ist euer Max mit ei"
-},
-{
-"d": "2026-12-08",
-"g": "wissen_ende",
-"k": "Morgen gibt’s das nächste Wetterwissen –"
-},
-{
-"d": "2026-12-08",
-"g": "wissen_thema",
-"k": "Die Frage des Tages: %s"
-},
-{
-"d": "2026-12-08",
-"g": "dwd",
-"k": "Bevor es losgeht – vom Deutschen Wetterd"
-},
-{
-"d": "2026-12-08",
-"g": "r_kalt",
-"k": "Brrr! "
-},
-{
-"d": "2026-12-08",
-"g": "ueberg_heute2",
-"k": "Dann mal zum Wetter für heute. "
-},
-{
-"d": "2026-12-08",
-"g": "tag",
-"k": "Was bringt der Tag heute? Einzelne Schau"
-},
-{
-"d": "2026-12-08",
-"g": "schauerzeit",
-"k": "Ein Schirm schadet nicht, am Abend kann "
-},
-{
-"d": "2026-12-08",
-"g": "eistag_h",
-"k": "Auf den Höhen wird es ein Eistag, da tau"
-},
-{
-"d": "2026-12-08",
-"g": "nebel_m",
-"k": "Hier und da kann sich heute früh in den "
-},
-{
-"d": "2026-12-08",
-"g": "nebel_gefr",
-"k": "Der Nebel gefriert dabei – Raureif macht"
-},
-{
-"d": "2026-12-08",
-"g": "matsch_h",
-"k": "Nur auf den Höhen, Richtung Beerfelden, "
-},
-{
-"d": "2026-12-08",
-"g": "verlauf",
-"k": "Zum Anziehen: morgens %s Grad, mittags %"
-},
-{
-"d": "2026-12-08",
 "g": "gestern_waermer",
 "k": "Damit wird es rund 3 Grad wärmer als ges"
 },
@@ -1998,5 +1918,85 @@
 "d": "2026-12-11",
 "g": "abend_live",
 "k": "Live dabei seid ihr auf wetter-badkoenig"
+},
+{
+"d": "2026-12-12",
+"g": "ueberg_heute2",
+"k": "Kommen wir zum Wetter für heute. "
+},
+{
+"d": "2026-12-12",
+"g": "tag",
+"k": "Heute kommen die Temperaturen kaum aus d"
+},
+{
+"d": "2026-12-12",
+"g": "schauerzeit",
+"k": "Ein Schirm schadet nicht, am Vormittag k"
+},
+{
+"d": "2026-12-12",
+"g": "alltag",
+"k": "Wer viel unterwegs ist: Regenjacke einpa"
+},
+{
+"d": "2026-12-12",
+"g": "verlauf_gleich",
+"k": "Die Temperatur ändert sich über den Tag "
+},
+{
+"d": "2026-12-12",
+"g": "wind_leicht",
+"k": "Der Wind ist heute zu spüren, in Böen um"
+},
+{
+"d": "2026-12-12",
+"g": "gestern_kaelter",
+"k": "Im Vergleich zu gestern wird es heute ru"
+},
+{
+"d": "2026-12-12",
+"g": "ueberg_tipp",
+"k": "Kleiner Tipp am Rande: "
+},
+{
+"d": "2026-12-12",
+"g": "tag",
+"k": "Am Sonntag gibt es Regen bei Höchstwerte"
+},
+{
+"d": "2026-12-12",
+"g": "null1",
+"k": "In der Nacht zum Sonntag rutschen die We"
+},
+{
+"d": "2026-12-12",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-12-12",
+"g": "alltag",
+"k": "Den Regenschirm also besser griffbereit "
+},
+{
+"d": "2026-12-12",
+"g": "mw_nacht",
+"k": "Kurz noch zur kommenden Nacht: "
+},
+{
+"d": "2026-12-12",
+"g": "mw_ruhig",
+"k": "Und wie’s morgen weitergeht, erfahrt ihr"
+},
+{
+"d": "2026-12-12",
+"g": "frage",
+"k": "Was macht ihr an so einem Regentag? Verr"
+},
+{
+"d": "2026-12-12",
+"g": "folgen",
+"k": "Damit ihr die nächste Unwetterwarnung ni"
 }
 ]
