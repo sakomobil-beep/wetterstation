@@ -2,12 +2,10 @@
 
 🌡️ Jetzt an unserer Station in Bad König: 4,9 °C (11:58 Uhr)
 
-📍 Höchstwerte bis zum Abend: Breuberg 5° · Höchst 5° · Bad König 5° · Mossautal 4° · Michelstadt 5° · Oberzent 3°
+📍 Höchstwerte bis zum Abend: Breuberg 5° · Höchst 5° · Bad König 4° · Mossautal 3° · Michelstadt 4° · Oberzent 3°
 
-🌧️ Regen, Regenrisiko 78 %.
-⛰️ Auf den Höhen (Oberzent, Mossautal) bis 6 °C.
-🚨 DWD: Amtliche Warnung vor Glätte für Teile des Odenwaldkreises
-🚨 DWD: Amtliche Warnung vor Windböen für Breuberg
+🌧️ Regen, Regenrisiko 30 %.
+⛰️ Auf den Höhen (Oberzent, Mossautal) bis 2 °C.
 
 Gemessen wird in Bad König, die übrigen Orte kommen aus unserer Modellmischung (ICON-D2, AROME, ECMWF, ICON-EU) – je Ort mit seiner Höhe.
 Live-Werte, Radar & Vorhersage 👉 https://wetter-badkoenig.de
