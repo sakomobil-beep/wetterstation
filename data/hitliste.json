@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-12T09:45+01:00",
+ "stand": "2026-12-12T10:08+01:00",
  "datum": "2026-12-12",
  "stationen": 9,
  "waermster": {
@@ -38,7 +38,7 @@
   "Michelstadt": {
    "tmax": 4.1,
    "tmin": 1.4,
-   "regen": 0,
+   "regen": 0.2,
    "boe": 10.3
   },
   "Mossautal": {
@@ -56,7 +56,7 @@
   "Reichelsheim": {
    "tmax": 3.6,
    "tmin": 2.2,
-   "regen": 1.0,
+   "regen": 1.2,
    "boe": 5.4
   },
   "Brombachtal": {
