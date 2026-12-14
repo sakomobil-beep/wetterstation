@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       datei: { description: 'Datei in fb/ (wetter.mp4, abendvideo.mp4, wissen.mp4, woche.mp4, mittag.jpg, glaette.jpg, warn2-post.jpg, story.jpg, mittagstory.jpg, abendstory.jpg)', required: true }
-      ziele: { description: 'Plattformen, Komma-getrennt: fb,ig,th', default: 'fb,ig,th' }
+      ziele: { description: 'Plattformen, Komma-getrennt: fb,ig,yt (yt nur bei wetter.mp4, abendvideo.mp4, wissen.mp4)', default: 'fb,ig' }
       text: { description: 'eigener Text (leer = Standardtext)', required: false, default: '' }
 permissions:
   contents: write
@@ -20,6 +20,9 @@ jobs:
       FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
       FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
       THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
     steps:
       - uses: actions/checkout@v4

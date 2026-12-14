@@ -156,11 +156,18 @@ def th_text(text):
     return t + ' …' + zus
 
 
+TH_AN = False   # 14.12.2026 (Kingman): Threads abgeschaltet – brachte kaum Reichweite (1 Follower, 176 Aufrufe/Monat). Wieder an: True
+
+
+def th_an():
+    return TH_AN and bool(os.environ.get('THREADS_TOKEN')) and (os.environ.get('TH_AUTO') or '').lower() != 'aus'
+
+
 def threads(datei, text, video=False):
     """Postet dasselbe zusätzlich auf Threads (19.11.2026). Ohne Secret THREADS_TOKEN still übersprungen;
     Variable TH_AUTO=aus schaltet Threads ab. Fehler stoppen Facebook/Instagram nie."""
     tok = os.environ.get('THREADS_TOKEN')
-    if not tok or (os.environ.get('TH_AUTO') or '').lower() == 'aus': return False
+    if not th_an(): return False
     try:
         url = BASIS + datei + '?v=' + str(int(time.time()))
         d = {'media_type': 'VIDEO' if video else 'IMAGE', ('video_url' if video else 'image_url'): url, 'text': th_text(text), 'access_token': tok}
@@ -204,7 +211,7 @@ def video_senden(datei, text, yt=None):
         FB_LETZT = True
         if (os.environ.get('IG_AUTO') or '').lower() != 'aus': IG_LETZT = instagram(datei, text, video=True)
         global TH_LETZT
-        if os.environ.get('THREADS_TOKEN') and (os.environ.get('TH_AUTO') or '').lower() != 'aus': TH_LETZT = threads(datei, text, video=True)
+        if th_an(): TH_LETZT = threads(datei, text, video=True)
         if yt and (os.environ.get('YT_AUTO') or '').lower() != 'aus':
             try:
                 sys.path.insert(0, os.path.dirname(__file__)); import youtube_upload
@@ -255,7 +262,7 @@ def senden(bild, text, art):
         FB_LETZT = True
         if (os.environ.get('IG_AUTO') or '').lower() != 'aus': IG_LETZT = instagram(bild, text)
         global TH_LETZT
-        if os.environ.get('THREADS_TOKEN') and (os.environ.get('TH_AUTO') or '').lower() != 'aus': TH_LETZT = threads(bild, text)
+        if th_an(): TH_LETZT = threads(bild, text)
         try: sys.path.insert(0, os.path.dirname(__file__)); import drive_ablage; drive_ablage.ablegen(bild, text)   # Bild in Google Drive (15.11.2026)
         except Exception as e: print('Drive-Ablage Bild:', e)
         return True
@@ -299,11 +306,11 @@ def story_beide(M, key, datei, heute, jetzt, titel, text, tags):
         if fb_story(datei):
             M[fk] = heute; M[fk + '_zeit'] = jetzt.isoformat(timespec='minutes'); wo.append('Facebook')
     tk = 'th_' + key   # Threads kennt keine Stories: Morgen- und Abend-Story dort als Bildbeitrag (19.11.2026)
-    if key in TH_STORY and M.get(tk) != heute and not frisch_gepostet(tk, heute):
+    if key in TH_STORY and th_an() and M.get(tk) != heute and not frisch_gepostet(tk, heute):
         if threads(datei, TH_STORY[key]):
             M[tk] = heute; M[tk + '_zeit'] = jetzt.isoformat(timespec='minutes'); wo.append('Threads')
     if wo:   # Bestätigung je Plattform (19.11.2026)
-        plat = ['Instagram', 'Facebook'] + (['Threads'] if key in TH_STORY else [])
+        plat = ['Instagram', 'Facebook'] + (['Threads'] if key in TH_STORY and th_an() else [])
         push(titel, text + '\n' + ' · '.join(('✅ ' if p_ in wo else '⚠️ ') + p_ for p_ in plat) + ('\n(⚠️ = dort nicht geklappt)' if len(wo) < len(plat) else ''), tags=tags)
         try: sys.path.insert(0, os.path.dirname(__file__)); import drive_ablage; drive_ablage.ablegen(datei, titel)   # Story in Google Drive (15.11.2026)
         except Exception as e: print('Drive-Ablage Story:', e)

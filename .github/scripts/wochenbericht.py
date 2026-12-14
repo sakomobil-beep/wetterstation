@@ -45,23 +45,33 @@ for d in fassungen:
     t = d.get('warn2_titel'); z = d.get('warn2_zeit', '')
     if t and z[:10] and start.isoformat() <= z[:10] <= ende.isoformat(): warnungen.add((z[:16], t))
 
-# Soll: (Name, Schlüssel FB/IG, Schlüssel Threads, an welchen Wochentagen; 0 = Montag)
+# 14.12.2026: YouTube statt Threads – Uploads aus der Liste „youtube“ (art, zeit, ok) aller Fassungen
+for d in fassungen:
+    for e in (d.get('youtube') or []):
+        if not e.get('ok') or not e.get('zeit'): continue
+        try: tag = dt.date.fromisoformat(e['zeit'][:10])
+        except ValueError: continue
+        sk = 'yt_' + e.get('art', '')
+        erst.setdefault(sk, tag); erst[sk] = min(erst[sk], tag)
+        if start <= tag <= ende: gesehen.setdefault(sk, set()).add(tag); zeiten[(sk, tag)] = e['zeit'][11:16]
+
+# Soll: (Name, Schlüssel FB/IG, Schlüssel YouTube, an welchen Wochentagen; 0 = Montag)
 ALLE = range(7)
 SOLL = [
-    ('Morgenvideo', 'video', 'th_wetter', ALLE),
-    ('Morgen-Story / Morgenbild', 'story', 'th_story', ALLE),
-    ('Mittagskarte', 'mittag', 'th_mittag', ALLE),
+    ('Morgenvideo', 'video', 'yt_video', ALLE),
+    ('Morgen-Story / Morgenbild', 'story', None, ALLE),
+    ('Mittagskarte', 'mittag', None, ALLE),
     ('Mittags-Story', 'mittagstory', None, ALLE),
-    ('Wetterwissen', 'wissen', 'th_wissen', range(5)),
-    ('Abendvideo', 'abend', 'th_abendvideo', ALLE),   # 08.12.2026: auch sonntags
-    ('Abend-Story / Abendbild', 'abendstory', 'th_abendstory', ALLE),
+    ('Wetterwissen', 'wissen', 'yt_wissen', range(5)),
+    ('Abendvideo', 'abend', 'yt_abend', ALLE),   # 08.12.2026: auch sonntags
+    ('Abend-Story / Abendbild', 'abendstory', None, ALLE),
 ]
 posts, hinweise = [], []
 soll_n = ist_n = 0
 for name, fb, th, wt in SOLL:
     tage = [t for t in TAGE if t.weekday() in wt]
     z = {'name': name, 'soll': len(tage)}
-    for spalte, sk in (('fb', fb), ('th', th)):
+    for spalte, sk in (('fb', fb), ('yt', th)):
         if not sk: z[spalte] = None; continue
         da = gesehen.get(sk, set())
         tg = [t for t in tage if sk in erst and t >= erst[sk]] if erst.get(sk, start) > start else tage
@@ -69,8 +79,8 @@ for name, fb, th, wt in SOLL:
         z[spalte] = len(tg) - len(fehlt); z[spalte + '_soll'] = len(tg)
         soll_n += len(tg); ist_n += len(tg) - len(fehlt)
         for t in fehlt:
-            if t == ende and jetzt.hour < 21 and sk in ('abendstory', 'th_abendstory', 'woche', 'th_woche'): continue
-            hinweise.append({'tag': t.isoformat(), 'text': '%s %s nicht gepostet' % (name, 'auf Threads' if spalte == 'th' else 'auf Facebook/Instagram')})
+            if t == ende and jetzt.hour < 21 and sk in ('abendstory', 'woche'): continue
+            hinweise.append({'tag': t.isoformat(), 'text': '%s %s nicht gepostet' % (name, 'auf YouTube' if spalte == 'yt' else 'auf Facebook/Instagram')})
     posts.append(z)
 
 # ---------- Fehlgeschlagene GitHub-Abläufe ----------

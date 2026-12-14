@@ -88,10 +88,26 @@ def main():
     erg = {}
     if 'fb' in ziele: erg['Facebook'] = s.fb_story(datei) if story else fb_beitrag(datei, text, video)
     if 'ig' in ziele: erg['Instagram'] = s.instagram(datei, text, video=video, story=story)
-    if 'th' in ziele: erg['Threads'] = s.threads(datei, text, video=video)
+    if 'th' in ziele and s.th_an(): erg['Threads'] = s.threads(datei, text, video=video)   # 14.12.2026: Threads abgeschaltet
+    YT_ART = {'wetter.mp4': 'video', 'abendvideo.mp4': 'abend', 'wissen.mp4': 'wissen'}
+    if 'yt' in ziele and datei in YT_ART:   # 14.12.2026: YouTube statt Threads (nur Morgenvideo, Abendvideo, Wetterwissen)
+        import youtube_upload
+        tg = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag']; d = dt.datetime.now(TZ).date(); art = YT_ART[datei]
+        if art == 'abend': mo = d + dt.timedelta(days=1); titel = 'Wetter für morgen (%s, %d.%d.) – Bad König & Odenwald | Max am Abend' % (tg[mo.weekday()], mo.day, mo.month)
+        elif art == 'wissen': w = lade('wissen.json'); titel = 'Wetterwissen mit Max – Folge %s: %s' % (w.get('folge') or '', w.get('titel') or 'Wetterwissen')
+        else: titel = 'Wetter heute – Bad König & Odenwald, %s %d.%d. | Max am Morgen' % (tg[d.weekday()], d.day, d.month)
+        vid = youtube_upload.hochladen(datei, titel, s.yt_text(text), kategorie='27' if art == 'wissen' else '22')
+        erg['YouTube'] = bool(vid)
+        s.YT_LOG.append(dict(art=art, zeit=dt.datetime.now(TZ).isoformat(timespec='minutes'), titel=titel[:100], id=vid, ok=bool(vid),
+                             fehler=None if vid else (youtube_upload.FEHLER or 'Upload fehlgeschlagen')))
     jetzt = dt.datetime.now(TZ); heute = jetzt.date().isoformat(); z = jetzt.isoformat(timespec='minutes')
     # Merkzettel: nur für Inhalte von heute (sonst würde der Automatik-Lauf morgen nichts posten)
     j = lade(js); vom = j.get('datum') or (j.get('erstellt') or '')[:10]
+    if s.YT_LOG:   # YouTube-Uploads immer vermerken (Reiter ▶️ YouTube)
+        try: M = json.load(open(s.MERK, encoding='utf-8'))
+        except Exception: M = {}
+        M['youtube'] = (s.YT_LOG[::-1] + (M.get('youtube') or []))[:40]
+        json.dump(M, open(s.MERK, 'w', encoding='utf-8'), ensure_ascii=False)
     if key and vom == heute and any(erg.values()):
         try: M = json.load(open(s.MERK, encoding='utf-8'))
         except Exception: M = {}
