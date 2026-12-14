@@ -1,0 +1,18 @@
+{
+  "name": "Odenwald-Wetter mit Max",
+  "short_name": "Odenwetter",
+  "description": "Wetter für den ganzen Odenwald – Live-Werte der eigenen Station in Bad König, Videos mit Max, Storys, Karten und DWD-Warnungen.",
+  "lang": "de",
+  "id": "/app/",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d1b2a",
+  "theme_color": "#123a63",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,79 @@
+name: Wochenprognose (Bild, sonntags 20:30)
+
+# 13.12.2026 (Kingman): „Wetter-Prognose der Woche“ als Bildpost – kommt immer sonntags um 20:30 Uhr auf Facebook, Instagram und Threads.
+# Ablauf: ~20:05 Uhr bauen (wochen_prognose.py) und hochladen, damit das Bild rechtzeitig auf der Website liegt,
+# dann bis 20:30 Uhr warten und posten (fb_senden.py wochenprognose). Zwei Zeitpläne für Winter-/Sommerzeit,
+# der jeweils falsche Lauf hört sofort auf. Knopf in der Zentrale: „Probe erstellen (wird nicht gepostet)“.
+on:
+  schedule:
+    - cron: '5 19 * * 0'   # 20:05 Uhr Winterzeit (MEZ)
+    - cron: '5 18 * * 0'   # 20:05 Uhr Sommerzeit (MESZ)
+  workflow_dispatch:
+    inputs:
+      probe:
+        description: 'Nur Probe bauen (wird nicht gepostet)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wochenprognose
+  cancel-in-progress: false
+
+jobs:
+  bild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+    steps:
+      - name: Richtige Zeit?
+        id: zeit
+        run: |
+          H=$(TZ=Europe/Berlin date +%-H); D=$(TZ=Europe/Berlin date +%u)
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$D" != 7 ] || [ "$H" != 20 ]; }; then echo "Nicht Sonntag 20 Uhr (Tag $D, $H Uhr) – Ende."; echo "los=0" >> $GITHUB_OUTPUT; else echo "los=1" >> $GITHUB_OUTPUT; fi
+      - uses: actions/checkout@v4
+        if: steps.zeit.outputs.los == '1'
+      - name: Open-Meteo-Reserve laden
+        if: steps.zeit.outputs.los == '1'
+        uses: actions/cache/restore@v4
+        with:
+          path: .om-reserve
+          key: om-reserve-${{ github.run_id }}
+          restore-keys: om-reserve-
+      - uses: actions/setup-python@v5
+        if: steps.zeit.outputs.los == '1'
+        with: { python-version: '3.12' }
+      - name: Programme und Schriften
+        if: steps.zeit.outputs.los == '1'
+        run: |
+          pip install pillow numpy
+          fc-list | grep -qi "Noto Color Emoji" || { sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-dejavu-core; }
+      - name: Bild bauen
+        if: steps.zeit.outputs.los == '1'
+        run: |
+          ARG=""; if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.probe }}" = "true" ]; then ARG=--probe; fi
+          python .github/scripts/wochen_prognose.py $ARG
+          git config user.name "wetter-bot"; git config user.email "wetter-bot@users.noreply.github.com"
+          git add fb/wochenprognose.jpg fb/wochenprognose.json
+          git commit -m "Wochenprognose $(TZ=Europe/Berlin date +'%d.%m.%Y %H:%M')${ARG:+ (Probe)}" || exit 0
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*6)); done
+      - name: Bis 20:30 Uhr warten und posten
+        if: steps.zeit.outputs.los == '1' && (github.event_name == 'schedule' || inputs.probe == false)
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          IG_AUTO: ${{ vars.IG_AUTO }}
+        run: |
+          if [ -z "$FB_PAGE_TOKEN" ]; then echo "Kein Auto-Posting eingerichtet."; exit 0; fi
+          while [ "$(TZ=Europe/Berlin date +%H%M)" -lt 2030 ]; do sleep 20; done
+          python .github/scripts/fb_senden.py wochenprognose
+          git add fb/gepostet.json 2>/dev/null || true
+          git commit -m "Wochenprognose gepostet $(TZ=Europe/Berlin date +'%d.%m. %H:%M')" || exit 0
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*6)); done

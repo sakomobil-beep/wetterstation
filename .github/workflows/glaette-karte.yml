@@ -1,0 +1,63 @@
+name: Glätte-Karte + Hitliste
+
+# 30.11.2026 (Kingman): Glätte-Karte der 12 Gemeinden für die kommende Nacht + Hitliste des Tages.
+# 01.12.2026: Zeitplan entfernt – GitHub startete ihn nicht zuverlässig. Die Karte läuft jetzt im stündlichen Ablauf
+# „DWD-Warnung (schnell)“ (Cloudflare-Wecker, Minute 7) – dort wird nur gerechnet.
+# Dieser Ablauf = Knopf „Glätte-Karte jetzt posten“ im Control Center: frisch berechnen und sofort posten (01.12.2026).
+on:
+  workflow_dispatch:
+    inputs:
+      art:
+        description: 'Bildbeitrag (post) oder Story (story)'
+        type: choice
+        options: [post, story]
+        default: post
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: glaette-karte
+  cancel-in-progress: false
+
+jobs:
+  karte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow
+      - run: python .github/scripts/glaette_karte.py
+      - name: Speichern
+        run: |
+          git config user.name "wetter-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/glaette-karte.json $(ls data/hitliste.json 2>/dev/null) fb/glaette.jpg fb/glaette-story.jpg fb/glaette.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Glätte-Karte $(TZ=Europe/Berlin date +'%d.%m.%Y %H:%M')"
+          for i in 1 2 3 4 5 6; do git pull --rebase -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null || true; sleep $((i*6)); done
+      - name: Glätte-Karte posten (von Hand angestoßen)
+        env:
+          GLAETTE_HAND: '1'
+          GLAETTE_ART: ${{ inputs.art || 'post' }}
+          FB_WARTEN: '20'
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          IG_AUTO: ${{ vars.IG_AUTO }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ -z "$FB_PAGE_TOKEN" ]; then echo "Kein Auto-Posting eingerichtet."; exit 0; fi
+          git pull --rebase -X theirs -q || true
+          python .github/scripts/fb_senden.py glaette || echo "Glätte-Karte nicht gepostet"
+          git add fb/gepostet.json $(ls fb/hand-ergebnis.json 2>/dev/null) 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Facebook: gepostet $(TZ=Europe/Berlin date +'%d.%m. %H:%M')"
+          ok=0; for i in 1 2 3 4 5 6; do git pull --rebase -X theirs -q && git push && ok=1 && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
+          if [ "$ok" != 1 ]; then python .github/scripts/merk_sichern.py || python .github/scripts/fb_senden.py merkfehler || true; fi

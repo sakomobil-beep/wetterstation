@@ -1,0 +1,39 @@
+name: Selbst posten (Wetter Control)
+# 04.12.2026 (Kingman): aus Wetter Control › „📤 Selbst posten“ Bilder, Stories und Videos von Hand (nach)posten,
+# z. B. wenn etwas hängen geblieben ist. Plattformen frei wählbar. Vermerkt Erfolge in fb/gepostet.json (gegen Doppelposts).
+on:
+  workflow_dispatch:
+    inputs:
+      datei: { description: 'Datei in fb/ (wetter.mp4, abendvideo.mp4, wissen.mp4, woche.mp4, mittag.jpg, glaette.jpg, warn2-post.jpg, story.jpg, mittagstory.jpg, abendstory.jpg)', required: true }
+      ziele: { description: 'Plattformen, Komma-getrennt: fb,ig,th', default: 'fb,ig,th' }
+      text: { description: 'eigener Text (leer = Standardtext)', required: false, default: '' }
+permissions:
+  contents: write
+concurrency:
+  group: nachreichen
+  cancel-in-progress: false
+jobs:
+  posten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Posten
+        env:
+          DATEI: ${{ inputs.datei }}
+          ZIELE: ${{ inputs.ziele }}
+          TEXT: ${{ inputs.text }}
+        run: python3 .github/scripts/nachreichen.py "$DATEI" "$ZIELE" "$TEXT"
+      - name: Merkzettel speichern
+        if: always()
+        run: |
+          git config user.name "wetter-bot"; git config user.email "bot@wetter-badkoenig.de"
+          git add fb/gepostet.json fb/nachreichen-ergebnis.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "Selbst gepostet: ${{ inputs.datei }} (${{ inputs.ziele }})"
+          for i in 1 2 3 4 5; do git pull -q --rebase -X theirs && git push -q && exit 0; sleep 5; done

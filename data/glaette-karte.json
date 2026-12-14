@@ -1,0 +1,179 @@
+{
+ "stand": "2026-12-14T17:08+01:00",
+ "nacht": {
+  "von": "2026-12-14T18:00",
+  "bis": "2026-12-15T10:00",
+  "titel": "Nacht auf Dienstag, 15. Dezember"
+ },
+ "regel": "Gemeinsame Einstufung: 4 Modelle, 18–10 Uhr, Stufe ab 30 % (Glatteis ab 20 %)",
+ "gemeinden": {
+  "Bad König": {
+   "stufe": "keine",
+   "farbe": "gruen",
+   "anteil": 0,
+   "tmin": 6.9,
+   "arten": {
+    "keine": 100,
+    "reif": 0,
+    "naesse": 0,
+    "schnee": 0,
+    "glatteis": 0
+   },
+   "name": "Bad König"
+  },
+  "Breuberg": {
+   "stufe": "keine",
+   "farbe": "gruen",
+   "anteil": 0,
+   "tmin": 6.4,
+   "arten": {
+    "keine": 100,
+    "reif": 0,
+    "naesse": 0,
+    "schnee": 0,
+    "glatteis": 0
+   },
+   "name": "Breuberg"
+  },
+  "Höchst i.Odw.": {
+   "stufe": "keine",
+   "farbe": "gruen",
+   "anteil": 0,
+   "tmin": 6.8,
+   "arten": {
+    "keine": 100,
+    "reif": 0,
+    "naesse": 0,
+    "schnee": 0,
+    "glatteis": 0
+   },
+   "name": "Höchst"
+  },
+  "Michelstadt": {
+   "stufe": "keine",
+   "farbe": "gruen",
+   "anteil": 0,
+   "tmin": 6.9,
+   "arten": {
+    "keine": 100,
+    "reif": 0,
+    "naesse": 0,
+    "schnee": 0,
+    "glatteis": 0
+   },
+   "name": "Michelstadt"
+  },
+  "Erbach": {
+   "stufe": "keine",
+   "farbe": "gruen",
+   "anteil": 0,
+   "tmin": 6.7,
+   "arten": {
+    "keine": 100,
+    "reif": 0,
+    "naesse": 0,
+    "schnee": 0,
+    "glatteis": 0
+   },
+   "name": "Erbach"
+  },
+  "Mossautal": {
+   "stufe": "keine",
+   "farbe": "gruen",
+   "anteil": 0,
+   "tmin": 5.2,
+   "arten": {
+    "keine": 100,
+    "reif": 0,
+    "naesse": 0,
+    "schnee": 0,
+    "glatteis": 0
+   },
+   "name": "Mossautal"
+  },
+  "Oberzent": {
+   "stufe": "keine",
+   "farbe": "gruen",
+   "anteil": 0,
+   "tmin": 5.1,
+   "arten": {
+    "keine": 100,
+    "reif": 0,
+    "naesse": 0,
+    "schnee": 0,
+    "glatteis": 0
+   },
+   "name": "Oberzent"
+  },
+  "Brombachtal": {
+   "stufe": "keine",
+   "farbe": "gruen",
+   "anteil": 0,
+   "tmin": 5.9,
+   "arten": {
+    "keine": 100,
+    "reif": 0,
+    "naesse": 0,
+    "schnee": 0,
+    "glatteis": 0
+   },
+   "name": "Brombachtal"
+  },
+  "Reichelsheim (Odenwald)": {
+   "stufe": "keine",
+   "farbe": "gruen",
+   "anteil": 0,
+   "tmin": 6.2,
+   "arten": {
+    "keine": 100,
+    "reif": 0,
+    "naesse": 0,
+    "schnee": 0,
+    "glatteis": 0
+   },
+   "name": "Reichelsheim"
+  },
+  "Fränkisch-Crumbach": {
+   "stufe": "keine",
+   "farbe": "gruen",
+   "anteil": 0,
+   "tmin": 6.4,
+   "arten": {
+    "keine": 100,
+    "reif": 0,
+    "naesse": 0,
+    "schnee": 0,
+    "glatteis": 0
+   },
+   "name": "Fränkisch-Crumbach"
+  },
+  "Brensbach": {
+   "stufe": "keine",
+   "farbe": "gruen",
+   "anteil": 0,
+   "tmin": 6.6,
+   "arten": {
+    "keine": 100,
+    "reif": 0,
+    "naesse": 0,
+    "schnee": 0,
+    "glatteis": 0
+   },
+   "name": "Brensbach"
+  },
+  "Lützelbach": {
+   "stufe": "keine",
+   "farbe": "gruen",
+   "anteil": 0,
+   "tmin": 6.3,
+   "arten": {
+    "keine": 100,
+    "reif": 0,
+    "naesse": 0,
+    "schnee": 0,
+    "glatteis": 0
+   },
+   "name": "Lützelbach"
+  }
+ }
+}

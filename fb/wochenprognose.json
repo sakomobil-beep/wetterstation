@@ -1,0 +1,102 @@
+{
+ "erstellt": "2026-12-13T20:11+01:00",
+ "datum": "2026-12-13",
+ "probe": false,
+ "woche": [
+  "2026-12-14",
+  "2026-12-20"
+ ],
+ "satz": "Mild für Dezember! Bis Donnerstag wechselhaft. Am Wochenende wird es wohl nass und windig.",
+ "tage": [
+  {
+   "tag": "Montag",
+   "datum": "14.12.",
+   "stufe": 3,
+   "extra": [
+    "💧 6 l/m²"
+   ],
+   "ic": "🌧️",
+   "w": "Regen",
+   "hi": 7,
+   "lo": 5,
+   "nass": true
+  },
+  {
+   "tag": "Dienstag",
+   "datum": "15.12.",
+   "stufe": 3,
+   "extra": [
+    "☀️ 1 Std."
+   ],
+   "ic": "🌥️",
+   "w": "meist bewölkt, trocken",
+   "hi": 9,
+   "lo": 5,
+   "nass": false
+  },
+  {
+   "tag": "Mittwoch",
+   "datum": "16.12.",
+   "stufe": 2,
+   "extra": [
+    "☀️ 5 Std."
+   ],
+   "ic": "⛅",
+   "w": "Sonne &amp; Wolken",
+   "hi": 9,
+   "lo": 4,
+   "nass": false
+  },
+  {
+   "tag": "Donnerstag",
+   "datum": "17.12.",
+   "stufe": 2,
+   "extra": [
+    "☀️ 4 Std."
+   ],
+   "ic": "🌦️",
+   "w": "Schauer",
+   "hi": 10,
+   "lo": 4,
+   "nass": true
+  },
+  {
+   "tag": "Freitag",
+   "datum": "18.12.",
+   "stufe": 1,
+   "extra": [],
+   "ic": "🌧️",
+   "w": "wechselhaft &amp; nass",
+   "spanne": "8–11°",
+   "nass": true,
+   "sturm": false
+  },
+  {
+   "tag": "Samstag",
+   "datum": "19.12.",
+   "stufe": 1,
+   "extra": [
+    "💨 stürmisch möglich"
+   ],
+   "ic": "🌧️",
+   "w": "wechselhaft &amp; nass",
+   "spanne": "7–11°",
+   "nass": true,
+   "sturm": true
+  },
+  {
+   "tag": "Sonntag",
+   "datum": "20.12.",
+   "stufe": 1,
+   "extra": [
+    "💨 stürmisch möglich"
+   ],
+   "ic": "🌧️",
+   "w": "wechselhaft &amp; nass",
+   "spanne": "8–9°",
+   "nass": true,
+   "sturm": true
+  }
+ ],
+ "text": "📅 Wetter-Prognose der Woche für den Odenwald (14.12.–20.12.)\n\n🧑‍💼 Max: „Mild für Dezember! Bis Donnerstag wechselhaft. Am Wochenende wird es wohl nass und windig.“\n\n🌧️ Montag: Regen, 7° / 5° · 💧 6 l/m²\n🌥️ Dienstag: meist bewölkt, trocken, 9° / 5° · ☀️ 1 Std.\n⛅ Mittwoch: Sonne & Wolken, 9° / 4° · ☀️ 5 Std.\n🌦️ Donnerstag: Schauer, 10° / 4° · ☀️ 4 Std.\n\n🔭 Tendenz (kann sich noch ändern):\n🌧️ Freitag: wechselhaft & nass, 8–11°\n🌧️ Samstag: wechselhaft & nass, 7–11° · 💨 stürmisch möglich\n🌧️ Sonntag: wechselhaft & nass, 8–9° · 💨 stürmisch möglich\n\nSicherheit: Montag/Dienstag gut, Mittwoch/Donnerstag mittel, ab Freitag nur eine grobe Tendenz.\nJeden Tag neu: Morgen- und Abendvideo mit Max 👉 https://wetter-badkoenig.de\n\n#Odenwald #BadKönig #Odenwaldkreis #Wetter #Wetterprognose #Wochenwetter"
+}
