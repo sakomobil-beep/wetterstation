@@ -1,61 +1,6 @@
 [
 {
 "d": "2026-12-09",
-"g": "folgen",
-"k": "Ihr schaut gerade zum ersten Mal zu? Dan"
-},
-{
-"d": "2026-12-09",
-"g": "dwd",
-"k": "Kurz vorweg: Vom Deutschen Wetterdienst "
-},
-{
-"d": "2026-12-09",
-"g": "ueberg_heute2",
-"k": "Kommen wir zum Wetter für heute. "
-},
-{
-"d": "2026-12-09",
-"g": "tag",
-"k": "Heute wird es ungemütlich: gefrierender "
-},
-{
-"d": "2026-12-09",
-"g": "glatteis_t",
-"k": "Achtung: Gefrierender Regen – Glatteisge"
-},
-{
-"d": "2026-12-09",
-"g": "verlauf",
-"k": "Der Verlauf: am Morgen %s Grad, mittags "
-},
-{
-"d": "2026-12-09",
-"g": "gestern_waermer",
-"k": "Spürbar milder als gestern – gut 3 Grad "
-},
-{
-"d": "2026-12-09",
-"g": "kein_ausflug",
-"k": "Normalerweise schicke ich euch jetzt rau"
-},
-{
-"d": "2026-12-09",
-"g": "tag",
-"k": "Am Donnerstag gibt es Regen bei Höchstwe"
-},
-{
-"d": "2026-12-09",
-"g": "alltag",
-"k": "Tipp: Gartenmöbel und Mülltonnen lieber "
-},
-{
-"d": "2026-12-09",
-"g": "mw_ruhig",
-"k": "Wie’s morgen wird, verrate ich euch heut"
-},
-{
-"d": "2026-12-09",
 "g": "frage",
 "k": "Liegt bei euch schon Schnee? Schreibt mi"
 },
@@ -1998,5 +1943,60 @@
 "d": "2026-12-14",
 "g": "wissen_thema",
 "k": "Die Frage des Tages: %s"
+},
+{
+"d": "2026-12-14",
+"g": "abend_gruss",
+"k": "Hallo zusammen und guten Abend! Hier ist"
+},
+{
+"d": "2026-12-14",
+"g": "nacht_nass",
+"k": "Die Nacht wird nass, es regnet öfter."
+},
+{
+"d": "2026-12-14",
+"g": "nacht_temp",
+"k": "In den Tälern kühlt es ab auf 5 bis 6 Gr"
+},
+{
+"d": "2026-12-14",
+"g": "abend_ueberg_nacht",
+"k": "Und was bringt die Nacht? "
+},
+{
+"d": "2026-12-14",
+"g": "abend_ueberg_morgen",
+"k": "Jetzt der Blick nach vorn. "
+},
+{
+"d": "2026-12-14",
+"g": "tag",
+"k": "Morgen erwarten wir viele Wolken – die T"
+},
+{
+"d": "2026-12-14",
+"g": "tendenz_gleich",
+"k": "Und am Mittwoch? Da bleibt es ähnlich."
+},
+{
+"d": "2026-12-14",
+"g": "folgen_abend",
+"k": "Folgt ihr uns eigentlich schon? Dann ver"
+},
+{
+"d": "2026-12-14",
+"g": "abend_ende",
+"k": "Und damit Feierabend hier im Studio."
+},
+{
+"d": "2026-12-14",
+"g": "abend_gute_nacht",
+"k": "Macht’s gut und gute Nacht – wir sehen u"
+},
+{
+"d": "2026-12-14",
+"g": "abend_live",
+"k": "Die aktuellen Messwerte findet ihr jeder"
 }
 ]
