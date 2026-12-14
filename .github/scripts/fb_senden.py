@@ -598,11 +598,11 @@ def main():
                 M['special_bereit'] = j.get('erstellt')
                 push('Unwetter-Video liegt bereit', 'Max hat ein Unwetter-Video gebaut – posten per Knopf in der Zentrale (Max › ⚠️ Unwetter).', tags='movie_camera')
                 json.dump(M, open(MERK, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-            # 14.12.2026 (Kingman): auf YouTube geht das Unwetter-Video ab Stufe 3 automatisch als Short (jede Warnung nur einmal, höchstens 3 Std. alt)
+            # 14.12.2026 (Kingman): auf YouTube geht das Unwetter-Video ab Stufe 3 sofort als Short (jede Warnung nur einmal; Sicherung: höchstens 1 Std. alt)
             try:
                 alt_h = (jetzt - dt.datetime.fromisoformat(j['erstellt'])).total_seconds() / 3600
             except Exception: alt_h = 99
-            if (j.get('erstellt') and j.get('stufe', 0) >= 3 and not j.get('probe') and alt_h <= 3 and M.get('yt_special') != j.get('erstellt')
+            if (j.get('erstellt') and j.get('stufe', 0) >= 3 and not j.get('probe') and alt_h <= 1 and M.get('yt_special') != j.get('erstellt')
                     and (os.environ.get('YT_AUTO') or '').lower() != 'aus'):
                 try:
                     sys.path.insert(0, os.path.dirname(__file__)); import youtube_upload
