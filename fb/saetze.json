@@ -1,71 +1,6 @@
 [
 {
 "d": "2026-12-09",
-"g": "wissen_intro",
-"k": "Wetterwissen mit Max – schön, dass ihr d"
-},
-{
-"d": "2026-12-09",
-"g": "wissen_ende",
-"k": "Habt ihr das gewusst? Schreibt’s mir in "
-},
-{
-"d": "2026-12-09",
-"g": "wissen_thema",
-"k": "Unser Thema heute: %s"
-},
-{
-"d": "2026-12-09",
-"g": "dwd",
-"k": "Kurz vorweg: Vom Deutschen Wetterdienst "
-},
-{
-"d": "2026-12-09",
-"g": "ueberg_heute2",
-"k": "Kommen wir zum Wetter für heute. "
-},
-{
-"d": "2026-12-09",
-"g": "tag",
-"k": "Heute gibt es Regen und Schneeregen, und"
-},
-{
-"d": "2026-12-09",
-"g": "glaette_n",
-"k": "Vorsicht heute früh: Die nassen Straßen "
-},
-{
-"d": "2026-12-09",
-"g": "matsch_h",
-"k": "Nur auf den Höhen, Richtung Beerfelden, "
-},
-{
-"d": "2026-12-09",
-"g": "alltag",
-"k": "Wer viel unterwegs ist: Regenjacke einpa"
-},
-{
-"d": "2026-12-09",
-"g": "verlauf",
-"k": "Der Verlauf: am Morgen %s Grad, mittags "
-},
-{
-"d": "2026-12-09",
-"g": "gestern_waermer",
-"k": "Spürbar milder als gestern – gut 3 Grad "
-},
-{
-"d": "2026-12-09",
-"g": "ueberg_tipp",
-"k": "Was könnt ihr heute machen? "
-},
-{
-"d": "2026-12-09",
-"g": "tag",
-"k": "Am Donnerstag gibt es Regen bei Höchstwe"
-},
-{
-"d": "2026-12-09",
 "g": "alltag",
 "k": "Tipp: Gartenmöbel und Mülltonnen lieber "
 },
@@ -1993,6 +1928,71 @@
 "d": "2026-12-14",
 "g": "folgen",
 "k": "Kennt ihr jemanden im Odenwald, der imme"
+},
+{
+"d": "2026-12-14",
+"g": "bdkng_morgen",
+"k": "Was heute sonst in Bad König los ist, le"
+},
+{
+"d": "2026-12-14",
+"g": "r_nass",
+"k": "Puh. "
+},
+{
+"d": "2026-12-14",
+"g": "ueberg_heute2",
+"k": "So, jetzt zum Wetter. "
+},
+{
+"d": "2026-12-14",
+"g": "tag",
+"k": "Heute gibt es Regen bei Höchstwerten um "
+},
+{
+"d": "2026-12-14",
+"g": "alltag",
+"k": "Wer viel unterwegs ist: Regenjacke einpa"
+},
+{
+"d": "2026-12-14",
+"g": "verlauf",
+"k": "Der Verlauf: am Morgen %s Grad, mittags "
+},
+{
+"d": "2026-12-14",
+"g": "wind_leicht",
+"k": "Der Wind ist heute zu spüren, in Böen um"
+},
+{
+"d": "2026-12-14",
+"g": "klima_mild",
+"k": "Normal wären jetzt eher 3 Grad – 8 Grad "
+},
+{
+"d": "2026-12-14",
+"g": "ueberg_tipp",
+"k": "Mein Tipp für heute: "
+},
+{
+"d": "2026-12-14",
+"g": "tag",
+"k": "Am Dienstag zeigt sich das Wetter ziemli"
+},
+{
+"d": "2026-12-14",
+"g": "mw_wechsel",
+"k": "Morgen wird’s wieder trockener – mehr da"
+},
+{
+"d": "2026-12-14",
+"g": "frage",
+"k": "Wie sieht’s gerade bei euch draußen aus?"
+},
+{
+"d": "2026-12-14",
+"g": "folgen",
+"k": "Ihr schaut gerade zum ersten Mal zu? Dan"
 },
 {
 "d": "2026-12-14",
