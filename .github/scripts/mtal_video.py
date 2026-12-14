@@ -18,6 +18,7 @@ T.LOOK = 'normal'         # ohne Mütze (Frisur sichtbar)
 T.OUTFIT_STUDIO = 'sakko' # dunkelblaues Sakko mit weißem Hemd und oranger Krawatte (Kingman, 14.12.2026)
 T.TITEL_NACH = 1          # spannender Einstieg: erst das Rätsel, dann die Titelkarte
 T.OHNE_EINBLENDUNG = (0,)
+T.KARTEN_MAX = 1          # nur eine Karte, damit nichts die Grafiken überdeckt
 T.GERAEUSCH = ((0, 1, 4), 0.05)   # leiser Nachtwind unter Einstieg, Begrüßung und „Kaltluft fließt bergab“
 T.MARKEN = {'Warum ist es im Mümlingtal nachts so kalt?': 'Das Rätsel'}
 T.NEU_MAX = True
@@ -212,15 +213,15 @@ def szene(name, t, p):
         # erste Zahl zählt herunter
         f1 = max(0, min(1, (t - 0.3) / 2.5)); w1 = -7.9 * (1 - (1 - f1) ** 3)
         zahl(290, 290, w1, KALT, 'Bad König · Tal', '184 m · 24.11.2026, 6 Uhr', min(1, t / 0.6))
-        f2 = max(0, min(1, (t - 6.0) / 2.0)); w2 = -3.6 * (1 - (1 - f2) ** 3)
-        zahl(760, 290, w2, WARM, 'Oberzent · Höhe', '430 m · zur selben Zeit', (t - 5.6) / 0.6)
+        f2 = max(0, min(1, (t - 8.6) / 2.0)); w2 = -3.6 * (1 - (1 - f2) ** 3)
+        zahl(760, 290, w2, WARM, 'Oberzent · Höhe', '430 m · zur selben Zeit', (t - 8.2) / 0.6)
         d = ImageDraw.Draw(im)
-        if t > 9.5:   # Unterschied pulsiert
+        if t > 16.0:   # Unterschied pulsiert
             pu = int(3 + 3 * (1 + math.sin(t * 5)))
             d.rounded_rectangle([285, 436, 765, 504], radius=16, fill=(60, 20, 20), outline=GELB, width=pu)
             d.text((525, 470), 'oben 4,3 Grad wärmer!', font=F(36), fill=GELB, anchor='mm')
-        if t > 12.5:
-            a = int(255 * min(1, (t - 12.5) / 0.8))
+        if t > 17.0:
+            a = int(255 * min(1, (t - 17.0) / 0.8))
             d.text((525, 120), 'Wie kann das sein?', font=F(44), fill=(255, 255, 255, a), anchor='mm')
         return im.convert('RGB')
 

@@ -24,6 +24,7 @@ OHNE_EINBLENDUNG = ()  # Kapitel ohne große Kapitel-Einblendung
 OUTFIT_STUDIO = None   # z. B. 'sakko': Max trägt ein Outfit aus dem Morgenstudio (ohne Mütze und Schal)
 GERAEUSCH = None       # (Kapitelindizes, Lautstärke): leiser Nachtwind unter diesen Kapiteln
 MARKEN = {}            # Kapiteltitel -> Name für die YouTube-Kapitelmarken
+KARTEN_MAX = 2         # wie viele Karten links unten gleichzeitig stehen
 THUMB = None           # Funktion -> Vorschaubild (PIL, 1280×720), gespeichert als fb/<ZIEL>-thumb.jpg
 
 ROT, BLAU, GELB = (215, 60, 40), (40, 110, 200), (245, 190, 40)
@@ -434,7 +435,7 @@ def main():
             # Karten des Kapitels: bis zu drei neueste untereinander links unten
             sichtbar = [t for t in teile if t['k'] == k and t['karte'] and t['start'] <= zt]
             y = H - 30
-            for t in reversed(sichtbar[-2:]):
+            for t in reversed(sichtbar[-KARTEN_MAX:]):
                 key = id(t)
                 if key not in KARTEN: KARTEN[key] = karte_bild(*t['karte'])
                 kb = KARTEN[key]; ein = min(1, (zt - t['start']) / 0.4)
