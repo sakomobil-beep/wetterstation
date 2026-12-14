@@ -359,15 +359,6 @@ def main():
     gesamt = dauer(ton) + 2.5
     N = int(gesamt * FPS)
     lv = pegel(ton, N) if echt else np.array([0.8 + 0.6 * math.sin(i * 1.7) for i in range(N)])
-    if os.path.exists(MUSIK):
-        mix = os.path.join(tmp, 'mix.wav')
-        fk = ('[0:a]aformat=sample_rates=44100:channel_layouts=stereo,apad,atrim=0:%.2f,asplit[v][sc];'
-              '[1:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=%.3f,afade=t=in:d=2,afade=t=out:st=%.2f:d=2.5,atrim=0:%.2f[m];'
-              '[m][sc]sidechaincompress=threshold=0.03:ratio=5:attack=30:release=500[md];[v][md]amix=inputs=2:duration=first:normalize=0'
-              % (gesamt, MUSIK_VOL, max(0, gesamt - 2.5), gesamt))
-        try:
-            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', ton, '-stream_loop', '-1', '-i', MUSIK, '-filter_complex', fk, mix], check=True); ton = mix
-        except Exception as e: print('Musik übersprungen:', e)
     # Zeitplan
     t0 = vor; plan = []; TK = None
     for t in teile:
@@ -375,6 +366,21 @@ def main():
         if t.get('titel_danach'): TK = (t0, t0 + 3.0); t0 += 3.0
     kstart = {}
     for t in teile: kstart.setdefault(t['k'], t['start'])
+    duck = ''   # 14.12.2026: Musik unter dem Nachtwind fast ganz ausblenden
+    if GERAEUSCH:
+        kende_ = {}
+        for t in teile: kende_[t['k']] = t['start'] + t['dauer']
+        fen_ = ['clip((t-%.2f)/2.5,0,1)*clip((%.2f-t)/2.5,0,1)' % (kstart[k_] - 0.5, kende_[k_] + 0.5) for k_ in GERAEUSCH[0] if k_ in kstart]
+        if fen_: duck = "volume='1-0.85*min(1,%s)':eval=frame," % '+'.join(fen_)
+    if os.path.exists(MUSIK):
+        mix = os.path.join(tmp, 'mix.wav')
+        fk = ('[0:a]aformat=sample_rates=44100:channel_layouts=stereo,apad,atrim=0:%.2f,asplit[v][sc];'
+              '[1:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=%.3f,%safade=t=in:d=2,afade=t=out:st=%.2f:d=2.5,atrim=0:%.2f[m];'
+              '[m][sc]sidechaincompress=threshold=0.03:ratio=5:attack=30:release=500[md];[v][md]amix=inputs=2:duration=first:normalize=0'
+              % (gesamt, MUSIK_VOL, duck, max(0, gesamt - 2.5), gesamt))
+        try:
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', ton, '-stream_loop', '-1', '-i', MUSIK, '-filter_complex', fk, mix], check=True); ton = mix
+        except Exception as e: print('Musik übersprungen:', e)
     if GERAEUSCH and not DEMO:   # leiser Nachtwind (braunes Rauschen, gefiltert, langsam an- und abschwellend) unter einzelnen Kapiteln
         kende = {}
         for t in teile: kende[t['k']] = t['start'] + t['dauer']
