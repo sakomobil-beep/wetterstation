@@ -10,7 +10,7 @@ on:
         description: 'Welches Video? (tag = Morgenvideo, thema = Themenvideo Max erklärt, mittag = Mittagsbeitrag mit der Kreiskarte, abend = Abendvideo aus dem Studio, special-test = Probe-Special bei extremem Gewitter (fb/special-test.mp4, nie gepostet), monat = Monatsrückblick, wissen = Wetterwissen mit Max)'
         default: 'tag'
         type: choice
-        options: [tag, stories, thema, mittag, abend, monat, wissen, premiere, polarwirbel, vulkan, sommer, special-test, warnbild, vorstellung, vorstellung2, vorstellung3, glatteis-test]
+        options: [tag, stories, thema, mittag, abend, monat, wissen, premiere, polarwirbel, vulkan, sommer, muemlingtal, special-test, warnbild, vorstellung, vorstellung2, vorstellung3, glatteis-test]
       bdkng:
         description: 'Probe: BDKNG-Partner-Hinweis am Schluss (nur Probevideo, 05.12.2026)'
         default: false
@@ -60,6 +60,7 @@ jobs:
           if [ "${{ inputs.art }}" = "vorstellung2" ]; then python .github/scripts/vorstellung2_video.py; exit 0; fi   # Vorstellungsvideo Version 2 „Show“ (kein Autopost)
           if [ "${{ inputs.art }}" = "vorstellung" ]; then python .github/scripts/vorstellung_video.py; exit 0; fi   # Vorstellungsvideo Max (kein Autopost)
           if [ "${{ inputs.art }}" = "sommer" ]; then python .github/scripts/sommer_video.py; exit 0; fi   # Themenvideo Sommer 2026 (kein Autopost)
+          if [ "${{ inputs.art }}" = "muemlingtal" ]; then python .github/scripts/mtal_video.py; exit 0; fi   # Themenvideo „Warum ist es im Mümlingtal nachts so kalt?“ (nur YouTube, kein Autopost)
           if [ "${{ inputs.art }}" = "premiere" ]; then python .github/scripts/wissen_video.py --premiere=2026-11-15; exit 0; fi   # Premiere Wetterwissen (Autopost So 15.11. 15 Uhr)   # Wetterwissen braucht keine neuen Vorhersagedaten
           cp fb/post.txt fb/post.json /tmp/ 2>/dev/null || true
           python .github/scripts/fb_post.py

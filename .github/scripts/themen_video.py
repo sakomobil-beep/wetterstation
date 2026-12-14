@@ -17,6 +17,14 @@ DEMO = '--demo' in sys.argv          # ohne Sprachausgabe, kurz (zum Testen)
 NEU_MAX = False                      # 29.11.2026: True = Max mit der Animation der Morgenvideos (MaxAnimation)
 MUSIK_VOL = 0.025                    # Lautstärke der Hintergrundmusik
 STAND = 'Stand: Ende Oktober 2026'
+RATE = '-4%'                         # 14.12.2026: Sprechgeschwindigkeit (Wettervideos: '+2%')
+# 14.12.2026 – Zusatzoptionen (Standard = altes Verhalten):
+TITEL_NACH = None      # Kapitelindex: Titelkarte (3 s) erst vor diesem Kapitel statt ganz vorn (spannender Einstieg „Cold Open“)
+OHNE_EINBLENDUNG = ()  # Kapitel ohne große Kapitel-Einblendung
+OUTFIT_STUDIO = None   # z. B. 'sakko': Max trägt ein Outfit aus dem Morgenstudio (ohne Mütze und Schal)
+GERAEUSCH = None       # (Kapitelindizes, Lautstärke): leiser Nachtwind unter diesen Kapiteln
+MARKEN = {}            # Kapiteltitel -> Name für die YouTube-Kapitelmarken
+THUMB = None           # Funktion -> Vorschaubild (PIL, 1280×720), gespeichert als fb/<ZIEL>-thumb.jpg
 
 ROT, BLAU, GELB = (215, 60, 40), (40, 110, 200), (245, 190, 40)
 DUNKEL, HELL = (18, 32, 52), (240, 246, 252)
@@ -327,7 +335,7 @@ def main():
             if DEMO:
                 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', '%.2f' % max(2.0, len(txt) / 40), a], check=True); echt = False
             else:
-                ww = []; echt = sprich(txt, a, '-4%', ww) and echt
+                ww = []; echt = sprich(txt, a, RATE, ww) and echt
             teile.append(dict(k=ki, text=txt, karte=karte, audio=a, dauer=dauer(a) + 0.45, woerter=(ww if not DEMO else [])))
     # Ton zusammensetzen (mit kurzen Pausen) + leise Musik
     liste = os.path.join(tmp, 'liste.txt')
@@ -336,7 +344,11 @@ def main():
             p = os.path.join(tmp, 'p%03d.wav' % i)
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', t['audio'], '-af', 'apad=pad_dur=0.45', '-ar', '24000', '-ac', '1', p], check=True)
             t['dauer'] = dauer(p); f.write("file '%s'\n" % p)
-    vor = 3.0   # Titelkarte vorne
+            if TITEL_NACH is not None and i + 1 < len(teile) and teile[i + 1]['k'] == TITEL_NACH and t['k'] != TITEL_NACH:
+                st = os.path.join(tmp, 'tk.wav')   # 3 s Pause für die Titelkarte zwischen Einstieg und Kapitel
+                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', '3.0', st], check=True)
+                f.write("file '%s'\n" % st); t['titel_danach'] = True
+    vor = 3.0 if TITEL_NACH is None else 0.4   # Titelkarte vorne (bei Cold Open nur kurzer Vorlauf)
     still = os.path.join(tmp, 'still.wav')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', str(vor), still], check=True)
     sprach = os.path.join(tmp, 'sprache.wav')
@@ -356,16 +368,34 @@ def main():
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', ton, '-stream_loop', '-1', '-i', MUSIK, '-filter_complex', fk, mix], check=True); ton = mix
         except Exception as e: print('Musik übersprungen:', e)
     # Zeitplan
-    t0 = vor; plan = []
-    for t in teile: t['start'] = t0; t0 += t['dauer']
+    t0 = vor; plan = []; TK = None
+    for t in teile:
+        t['start'] = t0; t0 += t['dauer']
+        if t.get('titel_danach'): TK = (t0, t0 + 3.0); t0 += 3.0
     kstart = {}
     for t in teile: kstart.setdefault(t['k'], t['start'])
+    if GERAEUSCH and not DEMO:   # leiser Nachtwind (braunes Rauschen, gefiltert, langsam an- und abschwellend) unter einzelnen Kapiteln
+        kende = {}
+        for t in teile: kende[t['k']] = t['start'] + t['dauer']
+        fen = ['clip((t-%.2f)/2.5,0,1)*clip((%.2f-t)/2.5,0,1)' % (kstart[k_] - 0.5, kende[k_] + 0.5) for k_ in GERAEUSCH[0] if k_ in kstart]
+        if fen:
+            mix2 = os.path.join(tmp, 'mix2.wav')
+            fk2 = ('anoisesrc=color=brown:amplitude=0.6:r=44100:d=%.2f,lowpass=f=500,highpass=f=60,tremolo=f=0.13:d=0.6,'
+                   "volume='%.3f*(%s)':eval=frame,aformat=channel_layouts=stereo[w];[0:a]aformat=sample_rates=44100:channel_layouts=stereo[a];"
+                   '[a][w]amix=inputs=2:duration=first:normalize=0' % (gesamt, GERAEUSCH[1], '+'.join(fen)))
+            try:
+                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', ton, '-filter_complex', fk2, mix2], check=True); ton = mix2
+            except Exception as e: print('Nachtwind übersprungen:', e)
     # Moderator vorbereiten (verkleinert, rechts unten)
     ANIM = FIG = None
     if NEU_MAX:   # 29.11.2026: aktuelle Max-Animation (Lippensynchronität über Wortzeiten, Gesten, Mimik, Atmung)
         WV.WEIHNACHT[0] = False
         ANIM = WV.MaxAnimation(lv, None, 5, [dict(t0=t['start'], dauer=t['dauer'], text=t['text'], woerter=t.get('woerter')) for t in teile])
-        FIG = WV.MaxFigur(LOOK, None, False, 0.5)
+        if OUTFIT_STUDIO:   # 14.12.2026: Outfit aus dem Morgenstudio (z. B. Sakko), ohne Mütze und Schal
+            import morgenstudio as MSTUDIO
+            WV._PULLI_CACHE[OUTFIT_STUDIO] = MSTUDIO.muster(OUTFIT_STUDIO, WV); WV.PULLI[0] = OUTFIT_STUDIO
+            WV.pulli_anziehen = MSTUDIO.anziehen_voll(WV); WV.MUETZE_STUDIO[0] = False
+        FIG = WV.MaxFigur(LOOK, None, bool(OUTFIT_STUDIO), 0.5)
     MODS = {}
     for m in range(4):
         for b_ in (0, 1):
@@ -381,8 +411,11 @@ def main():
     rnd = random.Random(5)
     for i in range(N):
         zt = i / FPS
-        if zt < vor - 0.4:
+        if TITEL_NACH is None and zt < vor - 0.4:
             fr = titel.copy()
+        elif TK and TK[0] <= zt < TK[1]:   # Titelkarte nach dem Einstieg, sanft ein- und ausgeblendet
+            a_ = min(1, (zt - TK[0]) / 0.4, (TK[1] - zt) / 0.4)
+            fr = Image.blend(Image.new('RGB', (W, H), (0, 0, 0)), titel.convert('RGB'), max(0, a_))
         elif zt > t0 + 0.3:
             fr = ende.copy()
         else:
@@ -408,7 +441,7 @@ def main():
                 y -= kb.height + 10
                 fr.alpha_composite(kb, (int(30 - (1 - ein) * 560), int(y)))
             # Kapitel-Einblendung beim Kapitelwechsel
-            if tk < 2.2 and (k == 0 or kap[k]['titel'] != kap[k - 1]['titel']):
+            if tk < 2.2 and k not in OHNE_EINBLENDUNG and (k == 0 or kap[k]['titel'] != kap[k - 1]['titel']):
                 a = int(230 * min(1, (2.2 - tk) / 0.5))
                 ov = Image.new('RGBA', (W, 90), (15, 25, 45, a)); od = ImageDraw.Draw(ov)
                 od.text((W / 2, 45), kap[k]['titel'], font=F(40), fill=(255, 255, 255, min(255, a + 25)), anchor='mm')
@@ -426,6 +459,33 @@ def main():
         ff.stdin.write(fr.convert('RGB').tobytes())
     ff.stdin.close(); ff.wait()
     text = ' '.join(t['text'] for t in teile)
+    # 14.12.2026: Untertitel (SRT) aus dem Sprechtext, Kapitelmarken für YouTube, Vorschaubild
+    def ts(x): return '%02d:%02d:%02d,%03d' % (x // 3600, x % 3600 // 60, x % 60, round((x % 1) * 1000) % 1000)
+    srt = []; n_ = 1
+    for t in teile:
+        stuecke = []; cur = []
+        for w_ in t['text'].split():   # erst in Sätze teilen, lange Sätze dann in gleich lange Hälften (max. ca. 2 Zeilen)
+            cur.append(w_)
+            if w_[-1] in '.?!': stuecke.append(cur); cur = []
+        if cur: stuecke.append(cur)
+        def teilen(ws):
+            if len(' '.join(ws)) <= 84 or len(ws) < 6: return [' '.join(ws)]
+            m = min(range(2, len(ws) - 1), key=lambda j: abs(len(' '.join(ws[:j])) - len(' '.join(ws[j:]))) - (8 if ws[j - 1][-1] in ',:' else 0))
+            return teilen(ws[:m]) + teilen(ws[m:])
+        stuecke = [x for ws in stuecke for x in teilen(ws)]
+        gesamt_z = sum(len(x) for x in stuecke) or 1; a0 = t['start']; sp = t['dauer'] - 0.45
+        for x in stuecke:
+            d_ = sp * len(x) / gesamt_z
+            srt.append('%d\n%s --> %s\n%s\n' % (n_, ts(a0), ts(a0 + d_ - 0.05), x)); n_ += 1; a0 += d_
+    open(os.path.join(FB, ZIEL + '.srt'), 'w', encoding='utf-8').write('\n'.join(srt))
+    marken = []
+    for i_, k in enumerate(kap):
+        if i_ == 0 or k['titel'] != kap[i_ - 1]['titel']:
+            z_ = 0 if not marken else int(kstart[i_])
+            marken.append('%d:%02d %s' % (z_ // 60, z_ % 60, MARKEN.get(k['titel'], k['titel'])))
+    if THUMB:
+        try: THUMB().convert('RGB').save(os.path.join(FB, ZIEL + '-thumb.jpg'), quality=90)
+        except Exception as e: print('Vorschaubild nicht erstellt:', e)
     beitrag = '\n'.join(['🎓 Neues Themenvideo: ' + TITEL, '',
                          INTRO, '',
                          '📖 Kapitel:'] + ['• ' + k['titel'] for i_, k in enumerate(kap) if i_ == 0 or k['titel'] != kap[i_ - 1]['titel']] +
@@ -433,6 +493,7 @@ def main():
                          '', TAGS])
     json.dump({'erstellt': dt.datetime.now().astimezone().isoformat(timespec='minutes'), 'titel': TITEL, 'dauer': round(gesamt, 1),
                'stimme': echt, 'skript': text, 'beitrag': beitrag,
+               'youtube_beschreibung': '\n'.join([INTRO, '', '📖 Kapitel:'] + marken + ['', '📊 Mehr Wetter aus Bad König: https://' + LINK, QUELLEN, '', TAGS]),
                'kapitel': [dict(zeit=round(kstart[i_]), titel=k['titel']) for i_, k in enumerate(kap) if i_ == 0 or k['titel'] != kap[i_ - 1]['titel']]}, open(os.path.join(FB, ZIEL + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     print('Themenvideo fertig: %.0f s' % gesamt)
 
