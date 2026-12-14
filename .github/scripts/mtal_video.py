@@ -488,23 +488,39 @@ def szene(name, t, p):
 T.szene_bild = szene
 
 
+def _frost(im, box, staerke=1.0):
+    x0, y0, x1, y1 = box; r = random.Random(3)
+    lay = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for _ in range(int(260 * staerke)):
+        x = r.uniform(x0, x1); y = r.uniform(y0, y1); l = r.uniform(8, 40); a = r.uniform(0, 6.3)
+        for k in range(3):
+            an = a + k * math.pi / 3
+            d.line([(x - l * math.cos(an) / 2, y - l * math.sin(an) / 2), (x + l * math.cos(an) / 2, y + l * math.sin(an) / 2)], fill=(230, 245, 255, int(r.uniform(40, 110))), width=2)
+    im.alpha_composite(lay)
+
+
 def vorschaubild():
-    """YouTube-Vorschaubild: Tal gegen Höhe in großen Zahlen, Max im Sakko rechts."""
-    im = himmel(); hi, vo = landschaft(); im.alpha_composite(hi); im.alpha_composite(vo)
-    im.alpha_composite(Image.new('RGBA', (W, H), (4, 8, 22, 120))); d = ImageDraw.Draw(im)
-    d.text((40, 30), 'MAX ERKLÄRT', font=F(34), fill=GELB)
-    d.text((40, 80), 'Warum ist es im Tal', font=F(60), fill=WEISS)
-    d.text((40, 150), 'nachts so kalt?', font=F(60), fill=WEISS)
-    for x, wert, col, t_ in ((40, '−7,9 °C', KALT, 'TAL · Bad König'), (450, '−3,6 °C', WARM, 'HÖHE · Oberzent')):
-        d.rounded_rectangle([x, 300, x + 380, 560], radius=28, fill=(10, 18, 40), outline=col, width=7)
-        d.text((x + 190, 350), t_, font=F(30), fill=WEISS, anchor='mm')
-        d.text((x + 190, 460), wert, font=F(76), fill=col, anchor='mm')
-    d.rounded_rectangle([40, 600, 830, 680], radius=18, fill=(60, 20, 20), outline=GELB, width=4)
-    d.text((435, 640), 'Oben 4,3 Grad wärmer als unten!', font=F(40), fill=GELB, anchor='mm')
+    """YouTube-Vorschaubild „KÄLTEFALLE MÜMLINGTAL“ (Entwurf B, von Kingman gewählt am 14.12.2026):
+    Tal bei Nacht mit leuchtendem Kaltluftsee (−7,9 °C), −3,6 °C auf der Höhe, roter Pfeil, Max im Sakko staunend."""
+    GE, ROT_ = (255, 214, 0), (230, 30, 40)
+    def txt(d, xy, t, size, fill):
+        d.text(xy, t, font=F(size), fill=fill, anchor='mm', stroke_width=max(4, size // 12), stroke_fill=(0, 0, 0))
+    im = himmel(); hi, vo = landschaft(); im.alpha_composite(hi)
+    see = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(see).rectangle([0, 400, W, H], fill=(40, 140, 255, 190)); im.alpha_composite(see)
+    g = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([300, 210, 820, 730], fill=(60, 170, 255, 150))
+    im.alpha_composite(g.filter(ImageFilter.GaussianBlur(130))); im.alpha_composite(vo)
+    d = ImageDraw.Draw(im)
+    d.line([(x, 400 + 4 * math.sin(x / 30)) for x in range(0, W, 6) if talform(x) > 402], fill=(190, 230, 255), width=4)
+    _frost(im, (300, 410, 820, 560), 0.6); d = ImageDraw.Draw(im)
+    txt(d, (560, 480), '−7,9 °C', 96, (220, 240, 255))
+    d.rounded_rectangle([20, 250, 250, 340], radius=16, fill=(255, 140, 30)); d.text((135, 295), '−3,6 °C', font=F(52), fill=(0, 0, 0), anchor='mm')
+    txt(d, (135, 365), 'HÖHE', 40, (255, 255, 255))
+    txt(d, (380, 70), 'KÄLTEFALLE', 100, GE); txt(d, (380, 170), 'MÜMLINGTAL', 70, (255, 255, 255))
+    d.line([(760, 250), (640, 400)], fill=ROT_, width=16); d.polygon([(620, 425), (600, 375), (665, 390)], fill=ROT_)
     try:
-        f = T.WV.MaxFigur('normal', None, bool(T.WV.PULLI[0]), 0.85)
+        f = T.WV.MaxFigur('normal', None, bool(T.WV.PULLI[0]), 0.9)
         mx = f.bild(pose=T.WV.POSEN['zeigt'], ausdruck='staunen')
-        im.alpha_composite(mx, (W - mx.width - 10, H - mx.height + 60))
+        im.alpha_composite(mx, (W - mx.width + 30, H - mx.height + 120))
     except Exception as e:
         print('Max im Vorschaubild fehlt:', e)
     return im
