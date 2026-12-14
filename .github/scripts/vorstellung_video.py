@@ -30,8 +30,8 @@ TEILE = [
      ('Rund um die Uhr', 'Unwetter-Warnung', 'sofort, mit DWD-Warnungen', (150, 30, 30))),
     ('liste', 'Alles kostenlos, alles aus dem Odenwald, und alle Live-Werte findet ihr auf wetter badkoenig punkt de.',
      None),
-    ('folgen', 'Also: Folgt uns auf Facebook, Instagram und Threads, dann habt ihr immer das aktuelle Wetter. Ich bin Max, bis bald!',
-     ('Jetzt folgen!', 'immer aktuelles Wetter', 'Facebook · Instagram · Threads', (110, 30, 50))),
+    ('folgen', 'Also: Folgt uns auf Facebook, Instagram und YouTube, dann habt ihr immer das aktuelle Wetter. Ich bin Max, bis bald!',
+     ('Jetzt folgen!', 'immer aktuelles Wetter', 'Facebook · Instagram · YouTube', (110, 30, 50))),
 ]
 LISTE = ['Morgenvideo', 'Stories über den Tag', 'Mittagskarte', 'Wetterwissen', 'Abendvideo', 'Unwetter-Warnungen']
 
@@ -107,7 +107,7 @@ def main():
                          'Mit unserer eigenen Wetterstation gibt’s jeden Tag das Wetter für den ganzen Odenwald – von Michelstadt bis Beerfelden, von Erbach bis Breuberg:',
                          '🌅 Morgenvideo – täglich 7 Uhr', '📱 Stories – morgens, mittags, abends', '🗺️ Mittagskarte – 12 Uhr',
                          '💡 Wetterwissen – Mo–Fr 15 Uhr', '🌙 Abendvideo – täglich 19 Uhr', '⚠️ Unwetter-Warnungen – rund um die Uhr', '',
-                         '👉 Folgt uns auf Facebook, Instagram und Threads – dann habt ihr immer das aktuelle Wetter!',
+                         '👉 Folgt uns auf Facebook, Instagram und YouTube – dann habt ihr immer das aktuelle Wetter!',
                          '🌦️ Live-Werte: https://wetter-badkoenig.de', '', '#Odenwald #BadKönig #Wetter #Wetterstation #MaxErklärt'])
     json.dump(dict(erstellt=dt.datetime.now().astimezone().isoformat(timespec='minutes'), titel='Max stellt sich vor', dauer=round(gesamt, 1),
                    stimme=echt, autopost=False, skript=' '.join(t['text'] for t in dat), beitrag=beitrag),

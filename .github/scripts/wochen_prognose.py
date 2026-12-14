@@ -2,7 +2,7 @@
 """Wetter-Prognose der Woche als Bild (13.12.2026, Kingman: „kommt immer sonntags um 20:30 Uhr als Bildpost bei allen 3 Plattformen“).
 
 Baut fb/wochenprognose.jpg (1080×1350) + fb/wochenprognose.json (Text, Datum) für Montag bis Sonntag der kommenden Woche.
-Gepostet wird von fb_senden.py wochenprognose (Facebook, Instagram, Threads), sonntags ab 20:30 Uhr, 1× pro Woche.
+Gepostet wird von fb_senden.py wochenprognose (Facebook, Instagram; Threads seit 14.12.2026 aus), sonntags ab 20:30 Uhr, 1× pro Woche.
 
 Sicherheit (Kingman: „ab dem 2., 3. Tag ist es ja nur noch geraten“) – drei Stufen, im Bild als Punkte:
   ●●● Mo/Di und ●●○ Mi/Do: Werte und Regen-Einstufung aus derselben Grundlage wie Max und die Beiträge (fb_post.load():

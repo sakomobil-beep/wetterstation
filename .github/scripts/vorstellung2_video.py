@@ -38,8 +38,8 @@ TEILE = [
      ('rot', 'WENN ES KRACHT', 'WARNUNG!', 'sofort · Tag und Nacht', 'DWD-Warnungen · Unwetter-Sondervideo')),
     ('web', 'Und alle Live-Werte, aus ganz vielen Orten im Odenwald, gibt es jederzeit auf wetter badkoenig punkt de!',
      ('gruen', 'LIVE · RUND UM DIE UHR', 'WETTER-', 'BADKOENIG.DE', 'Live-Werte aus dem ganzen Odenwald')),
-    ('folgen', 'Also, worauf wartet ihr? Jetzt folgen! Auf Facebook, Instagram und Threads! Dann habt ihr immer das aktuelle Wetter! Ich freu mich auf euch, euer Max!',
-     ('pink', 'WORAUF WARTET IHR?', 'JETZT FOLGEN!', 'Facebook · Instagram · Threads', 'immer das aktuelle Wetter')),
+    ('folgen', 'Also, worauf wartet ihr? Jetzt folgen! Auf Facebook, Instagram und YouTube! Dann habt ihr immer das aktuelle Wetter! Ich freu mich auf euch, euer Max!',
+     ('pink', 'WORAUF WARTET IHR?', 'JETZT FOLGEN!', 'Facebook · Instagram · YouTube', 'immer das aktuelle Wetter')),
 ]
 
 
@@ -59,8 +59,8 @@ if KURZ:
          ('lila', 'JEDEN ABEND', 'ABENDVIDEO', 'täglich 19 Uhr', 'morgen planen · Tendenz für übermorgen')),
         ('warn', 'Und wenn es kracht: Warnungen sofort, Tag und Nacht!',
          ('rot', 'WENN ES KRACHT', 'WARNUNG!', 'sofort · Tag und Nacht', 'DWD-Warnungen · Unwetter-Sondervideo')),
-        ('folgen', 'Also: Jetzt folgen, auf Facebook, Instagram und Threads! Euer Max!',
-         ('pink', 'WORAUF WARTET IHR?', 'JETZT FOLGEN!', 'Facebook · Instagram · Threads', 'wetter-badkoenig.de')),
+        ('folgen', 'Also: Jetzt folgen, auf Facebook, Instagram und YouTube! Euer Max!',
+         ('pink', 'WORAUF WARTET IHR?', 'JETZT FOLGEN!', 'Facebook · Instagram · YouTube', 'wetter-badkoenig.de')),
     ]
 NAME = 'vorstellung3' if KURZ else 'vorstellung2'
 
@@ -207,7 +207,7 @@ def main():
                          '🌅 Morgenvideo – täglich 7 Uhr', '📱 Stories – morgens & abends', '🗺️ Mittagskarte – 12 Uhr',
                          '💡 Wetterwissen – Mo–Fr 15 Uhr', '🌙 Abendvideo – täglich 19 Uhr',
                          '⚠️ Unwetter-Warnungen – sofort, Tag und Nacht', '📊 Live-Werte aus dem ganzen Odenwald: https://wetter-badkoenig.de', '',
-                         '👉 JETZT FOLGEN – auf Facebook, Instagram und Threads – und ihr habt immer das aktuelle Wetter!', '',
+                         '👉 JETZT FOLGEN – auf Facebook, Instagram und YouTube – und ihr habt immer das aktuelle Wetter!', '',
                          '#Odenwald #BadKönig #Wetter #Wetterstation #Unwetter #MaxErklärt'])
     json.dump(dict(erstellt=dt.datetime.now().astimezone().isoformat(timespec='minutes'), titel='Max stellt sich vor – ' + ('Version 3 (45 Sek.)' if KURZ else 'Version 2 (Show)'), dauer=round(gesamt, 1),
                    stimme=echt, autopost=False, skript=' '.join(t['text'] for t in dat), beitrag=beitrag),
