@@ -29,6 +29,9 @@ jobs:
       GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
       GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
       GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       IG_AUTO: ${{ vars.IG_AUTO }}
       GH_TOKEN: ${{ github.token }}
       FB_WARTEN: '5'   # nur dieser Ablauf postet Warnungen – kein langes Warten auf andere Läufe nötig

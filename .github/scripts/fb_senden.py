@@ -598,6 +598,31 @@ def main():
                 M['special_bereit'] = j.get('erstellt')
                 push('Unwetter-Video liegt bereit', 'Max hat ein Unwetter-Video gebaut – posten per Knopf in der Zentrale (Max › ⚠️ Unwetter).', tags='movie_camera')
                 json.dump(M, open(MERK, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            # 14.12.2026 (Kingman): auf YouTube geht das Unwetter-Video ab Stufe 3 automatisch als Short (jede Warnung nur einmal, höchstens 3 Std. alt)
+            try:
+                alt_h = (jetzt - dt.datetime.fromisoformat(j['erstellt'])).total_seconds() / 3600
+            except Exception: alt_h = 99
+            if (j.get('erstellt') and j.get('stufe', 0) >= 3 and not j.get('probe') and alt_h <= 3 and M.get('yt_special') != j.get('erstellt')
+                    and (os.environ.get('YT_AUTO') or '').lower() != 'aus'):
+                try:
+                    sys.path.insert(0, os.path.dirname(__file__)); import youtube_upload
+                    if youtube_upload.eingerichtet():
+                        w = [x for x in (j.get('warn') or []) if x][:3]
+                        kurz_ = (w[0].split(':')[0] if w else 'Unwetterwarnung').strip()
+                        kurz_ = kurz_[9:] if kurz_.lower().startswith('amtliche ') else kurz_
+                        kurz_ = kurz_[:1].upper() + kurz_[1:].replace('UNWETTERWARNUNG', 'Unwetterwarnung')
+                        titel = ('⚠️ %s – Odenwald | Max informiert' % kurz_)[:100]
+                        txt_ = '\n'.join(['⚠️ %s im Odenwald – Max erklärt, worauf ihr jetzt achten müsst!' % ('EXTREMES UNWETTER' if j.get('stufe', 0) >= 4 else 'UNWETTER'), '']
+                                          + ['• ' + x for x in w] + ['', 'Amtliche Warnung des Deutschen Wetterdienstes für den Odenwaldkreis. Bitte teilt das Video, damit alle Bescheid wissen.'])
+                        vid = youtube_upload.hochladen('special.mp4', titel, yt_text(txt_), kategorie='25')
+                        M['yt_special'] = j.get('erstellt')
+                        M['youtube'] = ([dict(art='special', zeit=jetzt.isoformat(timespec='minutes'), titel=titel, id=vid, ok=bool(vid),
+                                              fehler=None if vid else (youtube_upload.FEHLER or 'Upload fehlgeschlagen'))] + (M.get('youtube') or []))[:40]
+                        json.dump(M, open(MERK, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+                        push('Unwetter-Video auf YouTube' if vid else 'Unwetter-Video: YouTube fehlgeschlagen',
+                             titel + ('\n✅ YouTube: https://youtube.com/shorts/%s' % vid if vid else '\n⚠️ ' + (youtube_upload.FEHLER or '')),
+                             prio='high', tags='warning,arrow_forward')
+                except Exception as e: print('YouTube Unwetter-Video:', e)
             print('Unwetter-Video wird nicht automatisch gepostet (Selbstpost in der Zentrale).'); return
         if not j.get('autopost') and not hand: print('Kein Unwetter-Special zum Posten.'); return
         if hand and M.get('special_erstellt') == j.get('erstellt'): print('Schon gepostet.'); ergebnis('special', 'post', False, 'Dieses Unwetter-Video ist schon gepostet.'); return
