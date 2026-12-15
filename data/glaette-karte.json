@@ -1,9 +1,9 @@
 {
- "stand": "2026-12-15T09:08+01:00",
+ "stand": "2026-12-15T10:09+01:00",
  "nacht": {
-  "von": "2026-12-14T18:00",
-  "bis": "2026-12-15T10:00",
-  "titel": "Nacht auf Dienstag, 15. Dezember"
+  "von": "2026-12-15T18:00",
+  "bis": "2026-12-16T10:00",
+  "titel": "Nacht auf Mittwoch, 16. Dezember"
  },
  "regel": "Gemeinsame Einstufung: 4 Modelle, 18–10 Uhr, Stufe ab 30 % (Glatteis ab 20 %)",
  "gemeinden": {
@@ -11,7 +11,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 7.3,
+   "tmin": 4.3,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -25,7 +25,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 6.6,
+   "tmin": 4.2,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -39,7 +39,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 7.1,
+   "tmin": 4.4,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -53,7 +53,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 7.4,
+   "tmin": 4.1,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -67,7 +67,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 7.2,
+   "tmin": 4.1,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -81,7 +81,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 5.7,
+   "tmin": 3.0,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -95,7 +95,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 5.6,
+   "tmin": 3.9,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -109,7 +109,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 6.4,
+   "tmin": 4.1,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -123,7 +123,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 6.8,
+   "tmin": 4.6,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -137,7 +137,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 7.0,
+   "tmin": 5.0,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -151,7 +151,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 7.1,
+   "tmin": 4.8,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -165,7 +165,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 6.8,
+   "tmin": 4.7,
    "arten": {
     "keine": 100,
     "reif": 0,
