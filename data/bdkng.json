@@ -1,13 +1,7 @@
 {
- "stand": "2026-12-15T03:01",
+ "stand": "2026-12-15T03:31",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
-  {
-   "titel": "Odenwaldbahn: Störung ab Bad König",
-   "url": "https://bdkng.de/verkehr.html#bahn-2026-12-14",
-   "zeit": "2026-12-14T18:10",
-   "rubrik": "verkehr"
-  },
   {
    "titel": "Handball-Bezirksoberliga: Odenwälder Mannschaften holen Siege vor Weihnachten",
    "url": "https://bdkng.de/sport.html#medien-2026-12-14-136351592",
@@ -90,6 +84,12 @@
   {
    "titel": "Pippi Langstrumpf zu Besuch in der Schule Am Bundesweiten Vorlesetag, dem 20. November, fand an der …",
    "url": "https://bdkng.de/aktuell.html#q-2026-12-10-mo691692697",
+   "zeit": "2026-12-10T07:00",
+   "rubrik": "aktuell"
+  },
+  {
+   "titel": "Update: Restmüll: Montag, 21.12.2026 - Etzen-Gesäß, Fürstengrund Gelber Sack: Donnerstag, 24.12.2026 - …",
+   "url": "https://bdkng.de/aktuell.html#q-2026-12-10-mo230210107",
    "zeit": "2026-12-10T07:00",
    "rubrik": "aktuell"
   }
