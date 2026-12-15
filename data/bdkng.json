@@ -1,7 +1,13 @@
 {
- "stand": "2026-12-15T13:31",
+ "stand": "2026-12-15T14:01",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "Spritpreisdeckel: Tankstellenbetreiber aus Bad König warnt vor Folgen",
+   "url": "https://bdkng.de/aktuell.html#medien-2026-12-15-132865083",
+   "zeit": "2026-12-15T14:00",
+   "rubrik": "aktuell"
+  },
   {
    "titel": "Odenwaldbahn: Zugausfall ab Bad König",
    "url": "https://bdkng.de/verkehr.html#bahn-2026-12-15",
@@ -84,12 +90,6 @@
   {
    "titel": "Der Odenwaldklub Bad König führt vom 16.–21.04.2027 eine Wanderfahrt ins Gebiet des Neandertalers durch.",
    "url": "https://bdkng.de/aktuell.html#q-2026-12-10-mo726872047",
-   "zeit": "2026-12-10T07:00",
-   "rubrik": "aktuell"
-  },
-  {
-   "titel": "Pippi Langstrumpf zu Besuch in der Schule Am Bundesweiten Vorlesetag, dem 20. November, fand an der …",
-   "url": "https://bdkng.de/aktuell.html#q-2026-12-10-mo691692697",
    "zeit": "2026-12-10T07:00",
    "rubrik": "aktuell"
   }
