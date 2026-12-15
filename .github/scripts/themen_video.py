@@ -25,6 +25,16 @@ OUTFIT_STUDIO = None   # z. B. 'sakko': Max trägt ein Outfit aus dem Morgenstud
 GERAEUSCH = None       # (Kapitelindizes, Lautstärke): leiser Nachtwind unter diesen Kapiteln
 MARKEN = {}            # Kapiteltitel -> Name für die YouTube-Kapitelmarken
 KARTEN_MAX = 2         # wie viele Karten links unten gleichzeitig stehen
+TEILZEIT = {}          # 15.12.2026: Kapitel -> Startzeiten der Sprechteile (relativ zum Kapitelbeginn), für Szenen im Takt der Sprache
+AKT_K = [0]            # gerade gezeichnetes Kapitel
+
+
+def ab(i, plus=0.0, ersatz=6.0):
+    """Sekunden seit Kapitelbeginn, ab denen Sprechteil i läuft (+ plus); ohne Zeitplan i*ersatz."""
+    z = TEILZEIT.get(AKT_K[0])
+    return (z[i] if z and i < len(z) else i * ersatz) + plus
+
+
 THUMB = None           # Funktion -> Vorschaubild (PIL, 1280×720), gespeichert als fb/<ZIEL>-thumb.jpg
 
 ROT, BLAU, GELB = (215, 60, 40), (40, 110, 200), (245, 190, 40)
@@ -366,6 +376,8 @@ def main():
         if t.get('titel_danach'): TK = (t0, t0 + 3.0); t0 += 3.0
     kstart = {}
     for t in teile: kstart.setdefault(t['k'], t['start'])
+    TEILZEIT.clear()
+    for t in teile: TEILZEIT.setdefault(t['k'], []).append(t['start'] - kstart[t['k']])
     duck = ''   # 14.12.2026: Musik unter dem Nachtwind fast ganz ausblenden
     if GERAEUSCH:
         kende_ = {}
@@ -434,7 +446,7 @@ def main():
                 if name not in SZ: SZ[name] = szene_bild(name, 0, 0)
                 fr = SZ[name].copy()
             else:
-                fr = szene_bild(name, tk, 0)
+                AKT_K[0] = k; fr = szene_bild(name, tk, 0)
             fr = fr.convert('RGBA')
             if k not in KOPF: KOPF[k] = kopfband(kap[k]['titel'])
             fr.alpha_composite(KOPF[k], (0, 0))
