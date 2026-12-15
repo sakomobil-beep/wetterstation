@@ -17,8 +17,8 @@
  "fb_mittagstory_zeit": "2026-12-15T12:07+01:00",
  "fb_abendstory": "2026-12-14",
  "fb_abendstory_zeit": "2026-12-14T19:11+01:00",
- "wissen": "2026-12-14",
- "wissen_zeit": "2026-12-14T15:04+01:00",
+ "wissen": "2026-12-15",
+ "wissen_zeit": "2026-12-15T15:03+01:00",
  "warn2_story": "2026-12-07T13:20+01:00",
  "warn2_story_zeit": "2026-12-07T13:22+01:00",
  "fb_warn2_story": "2026-12-07T13:20+01:00",
@@ -85,6 +85,14 @@
  "th_wochenprognose": "2026-12-13",
  "th_wochenprognose_zeit": "2026-12-13T20:31+01:00",
  "youtube": [
+  {
+   "art": "wissen",
+   "zeit": "2026-12-15T15:03+01:00",
+   "titel": "Wetterwissen mit Max – Folge 23: Was sind Lichtsäulen?",
+   "id": "MQKsJr-zzbI",
+   "ok": true,
+   "fehler": null
+  },
   {
    "art": "video",
    "zeit": "2026-12-15T07:13+01:00",
