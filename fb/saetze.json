@@ -1,66 +1,6 @@
 [
 {
 "d": "2026-12-10",
-"g": "flocken_h",
-"k": "Oben auf den Höhen kann es örtlich auch "
-},
-{
-"d": "2026-12-10",
-"g": "alltag",
-"k": "Den Regenschirm also besser griffbereit "
-},
-{
-"d": "2026-12-10",
-"g": "mw_nacht",
-"k": "Ein Blick auf die Nacht: "
-},
-{
-"d": "2026-12-10",
-"g": "mw_ruhig",
-"k": "Den Blick auf morgen gibt’s heute Abend "
-},
-{
-"d": "2026-12-10",
-"g": "frage",
-"k": "Wie sieht es bei euch heute früh aus – N"
-},
-{
-"d": "2026-12-10",
-"g": "folgen",
-"k": "Folgt ihr uns eigentlich schon? Dann ver"
-},
-{
-"d": "2026-12-10",
-"g": "wissen_intro",
-"k": "Hallo zusammen, hier ist Max – Zeit für "
-},
-{
-"d": "2026-12-10",
-"g": "wissen_ende",
-"k": "Wieder was gelernt? Dann folgt uns für m"
-},
-{
-"d": "2026-12-10",
-"g": "wissen_thema",
-"k": "Heute klären wir: %s"
-},
-{
-"d": "2026-12-10",
-"g": "dwd",
-"k": "Erst das Wichtige: Der Deutsche Wetterdi"
-},
-{
-"d": "2026-12-10",
-"g": "ueberg_heute2",
-"k": "Was erwartet uns heute? "
-},
-{
-"d": "2026-12-10",
-"g": "tag",
-"k": "Was bringt der Tag heute? Regen, und das"
-},
-{
-"d": "2026-12-10",
 "g": "verlauf",
 "k": "Am Morgen sind es %s Grad, mittags %s, a"
 },
@@ -1938,6 +1878,66 @@
 "d": "2026-12-14",
 "g": "bdkng_morgen",
 "k": "Was heute sonst in Bad König los ist, le"
+},
+{
+"d": "2026-12-15",
+"g": "ueberg_heute2",
+"k": "Dann mal zum Wetter für heute. "
+},
+{
+"d": "2026-12-15",
+"g": "tag",
+"k": "Heute bekommen wir viele Wolken – und um"
+},
+{
+"d": "2026-12-15",
+"g": "verlauf",
+"k": "Am Morgen sind es %s Grad, mittags %s, a"
+},
+{
+"d": "2026-12-15",
+"g": "wind_leicht",
+"k": "Dazu weht ein spürbarer Wind, mit Böen u"
+},
+{
+"d": "2026-12-15",
+"g": "gestern_trocken",
+"k": "Nach dem Regen von gestern bleibt es heu"
+},
+{
+"d": "2026-12-15",
+"g": "klima_mild",
+"k": "Für Mitte Dezember sind 10 Grad übrigens"
+},
+{
+"d": "2026-12-15",
+"g": "seit_warm",
+"k": "So mild war es zuletzt vor gut drei Woch"
+},
+{
+"d": "2026-12-15",
+"g": "ueberg_tipp",
+"k": "Und wenn ihr noch nichts vorhabt: "
+},
+{
+"d": "2026-12-15",
+"g": "tag",
+"k": "Am Mittwoch zeigt sich das Wetter ziemli"
+},
+{
+"d": "2026-12-15",
+"g": "mw_ruhig",
+"k": "Und wie’s morgen weitergeht, erfahrt ihr"
+},
+{
+"d": "2026-12-15",
+"g": "frage",
+"k": "Passt meine Vorhersage bei euch? Sagt’s "
+},
+{
+"d": "2026-12-15",
+"g": "folgen",
+"k": "Noch kein Follower? Ein Klick auf Folgen"
 },
 {
 "d": "2026-12-15",
