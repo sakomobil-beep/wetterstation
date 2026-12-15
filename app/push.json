@@ -1,16 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "morgen-2026-12-09",
-   "themen": [
-    "morgen"
-   ],
-   "titel": "☀️ Guten Morgen, Odenwald!",
-   "text": "Heute -1 bis 4 Grad. Regen vormittags und nachmittags und abends. Vorsicht, Glätte möglich!",
-   "url": "./",
-   "zeit": "2026-12-09T07:17:54+01:00"
-  },
-  {
    "id": "dwd-000.0f7a6d4d-adaf-46e7-860a-61b3296e3484",
    "themen": [
     "warn"
@@ -299,6 +289,16 @@
    "text": "Heute 6 bis 10 Grad, meist trocken.",
    "url": "./",
    "zeit": "2026-12-15T07:15:39+01:00"
+  },
+  {
+   "id": "wissen-2026-12-15",
+   "themen": [
+    "video"
+   ],
+   "titel": "💡 Neue Folge Wetterwissen",
+   "text": "Max erklärt das Wetter – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-15T15:03:50+01:00"
   }
  ]
 }
