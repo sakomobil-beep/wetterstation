@@ -1,7 +1,13 @@
 {
- "stand": "2026-12-15T18:50",
+ "stand": "2026-12-15T19:21",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "Odenwaldbahn: Störung ab Bad König",
+   "url": "https://bdkng.de/verkehr.html#bahn-2026-12-15",
+   "zeit": "2026-12-15T19:20",
+   "rubrik": "verkehr"
+  },
   {
    "titel": "„Land & Leute“: Lichtkunst und Vorweihnachtliches im Odenwald",
    "url": "https://bdkng.de/aktuell.html#medien-2026-12-15-945012477",
@@ -13,12 +19,6 @@
    "url": "https://bdkng.de/aktuell.html#medien-2026-12-15-132865083",
    "zeit": "2026-12-15T14:00",
    "rubrik": "aktuell"
-  },
-  {
-   "titel": "Odenwaldbahn: Zugausfall ab Bad König",
-   "url": "https://bdkng.de/verkehr.html#bahn-2026-12-15",
-   "zeit": "2026-12-15T07:50",
-   "rubrik": "verkehr"
   },
   {
    "titel": "Handball-Bezirksoberliga: Odenwälder Mannschaften holen Siege vor Weihnachten",
