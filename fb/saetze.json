@@ -1,21 +1,6 @@
 [
 {
 "d": "2026-12-10",
-"g": "verlauf",
-"k": "Am Morgen sind es %s Grad, mittags %s, a"
-},
-{
-"d": "2026-12-10",
-"g": "gestern_waermer",
-"k": "Bei der Temperatur legen wir gegenüber g"
-},
-{
-"d": "2026-12-10",
-"g": "klima_mild",
-"k": "Für Anfang Dezember sind 9 Grad übrigens"
-},
-{
-"d": "2026-12-10",
 "g": "seit_warm",
 "k": "Damit wird das der wärmste Tag seit gut "
 },
@@ -1998,5 +1983,20 @@
 "d": "2026-12-16",
 "g": "folgen",
 "k": "Noch kein Follower? Ein Klick auf Folgen"
+},
+{
+"d": "2026-12-16",
+"g": "wissen_intro",
+"k": "Hallo zusammen, hier ist Max – Zeit für "
+},
+{
+"d": "2026-12-16",
+"g": "wissen_ende",
+"k": "Habt ihr das gewusst? Schreibt’s mir in "
+},
+{
+"d": "2026-12-16",
+"g": "wissen_thema",
+"k": "Unser Thema heute: %s"
 }
 ]
