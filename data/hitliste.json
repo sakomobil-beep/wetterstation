@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16T09:08+01:00",
+ "stand": "2026-12-16T10:08+01:00",
  "datum": "2026-12-16",
  "stationen": 9,
  "waermster": {
@@ -24,16 +24,16 @@
  },
  "orte": {
   "Breuberg": {
-   "tmax": 8.4,
+   "tmax": 8.7,
    "tmin": 7.8,
    "regen": 0,
-   "boe": 3.2
+   "boe": 8.5
   },
   "Höchst": {
    "tmax": 8.8,
    "tmin": 7.4,
    "regen": 0,
-   "boe": 5.5
+   "boe": 7.2
   },
   "Michelstadt": {
    "tmax": 8.6,
@@ -60,22 +60,22 @@
    "boe": 0
   },
   "Brombachtal": {
-   "tmax": 7.2,
+   "tmax": 7.4,
    "tmin": 6.6,
    "regen": 0,
-   "boe": 4.0
+   "boe": 7.9
   },
   "Lützelbach": {
-   "tmax": 7.1,
+   "tmax": 7.7,
    "tmin": 6.5,
    "regen": 0,
    "boe": 2.9
   },
   "Bad König": {
-   "tmax": 7.8,
+   "tmax": 8.3,
    "tmin": 7.1,
    "regen": 0,
-   "boe": 0
+   "boe": 2.4
   }
  }
 }
