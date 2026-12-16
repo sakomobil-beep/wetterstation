@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16T08:08+01:00",
+ "stand": "2026-12-16T08:44+01:00",
  "datum": "2026-12-16",
  "stationen": 9,
  "waermster": {
@@ -43,7 +43,7 @@
   },
   "Mossautal": {
    "tmax": 7.9,
-   "tmin": 6.2,
+   "tmin": 6.1,
    "regen": 0,
    "boe": 10.8
   },
@@ -55,7 +55,7 @@
   },
   "Reichelsheim": {
    "tmax": 8.1,
-   "tmin": 7.1,
+   "tmin": 7.0,
    "regen": 0,
    "boe": 0
   },
@@ -67,7 +67,7 @@
   },
   "Lützelbach": {
    "tmax": 7.1,
-   "tmin": 6.6,
+   "tmin": 6.5,
    "regen": 0,
    "boe": 2.9
   },
