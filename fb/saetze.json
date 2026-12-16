@@ -1,71 +1,6 @@
 [
 {
 "d": "2026-12-10",
-"g": "seit_warm",
-"k": "Damit wird das der wärmste Tag seit gut "
-},
-{
-"d": "2026-12-10",
-"g": "ueberg_tipp",
-"k": "Übrigens, mein Tipp für heute: "
-},
-{
-"d": "2026-12-10",
-"g": "tag",
-"k": "Am Freitag bekommen wir Regen – und um d"
-},
-{
-"d": "2026-12-10",
-"g": "zuziehen",
-"k": "Später am Tag zieht es zu."
-},
-{
-"d": "2026-12-10",
-"g": "flocken_h",
-"k": "Oben auf den Höhen kann es örtlich auch "
-},
-{
-"d": "2026-12-10",
-"g": "mw_nacht",
-"k": "Ein Blick auf die Nacht: "
-},
-{
-"d": "2026-12-10",
-"g": "mw_ruhig",
-"k": "Den Blick auf morgen gibt’s heute Abend "
-},
-{
-"d": "2026-12-10",
-"g": "frage",
-"k": "Aus welchem Ort im Odenwald schaut ihr z"
-},
-{
-"d": "2026-12-10",
-"g": "folgen",
-"k": "Folgt ihr uns eigentlich schon? Dann ver"
-},
-{
-"d": "2026-12-10",
-"g": "dwd",
-"k": "Erst das Wichtige: Der Deutsche Wetterdi"
-},
-{
-"d": "2026-12-10",
-"g": "ueberg_heute2",
-"k": "Schauen wir, was der Tag bringt. "
-},
-{
-"d": "2026-12-10",
-"g": "tag",
-"k": "Was bringt der Tag heute? Regen, und das"
-},
-{
-"d": "2026-12-10",
-"g": "verlauf",
-"k": "Am Morgen sind es %s Grad, mittags %s, a"
-},
-{
-"d": "2026-12-10",
 "g": "gestern_waermer",
 "k": "Temperaturmäßig spürbar milder als geste"
 },
@@ -1998,5 +1933,70 @@
 "d": "2026-12-16",
 "g": "wissen_thema",
 "k": "Unser Thema heute: %s"
+},
+{
+"d": "2026-12-16",
+"g": "abend_gruss",
+"k": "Schön, dass ihr einschaltet: Max hier mi"
+},
+{
+"d": "2026-12-16",
+"g": "nacht_trocken",
+"k": "Die Nacht bleibt trocken und klar."
+},
+{
+"d": "2026-12-16",
+"g": "nacht_temp",
+"k": "In den Tälern geht es runter auf 3 bis 4"
+},
+{
+"d": "2026-12-16",
+"g": "kaltluft",
+"k": "Kleine Besonderheit: Nachts ist es diesm"
+},
+{
+"d": "2026-12-16",
+"g": "abend_ueberg_nacht",
+"k": "Kommen wir zur Nacht. "
+},
+{
+"d": "2026-12-16",
+"g": "abend_ueberg_morgen",
+"k": "Jetzt der Blick nach vorn. "
+},
+{
+"d": "2026-12-16",
+"g": "tag",
+"k": "Morgen: Viele Wolken, und das Thermomete"
+},
+{
+"d": "2026-12-16",
+"g": "tendenz_gleich",
+"k": "Und am Freitag? Da bleibt es ähnlich."
+},
+{
+"d": "2026-12-16",
+"g": "folgen_abend",
+"k": "Kennt ihr jemanden im Odenwald, der wiss"
+},
+{
+"d": "2026-12-16",
+"g": "bdkng_abend",
+"k": "Und was es Neues aus Bad König gibt, fin"
+},
+{
+"d": "2026-12-16",
+"g": "abend_ende",
+"k": "So viel für heute aus dem Studio."
+},
+{
+"d": "2026-12-16",
+"g": "abend_gute_nacht",
+"k": "Schlaft gut – morgen früh bin ich mit de"
+},
+{
+"d": "2026-12-16",
+"g": "abend_live",
+"k": "Wer nachts mal nachschauen will: wetter-"
 }
 ]
