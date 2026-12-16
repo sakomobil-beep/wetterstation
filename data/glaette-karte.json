@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16T10:08+01:00",
+ "stand": "2026-12-16T11:08+01:00",
  "nacht": {
   "von": "2026-12-16T18:00",
   "bis": "2026-12-17T10:00",
@@ -25,7 +25,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.7,
+   "tmin": 2.8,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -39,7 +39,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 3.6,
+   "tmin": 3.5,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -67,7 +67,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 3.6,
+   "tmin": 3.7,
    "arten": {
     "keine": 100,
     "reif": 0,
