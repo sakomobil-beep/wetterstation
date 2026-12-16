@@ -715,6 +715,28 @@ def lage_winter(days):
             tag, tal['nebel'], tal['nebel_p'], tal['nebel_bis'], tal['glaette'], tal['glaette_hoch'], tal['kaltluft'], diff))
 
 
+LIVE_ANKER = None
+
+
+def live_messung():
+    """16.12.2026 (Kingman: „4 Grad angesagt, gemessen schon 1,9“): aktuelle Messwerte der Odenwald-Orte aus data/odenwald-live.json
+    (höchstens 45 Minuten alt) -> {Name: (Temperatur, Wind km/h, Wetter-Schlüssel)}; Namen wie in TAELER/HOEHEN."""
+    global LIVE_ANKER
+    if LIVE_ANKER is not None: return LIVE_ANKER
+    LIVE_ANKER = {}
+    try:
+        L = json.load(open(os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'odenwald-live.json'), encoding='utf-8'))
+        jetzt = dt.datetime.now(TZ); rueck = {v: k for k, v in WEB_NAMEN.items()}
+        for o in (L.get('orte') or []) + (L.get('extra') or []):
+            try:
+                if o.get('t') is None or (jetzt - dt.datetime.fromisoformat(o.get('zeit') or L['stand'])).total_seconds() > 45 * 60: continue
+                LIVE_ANKER[rueck.get(o['name'], o['name'])] = (float(o['t']), o.get('w'), o.get('wx'))
+            except Exception: pass
+    except Exception as e:
+        print('Live-Abgleich: keine Messwerte –', e)
+    return LIVE_ANKER
+
+
 def nacht_kratzen(days):
     """02.12.2026 (Kingman): EINE Grundlage für die Nacht und das Scheibenkratzen (Abend-Story, Max, Facebook).
     Für jeden Tag die Nacht DAVOR, je Ort der Kreiskarte (Täler, Höhen, Reichelsheim, Brombachtal, Lützelbach), Stundenwerte × Modelle,
@@ -738,13 +760,35 @@ def nacht_kratzen(days):
             H = O['hourly']; T = H['time']; L = LERN.get(ORT_KEY.get(o[0]), {})
             idx = [k for k, t in enumerate(T) if (t[:10] == vt and int(t[11:13]) >= 20) or (t[:10] == tag and int(t[11:13]) <= 8)]
             if not idx: continue
+            # 16.12.2026 Live-Abgleich: liegt die Messung jetzt deutlich neben der Modellmischung (z. B. Kaltluftsee im Tal, den die Modelle
+            # mit Wolken nicht sehen), wird die Abweichung in die kommende Nacht mitgenommen – kälter hält bis zum Morgen an (ab 9 Uhr Abbau), wärmer klingt nach ~4 h ab.
+            anker = 0.0; jetzt = dt.datetime.now(TZ); jk = jetzt.strftime('%Y-%m-%dT%H:00')
+            lv = live_messung().get(o[0])
+            if lv is not None and jk in T and (T[idx[0]] <= jk <= T[idx[-1]] or (T[idx[0]] > jk and (dt.datetime.fromisoformat(T[idx[0]]).replace(tzinfo=TZ) - jetzt).total_seconds() < 6 * 3600)):
+                kj = T.index(jk); sw0 = mx0 = 0.0
+                for m in MODELLE:
+                    w = gewicht(m, n); tt = H.get('temperature_2m_' + m)
+                    if not w or not tt or tt[kj] is None: continue
+                    b = (L.get('bias') or {}).get(m); sw0 += w; mx0 += w * (tt[kj] + (b[1] if b else 0.0))
+                if sw0:
+                    a_ = lv[0] - mx0 / sw0
+                    if abs(a_) >= 1.0:
+                        anker = max(-6.0, min(4.0, a_))
+                        print('Live-Abgleich %s: gemessen %.1f, Modell %.1f -> %+.1f Grad in die Nacht' % (o[0], lv[0], mx0 / sw0, anker))
+            def ank(k_):
+                if not anker: return 0.0
+                zt = dt.datetime.fromisoformat(T[k_]).replace(tzinfo=TZ)
+                if anker > 0: return anker * math.exp(-max(0.0, (zt - jetzt).total_seconds() / 3600) / 4.0)
+                # kälter (Kaltluftsee): hält die ganze Nacht, erst ab 9 Uhr mischt die Sonne die Luft durch
+                neun = (jetzt + dt.timedelta(hours=1 if jetzt.hour < 9 else 25)).replace(hour=9, minute=0, second=0, microsecond=0)
+                return anker * math.exp(-max(0.0, (zt - neun).total_seconds() / 3600) / 3.0)
             sw = tn = 0.0; cw = cc = 0.0; ja = 0.0
             for m in MODELLE:
                 w = gewicht(m, n); tt = H.get('temperature_2m_' + m)
                 if not w or not tt: continue
                 g = lambda k_, key: (H.get(key + '_' + m) or [None] * len(T))[k_]
                 b = (L.get('bias') or {}).get(m); kor = b[1] if b else 0.0
-                vals = [tt[k] + kor for k in idx if tt[k] is not None]
+                vals = [tt[k] + kor + ank(k) for k in idx if tt[k] is not None]
                 if not vals: continue
                 sw += w; tn += w * min(vals)
                 c = [g(k, 'cloud_cover') for k in idx if g(k, 'cloud_cover') is not None]
@@ -752,13 +796,18 @@ def nacht_kratzen(days):
                 eis = False
                 for k in idx:
                     if T[k][:10] != tag or int(T[k][11:13]) < 3 or tt[k] is None: continue
-                    t_ = tt[k] + kor; td = g(k, 'dew_point_2m'); wo = g(k, 'cloud_cover'); wi = g(k, 'wind_speed_10m') or 0
-                    td = None if td is None else td + kor
+                    t_ = tt[k] + kor + ank(k); td = g(k, 'dew_point_2m'); wo = g(k, 'cloud_cover'); wi = g(k, 'wind_speed_10m') or 0
+                    td = None if td is None else td + kor + ank(k)
                     nass = any((g(j, 'precipitation') or 0) >= 0.1 for j in range(max(0, k - 6), k + 1))
                     if t_ <= 0 and (nass or (td is not None and td >= t_ - 1.5)): eis = True
                     elif t_ <= 2 and wo is not None and wo <= 30 and wi <= 8 and td is not None and td >= t_ - 3: eis = True
                 ja += w if eis else 0
-            if sw: orte[o[0]] = dict(tmin=round(tn / sw), wolken=round(cc / cw) if cw else None, kratzen_p=round(100 * ja / sw))
+            if sw:
+                orte[o[0]] = dict(tmin=round(tn / sw), wolken=round(cc / cw) if cw else None, kratzen_p=round(100 * ja / sw))
+                if anker: orte[o[0]]['live'] = round(anker, 1)
+                # klare, windstille Nacht trotz Modell-Wolken: Station deutlich kälter, Nebel/klar gemeldet, kaum Wind -> wie klare Nacht werten
+                if anker <= -1.5 and lv and (lv[1] or 0) <= 3 and o[0] not in [h[0] for h in HOEHEN]:
+                    orte[o[0]]['wolken'] = min(orte[o[0]]['wolken'] if orte[o[0]]['wolken'] is not None else 100, 30); d['nacht_klar'] = True
         if len(orte) < 4: continue
         tal = {k: v for k, v in orte.items() if k not in hoehen_n}; hoch = {k: v for k, v in orte.items() if k in hoehen_n}
         # Ort kratzt nur, wenn auch sein Tiefstwert auf der Karte dazu passt (<= 0 Grad, oder <= 2 Grad in klarer Nacht)

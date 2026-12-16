@@ -6,7 +6,7 @@ Regenrisiko (Anteil der Modelle mit >= 0,1 mm) und ein Wetter-Schlüssel (regen/
 Ergebnis -> data/odenwald-stunden.json. Läuft stündlich im Ablauf „DWD-Warnung (schnell)“ (nicht in den Postzeit-Schutzfenstern);
 ist die Datei jünger als 50 Minuten, passiert nichts. Bei einem Fehler bleibt die alte Datei stehen.
 """
-import datetime as dt, json, os, sys, urllib.request
+import datetime as dt, json, math, os, sys, urllib.request
 from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo('Europe/Berlin')
@@ -51,6 +51,20 @@ def main():
             R['t'].append(round(a['t'] / sw, 1)); R['rh'].append(round(a['rh'] / sw)); R['g'].append(round(a['g'] / gw) if gw else None)
             R['r'].append(round(a['r'] / sw, 1) if rp >= 30 else 0.0); R['rp'].append(rp)
             R['wx'].append(('schnee' if schnee / sw >= 0.5 else 'regen') if rp >= 50 else 'schauer' if rp >= 30 else 'klar' if cc < 30 else 'wolkig' if cc < 70 else 'bedeckt')
+        # 16.12.2026 Live-Abgleich (Kingman): weicht die Messung jetzt um mindestens 1 Grad von der Mischung ab, wird die Abweichung
+        # in die nächsten Stunden mitgenommen (kälter, z. B. Kaltluftsee im Tal: hält bis 9 Uhr morgens, dann Abbau; wärmer: klingt nach ~4 h ab).
+        try:
+            if o.get('t') is not None and R['t'][0] is not None and (jetzt - dt.datetime.fromisoformat(o.get('zeit') or L['stand'])).total_seconds() <= 45 * 60:
+                A = max(-6.0, min(4.0, float(o['t']) - R['t'][0]))
+                if abs(A) >= 1.0:
+                    def f(i):
+                        if A > 0: return math.exp(-i / 4.0)
+                        zt = st + dt.timedelta(hours=i); neun = (st + dt.timedelta(hours=1 if st.hour < 9 else 25)).replace(hour=9)
+                        return math.exp(-max(0.0, (zt - neun).total_seconds() / 3600) / 3.0)   # Kaltluftsee hält bis 9 Uhr
+                    R['t'] = [None if v is None else round(v + A * f(i), 1) for i, v in enumerate(R['t'])]
+                    R['anker'] = round(A, 1)
+                    print('Live-Abgleich %s: %+.1f Grad' % (o['name'], A))
+        except Exception as e: print('Live-Abgleich %s übersprungen: %s' % (o['name'], e))
         out['orte'][o['name']] = R
     if sum(1 for R in out['orte'].values() if R['t'][0] is not None) < 5: raise SystemExit('Zu wenige Orte mit Werten – alte Datei bleibt.')
     json.dump(out, open(ZIEL, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
