@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16T14:09+01:00",
+ "stand": "2026-12-16T16:08+01:00",
  "datum": "2026-12-16",
  "stationen": 9,
  "waermster": {
@@ -25,13 +25,13 @@
  "orte": {
   "Breuberg": {
    "tmax": 10.1,
-   "tmin": 7.8,
+   "tmin": 7.4,
    "regen": 0,
    "boe": 8.5
   },
   "Höchst": {
    "tmax": 10.2,
-   "tmin": 7.4,
+   "tmin": 6.7,
    "regen": 0,
    "boe": 7.2
   },
@@ -55,25 +55,25 @@
   },
   "Reichelsheim": {
    "tmax": 9.2,
-   "tmin": 7.0,
+   "tmin": 6.5,
    "regen": 0,
    "boe": 30
   },
   "Brombachtal": {
-   "tmax": 9.5,
+   "tmax": 9.6,
    "tmin": 6.6,
    "regen": 0,
    "boe": 7.9
   },
   "Lützelbach": {
    "tmax": 9.1,
-   "tmin": 6.5,
+   "tmin": 5.8,
    "regen": 0,
    "boe": 4.3
   },
   "Bad König": {
    "tmax": 10.0,
-   "tmin": 7.1,
+   "tmin": 6.8,
    "regen": 0,
    "boe": 3.2
   }
