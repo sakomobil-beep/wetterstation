@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16T06:08+01:00",
+ "stand": "2026-12-16T08:08+01:00",
  "datum": "2026-12-16",
  "stationen": 9,
  "waermster": {
@@ -8,7 +8,7 @@
  },
  "kaeltester": {
   "ort": "Oberzent",
-  "wert": 4.4
+  "wert": 4.3
  },
  "nassester": {
   "ort": "Breuberg",
@@ -20,14 +20,14 @@
  },
  "nacht": {
   "ort": "Oberzent",
-  "wert": 4.4
+  "wert": 4.3
  },
  "orte": {
   "Breuberg": {
    "tmax": 8.4,
    "tmin": 7.8,
    "regen": 0,
-   "boe": 2.7
+   "boe": 3.2
   },
   "Höchst": {
    "tmax": 8.8,
@@ -37,7 +37,7 @@
   },
   "Michelstadt": {
    "tmax": 8.6,
-   "tmin": 7.3,
+   "tmin": 7.2,
    "regen": 0,
    "boe": 3.2
   },
@@ -49,25 +49,25 @@
   },
   "Oberzent": {
    "tmax": 6.1,
-   "tmin": 4.4,
+   "tmin": 4.3,
    "regen": 0,
    "boe": 13.0
   },
   "Reichelsheim": {
    "tmax": 8.1,
-   "tmin": 7.3,
+   "tmin": 7.1,
    "regen": 0,
    "boe": 0
   },
   "Brombachtal": {
    "tmax": 7.2,
-   "tmin": 6.8,
+   "tmin": 6.6,
    "regen": 0,
-   "boe": 0
+   "boe": 4.0
   },
   "Lützelbach": {
    "tmax": 7.1,
-   "tmin": 6.8,
+   "tmin": 6.6,
    "regen": 0,
    "boe": 2.9
   },
