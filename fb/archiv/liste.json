@@ -1,5 +1,14 @@
 [
  {
+  "datum": "2026-12-16",
+  "datei": "2026-12-16.mp4",
+  "art": "morgen",
+  "erstellt": "2026-12-16T06:09+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 100.8
+ },
+ {
   "datum": "2026-12-15",
   "datei": "2026-12-15-abend.mp4",
   "art": "abend",
@@ -118,43 +127,5 @@
    "Amtliche Warnung vor Windböen für Bad König, Brombachtal, Erbach, Fränkisch-Crumbach, Lützelbach, Michelstadt, Mossautal, Oberzent, Reichelsheim"
   ],
   "dauer": 177.1
- },
- {
-  "datum": "2026-12-09",
-  "datei": "2026-12-09-abend.mp4",
-  "art": "abend",
-  "erstellt": "2026-12-09T18:09+00:00",
-  "special": false,
-  "warn": [
-   "Amtliche Warnung vor Windböen für Bad König, Brombachtal, Erbach, Fränkisch-Crumbach, Lützelbach, Michelstadt, Mossautal, Oberzent, Reichelsheim"
-  ],
-  "dauer": 93.6
- },
- {
-  "datum": "2026-12-09",
-  "datei": "2026-12-09.mp4",
-  "art": "morgen",
-  "erstellt": "2026-12-09T06:11+00:00",
-  "special": false,
-  "warn": [
-   "Vorabinformation Unwetter vor Glatteis",
-   "Amtliche Warnung vor Markanter Glätte",
-   "Amtliche Warnung vor Frost für Bad König, Erbach, Lützelbach, Michelstadt, Mossautal, Oberzent, Reichelsheim",
-   "Amtliche Warnung vor Leichtem Schneefall",
-   "Amtliche Warnung vor Windböen für Bad König, Brombachtal, Erbach, Fränkisch-Crumbach, Lützelbach, Michelstadt, Mossautal, Oberzent, Reichelsheim",
-   "Amtliche Warnung vor Frost für Breuberg, Brensbach, Brombachtal, Fränkisch-Crumbach, Höchst"
-  ],
-  "dauer": 160.4
- },
- {
-  "datum": "2026-12-09",
-  "datei": "2026-12-09-special.mp4",
-  "art": "special",
-  "erstellt": "2026-12-09T01:23+00:00",
-  "special": true,
-  "warn": [
-   "Vorabinformation Unwetter vor Glatteis"
-  ],
-  "dauer": 44.5
  }
 ]
