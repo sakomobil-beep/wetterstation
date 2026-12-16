@@ -1,16 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "dwd-000.65f8307a-b248-43ea-8387-4c73797d8106",
-   "themen": [
-    "warn"
-   ],
-   "titel": "⚠️ Wetterwarnung: Windböen",
-   "text": "Gültig morgen 12:00 Uhr bis morgen 22:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
-   "url": "./",
-   "zeit": "2026-12-09T19:08:23+01:00"
-  },
-  {
    "id": "abend-2026-12-09",
    "themen": [
     "video"
@@ -299,6 +289,16 @@
    "text": "Heute 5 bis 10 Grad, meist trocken.",
    "url": "./",
    "zeit": "2026-12-16T07:13:39+01:00"
+  },
+  {
+   "id": "wissen-2026-12-16",
+   "themen": [
+    "video"
+   ],
+   "titel": "💡 Neue Folge Wetterwissen",
+   "text": "Max erklärt das Wetter – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-16T15:04:22+01:00"
   }
  ]
 }
