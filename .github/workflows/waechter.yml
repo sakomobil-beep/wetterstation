@@ -14,12 +14,12 @@ permissions:
 jobs:
   pruefen:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache/restore@v4
         with: { path: "waechter-stand.json\nwaechter-texte.json", key: 'waechter-${{ github.run_id }}', restore-keys: 'waechter-' }
-      - run: python3 .github/scripts/waechter.py $([ "${{ github.event.schedule }}" = '45 6 * * *' ] && echo --nachtbilanz) $([ "${{ inputs.alle_texte }}" = 'true' ] && echo --alle-texte)
+      - run: python3 -u .github/scripts/waechter.py $([ "${{ github.event.schedule }}" = '45 6 * * *' ] && echo --nachtbilanz) $([ "${{ inputs.alle_texte }}" = 'true' ] && echo --alle-texte)
         env:
           GH_TOKEN: ${{ github.token }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
