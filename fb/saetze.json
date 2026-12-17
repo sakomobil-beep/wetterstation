@@ -1,61 +1,6 @@
 [
 {
 "d": "2026-12-12",
-"g": "alltag",
-"k": "Tipp: Gartenmöbel und Mülltonnen lieber "
-},
-{
-"d": "2026-12-12",
-"g": "mw_nacht",
-"k": "Kurz noch zur kommenden Nacht: "
-},
-{
-"d": "2026-12-12",
-"g": "mw_ruhig",
-"k": "Wie’s morgen wird, verrate ich euch heut"
-},
-{
-"d": "2026-12-12",
-"g": "frage",
-"k": "Was macht ihr an so einem Regentag? Verr"
-},
-{
-"d": "2026-12-12",
-"g": "folgen",
-"k": "Damit ihr die nächste Unwetterwarnung ni"
-},
-{
-"d": "2026-12-12",
-"g": "dwd",
-"k": "Bevor es losgeht – vom Deutschen Wetterd"
-},
-{
-"d": "2026-12-12",
-"g": "r_nass",
-"k": "Na ja, "
-},
-{
-"d": "2026-12-12",
-"g": "ueberg_heute2",
-"k": "Dann mal zum Wetter für heute. "
-},
-{
-"d": "2026-12-12",
-"g": "tag",
-"k": "Heute kommen die Temperaturen kaum aus d"
-},
-{
-"d": "2026-12-12",
-"g": "schauerzeit",
-"k": "Ein Schirm schadet nicht, am Vormittag k"
-},
-{
-"d": "2026-12-12",
-"g": "alltag",
-"k": "Wer viel unterwegs ist: Regenjacke einpa"
-},
-{
-"d": "2026-12-12",
 "g": "verlauf",
 "k": "Zum Anziehen: morgens %s Grad, mittags %"
 },
@@ -1998,5 +1943,60 @@
 "d": "2026-12-17",
 "g": "folgen",
 "k": "Folgt ihr uns eigentlich schon? Dann ver"
+},
+{
+"d": "2026-12-17",
+"g": "abend_gruss",
+"k": "N’Abend, Odenwald! Kaffee steht bereit –"
+},
+{
+"d": "2026-12-17",
+"g": "seit_warm",
+"k": "So mild war es seit dem 19. November nic"
+},
+{
+"d": "2026-12-17",
+"g": "nacht_trocken",
+"k": "Die Nacht bleibt trocken und meist bedec"
+},
+{
+"d": "2026-12-17",
+"g": "nacht_temp",
+"k": "In den Tälern sinken die Werte auf minus"
+},
+{
+"d": "2026-12-17",
+"g": "abend_ueberg_nacht",
+"k": "Dann zur kommenden Nacht. "
+},
+{
+"d": "2026-12-17",
+"g": "abend_ueberg_morgen",
+"k": "Und wie geht’s morgen weiter? "
+},
+{
+"d": "2026-12-17",
+"g": "tag",
+"k": "Morgen zeigt sich das Wetter ziemlich gr"
+},
+{
+"d": "2026-12-17",
+"g": "folgen_abend",
+"k": "Wenn euch der Abendausblick gefällt: Fol"
+},
+{
+"d": "2026-12-17",
+"g": "abend_ende",
+"k": "Das war der Tag in Zahlen."
+},
+{
+"d": "2026-12-17",
+"g": "abend_gute_nacht",
+"k": "Habt einen schönen Abend – morgen früh g"
+},
+{
+"d": "2026-12-17",
+"g": "abend_live",
+"k": "Alle Live-Werte gibt es auf wetter-badko"
 }
 ]

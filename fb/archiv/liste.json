@@ -1,6 +1,15 @@
 [
  {
   "datum": "2026-12-17",
+  "datei": "2026-12-17-abend.mp4",
+  "art": "abend",
+  "erstellt": "2026-12-17T18:07+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 78.4
+ },
+ {
+  "datum": "2026-12-17",
   "datei": "2026-12-17.mp4",
   "art": "morgen",
   "erstellt": "2026-12-17T06:08+00:00",
