@@ -3,6 +3,7 @@ name: Wetter-Wächter
 on:
   schedule:
     - cron: '12,42 * * * *'
+    - cron: '45 6 * * *'   # 7:45 Uhr Winterzeit: Nachtbilanz
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/cache/restore@v4
         with: { path: waechter-stand.json, key: 'waechter-${{ github.run_id }}', restore-keys: 'waechter-' }
-      - run: python3 .github/scripts/waechter.py
+      - run: python3 .github/scripts/waechter.py $([ "${{ github.event.schedule }}" = '45 6 * * *' ] && echo --nachtbilanz)
         env:
           GH_TOKEN: ${{ github.token }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}

@@ -1564,6 +1564,22 @@ def text_abend(paar, wochenende, warn, rest=()):
     return '\n'.join(zeilen)
 
 
+def nacht_merken(days, now):
+    """17.12.2026 (Wächter-Nachtbilanz): Tiefstwerte je Ort, die Max im Abendvideo für die kommende Nacht sagt -> fb/nachtbilanz.json"""
+    p = os.path.join(OUT, 'nachtbilanz.json')
+    try: T = json.load(open(p, encoding='utf-8'))
+    except Exception: T = {}
+    try:
+        morgen = now.date() + dt.timedelta(days=1)
+        d = next((x for x in days if x['datum'] == morgen), None)
+        orte = ((d or {}).get('nacht') or {}).get('orte') or {}
+        if orte:
+            T[morgen.isoformat()] = {'am': now.isoformat(timespec='minutes'), 'orte': {WEB_NAMEN.get(k, k): {'tmin': v['tmin'], 'trend': v.get('trend')} for k, v in orte.items()}}
+        grenze = (now.date() - dt.timedelta(days=60)).isoformat()
+        json.dump({k: T[k] for k in sorted(T) if k >= grenze}, open(p, 'w', encoding='utf-8'), ensure_ascii=False)
+    except Exception as e: print('Nachtbilanz nicht gemerkt:', e)
+
+
 def treffer_merken(days, now):
     """Trefferquote: Vorhersage für Bad König (Vorabend ab 18 Uhr / früh vor 10 Uhr) und Messwert von gestern -> fb/treffer.json"""
     p = os.path.join(OUT, 'treffer.json')
@@ -2511,6 +2527,7 @@ def abend(now):
             pass
     days, warn = demo() if DEMO else load()
     if not DEMO: treffer_merken(days, now); nacht_check_push()   # 17.12.2026: Nacht-Check meldet große Korrekturen
+    if not DEMO: nacht_merken(days, now)   # 17.12.2026: für die Nachtbilanz des Wächters um 7:45
     wochenende = days[0]['datum'].weekday() == 4   # Freitag
     paar = days[1:3]
     labels = ('SAMSTAG', 'SONNTAG') if wochenende else ('MORGEN', 'ÜBERMORGEN')

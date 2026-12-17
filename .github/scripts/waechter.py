@@ -80,4 +80,28 @@ def main():
     for v in P.values(): print(' -', v)
 
 
-if __name__ == '__main__': main()
+def nachtbilanz():
+    """17.12.2026 (Kingman): 7:45 Uhr – Max' Nachtwerte vom Abendvideo gegen die gemessenen Tiefstwerte (20–8 Uhr).
+    Push nur, wenn ein Ort um 2 Grad oder mehr danebenlag."""
+    heute = jetzt.date().isoformat()
+    try: V = json.load(open(os.path.join(BASIS, 'fb', 'nachtbilanz.json'), encoding='utf-8')).get(heute)
+    except Exception: V = None
+    if not V: print('Keine Abendvorhersage für die Nacht vor', heute); return
+    A = {}
+    for m in {jetzt.strftime('%Y-%m'), (jetzt - dt.timedelta(days=1)).strftime('%Y-%m')}:
+        try:
+            for ort, W in json.load(open(os.path.join(BASIS, 'data', 'odenwald-archiv', m + '.json'), encoding='utf-8')).items(): A.setdefault(ort, {}).update(W)
+        except Exception: pass
+    von = (jetzt - dt.timedelta(days=1)).strftime('%Y-%m-%dT20:00'); bis = jetzt.strftime('%Y-%m-%dT08:00')
+    zeilen, schlimm = [], False
+    for ort, v in V['orte'].items():
+        t = [w[0] for k, w in (A.get(ort) or {}).items() if von <= k <= bis and w and w[0] is not None]
+        if len(t) < 10: continue
+        ist = min(t); dif = ist - v['tmin']
+        zeilen.append('%s: gesagt %d, gemessen %.1f (%+.1f)' % (ort, v['tmin'], ist, dif))
+        if abs(dif) >= 2: schlimm = True
+    print('Nachtbilanz %s:' % heute, *zeilen, sep='\n ')
+    if schlimm: push('Nachtbilanz: Nacht lag daneben', 'Max sagte gestern Abend:\n' + '\n'.join(zeilen), 'default', 'thermometer')
+
+
+if __name__ == '__main__': nachtbilanz() if '--nachtbilanz' in sys.argv else main()
