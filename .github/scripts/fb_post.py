@@ -2411,10 +2411,9 @@ def mittagstory_info(days, warn, path):
     tips = []
     rs = radar_satz()
     tips.append('Radar: ' + (rs[1] if rs else 'gerade nicht abrufbar'))
-    i17 = next((i for i, z in enumerate(S['zeiten']) if z[:10] == d['datum'].isoformat() and z.endswith('T17:00')), None)
-    if i17 is not None:
-        tt = [orte[o]['t'][i17] for o in orte if o not in hn and orte[o]['t'][i17] is not None]
-        if tt: tips.append('Feierabend 17 Uhr: um %d° in den Tälern' % round(sum(tt) / len(tt)))
+    # 17.12.2026 (Kingman): gleicher korrigierter Wert wie die Stundenleiste darüber (vorher Mittel der Roh-Talwerte: 6° statt 8°)
+    x17 = next((x for x in d.get('stunden') or [] if x['h'] == 17), None)
+    if x17: tips.append('Feierabend 17 Uhr: um %d° in Bad König' % round(x17['t']))
     tips.append('Sonnenuntergang %s Uhr' % su)
     NA = m.get('nacht') or {}; Lg = m.get('lage') or {}
     if Lg.get('glaette', 'keine') != 'keine': tips.append('Am Abend Glätte möglich')
