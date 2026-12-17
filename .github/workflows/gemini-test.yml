@@ -1,4 +1,4 @@
-name: Gemini-Test (Wetter-Wächter)
+name: KI-Test (Wetter-Wächter)
 on:
   workflow_dispatch:
 permissions:
@@ -11,4 +11,5 @@ jobs:
       - name: Gemini-Schlüssel prüfen
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python .github/scripts/gemini_test.py
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python .github/scripts/ki_vergleich.py
