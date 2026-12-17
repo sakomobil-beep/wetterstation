@@ -1,11 +1,6 @@
 [
 {
 "d": "2026-12-13",
-"g": "dwd",
-"k": "Erst das Wichtige: Der Deutsche Wetterdi"
-},
-{
-"d": "2026-12-13",
 "g": "ueberg_heute2",
 "k": "Und nun zum Tag. "
 },
@@ -1936,38 +1931,43 @@
 },
 {
 "d": "2026-12-17",
-"g": "abend_gruss",
-"k": "N’Abend, Odenwald! Kaffee steht bereit –"
-},
-{
-"d": "2026-12-17",
-"g": "seit_warm",
-"k": "So mild war es seit dem 19. November nic"
-},
-{
-"d": "2026-12-17",
-"g": "nacht_trocken",
-"k": "Die Nacht bleibt trocken und gebietsweis"
-},
-{
-"d": "2026-12-17",
-"g": "nacht_temp",
-"k": "In den Tälern sinken die Werte auf 0 bis"
-},
-{
-"d": "2026-12-17",
-"g": "abend_ueberg_nacht",
-"k": "Dann zur kommenden Nacht. "
-},
-{
-"d": "2026-12-17",
-"g": "abend_ueberg_morgen",
-"k": "Und wie geht’s morgen weiter? "
+"g": "ueberg_heute2",
+"k": "Kommen wir zum Wetter für heute. "
 },
 {
 "d": "2026-12-17",
 "g": "tag",
-"k": "Morgen erwarten wir einzelne Schauer – d"
+"k": "Heute wird es ziemlich grau, bei rund 10"
+},
+{
+"d": "2026-12-17",
+"g": "kaltluft",
+"k": "Typisch Odenwald: In der klaren Nacht sa"
+},
+{
+"d": "2026-12-17",
+"g": "verlauf",
+"k": "Zum Anziehen: morgens %s Grad, mittags %"
+},
+{
+"d": "2026-12-17",
+"g": "wind_leicht",
+"k": "Dazu weht ein spürbarer Wind, mit Böen u"
+},
+{
+"d": "2026-12-17",
+"g": "klima_mild",
+"k": "Ganz schön mild für Mitte Dezember, dies"
+},
+{
+"d": "2026-12-17",
+"g": "ueberg_tipp",
+"k": "Ihr sucht noch was für heute? "
+},
+{
+"d": "2026-12-17",
+"g": "tag",
+"k": "Am Freitag lässt sich die Sonne kaum bli"
 },
 {
 "d": "2026-12-17",
@@ -1976,27 +1976,27 @@
 },
 {
 "d": "2026-12-17",
-"g": "alltag",
-"k": "Den Regenschirm also besser griffbereit "
+"g": "null2",
+"k": "In der Nacht zum Freitag kühlt es in den"
 },
 {
 "d": "2026-12-17",
-"g": "folgen_abend",
-"k": "Wenn euch der Abendausblick gefällt: Fol"
+"g": "mw_nacht",
+"k": "Ein Blick auf die Nacht: "
 },
 {
 "d": "2026-12-17",
-"g": "abend_ende",
-"k": "Das war der Tag in Zahlen."
+"g": "mw_wechsel",
+"k": "Kleiner Vorgeschmack: Morgen wird’s nass"
 },
 {
 "d": "2026-12-17",
-"g": "abend_gute_nacht",
-"k": "Habt einen schönen Abend – morgen früh g"
+"g": "frage",
+"k": "Aus welchem Ort im Odenwald schaut ihr z"
 },
 {
 "d": "2026-12-17",
-"g": "abend_live",
-"k": "Alle Live-Werte gibt es auf wetter-badko"
+"g": "folgen",
+"k": "Folgt ihr uns eigentlich schon? Dann ver"
 }
 ]
