@@ -1,4 +1,5 @@
 name: Wetter-Wächter
+# Hauptauslöser: cron-job.org „Wächter Weckruf“ (:12/:42) und „Wächter Nachtbilanz Weckruf“ (7:45, inputs.nachtbilanz) – GitHub-Zeitplan nur Rückfall.
 # 17.12.2026 (Kingman): feste Prüfungen alle 30 Minuten, nur Lesen + Push bei Problemen. Ändert/postet nichts.
 on:
   schedule:
@@ -6,6 +7,7 @@ on:
     - cron: '45 6 * * *'   # 7:45 Uhr Winterzeit: Nachtbilanz
   workflow_dispatch:
     inputs:
+      nachtbilanz: { description: 'Nachtbilanz statt Prüfung (Weckruf 7:45)', type: boolean, default: false }
       alle_texte: { description: 'Alle Texte jetzt mit der KI prüfen (Test)', type: boolean, default: false }
       ohne_push: { description: 'Nur ins Protokoll schreiben, kein Push (Test)', type: boolean, default: false }
 permissions:
@@ -19,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/cache/restore@v4
         with: { path: "waechter-stand.json\nwaechter-texte.json", key: 'waechter-${{ github.run_id }}', restore-keys: 'waechter-' }
-      - run: python3 -u .github/scripts/waechter.py $([ "${{ github.event.schedule }}" = '45 6 * * *' ] && echo --nachtbilanz) $([ "${{ inputs.alle_texte }}" = 'true' ] && echo --alle-texte)
+      - run: python3 -u .github/scripts/waechter.py $([ "${{ github.event.schedule }}" = '45 6 * * *' ] && echo --nachtbilanz) $([ "${{ inputs.nachtbilanz }}" = 'true' ] && echo --nachtbilanz) $([ "${{ inputs.alle_texte }}" = 'true' ] && echo --alle-texte)
         env:
           GH_TOKEN: ${{ github.token }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
