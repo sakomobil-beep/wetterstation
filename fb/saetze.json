@@ -1,11 +1,6 @@
 [
 {
 "d": "2026-12-12",
-"g": "glaette_h",
-"k": "Oben auf den Höhen, Richtung Beerfelden,"
-},
-{
-"d": "2026-12-12",
 "g": "alltag",
 "k": "Tipp: Gartenmöbel und Mülltonnen lieber "
 },
@@ -1941,33 +1936,43 @@
 },
 {
 "d": "2026-12-17",
-"g": "abend_gruss",
-"k": "N’Abend, Odenwald! Kaffee steht bereit –"
-},
-{
-"d": "2026-12-17",
-"g": "nacht_trocken",
-"k": "Die Nacht bleibt trocken und meist bedec"
-},
-{
-"d": "2026-12-17",
-"g": "nacht_temp",
-"k": "In den Tälern geht es runter auf 3 bis 5"
-},
-{
-"d": "2026-12-17",
-"g": "abend_ueberg_nacht",
-"k": "Dann zur kommenden Nacht. "
-},
-{
-"d": "2026-12-17",
-"g": "abend_ueberg_morgen",
-"k": "Und wie geht’s morgen weiter? "
+"g": "ueberg_heute2",
+"k": "Und nun zum Tag. "
 },
 {
 "d": "2026-12-17",
 "g": "tag",
-"k": "Morgen erwarten wir einzelne Schauer – d"
+"k": "Heute wird es ziemlich grau, bei rund 10"
+},
+{
+"d": "2026-12-17",
+"g": "kaltluft",
+"k": "Typisch Odenwald: In der klaren Nacht sa"
+},
+{
+"d": "2026-12-17",
+"g": "verlauf",
+"k": "Zum Anziehen: morgens %s Grad, mittags %"
+},
+{
+"d": "2026-12-17",
+"g": "wind_leicht",
+"k": "Dazu weht ein spürbarer Wind, mit Böen u"
+},
+{
+"d": "2026-12-17",
+"g": "klima_mild",
+"k": "Ganz schön mild für Mitte Dezember, dies"
+},
+{
+"d": "2026-12-17",
+"g": "ueberg_tipp",
+"k": "Ihr sucht noch was für heute? "
+},
+{
+"d": "2026-12-17",
+"g": "tag",
+"k": "Am Freitag lässt sich die Sonne kaum bli"
 },
 {
 "d": "2026-12-17",
@@ -1981,22 +1986,17 @@
 },
 {
 "d": "2026-12-17",
-"g": "folgen_abend",
-"k": "Wenn euch der Abendausblick gefällt: Fol"
+"g": "mw_wechsel",
+"k": "Kleiner Vorgeschmack: Morgen wird’s nass"
 },
 {
 "d": "2026-12-17",
-"g": "abend_ende",
-"k": "Das war der Tag in Zahlen."
+"g": "frage",
+"k": "Aus welchem Ort im Odenwald schaut ihr z"
 },
 {
 "d": "2026-12-17",
-"g": "abend_gute_nacht",
-"k": "Habt einen schönen Abend – morgen früh g"
-},
-{
-"d": "2026-12-17",
-"g": "abend_live",
-"k": "Alle Live-Werte gibt es auf wetter-badko"
+"g": "folgen",
+"k": "Folgt ihr uns eigentlich schon? Dann ver"
 }
 ]
