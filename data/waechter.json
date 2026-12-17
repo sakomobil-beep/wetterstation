@@ -142,59 +142,27 @@
 {
 "z": "2026-12-17T23:42+01:00",
 "s": "ok"
+},
+{
+"z": "2026-12-18T00:12+01:00",
+"s": "ok"
 }
 ],
-"texte": {
-"Morgenvideo": {
-"z": "2026-12-17T11:31",
-"modell": "gpt-oss-120b",
-"fehler": []
-},
-"Mittagspost": {
-"z": "2026-12-17T13:12+01:00",
-"modell": "gpt-oss-120b",
-"fehler": []
-},
-"Mittags-Story": {
-"z": "2026-12-17T13:12+01:00",
-"modell": "Gemini gemini-3.5-flash-lite",
-"fehler": []
-},
-"Abendvideo": {
-"z": "2026-12-17T19:42+01:00",
-"modell": "gpt-oss-120b",
-"fehler": [
-"Die Nacht wird als meist bedeckt beschrieben, obwohl die Daten klare Nacht (nacht_klar:true) anzeigen."
-]
-},
-"Abendpost": {
-"z": "2026-12-17T20:42+01:00",
-"modell": "gpt-oss-120b",
-"fehler": [
-"Der Text behauptet, der Nachmittag sei trocken, aber das Regenrisiko am Nachmittag beträgt 30 % (rp_ab = 30), was nicht als trocken gilt (<30 %).",
-"Der Text spricht von \"stellenweise leichtem Frost\" in der heutigen Nacht, doch das Feld frost_min ist 0, was keinen Frost anzeigt."
-]
-},
-"Abend-Story": {
-"z": "2026-12-17T20:42+01:00",
-"modell": "Gemini gemini-3.5-flash-lite",
-"fehler": []
-}
-},
+"texte": {},
 "posts": {
-"7": "ok",
-"12": "ok",
-"19": "ok"
+"7": "wartet",
+"12": "wartet",
+"19": "wartet"
 },
-"posts_tag": "2026-12-17",
+"posts_tag": "2026-12-18",
 "ablaeufe": {
-"n": 530,
+"n": 532,
 "fehler": 0
 },
 "live": {
-"Eigene Station": 1,
-"Odenwald-Orte": 2
+"Eigene Station": 2,
+"Odenwald-Orte": 3
 },
 "offen": [],
-"stand": "2026-12-17T23:42+01:00"
+"stand": "2026-12-18T00:12+01:00"
 }
