@@ -3,7 +3,7 @@ Prüft: fehlgeschlagene Abläufe, hängende Abläufe (> 45 Min.), veraltete Date
 ob die Posts um 7, 12 und 19 Uhr gelaufen sind. Push über ntfy NUR bei neuen Problemen und einmal „wieder in Ordnung“.
 Stationsausfälle meldet weiterhin widget_daten.py / odenwald_live.py – hier nicht doppelt.
 Der Wächter ändert, startet, stoppt und postet nichts. Merkliste in waechter-stand.json (Cache, kein Commit)."""
-import datetime as dt, json, os, sys, urllib.request
+import datetime as dt, json, os, sys, time, urllib.request
 from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo('Europe/Berlin')
@@ -57,7 +57,7 @@ def pruefen():
 
 
 def push(titel, text, prio='default', tags='shield'):
-    topic = os.environ.get('NTFY_TOPIC')
+    topic = None if os.environ.get('OHNE_PUSH') == 'true' else os.environ.get('NTFY_TOPIC')
     print('PUSH', titel, '|', text)
     if not topic: return
     try: urllib.request.urlopen(urllib.request.Request('https://ntfy.sh/' + topic, data=text.encode('utf-8'), headers={
@@ -113,7 +113,11 @@ KI_SYS = ('Du bist der Prüfer einer privaten Wetterstation im Odenwald (Bad Kö
           'Moderator Max und die Vorhersagedaten, aus denen er gebaut wurde. Melde NUR echte Fehler: Widersprüche im Text selbst '
           '(z. B. erst "kaum Sonne", dann "nutzt die Sonne"), Zahlen, die nicht zu den Daten passen (mehr als 1 Grad daneben), '
           'Regen/Schnee/Frost/Glätte/Nebel-Aussagen, die die Daten nicht hergeben, falscher Wochentag. Keine Stilkritik, keine '
-          'Rundungsfragen, keine Verbesserungsvorschläge. Antworte nur mit JSON: {"fehler": ["kurzer Satz", ...]} – leere Liste, wenn alles passt.')
+          'Rundungsfragen, keine Verbesserungsvorschläge. Wichtig zu den Daten: tmax/tmin/rp der Tage gelten für die TÄLER (Bad König); '
+          'die Höhen (Oberzent, Mossautal) stehen unter "hoch" und sind oft 1–3 Grad kälter. rp = Regenrisiko des ganzen Tages, '
+          'rp_vm/rp_nm/rp_ab = Vormittag/Nachmittag/Abend – unter 30 % gilt als trocken. "gemessen_letzte_nacht" sind echte Messwerte '
+          'der vergangenen Nacht, die Max zurecht nennen darf (auch wenn die Vorhersage anders war). Fehlt eine Angabe in den Daten, ist '
+          'das KEIN Fehler. Melde nur, was du sicher belegen kannst – im Zweifel nichts. Antworte nur mit JSON: {"fehler": ["kurzer Satz", ...]} – leere Liste, wenn alles passt.')
 
 
 def daten_kurz():
@@ -129,7 +133,15 @@ def daten_kurz():
         for k in ('hoch', 'bk', 'lage'):
             if isinstance(t.get(k), dict): x[k] = {a: b for a, b in t[k].items() if not isinstance(b, (dict, list))}
         out.append(x)
-    return json.dumps(dict(warnungen=d.get('warn'), tage=out), ensure_ascii=False)[:9000]
+    gem = {}
+    try:
+        A = json.load(open(os.path.join(BASIS, 'data', 'odenwald-archiv', jetzt.strftime('%Y-%m') + '.json'), encoding='utf-8'))
+        von = (jetzt - dt.timedelta(days=1)).strftime('%Y-%m-%dT20:00'); bis = jetzt.strftime('%Y-%m-%dT09:00')
+        for o, W in A.items():
+            t = [w[0] for k, w in W.items() if von <= k <= bis and w and w[0] is not None]
+            if t: gem[o] = min(t)
+    except Exception: pass
+    return json.dumps(dict(warnungen=d.get('warn'), gemessen_letzte_nacht=gem, tage=out), ensure_ascii=False)[:9000]
 
 
 def ki(text):
@@ -176,6 +188,7 @@ def textpruefung(alle=False):
         if not alle and alter_min(erst) > 180: continue
         hs = hashlib.sha1(text.encode()).hexdigest()[:12]
         if G.get(f) == hs and not alle: continue
+        if G: time.sleep(20)   # Groq-Minutenlimit schonen
         modell, fehler = ki(text)
         if modell is None: print(name, ': keine KI erreichbar, nächster Versuch in 30 Min.'); continue
         G[f] = hs
