@@ -12,6 +12,22 @@ TOKEN = os.environ.get('GH_TOKEN', '')
 BASIS = os.path.join(os.path.dirname(__file__), '..', '..')
 STAND = os.environ.get('WAECHTER_STAND', 'waechter-stand.json')
 jetzt = dt.datetime.now(TZ)
+ANZEIGE = os.path.join(BASIS, 'data', 'waechter.json')   # 17.12.2026: für den Reiter „🛡️ Wächter“ in der Zentrale
+try: A_ = json.load(open(ANZEIGE, encoding='utf-8'))
+except Exception: A_ = {}
+
+
+def meldung(text, status):
+    M = A_.setdefault('meldungen', [])
+    M.insert(0, dict(z=jetzt.isoformat(timespec='minutes'), text=text, status=status))
+    del M[40:]
+
+
+def anzeige_speichern():
+    A_['stand'] = jetzt.isoformat(timespec='minutes')
+    json.dump(A_, open(ANZEIGE, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+
+
 IGNORIEREN = {'pages build and deployment', 'Wetter-Wächter'}   # GitHub-intern bzw. er selbst
 
 
@@ -53,6 +69,24 @@ def pruefen():
         except Exception as e: P['alt:' + datei] = '%s nicht lesbar (%s).' % (name, e)
     frisch('live.json', 'erstellt', 40, 'Live-Daten der eigenen Station')
     frisch('odenwald-live.json', 'stand', 45, 'Odenwald-Live-Daten')
+    # Anzeige: Posts heute, Abläufe 24 h, Alter der Live-Daten
+    posts = {}
+    for h in (7, 12, 19):
+        soll = jetzt.replace(hour=h, minute=0, second=0, microsecond=0)
+        if jetzt < soll + dt.timedelta(minutes=50): posts[str(h)] = 'wartet'
+        elif 'post:%d' % h in P: posts[str(h)] = 'fehlt'
+        else: posts[str(h)] = 'ok'
+    A_['posts'] = posts; A_['posts_tag'] = jetzt.date().isoformat()
+    try:
+        seit = (jetzt - dt.timedelta(hours=24)).astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        A_['ablaeufe'] = dict(n=api('actions/runs?per_page=1&created=>=' + seit)['total_count'],
+                              fehler=api('actions/runs?per_page=1&status=failure&created=>=' + seit)['total_count'])
+    except Exception as e: print('Ablaufzahl nicht abrufbar:', e)
+    L = {}
+    for datei, feld, name in (('live.json', 'erstellt', 'Eigene Station'), ('odenwald-live.json', 'stand', 'Odenwald-Orte')):
+        try: L[name] = round(alter_min(dt.datetime.fromisoformat(json.load(open(os.path.join(BASIS, 'data', datei), encoding='utf-8'))[feld])))
+        except Exception: L[name] = None
+    A_['live'] = L
     return P
 
 
@@ -70,11 +104,20 @@ def main():
     try: alt = json.load(open(STAND, encoding='utf-8'))
     except Exception: alt = {}
     P = pruefen()
+    try: alt_text = json.load(open(STAND + '.texte', encoding='utf-8'))
+    except Exception: alt_text = {}
     neu = {k: v for k, v in P.items() if k not in alt}
     weg = [k for k in alt if k not in P]
     if neu: push('Wächter: %d Problem%s' % (len(neu), 'e' if len(neu) > 1 else ''), '\n'.join(neu.values()), 'high', 'warning')
     if weg and not P: push('Wächter: alles wieder in Ordnung', 'Behoben: ' + ', '.join(k.split(':', 1)[1] for k in weg), 'low', 'white_check_mark')
+    for k in neu: meldung(P[k], 'offen')
+    for k in weg:
+        for m in A_.get('meldungen', []):
+            if m['status'] == 'offen' and m['text'] == alt_text.get(k): m['status'] = 'behoben'
+    V = A_.setdefault('verlauf', []); V.append(dict(z=jetzt.isoformat(timespec='minutes'), s='problem' if P else 'ok')); del V[:-48]
+    A_['offen'] = list(P.values())
     stand = {k: alt.get(k, jetzt.isoformat(timespec='minutes')) for k in P}
+    json.dump({k: P[k] for k in P}, open(STAND + '.texte', 'w', encoding='utf-8'), ensure_ascii=False)
     json.dump(stand, open(STAND, 'w', encoding='utf-8'), ensure_ascii=False)
     print('Wächter %s: %d Problem(e) offen, %d neu, %d behoben' % (jetzt.strftime('%H:%M'), len(P), len(neu), len(weg)))
     for v in P.values(): print(' -', v)
@@ -93,14 +136,20 @@ def nachtbilanz():
             for ort, W in json.load(open(os.path.join(BASIS, 'data', 'odenwald-archiv', m + '.json'), encoding='utf-8')).items(): A.setdefault(ort, {}).update(W)
         except Exception: pass
     von = (jetzt - dt.timedelta(days=1)).strftime('%Y-%m-%dT20:00'); bis = jetzt.strftime('%Y-%m-%dT08:00')
-    zeilen, schlimm = [], False
+    zeilen, schlimm, rows = [], False, []
     for ort, v in V['orte'].items():
         t = [w[0] for k, w in (A.get(ort) or {}).items() if von <= k <= bis and w and w[0] is not None]
         if len(t) < 10: continue
         ist = min(t); dif = ist - v['tmin']
         zeilen.append('%s: gesagt %d, gemessen %.1f (%+.1f)' % (ort, v['tmin'], ist, dif))
+        rows.append(dict(ort=ort.replace(' i. Odw.', ''), gesagt=v['tmin'], gemessen=round(ist, 1), abw=round(dif, 1)))
         if abs(dif) >= 2: schlimm = True
     print('Nachtbilanz %s:' % heute, *zeilen, sep='\n ')
+    A_['nachtbilanz'] = dict(datum=heute, orte=rows)
+    if schlimm:
+        meldung('Nachtbilanz: %d Orte 2 Grad oder mehr daneben' % sum(1 for r in rows if abs(r['abw']) >= 2), 'hinweis')
+        V = A_.setdefault('verlauf', [])
+        if V: V[-1]['s'] = 'hinweis' if V[-1]['s'] == 'ok' else V[-1]['s']
     if schlimm: push('Nachtbilanz: Nacht lag daneben', 'Max sagte gestern Abend:\n' + '\n'.join(zeilen), 'default', 'thermometer')
 
 
@@ -192,6 +241,8 @@ def textpruefung(alle=False):
         modell, fehler = ki(text)
         if modell is None: print(name, ': keine KI erreichbar, nächster Versuch in 30 Min.'); continue
         G[f] = hs
+        T = A_.setdefault('texte', {}); T[name] = dict(z=jetzt.isoformat(timespec='minutes'), modell=modell.split('/')[-1], fehler=fehler)
+        if fehler: meldung('KI-Textprüfung %s: %s' % (name, '; '.join(fehler)), 'hinweis')
         print('%s geprüft mit %s: %s' % (name, modell, '; '.join(fehler) or 'keine Fehler'))
         if fehler: meldungen.append('%s (%s Uhr):\n- %s' % (name, erst.strftime('%H:%M'), '\n- '.join(fehler)))
     json.dump(G, open(datei, 'w', encoding='utf-8'))
@@ -199,8 +250,10 @@ def textpruefung(alle=False):
 
 
 if __name__ == '__main__':
+    if A_.get('posts_tag') != jetzt.date().isoformat(): A_['texte'] = {}
     if '--nachtbilanz' in sys.argv: nachtbilanz()
     else:
         main()
         try: textpruefung('--alle-texte' in sys.argv)
         except Exception as e: print('Textprüfung übersprungen:', e)
+    if '--alle-texte' not in sys.argv and os.environ.get('OHNE_PUSH') != 'true': anzeige_speichern()

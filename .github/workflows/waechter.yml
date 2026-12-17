@@ -9,7 +9,7 @@ on:
       alle_texte: { description: 'Alle Texte jetzt mit der KI prüfen (Test)', type: boolean, default: false }
       ohne_push: { description: 'Nur ins Protokoll schreiben, kein Push (Test)', type: boolean, default: false }
 permissions:
-  contents: read
+  contents: write
   actions: read
 jobs:
   pruefen:
@@ -26,6 +26,17 @@ jobs:
           OHNE_PUSH: ${{ inputs.ohne_push }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Anzeige für die Zentrale speichern (nicht in Postzeiten)
+        if: always()
+        run: |
+          python3 .github/scripts/sperrzeit.py && { echo "Postzeit – Anzeige wird beim nächsten Lauf gespeichert"; exit 0; }
+          git diff --quiet -- data/waechter.json && exit 0
+          git config user.name "Wetter-Wächter"; git config user.email "actions@github.com"
+          cp data/waechter.json /tmp/w.json
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/w.json data/waechter.json && git add data/waechter.json \
+              && git commit -qm "Wächter-Anzeige" && git push -q && break; sleep 5
+          done
       - uses: actions/cache/save@v4
         if: always()
         with: { path: "waechter-stand.json\nwaechter-texte.json", key: 'waechter-${{ github.run_id }}' }

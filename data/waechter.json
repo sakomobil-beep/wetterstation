@@ -1,0 +1,72 @@
+{
+"nachtbilanz": {
+"datum": "2026-12-17",
+"orte": [
+{
+"ort": "Bad König",
+"gesagt": 4,
+"gemessen": -1.0,
+"abw": -5.0
+},
+{
+"ort": "Höchst",
+"gesagt": 3,
+"gemessen": -2.5,
+"abw": -5.5
+},
+{
+"ort": "Michelstadt",
+"gesagt": 4,
+"gemessen": 1.4,
+"abw": -2.6
+},
+{
+"ort": "Oberzent",
+"gesagt": 4,
+"gemessen": 1.0,
+"abw": -3.0
+}
+]
+},
+"meldungen": [
+{
+"z": "2026-12-17T11:26",
+"text": "KI-Textprüfung Abendpost: „Tendenz Samstag ähnlich wie morgen“ trotz 100 % Regen am Samstag",
+"status": "behoben"
+}
+],
+"verlauf": [
+{
+"z": "2026-12-17T11:37+01:00",
+"s": "ok"
+}
+],
+"texte": {
+"Morgenvideo": {
+"z": "2026-12-17T11:31",
+"modell": "gpt-oss-120b",
+"fehler": []
+},
+"Mittagspost": {
+"z": "2026-12-17T11:31",
+"modell": "gpt-oss-120b",
+"fehler": []
+}
+},
+"posts": {
+"7": "ok",
+"12": "wartet",
+"19": "wartet"
+},
+"posts_tag": "2026-12-17",
+"ablaeufe": {
+"n": 452,
+"fehler": 0
+},
+"live": {
+"Eigene Station": 6,
+"Odenwald-Orte": 6
+},
+"offen": [],
+"stand": "2026-12-17T11:37+01:00"
+}
