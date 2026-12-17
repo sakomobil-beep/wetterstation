@@ -623,6 +623,7 @@ def nacht_text(a, b, rnd):
     N = b['nacht']; st, sm, sn = N.get('regen', 'trocken'), N.get('regen_morgen', 'trocken'), N.get('schnee')
     wo = N.get('wolken') if N.get('wolken') is not None else 80
     himmel = 'klar' if wo <= 30 else 'meist bedeckt' if wo >= 70 else 'teils klar, teils wolkig'
+    if b.get('nacht_klar') and wo > 30: himmel = 'gebietsweise aufklarend'   # 17.12.2026 (Wächter-Fund): Nacht-Check sieht klare Abkühlung – nicht mehr „meist bedeckt“
     if st in ('regen', 'gewitter'):
         s = frisch(rnd, 'nacht_nass', ['In der Nacht %s es immer wieder.' % ('schneit' if sn else 'regnet'), 'Die Nacht wird nass, es %s öfter.' % ('schneit' if sn else 'regnet')], tage=3)
     elif st == 'schauer':

@@ -1558,7 +1558,13 @@ def tendenz_kurz(b, c):
 def text_abend(paar, wochenende, warn, rest=()):
     a, b = paar
     zeilen = ['Guten Abend Odenwald! 🌙 Abendausblick – ' + ('euer Wochenendwetter für den Odenwald:' if wochenende else 'hier kommt das Wetter für morgen:'), '']
-    zeilen.append('🌃 Heute Nacht: in den Tälern um %d °C%s%s.' % (a['tmin'], ' – Frost!' if a['tmin'] <= 0 else ', Bodenfrost möglich' if a['tmin'] <= 3 and a.get('nacht_klar') else '',
+    # 17.12.2026 (Wächter-Fund): Spanne der Talorte wie im Abendvideo („−1 bis 4 °C“) statt nur Mittel – sonst gehen frostige Talorte unter
+    N_ = a.get('nacht') or {}; lo_, hi_ = N_.get('tal_min'), N_.get('tal_max')
+    if lo_ is not None and hi_ is not None and round(lo_) != round(hi_):
+        tal_txt, kalt = 'in den Tälern %d bis %d °C' % (round(lo_), round(hi_)), round(lo_)
+    else:
+        tal_txt, kalt = 'in den Tälern um %d °C' % a['tmin'], a['tmin']
+    zeilen.append('🌃 Heute Nacht: %s%s%s.' % (tal_txt, (' – Frost!' if a['tmin'] <= 0 else ' – stellenweise leichter Frost') if kalt <= 0 else ', Bodenfrost möglich' if kalt <= 3 and a.get('nacht_klar') else '',
                   (', auf den Höhen um %d °C' % a['hoch']['tmin']) if a.get('hoch') else ''))
     zeilen.append('')
     for name, d in ((('Samstag', a), ('Sonntag', b)) if wochenende else (('Morgen', a),)):
