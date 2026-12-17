@@ -3,8 +3,7 @@ name: Wetter-Wächter
 # 17.12.2026 (Kingman): feste Prüfungen alle 30 Minuten, nur Lesen + Push bei Problemen. Ändert/postet nichts.
 on:
   schedule:
-    - cron: '12,42 * * * *'
-    - cron: '45 6 * * *'   # 7:45 Uhr Winterzeit: Nachtbilanz
+    - cron: '27 */2 * * *'   # nur Rückfall, falls cron-job.org ausfällt (Nachtbilanz nur über den Weckruf, sonst doppelt)
   workflow_dispatch:
     inputs:
       nachtbilanz: { description: 'Nachtbilanz statt Prüfung (Weckruf 7:45)', type: boolean, default: false }
