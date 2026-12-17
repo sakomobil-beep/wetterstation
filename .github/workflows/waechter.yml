@@ -5,6 +5,8 @@ on:
     - cron: '12,42 * * * *'
     - cron: '45 6 * * *'   # 7:45 Uhr Winterzeit: Nachtbilanz
   workflow_dispatch:
+    inputs:
+      alle_texte: { description: 'Alle Texte jetzt mit der KI prüfen (Test)', type: boolean, default: false }
 permissions:
   contents: read
   actions: read
@@ -15,11 +17,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache/restore@v4
-        with: { path: waechter-stand.json, key: 'waechter-${{ github.run_id }}', restore-keys: 'waechter-' }
-      - run: python3 .github/scripts/waechter.py $([ "${{ github.event.schedule }}" = '45 6 * * *' ] && echo --nachtbilanz)
+        with: { path: "waechter-stand.json\nwaechter-texte.json", key: 'waechter-${{ github.run_id }}', restore-keys: 'waechter-' }
+      - run: python3 .github/scripts/waechter.py $([ "${{ github.event.schedule }}" = '45 6 * * *' ] && echo --nachtbilanz) $([ "${{ inputs.alle_texte }}" = 'true' ] && echo --alle-texte)
         env:
           GH_TOKEN: ${{ github.token }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - uses: actions/cache/save@v4
         if: always()
-        with: { path: waechter-stand.json, key: 'waechter-${{ github.run_id }}' }
+        with: { path: "waechter-stand.json\nwaechter-texte.json", key: 'waechter-${{ github.run_id }}' }

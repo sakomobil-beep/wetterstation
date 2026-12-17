@@ -104,4 +104,90 @@ def nachtbilanz():
     if schlimm: push('Nachtbilanz: Nacht lag daneben', 'Max sagte gestern Abend:\n' + '\n'.join(zeilen), 'default', 'thermometer')
 
 
-if __name__ == '__main__': nachtbilanz() if '--nachtbilanz' in sys.argv else main()
+# ---------- Teil 4: KI-Textprüfung nach den Posts (17.12.2026, Kingman) ----------
+TEXTE = [  # (Datei, Feld, Name, Prüffenster nach Postzeit: von Stunde:Minute bis Stunde)
+    ('wetter.json', 'skript', 'Morgenvideo', (7, 20), 10), ('post.json', 'text', 'Mittagspost', (12, 15), 15),
+    ('mittag.json', 'text', 'Mittagsbild', (12, 15), 15),
+    ('abendvideo.json', 'skript', 'Abendvideo', (19, 25), 22), ('abend.json', 'text', 'Abendpost', (19, 25), 22)]
+KI_SYS = ('Du bist der Prüfer einer privaten Wetterstation im Odenwald (Bad König). Du bekommst einen veröffentlichten Text von '
+          'Moderator Max und die Vorhersagedaten, aus denen er gebaut wurde. Melde NUR echte Fehler: Widersprüche im Text selbst '
+          '(z. B. erst "kaum Sonne", dann "nutzt die Sonne"), Zahlen, die nicht zu den Daten passen (mehr als 1 Grad daneben), '
+          'Regen/Schnee/Frost/Glätte/Nebel-Aussagen, die die Daten nicht hergeben, falscher Wochentag. Keine Stilkritik, keine '
+          'Rundungsfragen, keine Verbesserungsvorschläge. Antworte nur mit JSON: {"fehler": ["kurzer Satz", ...]} – leere Liste, wenn alles passt.')
+
+
+def daten_kurz():
+    d = json.load(open(os.path.join(BASIS, 'fb', 'daten.json'), encoding='utf-8'))
+    out = []
+    for t in d.get('tage', [])[:3]:
+        x = {k: v for k, v in t.items() if k not in ('stunden', 'nacht', 'gestern') and not isinstance(v, (dict, list))}
+        x['wochentag'] = ('Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag')[dt.date.fromisoformat(t['datum']).weekday()]
+        st = {s['h']: s for s in t.get('stunden') or []}
+        x['stundenwerte'] = {h: dict(t=st[h]['t'], regenrisiko=st[h]['rp'], wettercode=st[h]['code']) for h in (7, 10, 13, 16, 19, 22) if h in st}
+        N = t.get('nacht') or {}
+        if N: x['nacht_davor'] = dict(orte={o: v.get('tmin') for o, v in (N.get('orte') or {}).items()}, kratzen=N.get('kratzen'), regen=N.get('regen'))
+        for k in ('hoch', 'bk', 'lage'):
+            if isinstance(t.get(k), dict): x[k] = {a: b for a, b in t[k].items() if not isinstance(b, (dict, list))}
+        out.append(x)
+    return json.dumps(dict(warnungen=d.get('warn'), tage=out), ensure_ascii=False)[:9000]
+
+
+def ki(text):
+    import urllib.error
+    frage = 'DATEN:\n%s\n\nTEXT VON MAX:\n%s' % (daten_kurz(), text[:6000])
+    def anfrage(u, body, hdr):
+        r = urllib.request.Request(u, data=json.dumps(body).encode(), headers=dict(hdr, **{'Content-Type': 'application/json', 'User-Agent': 'wetter-waechter'}))
+        return json.load(urllib.request.urlopen(r, timeout=90))
+    versuche = []
+    if os.environ.get('GROQ_API_KEY'):
+        for m in ('openai/gpt-oss-120b', 'qwen/qwen3.8-27b'):
+            versuche.append(('Groq ' + m, lambda m=m: anfrage('https://api.groq.com/openai/v1/chat/completions',
+                {'model': m, 'temperature': 0, 'response_format': {'type': 'json_object'},
+                 'messages': [{'role': 'system', 'content': KI_SYS}, {'role': 'user', 'content': frage}]},
+                {'Authorization': 'Bearer ' + os.environ['GROQ_API_KEY']})['choices'][0]['message']['content']))
+    if os.environ.get('GEMINI_API_KEY'):
+        versuche.append(('Gemini 3.5 Flash Lite', lambda: anfrage('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',
+            {'systemInstruction': {'parts': [{'text': KI_SYS}]}, 'contents': [{'parts': [{'text': frage}]}],
+             'generationConfig': {'temperature': 0, 'responseMimeType': 'application/json'}},
+            {'x-goog-api-key': os.environ['GEMINI_API_KEY']})['candidates'][0]['content']['parts'][0]['text']))
+    for name, f in versuche:
+        try:
+            a = f(); a = a[a.find('{'):a.rfind('}') + 1]
+            return name, [str(x) for x in json.loads(a).get('fehler', []) if str(x).strip()]
+        except urllib.error.HTTPError as e: print(name, 'HTTP', e.code)
+        except Exception as e: print(name, 'nicht nutzbar:', e)
+    return None, None
+
+
+def textpruefung(alle=False):
+    import hashlib
+    datei = os.environ.get('WAECHTER_TEXTE', 'waechter-texte.json')
+    try: G = json.load(open(datei, encoding='utf-8'))
+    except Exception: G = {}
+    meldungen = []
+    for f, feld, name, (h, m), bis in TEXTE:
+        if not alle and not (jetzt.replace(hour=h, minute=m, second=0, microsecond=0) <= jetzt < jetzt.replace(hour=bis, minute=0, second=0, microsecond=0)): continue
+        try: J = json.load(open(os.path.join(BASIS, 'fb', f), encoding='utf-8'))
+        except Exception: continue
+        text = J.get(feld) or ''
+        if not text or J.get('probe') is True: continue
+        try: erst = dt.datetime.fromisoformat(J['erstellt']).astimezone(TZ)
+        except Exception: continue
+        if not alle and alter_min(erst) > 180: continue
+        hs = hashlib.sha1(text.encode()).hexdigest()[:12]
+        if G.get(f) == hs and not alle: continue
+        modell, fehler = ki(text)
+        if modell is None: print(name, ': keine KI erreichbar, nächster Versuch in 30 Min.'); continue
+        G[f] = hs
+        print('%s geprüft mit %s: %s' % (name, modell, '; '.join(fehler) or 'keine Fehler'))
+        if fehler: meldungen.append('%s (%s Uhr):\n- %s' % (name, erst.strftime('%H:%M'), '\n- '.join(fehler)))
+    json.dump(G, open(datei, 'w', encoding='utf-8'))
+    if meldungen: push('Wächter: Max hat sich vielleicht vertan', '\n\n'.join(meldungen) + '\n\n(Einschätzung der KI – bitte selbst kurz ansehen.)', 'default', 'mag')
+
+
+if __name__ == '__main__':
+    if '--nachtbilanz' in sys.argv: nachtbilanz()
+    else:
+        main()
+        try: textpruefung('--alle-texte' in sys.argv)
+        except Exception as e: print('Textprüfung übersprungen:', e)
