@@ -1268,7 +1268,8 @@ def text(days, warn):
                   (' Auf den Höhen um %d °C%s.' % (a['hoch']['tmax'], ', Schnee möglich ❄️' if a['hoch']['schnee'] else '')) if a.get('hoch') else ''),
               '🌃 Heute Nacht: Täler um %d °C%s.' % (b['tmin'], (', Höhen um %d °C' % b['hoch']['tmin']) if b.get('hoch') else '')]
     # mittags zählt der Frost der kommenden Nacht (Tiefstwert von morgen früh), nicht der von heute früh
-    nacht = dict(a, tmin=b['tmin'], frost_min=b.get('frost_min', b['tmin']), hoch=(dict(a['hoch'], tmin=b['hoch']['tmin']) if a.get('hoch') and b.get('hoch') else a.get('hoch')))
+    # 17.12.2026 (Kingman): auch „klare Nacht“ und Glätte/Nebel-Einstufung der KOMMENDEN Nacht (sonst „Bodenfrost möglich“ aus der vergangenen klaren Nacht)
+    nacht = dict(a, tmin=b['tmin'], frost_min=b.get('frost_min', b['tmin']), nacht_klar=b.get('nacht_klar'), lage=b.get('lage', a.get('lage')), hoch=(dict(a['hoch'], tmin=b['hoch']['tmin']) if a.get('hoch') and b.get('hoch') else a.get('hoch')))
     for x in hinweise(nacht): zeilen.append('⚠️ ' + x.replace('Frost bis', 'Heute Nacht Frost bis'))
     zeilen.append('Morgen (%s): %s %s, Täler %d bis %d °C%s' % (TAGE[b['datum'].weekday()], emoji(b['code']), wort_d(b), b['tmin'], b['tmax'],
                   (', Höhen um %d °C.' % b['hoch']['tmax']) if b.get('hoch') else '.'))
@@ -1380,7 +1381,7 @@ def bild(days, warn, path, labels=('HEUTE', 'MORGEN'), kopf=None, nacht=False):
     # Hinweisband
     ah = a
     if not nacht and kopf is None and len(days) > 1:   # Mittagsbeitrag: Frost der kommenden Nacht
-        b_ = days[1]; ah = dict(a, tmin=b_['tmin'], frost_min=b_.get('frost_min', b_['tmin']), hoch=(dict(a['hoch'], tmin=b_['hoch']['tmin']) if a.get('hoch') and b_.get('hoch') else a.get('hoch')))
+        b_ = days[1]; ah = dict(a, tmin=b_['tmin'], frost_min=b_.get('frost_min', b_['tmin']), nacht_klar=b_.get('nacht_klar'), lage=b_.get('lage', a.get('lage')), hoch=(dict(a['hoch'], tmin=b_['hoch']['tmin']) if a.get('hoch') and b_.get('hoch') else a.get('hoch')))
     h = (['DWD: ' + w for w in warn[:1]] + [x.replace('Frost bis', 'Nachts Frost bis') if ah is not a else x for x in hinweise(ah)])[:2]
     if h:
         dr.rounded_rectangle([60, 900, W - 60, 1020], radius=28, fill=(255, 243, 205) if not warn else (255, 222, 210))
@@ -1778,7 +1779,7 @@ def heute_anzeige(days):
     a = days[0]
     if len(days) < 2: return a
     b = days[1]
-    return dict(a, tmin=b['tmin'], frost_min=b.get('frost_min', b['tmin']),
+    return dict(a, tmin=b['tmin'], frost_min=b.get('frost_min', b['tmin']), nacht_klar=b.get('nacht_klar'), lage=b.get('lage', a.get('lage')),
                 hoch=(dict(a['hoch'], tmin=b['hoch']['tmin']) if a.get('hoch') and b.get('hoch') and b['hoch'].get('tmin') is not None else a.get('hoch')))
 
 

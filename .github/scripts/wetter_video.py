@@ -1202,7 +1202,7 @@ def skript_abend(days, warn, heute, orte=None):
         nt = karten_txt(orte or {}, 1, rnd, nacht=True)
         if nt: seg.append(dict(art='tag', bg='studio', titel='HEUTE NACHT', tafel_seq=karten_folge(orte, 1, nacht=True), text=nt))
     if not wochenende and paar:   # 22.11.2026: Merksatz zum Schluss
-        seg[-1]['text'] += ' ' + kurz_gesagt(paar[0], 'morgen'); seg[-1]['kurz_tag'] = paar[0]   # 02.12.2026: Selbstkontrolle prüft ihn gegen morgen, nicht übermorgen
+        seg[-1]['text'] += ' ' + kurz_gesagt(paar[0], 'morgen', paar[1] if len(paar) > 1 else None); seg[-1]['kurz_tag'] = paar[0]   # 02.12.2026: Selbstkontrolle prüft ihn gegen morgen, nicht übermorgen
         if len(paar) > 1: seg[-1]['text'] += ' ' + tendenz_satz(paar[0], paar[1], rnd)   # 07.12.2026: übermorgen nur als Tendenz
     seg.append(dict(art='cta', bg='studio', text=folgen_fuer(heute, rnd, bool(warn), abend=True)))   # Aufruf zum Folgen (wie im Morgenvideo)
     if bdkng_dran(heute, 'abend'): seg.append(bdkng_segment(rnd, 'studio', abend=True))
@@ -1555,7 +1555,7 @@ def tag_extras(d, rnd):
     return s
 
 
-def kurz_gesagt(d, wann='heute'):
+def kurz_gesagt(d, wann='heute', folge=None):
     """Idee 7: Merksatz zum Schluss – „Kurz gesagt: morgens frostig, nachmittags freundlich bei 4 Grad, abends klar und kalt.“
     Nur aus der gemeinsamen Einstufung (d['nied'], d['lage']) und den Tageswerten – sagt nichts, was dem übrigen Video widerspricht."""
     N = d.get('nied') or {}; L = lage(d)
@@ -1582,7 +1582,8 @@ def kurz_gesagt(d, wann='heute'):
     else: n = 'nachmittags %s bei %s Grad' % ('freundlich' if d.get('sonne', 0) >= 3 else 'grau' if d['code'] in (45, 48, 3) else 'freundlich', zahl(d['tmax']))
     ab = nass('ab')
     if ab: a_ = 'abends ' + ab
-    elif d.get('nacht_klar') and d['tmin'] <= 2: a_ = 'abends klar und kalt'
+    # 17.12.2026 (Kingman): „abends“ gehört zur KOMMENDEN Nacht (Merker nacht_klar des Folgetags), nicht zur vergangenen
+    elif folge is not None and folge.get('nacht_klar') and folge['tmin'] <= 2: a_ = 'abends klar und kalt'
     elif d['tmax'] <= 5: a_ = 'abends trocken und kalt'
     else: a_ = 'abends trocken'
     if m.endswith('freundlich') and n.startswith('nachmittags freundlich'): m, n = 'den ganzen Tag freundlich', n.replace('nachmittags freundlich bei', 'bis')
@@ -1643,7 +1644,7 @@ def skript(days, warn, heute, nur_special=False):
         seg.append(dict(art='rueckblick', bg='schloss', tafel_img=tafel_gestern(a['gestern'], heute - dt.timedelta(days=1)),
                         text=gestern_txt(a['gestern'], rnd)))
     # 05.12.2026 (Kingman: „immer die Werte der kommenden Nacht nehmen“): Tafel HEUTE zeigt als Tiefstwert die kommende Nacht (heute auf morgen)
-    a_tafel = dict(a, tmin=b['tmin'], frost_min=b.get('frost_min', b['tmin']),
+    a_tafel = dict(a, tmin=b['tmin'], frost_min=b.get('frost_min', b['tmin']), nacht_klar=b.get('nacht_klar'),
                    hoch=(dict(a['hoch'], tmin=b['hoch']['tmin']) if a.get('hoch') and b.get('hoch') and b['hoch'].get('tmin') is not None else a.get('hoch')))
     seg.append(dict(art='tag', tag=a_tafel, titel='HEUTE', bg='auto', grafiken=(['regen'] if a['rp'] >= 30 else []) + (['wind'] if a.get('boe', 0) >= 45 else []),
                     text=ueberg_sauber(reaktion(a, rnd), frisch(rnd, 'ueberg_heute2', ['Kommen wir zum Wetter für heute. ', 'So, jetzt zum Wetter. ', 'Und nun zum Tag. ', 'Schauen wir, was der Tag bringt. ', 'Was erwartet uns heute? ', 'Dann mal zum Wetter für heute. ']))
@@ -1652,7 +1653,7 @@ def skript(days, warn, heute, nur_special=False):
     warnstufe = max(list((WARN_DATEN[0][1] or {}).get(r, 0) for r in (WARN_DATEN[0][0] or [])) or [0]) if WARN_DATEN[0] else 0
     if warnstufe < 3 and not nur_special:   # 07.12.2026 (Kingman): Merksatz für heute direkt nach dem Heute-Teil, nicht nach dem Blick auf morgen
         _h = next((x for x in reversed(seg) if x.get('titel') == 'HEUTE'), None)
-        if _h: _h['text'] = _h['text'].rstrip() + ' ' + kurz_gesagt(a); _h['kurz_tag'] = a
+        if _h: _h['text'] = _h['text'].rstrip() + ' ' + kurz_gesagt(a, folge=b); _h['kurz_tag'] = a
     if warnstufe >= 2:
         print('DWD-Warnung Stufe %d aktiv – kein Ausflugstipp, Max rät vom Ausflug ab.' % warnstufe)
         seg.append(dict(art='ausflug', bg='schloss', text=kein_ausflug(rnd)))
