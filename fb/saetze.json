@@ -1,70 +1,5 @@
 [
 {
-"d": "2026-12-12",
-"g": "verlauf",
-"k": "Zum Anziehen: morgens %s Grad, mittags %"
-},
-{
-"d": "2026-12-12",
-"g": "wind_leicht",
-"k": "Dazu weht ein spürbarer Wind, mit Böen u"
-},
-{
-"d": "2026-12-12",
-"g": "gestern_kaelter",
-"k": "Im Vergleich zu gestern wird es heute ru"
-},
-{
-"d": "2026-12-12",
-"g": "ueberg_tipp",
-"k": "Max-Tipp des Tages: "
-},
-{
-"d": "2026-12-12",
-"g": "tag",
-"k": "Am Sonntag gibt es Regen bei Höchstwerte"
-},
-{
-"d": "2026-12-12",
-"g": "null2",
-"k": "In der Nacht zum Sonntag geht es in den "
-},
-{
-"d": "2026-12-12",
-"g": "hoch_ohne_zahl",
-"k": "Oben auf den Höhen bleibt es ein paar Gr"
-},
-{
-"d": "2026-12-12",
-"g": "glaette_h",
-"k": "Oben auf den Höhen, Richtung Beerfelden,"
-},
-{
-"d": "2026-12-12",
-"g": "alltag",
-"k": "Tipp: Gartenmöbel und Mülltonnen lieber "
-},
-{
-"d": "2026-12-12",
-"g": "mw_nacht",
-"k": "Kurz noch zur kommenden Nacht: "
-},
-{
-"d": "2026-12-12",
-"g": "mw_ruhig",
-"k": "Wie’s morgen wird, verrate ich euch heut"
-},
-{
-"d": "2026-12-12",
-"g": "frage",
-"k": "Was macht ihr an so einem Regentag? Verr"
-},
-{
-"d": "2026-12-12",
-"g": "folgen",
-"k": "Damit ihr die nächste Unwetterwarnung ni"
-},
-{
 "d": "2026-12-13",
 "g": "dwd",
 "k": "Erst das Wichtige: Der Deutsche Wetterdi"
@@ -1978,6 +1913,71 @@
 "d": "2026-12-17",
 "g": "tag",
 "k": "Morgen zeigt sich das Wetter ziemlich gr"
+},
+{
+"d": "2026-12-17",
+"g": "folgen_abend",
+"k": "Wenn euch der Abendausblick gefällt: Fol"
+},
+{
+"d": "2026-12-17",
+"g": "abend_ende",
+"k": "Das war der Tag in Zahlen."
+},
+{
+"d": "2026-12-17",
+"g": "abend_gute_nacht",
+"k": "Habt einen schönen Abend – morgen früh g"
+},
+{
+"d": "2026-12-17",
+"g": "abend_live",
+"k": "Alle Live-Werte gibt es auf wetter-badko"
+},
+{
+"d": "2026-12-17",
+"g": "abend_gruss",
+"k": "N’Abend, Odenwald! Kaffee steht bereit –"
+},
+{
+"d": "2026-12-17",
+"g": "seit_warm",
+"k": "So mild war es seit dem 19. November nic"
+},
+{
+"d": "2026-12-17",
+"g": "nacht_trocken",
+"k": "Die Nacht bleibt trocken und gebietsweis"
+},
+{
+"d": "2026-12-17",
+"g": "nacht_temp",
+"k": "In den Tälern sinken die Werte auf 0 bis"
+},
+{
+"d": "2026-12-17",
+"g": "abend_ueberg_nacht",
+"k": "Dann zur kommenden Nacht. "
+},
+{
+"d": "2026-12-17",
+"g": "abend_ueberg_morgen",
+"k": "Und wie geht’s morgen weiter? "
+},
+{
+"d": "2026-12-17",
+"g": "tag",
+"k": "Morgen erwarten wir einzelne Schauer – d"
+},
+{
+"d": "2026-12-17",
+"g": "schauerzeit",
+"k": "Schauer gibt es am ehesten am Abend – ni"
+},
+{
+"d": "2026-12-17",
+"g": "alltag",
+"k": "Den Regenschirm also besser griffbereit "
 },
 {
 "d": "2026-12-17",
