@@ -1,7 +1,13 @@
 {
- "stand": "2026-12-17T12:51",
+ "stand": "2026-12-17T13:21",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "Wie die evangelische Kirchengemeinde Zell den Brückenarbeitern dankt",
+   "url": "https://bdkng.de/verkehr.html#medien-2026-12-17-165007835",
+   "zeit": "2026-12-17T13:00",
+   "rubrik": "verkehr"
+  },
   {
    "titel": "„Land & Leute“: Lichtkunst und Vorweihnachtliches im Odenwald",
    "url": "https://bdkng.de/aktuell.html#medien-2026-12-15-945012477",
@@ -86,12 +92,6 @@
    "zeit": "2026-12-10T10:34",
    "rubrik": "wichtig",
    "heikel": true
-  },
-  {
-   "titel": "Der Odenwaldklub Bad König führt vom 16.–21.04.2027 eine Wanderfahrt ins Gebiet des Neandertalers durch.",
-   "url": "https://bdkng.de/aktuell.html#q-2026-12-10-mo726872047",
-   "zeit": "2026-12-10T07:00",
-   "rubrik": "aktuell"
   }
  ]
 }
