@@ -157,7 +157,10 @@ def nachtbilanz():
 TEXTE = [  # (Datei, Feld, Name, Prüffenster nach Postzeit: von Stunde:Minute bis Stunde)
     ('wetter.json', 'skript', 'Morgenvideo', (7, 20), 10), ('post.json', 'text', 'Mittagspost', (12, 15), 15),
     ('mittag.json', 'text', 'Mittagsbild', (12, 15), 15),
-    ('abendvideo.json', 'skript', 'Abendvideo', (19, 25), 22), ('abend.json', 'text', 'Abendpost', (19, 25), 22)]
+    ('abendvideo.json', 'skript', 'Abendvideo', (19, 25), 22), ('abend.json', 'text', 'Abendpost', (19, 25), 22),
+    # 17.12.2026 (Kingman: „Stories bitte auch prüfen“): Bilder ohne Text-Datei – Gemini liest das Bild
+    ('story.json', 'bild:story.jpg', 'Morgen-Story', (7, 20), 10), ('mittagstory.json', 'bild:mittagstory.jpg', 'Mittags-Story', (12, 15), 15),
+    ('abendstory.json', 'bild:abendstory.jpg', 'Abend-Story', (19, 25), 22)]
 KI_SYS = ('Du bist der Prüfer einer privaten Wetterstation im Odenwald (Bad König). Du bekommst einen veröffentlichten Text von '
           'Moderator Max und die Vorhersagedaten, aus denen er gebaut wurde. Melde NUR echte Fehler: Widersprüche im Text selbst '
           '(z. B. erst "kaum Sonne", dann "nutzt die Sonne"), Zahlen, die nicht zu den Daten passen (mehr als 1 Grad daneben), '
@@ -220,6 +223,28 @@ def ki(text):
     return None, None
 
 
+def ki_bild(pfad):
+    """Story-Bild an Gemini 3.5 Flash Lite (kann Bilder lesen). Gleiche Prüfregeln wie bei den Texten."""
+    import base64, urllib.error
+    if not os.environ.get('GEMINI_API_KEY'): return None, None
+    frage = ('DATEN:\n%s\n\nDas Bild ist eine Instagram-Story von Max. Lies alle Zahlen, Orte, Wörter und Wettersymbole auf dem Bild '
+             'und prüfe sie gegen die Daten. Kartenwerte je Ort dürfen 1–2 Grad von den Talwerten abweichen (Höhenlage). '
+             'Gemessene Werte („gerade gemessen“, „jetzt“) sind keine Vorhersage und kein Fehler.' % daten_kurz())
+    body = {'systemInstruction': {'parts': [{'text': KI_SYS}]}, 'contents': [{'parts': [
+        {'inline_data': {'mime_type': 'image/jpeg', 'data': base64.b64encode(open(pfad, 'rb').read()).decode()}}, {'text': frage}]}],
+        'generationConfig': {'temperature': 0, 'responseMimeType': 'application/json'}}
+    for m in ('gemini-3.5-flash-lite', 'gemma-4-31b-it'):
+        try:
+            r = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent' % m, data=json.dumps(body).encode(),
+                                       headers={'Content-Type': 'application/json', 'User-Agent': 'wetter-waechter', 'x-goog-api-key': os.environ['GEMINI_API_KEY']})
+            a = json.load(urllib.request.urlopen(r, timeout=120))['candidates'][0]['content']['parts'][0]['text']
+            a = a[a.find('{'):a.rfind('}') + 1]
+            return 'Gemini ' + m, [str(x) for x in json.loads(a).get('fehler', []) if str(x).strip()]
+        except urllib.error.HTTPError as e: print(m, 'HTTP', e.code, e.read().decode()[:200])
+        except Exception as e: print(m, 'nicht nutzbar:', e)
+    return None, None
+
+
 def textpruefung(alle=False):
     import hashlib
     datei = os.environ.get('WAECHTER_TEXTE', 'waechter-texte.json')
@@ -230,7 +255,9 @@ def textpruefung(alle=False):
         if not alle and not (jetzt.replace(hour=h, minute=m, second=0, microsecond=0) <= jetzt < jetzt.replace(hour=bis, minute=0, second=0, microsecond=0)): continue
         try: J = json.load(open(os.path.join(BASIS, 'fb', f), encoding='utf-8'))
         except Exception: continue
-        text = J.get(feld) or ''
+        bild = os.path.join(BASIS, 'fb', feld[5:]) if feld.startswith('bild:') else None
+        if bild and not os.path.exists(bild): continue
+        text = __import__('hashlib').sha1(open(bild, 'rb').read()).hexdigest() if bild else (J.get(feld) or '')
         if not text or J.get('probe') is True: continue
         try: erst = dt.datetime.fromisoformat(J['erstellt']).astimezone(TZ)
         except Exception: continue
@@ -238,7 +265,7 @@ def textpruefung(alle=False):
         hs = hashlib.sha1(text.encode()).hexdigest()[:12]
         if G.get(f) == hs and not alle: continue
         if G: time.sleep(20)   # Groq-Minutenlimit schonen
-        modell, fehler = ki(text)
+        modell, fehler = ki_bild(bild) if bild else ki(text)
         if modell is None: print(name, ': keine KI erreichbar, nächster Versuch in 30 Min.'); continue
         G[f] = hs
         T = A_.setdefault('texte', {}); T[name] = dict(z=jetzt.isoformat(timespec='minutes'), modell=modell.split('/')[-1], fehler=fehler)
