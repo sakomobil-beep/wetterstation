@@ -1,0 +1,55 @@
+{
+"stand": "2026-12-17 11:00 Uhr",
+"naechste": "2026-12-18 11:00 Uhr",
+"gebiet": "Rhein-Main",
+"pollen": [
+{
+"name": "Hasel",
+"heute": "0",
+"morgen": "0",
+"uebermorgen": "0"
+},
+{
+"name": "Erle",
+"heute": "0",
+"morgen": "0",
+"uebermorgen": "0"
+},
+{
+"name": "Esche",
+"heute": "0",
+"morgen": "0",
+"uebermorgen": "0"
+},
+{
+"name": "Birke",
+"heute": "0",
+"morgen": "0",
+"uebermorgen": "0"
+},
+{
+"name": "Gräser",
+"heute": "0",
+"morgen": "0",
+"uebermorgen": "0"
+},
+{
+"name": "Roggen",
+"heute": "0",
+"morgen": "0",
+"uebermorgen": "0"
+},
+{
+"name": "Beifuß",
+"heute": "0",
+"morgen": "0",
+"uebermorgen": "0"
+},
+{
+"name": "Ambrosia",
+"heute": "0",
+"morgen": "0",
+"uebermorgen": "0"
+}
+]
+}
