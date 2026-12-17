@@ -1,7 +1,13 @@
 {
- "stand": "2026-12-17T13:51",
+ "stand": "2026-12-17T14:21",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "Gegen Branchentrend: Ober-Kinziger Malerbetrieb Ballheimer wächst weiter",
+   "url": "https://bdkng.de/aktuell.html#medien-2026-12-17-135693338",
+   "zeit": "2026-12-17T14:00",
+   "rubrik": "aktuell"
+  },
   {
    "titel": "Wie die evangelische Kirchengemeinde Zell den Brückenarbeitern dankt",
    "url": "https://bdkng.de/verkehr.html#medien-2026-12-17-165007835",
@@ -85,13 +91,6 @@
    "url": "https://bdkng.de/aktuell.html#medien-2026-12-10-130898103",
    "zeit": "2026-12-10T13:00",
    "rubrik": "aktuell"
-  },
-  {
-   "titel": "Schwerer Unfall zwischen Nieder- und Ober-Kinzig",
-   "url": "https://bdkng.de/wichtig.html#hand-2026-12-10-265849088",
-   "zeit": "2026-12-10T10:34",
-   "rubrik": "wichtig",
-   "heikel": true
   }
  ]
 }
