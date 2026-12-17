@@ -230,6 +230,7 @@ def load():
     for d in days[:3]:   # Stundenwerte für die Wettergrafiken in den Videos (Station Bad König)
         try: d['stunden'] = stundenwerte(Hh, stunden, d['datum'].isoformat())
         except Exception as e: print('Stundenwerte nicht möglich:', e)
+    morgen_check(days)
     sicherheit(days)
     hoehen(days)
     try: days[0]['gestern'] = rueckblick(st)
@@ -242,6 +243,28 @@ def load():
     try: days[0]['himmel'] = himmel(om)
     except Exception as e: print('Himmel nicht möglich:', e)
     return days, warn
+
+
+def morgen_check(days):
+    """17.12.2026 Morgen-Check (Kingman): zwischen 5 und 9 Uhr die Stundenwerte von heute (Bad König) an die Messung anlehnen.
+    Liegt die Station jetzt um mindestens 1 Grad neben der Vorhersage, wird die Abweichung übernommen und baut sich bis Mittag ab
+    (bei Nebel langsamer, bis 13 Uhr) – damit „Zum Anziehen: morgens …“ zum Blick aus dem Fenster passt."""
+    try:
+        jetzt = dt.datetime.now(TZ)
+        if not days or not (5 <= jetzt.hour <= 9) or days[0]['datum'] != jetzt.date(): return
+        L = json.load(open(os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'odenwald-live.json'), encoding='utf-8'))
+        o = next((x for x in L.get('orte', []) if x['name'] == 'Bad König'), None)
+        if not o or o.get('t') is None or (jetzt - dt.datetime.fromisoformat(o.get('zeit') or L['stand'])).total_seconds() > 45 * 60: return
+        st = days[0].get('stunden') or []; jetzt_h = next((x for x in st if x['h'] == jetzt.hour), None)
+        if not jetzt_h: return
+        a = float(o['t']) - jetzt_h['t']
+        if abs(a) < 1.0: return
+        a = max(-5.0, min(4.0, a)); ende = 13 if (o.get('wx') == 'nebel' or (o.get('rh') or 0) >= 98) else 12
+        for x in st:
+            if jetzt.hour <= x['h'] < ende: x['t'] = round(x['t'] + a * (ende - x['h']) / (ende - jetzt.hour), 1)
+        days[0]['morgen_check'] = round(a, 1)
+        print('Morgen-Check: Bad König gemessen %.1f, Vorhersage %.1f -> %+.1f Grad bis %d Uhr' % (float(o['t']), jetzt_h['t'] - 0, a, ende))
+    except Exception as e: print('Morgen-Check übersprungen:', e)
 
 
 def stundenwerte(Hh, stunden, tag):
@@ -631,6 +654,11 @@ def nebel_live(tal, tag):
         if reihe.index(stufe) > reihe.index(tal.get('nebel', 'keiner')):
             tal.update(nebel=stufe, nebel_p=max(tal.get('nebel_p') or 0, round(100 * anteil)), nebel_bis=max(tal.get('nebel_bis') or 0, 11), nebel_quelle='live')
         print('Live-Nebel: %d von %d Orten nebelverdächtig (%s) -> %s' % (len(nass), len(orte), ', '.join(nass), tal.get('nebel')))
+        # 17.12.2026 Morgen-Check (Kingman): melden Talorte jetzt Frost bei hoher Feuchte, ist Reif-Glätte möglich – auch wenn die Modelle nichts sehen
+        reif = [o['name'] for o in orte if o.get('t') is not None and o['t'] <= 0.5 and o['rh'] >= 90 and o.get('el', 999) < 300]
+        if reif and tal.get('glaette', 'keine') == 'keine':
+            tal['glaette'] = 'reif'; tal['glaette_quelle'] = 'live'
+            print('Live-Glätte: Reif möglich (%s)' % ', '.join(reif))
     except Exception as e:
         print('Live-Nebel nicht auswertbar:', e)
 
@@ -716,6 +744,40 @@ def lage_winter(days):
 
 
 LIVE_ANKER = None
+NACHT_EXTRA = {}
+NACHT_CHECK = []   # 17.12.2026: Meldungen des Nacht-Checks (Push an Kingman)
+
+
+def abkuehl_trend(web_name, jetzt):
+    """17.12.2026 Nacht-Check (Kingman): Abkühlung der letzten ~2 Stunden in Grad pro Stunde und mittlerer Wind (km/h)
+    aus data/odenwald-archiv/<Monat>.json -> (rate, wind) oder None."""
+    try:
+        A = json.load(open(os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'odenwald-archiv', jetzt.strftime('%Y-%m') + '.json'), encoding='utf-8')).get(web_name) or {}
+        P = []
+        for k, v in A.items():
+            z = dt.datetime.fromisoformat(k).replace(tzinfo=TZ); h = (jetzt - z).total_seconds() / 3600
+            if 0 <= h <= 2.5 and v and v[0] is not None: P.append((h, v[0], v[2] if len(v) > 2 and v[2] is not None else 0.0))
+        if len(P) < 3: return None
+        P.sort(); jung = [p for p in P if p[0] <= 0.6]; alt = [p for p in P if p[0] >= 1.6]
+        if not jung or not alt: return None
+        tj = sum(p[1] for p in jung) / len(jung); ta = sum(p[1] for p in alt) / len(alt)
+        hj = sum(p[0] for p in jung) / len(jung); ha = sum(p[0] for p in alt) / len(alt)
+        return ((tj - ta) / (ha - hj), sum(p[2] for p in P) / len(P))
+    except Exception as e:
+        print('Abkühltrend %s: %s' % (web_name, e)); return None
+
+
+def nacht_check_push():
+    """Push an Kingman, wenn der Nacht-Check die Vorhersage deutlich verändert hat."""
+    if not NACHT_CHECK: return
+    topic = os.environ.get('NTFY_TOPIC')
+    txt = 'Max nimmt für heute Nacht die korrigierten Werte: ' + '; '.join(NACHT_CHECK[:6])
+    print('Nacht-Check:', txt)
+    if not topic: return
+    try:
+        urllib.request.urlopen(urllib.request.Request('https://ntfy.sh/' + topic, data=txt.encode('utf-8'), headers={
+            'Title': 'Nacht-Check: Nacht kaelter als vorhergesagt', 'Tags': 'thermometer'}), timeout=20).read()
+    except Exception as e: print('Nacht-Check-Push fehlgeschlagen:', e)
 
 
 def live_messung():
@@ -730,7 +792,7 @@ def live_messung():
         for o in (L.get('orte') or []) + (L.get('extra') or []):
             try:
                 if o.get('t') is None or (jetzt - dt.datetime.fromisoformat(o.get('zeit') or L['stand'])).total_seconds() > 45 * 60: continue
-                LIVE_ANKER[rueck.get(o['name'], o['name'])] = (float(o['t']), o.get('w'), o.get('wx'))
+                LIVE_ANKER[rueck.get(o['name'], o['name'])] = (float(o['t']), o.get('w'), o.get('wx'), abkuehl_trend(o['name'], jetzt))
             except Exception: pass
     except Exception as e:
         print('Live-Abgleich: keine Messwerte –', e)
@@ -762,7 +824,7 @@ def nacht_kratzen(days):
             if not idx: continue
             # 16.12.2026 Live-Abgleich: liegt die Messung jetzt deutlich neben der Modellmischung (z. B. Kaltluftsee im Tal, den die Modelle
             # mit Wolken nicht sehen), wird die Abweichung in die kommende Nacht mitgenommen – kälter hält bis zum Morgen an (ab 9 Uhr Abbau), wärmer klingt nach ~4 h ab.
-            anker = 0.0; jetzt = dt.datetime.now(TZ); jk = jetzt.strftime('%Y-%m-%dT%H:00')
+            anker = 0.0; ex = 0.0; jetzt = dt.datetime.now(TZ); jk = jetzt.strftime('%Y-%m-%dT%H:00')
             lv = live_messung().get(o[0])
             if lv is not None and jk in T and (T[idx[0]] <= jk <= T[idx[-1]] or (T[idx[0]] > jk and (dt.datetime.fromisoformat(T[idx[0]]).replace(tzinfo=TZ) - jetzt).total_seconds() < 6 * 3600)):
                 kj = T.index(jk); sw0 = mx0 = 0.0
@@ -775,7 +837,32 @@ def nacht_kratzen(days):
                     if abs(a_) >= 1.0:
                         anker = max(-6.0, min(4.0, a_))
                         print('Live-Abgleich %s: gemessen %.1f, Modell %.1f -> %+.1f Grad in die Nacht' % (o[0], lv[0], mx0 / sw0, anker))
+                    # 17.12.2026 Nacht-Check (Kingman): kühlt ein Ort abends windstill schnell ab, geht es meist noch weiter runter,
+                    # als die Modelle rechnen (16./17.12.: Bad König 19 Uhr −1,1 Grad/h, danach noch −2,9 Grad). Zuschlag = Tempo × 2,5 h
+                    # minus der Abkühlung, die die Mischung selbst noch erwartet; max. 4 Grad, nur 17–23 Uhr, nur Talorte, nur wenn der Ort schon ≥1 Grad kälter als das Modell ist.
+                    tr = lv[3] if len(lv) > 3 else None
+                    if tr and anker <= -1.0 and 17 <= jetzt.hour <= 23 and tr[0] <= -0.4 and tr[1] <= 3 and (lv[1] or 0) <= 3 and o[0] not in [h_[0] for h_ in HOEHEN]:
+                        mm = []
+                        for k_ in idx:
+                            sw1 = mx1 = 0.0
+                            for m in MODELLE:
+                                w = gewicht(m, n); tt = H.get('temperature_2m_' + m)
+                                if not w or not tt or tt[k_] is None: continue
+                                b = (L.get('bias') or {}).get(m); sw1 += w; mx1 += w * (tt[k_] + (b[1] if b else 0.0))
+                            if sw1 and T[k_] >= jk: mm.append(mx1 / sw1)
+                        modell_fall = max(0.0, mx0 / sw0 - min(mm)) if mm else 0.0
+                        extra = -min(4.0, max(0.0, -tr[0] * 2.5 - modell_fall))
+                        if extra <= -0.5:
+                            print('Nacht-Check %s: %.1f Grad/h, Wind %.0f km/h -> %+.1f Grad Zuschlag' % (o[0], tr[0], tr[1], extra))
+                            NACHT_EXTRA[o[0]] = extra; ex = extra
             def ank(k_):
+                if ex:   # Zuschlag baut sich über ~3 h auf
+                    dh_ = max(0.0, (dt.datetime.fromisoformat(T[k_]).replace(tzinfo=TZ) - jetzt).total_seconds() / 3600)
+                    zt_ = dt.datetime.fromisoformat(T[k_]).replace(tzinfo=TZ); neun_ = (jetzt + dt.timedelta(hours=1 if jetzt.hour < 9 else 25)).replace(hour=9, minute=0, second=0, microsecond=0)
+                    zus = ex * min(1.0, dh_ / 3.0) * math.exp(-max(0.0, (zt_ - neun_).total_seconds() / 3600) / 3.0)
+                else: zus = 0.0
+                return zus + _ank(k_)
+            def _ank(k_):
                 if not anker: return 0.0
                 zt = dt.datetime.fromisoformat(T[k_]).replace(tzinfo=TZ)
                 if anker > 0: return anker * math.exp(-max(0.0, (zt - jetzt).total_seconds() / 3600) / 4.0)
@@ -805,6 +892,9 @@ def nacht_kratzen(days):
             if sw:
                 orte[o[0]] = dict(tmin=round(tn / sw), wolken=round(cc / cw) if cw else None, kratzen_p=round(100 * ja / sw))
                 if anker: orte[o[0]]['live'] = round(anker, 1)
+                if ex:
+                    orte[o[0]]['trend'] = ex
+                    if orte[o[0]]['tmin'] <= 2: NACHT_CHECK.append('%s bis %d °C' % (WEB_NAMEN.get(o[0], o[0]), orte[o[0]]['tmin']))
                 # klare, windstille Nacht trotz Modell-Wolken: Station deutlich kälter, Nebel/klar gemeldet, kaum Wind -> wie klare Nacht werten
                 if anker <= -1.5 and lv and (lv[1] or 0) <= 3 and o[0] not in [h[0] for h in HOEHEN]:
                     orte[o[0]]['wolken'] = min(orte[o[0]]['wolken'] if orte[o[0]]['wolken'] is not None else 100, 30); d['nacht_klar'] = True
@@ -2420,7 +2510,7 @@ def abend(now):
         except Exception:
             pass
     days, warn = demo() if DEMO else load()
-    if not DEMO: treffer_merken(days, now)
+    if not DEMO: treffer_merken(days, now); nacht_check_push()   # 17.12.2026: Nacht-Check meldet große Korrekturen
     wochenende = days[0]['datum'].weekday() == 4   # Freitag
     paar = days[1:3]
     labels = ('SAMSTAG', 'SONNTAG') if wochenende else ('MORGEN', 'ÜBERMORGEN')
