@@ -30,6 +30,11 @@
 },
 "meldungen": [
 {
+"z": "2026-12-17T20:42+01:00",
+"text": "KI-Textprüfung Abendpost: Der Text behauptet, der Nachmittag sei trocken, aber das Regenrisiko am Nachmittag beträgt 30 % (rp_ab = 30), was nicht als trocken gilt (<30 %).; Der Text spricht von \"stellenweise leichtem Frost\" in der heutigen Nacht, doch das Feld frost_min ist 0, was keinen Frost anzeigt.",
+"status": "hinweis"
+},
+{
 "z": "2026-12-17T19:42+01:00",
 "text": "KI-Textprüfung Abendpost: Die Angabe \"in den Tälern um 2 °C\" weicht von den Messwerten ab (Bad König 0 °C, durchschnittlich ≈1 °C), also > 1 °C Unterschied.",
 "status": "hinweis"
@@ -105,6 +110,10 @@
 {
 "z": "2026-12-17T20:12+01:00",
 "s": "ok"
+},
+{
+"z": "2026-12-17T20:42+01:00",
+"s": "ok"
 }
 ],
 "texte": {
@@ -131,14 +140,15 @@
 ]
 },
 "Abendpost": {
-"z": "2026-12-17T19:42+01:00",
+"z": "2026-12-17T20:42+01:00",
 "modell": "gpt-oss-120b",
 "fehler": [
-"Die Angabe \"in den Tälern um 2 °C\" weicht von den Messwerten ab (Bad König 0 °C, durchschnittlich ≈1 °C), also > 1 °C Unterschied."
+"Der Text behauptet, der Nachmittag sei trocken, aber das Regenrisiko am Nachmittag beträgt 30 % (rp_ab = 30), was nicht als trocken gilt (<30 %).",
+"Der Text spricht von \"stellenweise leichtem Frost\" in der heutigen Nacht, doch das Feld frost_min ist 0, was keinen Frost anzeigt."
 ]
 },
 "Abend-Story": {
-"z": "2026-12-17T19:42+01:00",
+"z": "2026-12-17T20:42+01:00",
 "modell": "Gemini gemini-3.5-flash-lite",
 "fehler": []
 }
@@ -150,13 +160,13 @@
 },
 "posts_tag": "2026-12-17",
 "ablaeufe": {
-"n": 507,
+"n": 513,
 "fehler": 0
 },
 "live": {
-"Eigene Station": 11,
-"Odenwald-Orte": 12
+"Eigene Station": 2,
+"Odenwald-Orte": 2
 },
 "offen": [],
-"stand": "2026-12-17T20:12+01:00"
+"stand": "2026-12-17T20:42+01:00"
 }
