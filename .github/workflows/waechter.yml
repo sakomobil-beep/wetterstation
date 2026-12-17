@@ -1,0 +1,24 @@
+name: Wetter-Wächter
+# 17.12.2026 (Kingman): feste Prüfungen alle 30 Minuten, nur Lesen + Push bei Problemen. Ändert/postet nichts.
+on:
+  schedule:
+    - cron: '12,42 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: { path: waechter-stand.json, key: 'waechter-${{ github.run_id }}', restore-keys: 'waechter-' }
+      - run: python3 .github/scripts/waechter.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      - uses: actions/cache/save@v4
+        if: always()
+        with: { path: waechter-stand.json, key: 'waechter-${{ github.run_id }}' }
