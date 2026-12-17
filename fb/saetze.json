@@ -1,66 +1,6 @@
 [
 {
 "d": "2026-12-11",
-"g": "klima_mild",
-"k": "Für Mitte Dezember sind 8 Grad übrigens "
-},
-{
-"d": "2026-12-11",
-"g": "mundart",
-"k": "Des werd e nass Sach!"
-},
-{
-"d": "2026-12-11",
-"g": "ueberg_tipp",
-"k": "Ihr sucht noch was für heute? "
-},
-{
-"d": "2026-12-11",
-"g": "tag",
-"k": "Am Samstag wird es nass. Die Temperatur:"
-},
-{
-"d": "2026-12-11",
-"g": "schauerzeit",
-"k": "Ein Schirm schadet nicht, am Nachmittag "
-},
-{
-"d": "2026-12-11",
-"g": "alltag",
-"k": "Wer viel unterwegs ist: Regenjacke einpa"
-},
-{
-"d": "2026-12-11",
-"g": "mw_ruhig",
-"k": "Und wie’s morgen weitergeht, erfahrt ihr"
-},
-{
-"d": "2026-12-11",
-"g": "frage",
-"k": "Was habt ihr am Wochenende vor? Schreibt"
-},
-{
-"d": "2026-12-11",
-"g": "folgen",
-"k": "Bevor’s ins Wochenende geht: Folgt uns, "
-},
-{
-"d": "2026-12-11",
-"g": "wissen_intro",
-"k": "Willkommen zu Wetterwissen mit Max!"
-},
-{
-"d": "2026-12-11",
-"g": "wissen_ende",
-"k": "Welches Wetter-Rätsel soll ich als Nächs"
-},
-{
-"d": "2026-12-11",
-"g": "wissen_thema",
-"k": "Heute geht es um die Frage: %s"
-},
-{
-"d": "2026-12-11",
 "g": "abend_gruss",
 "k": "N’Abend, Odenwald! Kaffee steht bereit –"
 },
@@ -1998,5 +1938,65 @@
 "d": "2026-12-16",
 "g": "folgen",
 "k": "Das Wetter kommt hier direkt von unserer"
+},
+{
+"d": "2026-12-17",
+"g": "ueberg_heute2",
+"k": "Und nun zum Tag. "
+},
+{
+"d": "2026-12-17",
+"g": "tag",
+"k": "Heute wird es ziemlich grau, bei rund 10"
+},
+{
+"d": "2026-12-17",
+"g": "nebel_w",
+"k": "Heute früh liegt in den Tälern Nebel bis"
+},
+{
+"d": "2026-12-17",
+"g": "kaltluft",
+"k": "Typisch Odenwald: In der klaren Nacht sa"
+},
+{
+"d": "2026-12-17",
+"g": "verlauf",
+"k": "Am Morgen sind es %s Grad, mittags %s, a"
+},
+{
+"d": "2026-12-17",
+"g": "wind_leicht",
+"k": "Dazu weht ein spürbarer Wind, mit Böen u"
+},
+{
+"d": "2026-12-17",
+"g": "klima_mild",
+"k": "Ganz schön mild für Mitte Dezember, dies"
+},
+{
+"d": "2026-12-17",
+"g": "ueberg_tipp",
+"k": "Übrigens, mein Tipp für heute: "
+},
+{
+"d": "2026-12-17",
+"g": "tag",
+"k": "Am Freitag bleibt die Sonne hinter den W"
+},
+{
+"d": "2026-12-17",
+"g": "mw_ruhig",
+"k": "Den Blick auf morgen gibt’s heute Abend "
+},
+{
+"d": "2026-12-17",
+"g": "frage",
+"k": "Wie dicht ist der Nebel bei euch? Schrei"
+},
+{
+"d": "2026-12-17",
+"g": "folgen",
+"k": "Folgt ihr uns eigentlich schon? Dann ver"
 }
 ]
