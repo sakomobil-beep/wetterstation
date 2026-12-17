@@ -1770,7 +1770,7 @@ def mittagskarte(days, warn, path):
     dr.text((150, y0 + 122), 'bis %d° in den Tälern' % d['tmax'], font=font(23), fill=grau, anchor='lm')
     zz = [('Regen', ('%d %%' % p_m) if p_m >= 20 else 'kaum (%d %%)' % p_m)]
     if std: zz.append(('Böen bis', '%d km/h' % max(x['boe'] for x in std)))
-    if d.get('hoch'): zz.append(('Auf den Höhen', 'bis %d°' % d['hoch']['tmax']))
+    if d.get('hoch'): zz.append(('Auf den Höhen', 'bis %d°' % hoehen_max(rest, d)))
     for i, (a_, b_) in enumerate(zz):
         y = y0 + 168 + i * 34
         dr.text((65, y), a_, font=font(24), fill=grau, anchor='lm'); dr.text((365, y), b_, font=font(25, True), fill=dunkel, anchor='rm')
@@ -1831,6 +1831,12 @@ def mittagskarte(days, warn, path):
     return rest, live
 
 
+def hoehen_max(rest, d):
+    """17.12.2026 (Kingman): „Auf den Höhen bis …“ = höchster Kartenwert von Oberzent/Mossautal (vorher Mittel beider: Mossautal 9°, aber „bis 8°“)."""
+    v = [rest[n]['tmax'] for n in ('Oberzent', 'Mossautal') if (rest or {}).get(n) and rest[n].get('tmax') is not None]
+    return max(v) if v else d['hoch']['tmax']
+
+
 def text_mittag(days, rest, live, warn):
     d = days[0]
     z = ['🗺️ Mittagsausblick: Nachmittag im Odenwaldkreis – so geht der Tag weiter:', '']
@@ -1839,7 +1845,7 @@ def text_mittag(days, rest, live, warn):
     if teile: z += ['📍 Höchstwerte bis zum Abend: ' + ' · '.join(teile), '']
     z.append('%s %s%s.' % (emoji(d['code']), wort_d(d)[0].upper() + wort_d(d)[1:],
                            ', Regenrisiko %d %%' % d['rp'] if d['rp'] >= 30 else ', meist trocken'))
-    if d.get('hoch'): z.append('⛰️ Auf den Höhen (Oberzent, Mossautal) bis %d °C.' % d['hoch']['tmax'])
+    if d.get('hoch'): z.append('⛰️ Auf den Höhen (Oberzent, Mossautal) bis %d °C.' % hoehen_max(rest, d))
     for w in warn_zeilen(warn, 2): z.append('🚨 DWD: ' + w)
     z += ['', 'Gemessen wird in Bad König, die übrigen Orte kommen aus unserer Modellmischung (ICON-D2, AROME, ECMWF, ICON-EU) – je Ort mit seiner Höhe.',
           'Live-Werte, Radar & Vorhersage 👉 https://wetter-badkoenig.de',
@@ -2351,7 +2357,14 @@ def mittagstory_info(days, warn, path):
         fz = 27
         while fz > 18 and dr.textlength(titel, font=font(fz, True)) > (x1 - x0) - 50: fz -= 1
         dr.text(((x0 + x1) / 2, y0 + 34), titel, font=font(fz, True), fill=(255, 230, 150) if farbe else grau, anchor='mm')
-    S = json.load(open(os.path.join(os.path.dirname(OUT), 'data', 'odenwald-stunden.json'), encoding='utf-8'))
+    S = None
+    if not DEMO:   # 17.12.2026 (Kingman): Stundenwerte frisch rechnen – der Lauf um 12:07 speichert in der Postzeit nicht (Werte waren 1 h alt und zu kalt)
+        try:
+            import odw_stunden, tempfile
+            tmp = os.path.join(tempfile.gettempdir(), 'odw-mittag.json'); odw_stunden.ZIEL = tmp; odw_stunden.main()
+            S = json.load(open(tmp, encoding='utf-8')); print('Mittags-Story: Stundenwerte frisch gerechnet')
+        except BaseException as e: print('Mittags-Story: frische Stundenwerte nicht möglich, nehme gespeicherte:', e)
+    if S is None: S = json.load(open(os.path.join(os.path.dirname(OUT), 'data', 'odenwald-stunden.json'), encoding='utf-8'))
     orte = S['orte']; hn = {n for n, *_ in HOEHEN}
     ix = [i for i, z in enumerate(S['zeiten']) if z[:10] == d['datum'].isoformat() and 13 <= int(z[11:13]) <= 19]
     # 1) Gerade gemessen (kurz) | Bis zum Abend
