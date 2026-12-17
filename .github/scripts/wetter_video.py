@@ -22,6 +22,7 @@ def F(n, bold=True): return ImageFont.truetype(B if bold else R, n)
 sys.path.insert(0, os.path.dirname(__file__))
 from fb_post import wort, icon  # gleiche Wetterwörter und Symbole wie das Facebook-Bild
 from fb_post import kratzen_stufe   # 02.12.2026: eigene Kratz-Einstufung (Nacht vor dem Tag)
+from fb_post import regen_vergleich   # 17.12.2026: Tendenz deutlich nasser/weniger Regen
 
 
 # =====================================================================
@@ -1115,6 +1116,8 @@ def tendenz_satz(b, c, rnd):
         if nc and N.get('mix'): teile.append('es kann Regen und Schneeregen geben')
         elif nc and not nb: teile.append('es wird wieder nasser')
         elif nb and not nc: teile.append('es wird trockener')
+        elif nb and nc and regen_vergleich(b, c) == 'mehr': teile.append('es wird deutlich nasser, mit längerem Regen')
+        elif nb and nc and regen_vergleich(b, c) == 'weniger': teile.append('es regnet weniger')
         if (N.get('matsch') or N.get('nacht_matsch')): teile.append('auf den Höhen gibt es etwas Schnee und Schneematsch')
     if (c.get('boe') or 0) >= 60: teile.append('der Wind wird kräftig')
     if not teile: return frisch(rnd, 'tendenz_gleich', ['Und am %s? Da bleibt es ähnlich.' % tg, 'Danach, am %s, bleibt es ähnlich.' % tg], tage=4)

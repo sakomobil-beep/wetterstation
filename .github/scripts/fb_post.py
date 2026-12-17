@@ -1524,6 +1524,17 @@ def wort_art(d):
     return emoji(d['code']), w
 
 
+def regen_vergleich(b, c):
+    """17.12.2026 (Wächter-Fund): beide Tage nass, aber einer deutlich nasser (Regen statt Schauer bzw. mind. 2 mm und dreimal so viel)."""
+    nb, nc = (b.get('nied') or {}), (c.get('nied') or {})
+    mb, mc = nb.get('mm', b.get('regen') or 0) or 0, nc.get('mm', c.get('regen') or 0) or 0
+    rang = {'vereinzelt': 0, 'schauer': 1, 'regen': 2, 'gewitter': 2}
+    sb, sc = rang.get(nb.get('stufe'), 0), rang.get(nc.get('stufe'), 0)
+    if (sc > sb and mc >= 1) or (mc >= 2 and mc >= 3 * max(mb, 0.3)): return 'mehr'
+    if (sb > sc and mb >= 1) or (mb >= 2 and mb >= 3 * max(mc, 0.3)): return 'weniger'
+    return None
+
+
 def tendenz_kurz(b, c):
     """07.12.2026 (Kingman): übermorgen nur als Tendenz ohne Zahlen (gleiche Regeln wie Max im Abendvideo)."""
     N = c.get('nied') or {}; L = c.get('lage') or {}; t = []
@@ -1537,6 +1548,8 @@ def tendenz_kurz(b, c):
         if nass(c) and N.get('mix'): t.append('Regen und Schneeregen')
         elif nass(c) and not nass(b): t.append('wieder nasser')
         elif nass(b) and not nass(c): t.append('trockener')
+        elif nass(b) and nass(c) and regen_vergleich(b, c) == 'mehr': t.append('deutlich nasser, längerer Regen')
+        elif nass(b) and nass(c) and regen_vergleich(b, c) == 'weniger': t.append('weniger Regen')
         if N.get('matsch') or N.get('nacht_matsch'): t.append('auf den Höhen etwas Schnee und Schneematsch')
     if (c.get('boe') or 0) >= 60: t.append('kräftiger Wind')
     return ', '.join(t[:3]) if t else 'ähnlich wie morgen'
