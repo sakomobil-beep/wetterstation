@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-17T05:08+01:00",
+ "stand": "2026-12-17T06:08+01:00",
  "datum": "2026-12-17",
  "stationen": 9,
  "waermster": {
@@ -8,7 +8,7 @@
  },
  "kaeltester": {
   "ort": "Höchst",
-  "wert": -2.0
+  "wert": -2.3
  },
  "nassester": {
   "ort": "Oberzent",
@@ -20,18 +20,18 @@
  },
  "nacht": {
   "ort": "Höchst",
-  "wert": -2.0
+  "wert": -2.3
  },
  "orte": {
   "Breuberg": {
    "tmax": 0.0,
-   "tmin": -1.4,
+   "tmin": -1.5,
    "regen": 0,
    "boe": 0
   },
   "Höchst": {
    "tmax": -0.7,
-   "tmin": -2.0,
+   "tmin": -2.3,
    "regen": 0,
    "boe": 0
   },
@@ -54,7 +54,7 @@
    "boe": 9.3
   },
   "Reichelsheim": {
-   "tmax": 1.6,
+   "tmax": 4.1,
    "tmin": -0.1,
    "regen": 0,
    "boe": 0
