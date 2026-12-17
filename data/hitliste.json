@@ -1,14 +1,14 @@
 {
- "stand": "2026-12-17T03:08+01:00",
+ "stand": "2026-12-17T04:08+01:00",
  "datum": "2026-12-17",
  "stationen": 9,
  "waermster": {
-  "ort": "Oberzent",
-  "wert": 2.9
+  "ort": "Michelstadt",
+  "wert": 3.1
  },
  "kaeltester": {
   "ort": "Höchst",
-  "wert": -1.9
+  "wert": -2.0
  },
  "nassester": {
   "ort": "Oberzent",
@@ -20,30 +20,30 @@
  },
  "nacht": {
   "ort": "Höchst",
-  "wert": -1.9
+  "wert": -2.0
  },
  "orte": {
   "Breuberg": {
    "tmax": 0.0,
-   "tmin": -0.6,
+   "tmin": -1.1,
    "regen": 0,
    "boe": 0
   },
   "Höchst": {
    "tmax": -0.7,
-   "tmin": -1.9,
+   "tmin": -2.0,
    "regen": 0,
    "boe": 0
   },
   "Michelstadt": {
-   "tmax": 2.8,
+   "tmax": 3.1,
    "tmin": 1.4,
    "regen": 0,
    "boe": 0
   },
   "Mossautal": {
    "tmax": 2.6,
-   "tmin": -0.1,
+   "tmin": -1.1,
    "regen": 0,
    "boe": 6.1
   },
@@ -54,14 +54,14 @@
    "boe": 9.3
   },
   "Reichelsheim": {
-   "tmax": 0.8,
+   "tmax": 1.0,
    "tmin": -0.1,
    "regen": 0,
    "boe": 0
   },
   "Brombachtal": {
    "tmax": 1.6,
-   "tmin": -0.3,
+   "tmin": -0.6,
    "regen": 0,
    "boe": 0
   },
@@ -69,7 +69,7 @@
    "tmax": 0.0,
    "tmin": -1.4,
    "regen": 0,
-   "boe": 2.5
+   "boe": 3.6
   },
   "Bad König": {
    "tmax": -0.2,
