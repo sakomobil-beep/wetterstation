@@ -1,16 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "dwd-000.0db351cd-d3e2-4238-a9e1-40389d201582",
-   "themen": [
-    "warn"
-   ],
-   "titel": "⚠️ Wetterwarnung: Windböen",
-   "text": "Gültig morgen 00:00 Uhr bis morgen 03:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
-   "url": "./",
-   "zeit": "2026-12-10T19:08:27+01:00"
-  },
-  {
    "id": "abend-2026-12-10",
    "themen": [
     "video"
@@ -299,6 +289,16 @@
    "text": "Max erklärt das Wetter – jetzt ansehen!",
    "url": "./#heute",
    "zeit": "2026-12-17T15:03:51+01:00"
+  },
+  {
+   "id": "abend-2026-12-17",
+   "themen": [
+    "video"
+   ],
+   "titel": "🌙 Abendvideo: So wird morgen",
+   "text": "Max mit dem Wetter für morgen im Odenwald.",
+   "url": "./#heute",
+   "zeit": "2026-12-17T19:12:01+01:00"
   }
  ]
 }
