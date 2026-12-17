@@ -1,75 +1,5 @@
 [
 {
-"d": "2026-12-11",
-"g": "abend_gruss",
-"k": "N’Abend, Odenwald! Kaffee steht bereit –"
-},
-{
-"d": "2026-12-11",
-"g": "dwd",
-"k": "Wichtig zuerst: Der Deutsche Wetterdiens"
-},
-{
-"d": "2026-12-11",
-"g": "nacht_temp",
-"k": "In den Tälern kühlt es ab auf 1 bis 2 Gr"
-},
-{
-"d": "2026-12-11",
-"g": "abend_ueberg_nacht",
-"k": "Kommen wir zur Nacht. "
-},
-{
-"d": "2026-12-11",
-"g": "tag",
-"k": "Samstag gibt es Regen, und bei 4 Grad is"
-},
-{
-"d": "2026-12-11",
-"g": "schauerzeit",
-"k": "Ein Schirm schadet nicht, am Nachmittag "
-},
-{
-"d": "2026-12-11",
-"g": "alltag",
-"k": "Den Regenschirm also besser griffbereit "
-},
-{
-"d": "2026-12-11",
-"g": "tag",
-"k": "Sonntag bekommen wir Regen – und um die "
-},
-{
-"d": "2026-12-11",
-"g": "folgen_abend",
-"k": "Fürs Wochenende bestens informiert: Folg"
-},
-{
-"d": "2026-12-11",
-"g": "abend_ende",
-"k": "So viel für heute aus dem Studio."
-},
-{
-"d": "2026-12-11",
-"g": "abend_gute_nacht",
-"k": "Schlaft gut – morgen früh bin ich mit de"
-},
-{
-"d": "2026-12-11",
-"g": "abend_live",
-"k": "Live dabei seid ihr auf wetter-badkoenig"
-},
-{
-"d": "2026-12-12",
-"g": "ueberg_heute2",
-"k": "Kommen wir zum Wetter für heute. "
-},
-{
-"d": "2026-12-12",
-"g": "tag",
-"k": "Heute kommen die Temperaturen kaum aus d"
-},
-{
 "d": "2026-12-12",
 "g": "schauerzeit",
 "k": "Ein Schirm schadet nicht, am Vormittag k"
@@ -1993,6 +1923,76 @@
 "d": "2026-12-17",
 "g": "frage",
 "k": "Wie dicht ist der Nebel bei euch? Schrei"
+},
+{
+"d": "2026-12-17",
+"g": "folgen",
+"k": "Folgt ihr uns eigentlich schon? Dann ver"
+},
+{
+"d": "2026-12-17",
+"g": "ueberg_heute2",
+"k": "Und nun zum Tag. "
+},
+{
+"d": "2026-12-17",
+"g": "tag",
+"k": "Heute wird es ziemlich grau, bei rund 10"
+},
+{
+"d": "2026-12-17",
+"g": "nebel_m",
+"k": "Heute früh ist in den Tälern stellenweis"
+},
+{
+"d": "2026-12-17",
+"g": "kaltluft",
+"k": "Typisch Odenwald: In der klaren Nacht sa"
+},
+{
+"d": "2026-12-17",
+"g": "verlauf",
+"k": "Zum Anziehen: morgens %s Grad, mittags %"
+},
+{
+"d": "2026-12-17",
+"g": "wind_leicht",
+"k": "Dazu weht ein spürbarer Wind, mit Böen u"
+},
+{
+"d": "2026-12-17",
+"g": "klima_mild",
+"k": "Ganz schön mild für Mitte Dezember, dies"
+},
+{
+"d": "2026-12-17",
+"g": "ueberg_tipp",
+"k": "Ihr sucht noch was für heute? "
+},
+{
+"d": "2026-12-17",
+"g": "tag",
+"k": "Am Freitag lässt sich die Sonne kaum bli"
+},
+{
+"d": "2026-12-17",
+"g": "schauerzeit",
+"k": "Schauer gibt es am ehesten am Abend – ni"
+},
+{
+"d": "2026-12-17",
+"g": "alltag",
+"k": "Den Regenschirm also besser griffbereit "
+},
+{
+"d": "2026-12-17",
+"g": "mw_wechsel",
+"k": "Kleiner Vorgeschmack: Morgen wird’s nass"
+},
+{
+"d": "2026-12-17",
+"g": "frage",
+"k": "Wie sieht es bei euch heute früh aus – N"
 },
 {
 "d": "2026-12-17",
