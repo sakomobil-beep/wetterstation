@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-17T13:08+01:00",
+ "stand": "2026-12-17T14:08+01:00",
  "datum": "2026-12-17",
  "stationen": 9,
  "waermster": {
@@ -36,19 +36,19 @@
    "boe": 11.1
   },
   "Michelstadt": {
-   "tmax": 10.0,
+   "tmax": 10.2,
    "tmin": 1.4,
    "regen": 0,
    "boe": 6.8
   },
   "Mossautal": {
-   "tmax": 9.0,
+   "tmax": 9.1,
    "tmin": -1.1,
    "regen": 0.2,
    "boe": 8.2
   },
   "Oberzent": {
-   "tmax": 6.8,
+   "tmax": 7.0,
    "tmin": 1.0,
    "regen": 0.2,
    "boe": 13.0
@@ -57,13 +57,13 @@
    "tmax": 10.2,
    "tmin": -0.1,
    "regen": 0,
-   "boe": 1.8
+   "boe": 5.4
   },
   "Brombachtal": {
-   "tmax": 10.1,
+   "tmax": 10.3,
    "tmin": -0.6,
    "regen": 0,
-   "boe": 4.0
+   "boe": 7.9
   },
   "Lützelbach": {
    "tmax": 10.2,
@@ -72,7 +72,7 @@
    "boe": 10.8
   },
   "Bad König": {
-   "tmax": 10.3,
+   "tmax": 10.5,
    "tmin": -1.0,
    "regen": 0.4,
    "boe": 3.5
