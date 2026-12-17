@@ -43,6 +43,10 @@
 {
 "z": "2026-12-17T11:38+01:00",
 "s": "ok"
+},
+{
+"z": "2026-12-17T13:12+01:00",
+"s": "ok"
 }
 ],
 "texte": {
@@ -52,25 +56,30 @@
 "fehler": []
 },
 "Mittagspost": {
-"z": "2026-12-17T11:31",
+"z": "2026-12-17T13:12+01:00",
 "modell": "gpt-oss-120b",
+"fehler": []
+},
+"Mittags-Story": {
+"z": "2026-12-17T13:12+01:00",
+"modell": "Gemini gemini-3.5-flash-lite",
 "fehler": []
 }
 },
 "posts": {
 "7": "ok",
-"12": "wartet",
+"12": "ok",
 "19": "wartet"
 },
 "posts_tag": "2026-12-17",
 "ablaeufe": {
-"n": 456,
+"n": 476,
 "fehler": 0
 },
 "live": {
-"Eigene Station": 8,
-"Odenwald-Orte": 8
+"Eigene Station": 2,
+"Odenwald-Orte": 2
 },
 "offen": [],
-"stand": "2026-12-17T11:38+01:00"
+"stand": "2026-12-17T13:12+01:00"
 }
