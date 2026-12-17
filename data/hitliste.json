@@ -1,10 +1,10 @@
 {
- "stand": "2026-12-17T04:08+01:00",
+ "stand": "2026-12-17T05:08+01:00",
  "datum": "2026-12-17",
  "stationen": 9,
  "waermster": {
   "ort": "Michelstadt",
-  "wert": 3.1
+  "wert": 4.2
  },
  "kaeltester": {
   "ort": "Höchst",
@@ -25,7 +25,7 @@
  "orte": {
   "Breuberg": {
    "tmax": 0.0,
-   "tmin": -1.1,
+   "tmin": -1.4,
    "regen": 0,
    "boe": 0
   },
@@ -36,10 +36,10 @@
    "boe": 0
   },
   "Michelstadt": {
-   "tmax": 3.1,
+   "tmax": 4.2,
    "tmin": 1.4,
    "regen": 0,
-   "boe": 0
+   "boe": 6.8
   },
   "Mossautal": {
    "tmax": 2.6,
@@ -54,7 +54,7 @@
    "boe": 9.3
   },
   "Reichelsheim": {
-   "tmax": 1.0,
+   "tmax": 1.6,
    "tmin": -0.1,
    "regen": 0,
    "boe": 0
@@ -63,7 +63,7 @@
    "tmax": 1.6,
    "tmin": -0.6,
    "regen": 0,
-   "boe": 0
+   "boe": 4.0
   },
   "Lützelbach": {
    "tmax": 0.0,
