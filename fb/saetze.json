@@ -1,76 +1,6 @@
 [
 {
 "d": "2026-12-14",
-"g": "verlauf",
-"k": "Der Verlauf: am Morgen %s Grad, mittags "
-},
-{
-"d": "2026-12-14",
-"g": "wind_leicht",
-"k": "Der Wind ist heute zu spüren, in Böen um"
-},
-{
-"d": "2026-12-14",
-"g": "klima_mild",
-"k": "Normal wären jetzt eher 3 Grad – 8 Grad "
-},
-{
-"d": "2026-12-14",
-"g": "ueberg_tipp",
-"k": "Mein Tipp für heute: "
-},
-{
-"d": "2026-12-14",
-"g": "tag",
-"k": "Am Dienstag zeigt sich das Wetter ziemli"
-},
-{
-"d": "2026-12-14",
-"g": "mw_wechsel",
-"k": "Morgen wird’s wieder trockener – mehr da"
-},
-{
-"d": "2026-12-14",
-"g": "frage",
-"k": "Wie sieht’s gerade bei euch draußen aus?"
-},
-{
-"d": "2026-12-14",
-"g": "folgen",
-"k": "Kennt ihr jemanden im Odenwald, der imme"
-},
-{
-"d": "2026-12-14",
-"g": "bdkng_morgen",
-"k": "Was heute sonst in Bad König los ist, le"
-},
-{
-"d": "2026-12-14",
-"g": "r_nass",
-"k": "Puh. "
-},
-{
-"d": "2026-12-14",
-"g": "ueberg_heute2",
-"k": "So, jetzt zum Wetter. "
-},
-{
-"d": "2026-12-14",
-"g": "tag",
-"k": "Heute gibt es Regen bei Höchstwerten um "
-},
-{
-"d": "2026-12-14",
-"g": "alltag",
-"k": "Wer viel unterwegs ist: Regenjacke einpa"
-},
-{
-"d": "2026-12-14",
-"g": "verlauf",
-"k": "Der Verlauf: am Morgen %s Grad, mittags "
-},
-{
-"d": "2026-12-14",
 "g": "wind_leicht",
 "k": "Der Wind ist heute zu spüren, in Böen um"
 },
@@ -1928,6 +1858,76 @@
 "d": "2026-12-18",
 "g": "bdkng_morgen",
 "k": "Verkehr, Termine und alles Wichtige aus "
+},
+{
+"d": "2026-12-18",
+"g": "dwd",
+"k": "Bevor es losgeht – vom Deutschen Wetterd"
+},
+{
+"d": "2026-12-18",
+"g": "ueberg_heute2",
+"k": "Was erwartet uns heute? "
+},
+{
+"d": "2026-12-18",
+"g": "tag",
+"k": "Heute bleibt es kühl: einzelne Schauer, "
+},
+{
+"d": "2026-12-18",
+"g": "schauerzeit",
+"k": "Schauer gibt es am ehesten am Nachmittag"
+},
+{
+"d": "2026-12-18",
+"g": "alltag",
+"k": "Für den Fall der Fälle: Schirm mitnehmen"
+},
+{
+"d": "2026-12-18",
+"g": "verlauf",
+"k": "Am Morgen sind es %s Grad, mittags %s, a"
+},
+{
+"d": "2026-12-18",
+"g": "gestern_kaelter",
+"k": "Im Vergleich zu gestern wird es heute ru"
+},
+{
+"d": "2026-12-18",
+"g": "ueberg_tipp",
+"k": "Noch was für eure Freizeit: "
+},
+{
+"d": "2026-12-18",
+"g": "tag",
+"k": "Am Samstag bekommen wir Regen – und um d"
+},
+{
+"d": "2026-12-18",
+"g": "alltag",
+"k": "Den Regenschirm also besser griffbereit "
+},
+{
+"d": "2026-12-18",
+"g": "mw_ruhig",
+"k": "Den Blick auf morgen gibt’s heute Abend "
+},
+{
+"d": "2026-12-18",
+"g": "frage",
+"k": "Was habt ihr am Wochenende vor? Schreibt"
+},
+{
+"d": "2026-12-18",
+"g": "folgen",
+"k": "Bevor’s ins Wochenende geht: Folgt uns, "
+},
+{
+"d": "2026-12-18",
+"g": "bdkng_morgen",
+"k": "Was heute sonst in Bad König los ist, le"
 },
 {
 "d": "2026-12-18",
