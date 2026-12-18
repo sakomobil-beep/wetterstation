@@ -1,16 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "dwd-000.7ae229d7-6e48-41c4-99f1-6105d9e8abeb",
-   "themen": [
-    "warn"
-   ],
-   "titel": "⚠️ Wetterwarnung: Glätte",
-   "text": "Gültig heute 14:00 Uhr bis heute 20:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
-   "url": "./",
-   "zeit": "2026-12-11T12:08:09+01:00"
-  },
-  {
    "id": "wissen-2026-12-11",
    "themen": [
     "video"
@@ -299,6 +289,16 @@
    "text": "Max erklärt das Wetter – jetzt ansehen!",
    "url": "./#heute",
    "zeit": "2026-12-18T15:04:10+01:00"
+  },
+  {
+   "id": "abend-2026-12-18",
+   "themen": [
+    "video"
+   ],
+   "titel": "🌙 Abendvideo: So wird morgen",
+   "text": "Max mit dem Wetter für morgen im Odenwald.",
+   "url": "./#heute",
+   "zeit": "2026-12-18T19:17:05+01:00"
   }
  ]
 }
