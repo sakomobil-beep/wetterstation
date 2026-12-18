@@ -60,6 +60,11 @@
 },
 "meldungen": [
 {
+"z": "2026-12-18T08:12+01:00",
+"text": "KI-Textprüfung Morgenvideo: Der Text nennt ein Regenrisiko von bis zu 49 % am Nachmittag, die Daten zeigen jedoch maximal 20 % (rp_nm = 20) – das ist ein Widerspruch.; Der Text sagt, es gebe nachmittags Schauer bei 7 °C, aber die Messwerte für den Nachmittag (16 Uhr) zeigen 5,1 °C und kein Regenrisiko (rp = 0).",
+"status": "hinweis"
+},
+{
 "z": "2026-12-17T20:42+01:00",
 "text": "KI-Textprüfung Abendpost: Der Text behauptet, der Nachmittag sei trocken, aber das Regenrisiko am Nachmittag beträgt 30 % (rp_ab = 30), was nicht als trocken gilt (<30 %).; Der Text spricht von \"stellenweise leichtem Frost\" in der heutigen Nacht, doch das Feld frost_min ist 0, was keinen Frost anzeigt.",
 "status": "hinweis"
@@ -236,13 +241,20 @@
 {
 "z": "2026-12-18T07:42+01:00",
 "s": "ok"
+},
+{
+"z": "2026-12-18T08:12+01:00",
+"s": "ok"
 }
 ],
 "texte": {
 "Morgenvideo": {
-"z": "2026-12-18T07:42+01:00",
+"z": "2026-12-18T08:12+01:00",
 "modell": "gpt-oss-120b",
-"fehler": []
+"fehler": [
+"Der Text nennt ein Regenrisiko von bis zu 49 % am Nachmittag, die Daten zeigen jedoch maximal 20 % (rp_nm = 20) – das ist ein Widerspruch.",
+"Der Text sagt, es gebe nachmittags Schauer bei 7 °C, aber die Messwerte für den Nachmittag (16 Uhr) zeigen 5,1 °C und kein Regenrisiko (rp = 0)."
+]
 },
 "Morgen-Story": {
 "z": "2026-12-18T07:42+01:00",
@@ -251,13 +263,13 @@
 }
 },
 "posts": {
-"7": "wartet",
+"7": "ok",
 "12": "wartet",
 "19": "wartet"
 },
 "posts_tag": "2026-12-18",
 "ablaeufe": {
-"n": 566,
+"n": 575,
 "fehler": 0
 },
 "live": {
@@ -265,5 +277,5 @@
 "Odenwald-Orte": 3
 },
 "offen": [],
-"stand": "2026-12-18T07:46+01:00"
+"stand": "2026-12-18T08:12+01:00"
 }
