@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-18T13:08+01:00",
+ "stand": "2026-12-18T14:08+01:00",
  "nacht": {
   "von": "2026-12-18T18:00",
   "bis": "2026-12-19T10:00",
@@ -8,16 +8,16 @@
  "regel": "Gemeinsame Einstufung: 4 Modelle, 18–10 Uhr, Stufe ab 30 % (Glatteis ab 20 %)",
  "gemeinden": {
   "Bad König": {
-   "stufe": "keine",
-   "farbe": "gruen",
-   "anteil": 0,
+   "stufe": "glatteis",
+   "farbe": "rot",
+   "anteil": 40,
    "tmin": 2.3,
    "arten": {
-    "keine": 100,
+    "keine": 60,
     "reif": 0,
     "naesse": 0,
     "schnee": 0,
-    "glatteis": 0
+    "glatteis": 40
    },
    "name": "Bad König"
   },
@@ -25,7 +25,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.4,
+   "tmin": 2.5,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -39,7 +39,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.5,
+   "tmin": 2.6,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -67,7 +67,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.9,
+   "tmin": 2.8,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -95,7 +95,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.6,
+   "tmin": 2.5,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -109,7 +109,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.9,
+   "tmin": 2.8,
    "arten": {
     "keine": 100,
     "reif": 0,
