@@ -745,6 +745,14 @@ def lage_winter(days):
 
 LIVE_ANKER = None
 NACHT_EXTRA = {}
+NACHT_HAETTE = {}   # 18.12.2026: was der Nacht-Check heute gesagt hätte (Kingman: „heute weglassen, morgen gucken“)
+NACHT_CHECK_PAUSE = dt.date(2026, 12, 18)
+# 18.12.2026 Kaltluftsee prozentual (Rückrechnung 33 Nächte: mittl. Fehler 1,05 -> 0,92 Grad): Talorte bekommen p × −3 Grad,
+# p nach Wolken/Wind der Nacht in Bad König (Modellmischung 20–8 Uhr): <40 %% Wolken & <8 km/h 70 %%, <70 %% & <12 km/h 40 %%, sonst 10 %%
+KLS_VOLL = -3.0
+def kls_anteil(wolken, wind):
+    if wolken is None or wind is None: return 0.1
+    return 0.7 if wolken < 40 and wind < 8 else 0.4 if wolken < 70 and wind < 12 else 0.1
 NACHT_CHECK = []   # 17.12.2026: Meldungen des Nacht-Checks (Push an Kingman)
 
 
@@ -856,7 +864,9 @@ def nacht_kratzen(days):
                         # Nebel/tiefe Wolke und bremst die Abkühlung -> nur halber Zuschlag
                         rh_ = lv[4] if len(lv) > 4 else None
                         if rh_ is not None and rh_ >= 95: extra *= 0.5
-                        if extra <= -0.5:
+                        if extra <= -0.5 and NACHT_CHECK_PAUSE == jetzt.date():
+                            print('Nacht-Check PAUSE (nur gemerkt) %s: %+.1f Grad' % (o[0], extra)); NACHT_HAETTE[o[0]] = extra
+                        elif extra <= -0.5:
                             print('Nacht-Check %s: %.1f Grad/h, Wind %.0f km/h, Feuchte %s %% -> %+.1f Grad Zuschlag' % (o[0], tr[0], tr[1], rh_, extra))
                             NACHT_EXTRA[o[0]] = extra; ex = extra
             def ank(k_):
@@ -873,7 +883,7 @@ def nacht_kratzen(days):
                 # kälter (Kaltluftsee): hält die ganze Nacht, erst ab 9 Uhr mischt die Sonne die Luft durch
                 neun = (jetzt + dt.timedelta(hours=1 if jetzt.hour < 9 else 25)).replace(hour=9, minute=0, second=0, microsecond=0)
                 return anker * math.exp(-max(0.0, (zt - neun).total_seconds() / 3600) / 3.0)
-            sw = tn = 0.0; cw = cc = 0.0; ja = 0.0
+            sw = tn = 0.0; cw = cc = 0.0; ja = 0.0; vw = vv = 0.0
             for m in MODELLE:
                 w = gewicht(m, n); tt = H.get('temperature_2m_' + m)
                 if not w or not tt: continue
@@ -884,6 +894,8 @@ def nacht_kratzen(days):
                 sw += w; tn += w * min(vals)
                 c = [g(k, 'cloud_cover') for k in idx if g(k, 'cloud_cover') is not None]
                 if c: cw += w; cc += w * sum(c) / len(c)
+                v_ = [g(k, 'wind_speed_10m') for k in idx if g(k, 'wind_speed_10m') is not None]
+                if v_: vw += w; vv += w * sum(v_) / len(v_)
                 eis = False
                 for k in idx:
                     if T[k][:10] != tag or int(T[k][11:13]) < 3 or tt[k] is None: continue
@@ -894,7 +906,8 @@ def nacht_kratzen(days):
                     elif t_ <= 2 and wo is not None and wo <= 30 and wi <= 8 and td is not None and td >= t_ - 3: eis = True
                 ja += w if eis else 0
             if sw:
-                orte[o[0]] = dict(tmin=round(tn / sw), wolken=round(cc / cw) if cw else None, kratzen_p=round(100 * ja / sw))
+                orte[o[0]] = dict(tmin=round(tn / sw), tn=tn / sw, wolken=round(cc / cw) if cw else None, wind=round(vv / vw, 1) if vw else None, kratzen_p=round(100 * ja / sw))
+                if NACHT_HAETTE.get(o[0]): orte[o[0]]['check_haette'] = NACHT_HAETTE.pop(o[0])
                 if anker: orte[o[0]]['live'] = round(anker, 1)
                 if ex:
                     orte[o[0]]['trend'] = ex
@@ -903,6 +916,12 @@ def nacht_kratzen(days):
                 if anker <= -1.5 and lv and (lv[1] or 0) <= 3 and o[0] not in [h[0] for h in HOEHEN]:
                     orte[o[0]]['wolken'] = min(orte[o[0]]['wolken'] if orte[o[0]]['wolken'] is not None else 100, 30); d['nacht_klar'] = True
         if len(orte) < 4: continue
+        bk_ = orte.get('Bad König') or {}
+        p_ = kls_anteil(bk_.get('wolken'), bk_.get('wind'))
+        for k, v in orte.items():
+            if k in hoehen_n or 'tn' not in v: continue
+            v['ohne_kls'] = v['tmin']; v['tmin'] = round(v['tn'] + p_ * KLS_VOLL); v['kls'] = p_
+        d['kls_anteil'] = p_
         # 18.12.2026 (Nachtbilanz 17./18.: Brombachtal, Michelstadt, Reichelsheim, Mossautal 1,2–2,5 Grad zu warm, weil der Nacht-Check
         # dort nicht griff): erkennt der Check in einem Teil der Täler einen Kaltluftsee, werden die übrigen Talorte mit dem halben
         # mittleren Zuschlag abgesenkt (nicht unter den kältesten korrigierten Ort)
@@ -1610,7 +1629,7 @@ def nacht_merken(days, now):
         if alt_ and alt_.get('am', '')[:10] == now.date().isoformat() and int(alt_['am'][11:13]) >= 19:
             print('Nachtbilanz: Abendwerte von %s bleiben (gepostet), spätere Läufe überschreiben nicht' % alt_['am'][11:16]); orte = {}
         if orte:
-            T[morgen.isoformat()] = {'am': now.isoformat(timespec='minutes'), 'orte': {WEB_NAMEN.get(k, k): {'tmin': v['tmin'], 'trend': v.get('trend')} for k, v in orte.items()}}
+            T[morgen.isoformat()] = {'am': now.isoformat(timespec='minutes'), 'orte': {WEB_NAMEN.get(k, k): {'tmin': v['tmin'], 'trend': v.get('trend'), 'ohne_kls': v.get('ohne_kls'), 'kls': v.get('kls'), 'check_haette': v.get('check_haette')} for k, v in orte.items()}}
         grenze = (now.date() - dt.timedelta(days=60)).isoformat()
         json.dump({k: T[k] for k in sorted(T) if k >= grenze}, open(p, 'w', encoding='utf-8'), ensure_ascii=False)
     except Exception as e: print('Nachtbilanz nicht gemerkt:', e)
