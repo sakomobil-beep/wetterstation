@@ -60,6 +60,16 @@
 },
 "meldungen": [
 {
+"z": "2026-12-18T21:12+01:00",
+"text": "Ablauf „Vorhersage lernen“ (20:59 Uhr) ist fehlgeschlagen.",
+"status": "offen"
+},
+{
+"z": "2026-12-18T21:12+01:00",
+"text": "Ablauf „Widget-Daten“ (21:00 Uhr) ist fehlgeschlagen.",
+"status": "offen"
+},
+{
 "z": "2026-12-18T19:42+01:00",
 "text": "KI-Textprüfung Abendpost: Der Text sagt \"Bodenfrost möglich\" für die heutige Nacht, aber die Vorhersage für die Täler zeigt keinen Frost (tmin = 3 °C, frost_min = 3 °C), sodass Frost unwahrscheinlich ist.",
 "status": "hinweis"
@@ -96,10 +106,6 @@
 }
 ],
 "verlauf": [
-{
-"z": "2026-12-17T21:12+01:00",
-"s": "ok"
-},
 {
 "z": "2026-12-17T21:42+01:00",
 "s": "ok"
@@ -287,6 +293,10 @@
 {
 "z": "2026-12-18T20:42+01:00",
 "s": "ok"
+},
+{
+"z": "2026-12-18T21:12+01:00",
+"s": "problem"
 }
 ],
 "texte": {
@@ -346,13 +356,16 @@
 },
 "posts_tag": "2026-12-18",
 "ablaeufe": {
-"n": 535,
-"fehler": 0
+"n": 534,
+"fehler": 3
 },
 "live": {
-"Eigene Station": 1,
+"Eigene Station": 2,
 "Odenwald-Orte": 2
 },
-"offen": [],
-"stand": "2026-12-18T20:42+01:00"
+"offen": [
+"Ablauf „Widget-Daten“ (21:00 Uhr) ist fehlgeschlagen.",
+"Ablauf „Vorhersage lernen“ (20:59 Uhr) ist fehlgeschlagen."
+],
+"stand": "2026-12-18T21:12+01:00"
 }
