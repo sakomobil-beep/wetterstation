@@ -107,10 +107,6 @@
 ],
 "verlauf": [
 {
-"z": "2026-12-17T21:42+01:00",
-"s": "ok"
-},
-{
 "z": "2026-12-17T22:12+01:00",
 "s": "ok"
 },
@@ -297,6 +293,10 @@
 {
 "z": "2026-12-18T21:12+01:00",
 "s": "problem"
+},
+{
+"z": "2026-12-18T21:42+01:00",
+"s": "problem"
 }
 ],
 "texte": {
@@ -337,14 +337,12 @@
 ]
 },
 "Abendpost": {
-"z": "2026-12-18T19:42+01:00",
+"z": "2026-12-18T21:42+01:00",
 "modell": "gpt-oss-120b",
-"fehler": [
-"Der Text sagt \"Bodenfrost möglich\" für die heutige Nacht, aber die Vorhersage für die Täler zeigt keinen Frost (tmin = 3 °C, frost_min = 3 °C), sodass Frost unwahrscheinlich ist."
-]
+"fehler": []
 },
 "Abend-Story": {
-"z": "2026-12-18T19:42+01:00",
+"z": "2026-12-18T21:42+01:00",
 "modell": "Gemini gemini-3.5-flash-lite",
 "fehler": []
 }
@@ -356,16 +354,16 @@
 },
 "posts_tag": "2026-12-18",
 "ablaeufe": {
-"n": 534,
+"n": 546,
 "fehler": 3
 },
 "live": {
 "Eigene Station": 2,
-"Odenwald-Orte": 2
+"Odenwald-Orte": 3
 },
 "offen": [
 "Ablauf „Widget-Daten“ (21:00 Uhr) ist fehlgeschlagen.",
 "Ablauf „Vorhersage lernen“ (20:59 Uhr) ist fehlgeschlagen."
 ],
-"stand": "2026-12-18T21:12+01:00"
+"stand": "2026-12-18T21:42+01:00"
 }
