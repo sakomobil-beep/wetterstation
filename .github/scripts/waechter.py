@@ -69,6 +69,16 @@ def pruefen():
         except Exception as e: P['alt:' + datei] = '%s nicht lesbar (%s).' % (name, e)
     frisch('live.json', 'erstellt', 40, 'Live-Daten der eigenen Station')
     frisch('odenwald-live.json', 'stand', 45, 'Odenwald-Live-Daten')
+    # 18.12.2026 (Kingman): auch das Alter jedes Ortes prüfen – am 18.12. lieferte WU ab 19 Uhr für 4 Orte nichts, die Datei war aber frisch
+    try:
+        Lo = json.load(open(os.path.join(BASIS, 'data', 'odenwald-live.json'), encoding='utf-8'))
+        alt_o = []
+        for o in Lo.get('orte', []):
+            try: a_ = alter_min(dt.datetime.fromisoformat(o['zeit']))
+            except Exception: continue
+            if a_ > 60: alt_o.append('%s (%d Min.)' % (o['name'].replace(' i. Odw.', ''), a_))
+        if len(alt_o) >= 2: P['orte-alt'] = 'Odenwald-Stationen ohne neue Werte: ' + ', '.join(alt_o) + ' – meist Verzug bei Weather Underground.'
+    except Exception as e: print('Ortsalter nicht prüfbar:', e)
     # Anzeige: Posts heute, Abläufe 24 h, Alter der Live-Daten
     posts = {}
     for h in (7, 12, 19):
