@@ -1,30 +1,60 @@
 {
 "nachtbilanz": {
-"datum": "2026-12-17",
+"datum": "2026-12-18",
 "orte": [
 {
-"ort": "Bad König",
-"gesagt": 4,
-"gemessen": -1.0,
-"abw": -5.0
+"ort": "Breuberg",
+"gesagt": 3,
+"gemessen": 2.5,
+"abw": -0.5
 },
 {
 "ort": "Höchst",
-"gesagt": 3,
-"gemessen": -2.5,
-"abw": -5.5
+"gesagt": 1,
+"gemessen": 0.7,
+"abw": -0.3
+},
+{
+"ort": "Bad König",
+"gesagt": 2,
+"gemessen": 1.3,
+"abw": -0.7
 },
 {
 "ort": "Michelstadt",
 "gesagt": 4,
-"gemessen": 1.4,
-"abw": -2.6
+"gemessen": 2.6,
+"abw": -1.4
+},
+{
+"ort": "Brombachtal",
+"gesagt": 0,
+"gemessen": 1.5,
+"abw": 1.5
+},
+{
+"ort": "Reichelsheim",
+"gesagt": 4,
+"gemessen": 2.7,
+"abw": -1.3
 },
 {
 "ort": "Oberzent",
+"gesagt": 5,
+"gemessen": 5.4,
+"abw": 0.4
+},
+{
+"ort": "Mossautal",
 "gesagt": 4,
-"gemessen": 1.0,
-"abw": -3.0
+"gemessen": 2.8,
+"abw": -1.2
+},
+{
+"ort": "Lützelbach",
+"gesagt": 2,
+"gemessen": 1.8,
+"abw": -0.2
 }
 ]
 },
@@ -235,5 +265,5 @@
 "Odenwald-Orte": 3
 },
 "offen": [],
-"stand": "2026-12-18T07:42+01:00"
+"stand": "2026-12-18T07:46+01:00"
 }
