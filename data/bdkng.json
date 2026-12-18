@@ -1,7 +1,13 @@
 {
- "stand": "2026-12-18T06:51",
+ "stand": "2026-12-18T07:21",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "Feuerwehren der Stadt Bad König",
+   "url": "https://bdkng.de/aktuell.html#q-2026-12-18-mo725803354",
+   "zeit": "2026-12-18T07:00",
+   "rubrik": "aktuell"
+  },
   {
    "titel": "Gegen Branchentrend: Ober-Kinziger Malerbetrieb Ballheimer wächst weiter",
    "url": "https://bdkng.de/aktuell.html#medien-2026-12-17-135693338",
@@ -85,12 +91,6 @@
    "url": "https://bdkng.de/termine.html#hk-2026-12-10-361020941",
    "zeit": "2026-12-10T13:54",
    "rubrik": "termine"
-  },
-  {
-   "titel": "Bad König stellt Bänke gegen Diskriminierung auf",
-   "url": "https://bdkng.de/aktuell.html#medien-2026-12-10-130898103",
-   "zeit": "2026-12-10T13:00",
-   "rubrik": "aktuell"
   }
  ]
 }
