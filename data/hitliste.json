@@ -1,10 +1,10 @@
 {
- "stand": "2026-12-18T02:46+01:00",
+ "stand": "2026-12-18T03:08+01:00",
  "datum": "2026-12-18",
  "stationen": 9,
  "waermster": {
   "ort": "Oberzent",
-  "wert": 6.6
+  "wert": 7.0
  },
  "kaeltester": {
   "ort": "Höchst",
@@ -48,7 +48,7 @@
    "boe": 9.3
   },
   "Oberzent": {
-   "tmax": 6.6,
+   "tmax": 7.0,
    "tmin": 5.5,
    "regen": 0,
    "boe": 5.5
