@@ -749,7 +749,7 @@ NACHT_HAETTE = {}   # 18.12.2026: was der Nacht-Check heute gesagt hätte (Kingm
 NACHT_CHECK_PAUSE = dt.date(2026, 12, 18)
 # 18.12.2026 Kaltluftsee prozentual (Rückrechnung 33 Nächte: mittl. Fehler 1,05 -> 0,92 Grad): Talorte bekommen p × −3 Grad,
 # p nach Wolken/Wind der Nacht in Bad König (Modellmischung 20–8 Uhr): <40 %% Wolken & <8 km/h 70 %%, <70 %% & <12 km/h 40 %%, sonst 10 %%
-KLS_VOLL = -3.0
+KLS_VOLL = 0.0   # 18.12.2026, 21:26 Kingman: „lass den Kaltluftsee raus als Berechnung“ (Nacht 18./19.: ~1 Grad zu kalt) – vorher −3.0
 def kls_anteil(wolken, wind):
     if wolken is None or wind is None: return 0.1
     return 0.7 if wolken < 40 and wind < 8 else 0.4 if wolken < 70 and wind < 12 else 0.1
