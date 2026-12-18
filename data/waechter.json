@@ -87,10 +87,6 @@
 ],
 "verlauf": [
 {
-"z": "2026-12-17T11:37+01:00",
-"s": "ok"
-},
-{
 "z": "2026-12-17T11:38+01:00",
 "s": "ok"
 },
@@ -277,6 +273,10 @@
 {
 "z": "2026-12-18T11:42+01:00",
 "s": "ok"
+},
+{
+"z": "2026-12-18T12:42+01:00",
+"s": "ok"
 }
 ],
 "texte": {
@@ -292,6 +292,21 @@
 "z": "2026-12-18T08:42+01:00",
 "modell": "Gemini gemini-3.5-flash-lite",
 "fehler": []
+},
+"Mittagspost": {
+"z": "2026-12-18T12:42+01:00",
+"modell": "gpt-oss-120b",
+"fehler": []
+},
+"Mittagsbild": {
+"z": "2026-12-18T12:42+01:00",
+"modell": "gpt-oss-120b",
+"fehler": []
+},
+"Mittags-Story": {
+"z": "2026-12-18T12:42+01:00",
+"modell": "Gemini gemini-3.5-flash-lite",
+"fehler": []
 }
 },
 "posts": {
@@ -301,13 +316,13 @@
 },
 "posts_tag": "2026-12-18",
 "ablaeufe": {
-"n": 551,
+"n": 550,
 "fehler": 0
 },
 "live": {
-"Eigene Station": 1,
-"Odenwald-Orte": 2
+"Eigene Station": 2,
+"Odenwald-Orte": 3
 },
 "offen": [],
-"stand": "2026-12-18T11:42+01:00"
+"stand": "2026-12-18T12:42+01:00"
 }
