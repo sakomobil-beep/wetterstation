@@ -6,71 +6,6 @@
 },
 {
 "d": "2026-12-13",
-"g": "folgen_abend",
-"k": "Noch kein Follower? Ein Klick auf Folgen"
-},
-{
-"d": "2026-12-13",
-"g": "abend_ende",
-"k": "Das war es für heute von mir."
-},
-{
-"d": "2026-12-13",
-"g": "abend_gute_nacht",
-"k": "Gute Nacht, Odenwald – bis morgen früh!"
-},
-{
-"d": "2026-12-13",
-"g": "abend_live",
-"k": "Alle Live-Werte gibt es auf wetter-badko"
-},
-{
-"d": "2026-12-13",
-"g": "r_nass",
-"k": "Tja, "
-},
-{
-"d": "2026-12-13",
-"g": "ueberg_heute2",
-"k": "Was erwartet uns heute? "
-},
-{
-"d": "2026-12-13",
-"g": "tag",
-"k": "Heute lässt sich die Sonne kaum blicken "
-},
-{
-"d": "2026-12-13",
-"g": "alltag",
-"k": "Tipp: Gartenmöbel und Mülltonnen lieber "
-},
-{
-"d": "2026-12-13",
-"g": "verlauf",
-"k": "Der Verlauf: am Morgen %s Grad, mittags "
-},
-{
-"d": "2026-12-13",
-"g": "klima_mild",
-"k": "8 Grad sind einige Grad mehr, als um die"
-},
-{
-"d": "2026-12-13",
-"g": "ueberg_tipp",
-"k": "Bevor ich’s vergesse – mein Tipp: "
-},
-{
-"d": "2026-12-13",
-"g": "tag",
-"k": "Am Montag gibt es Regen bei Höchstwerten"
-},
-{
-"d": "2026-12-13",
-"g": "alltag",
-"k": "Wer viel unterwegs ist: Regenjacke einpa"
-},
-{
-"d": "2026-12-13",
 "g": "mw_ruhig",
 "k": "Den Blick auf morgen gibt’s heute Abend "
 },
@@ -1998,5 +1933,70 @@
 "d": "2026-12-18",
 "g": "bdkng_morgen",
 "k": "Verkehr, Termine und alles Wichtige aus "
+},
+{
+"d": "2026-12-18",
+"g": "abend_gruss",
+"k": "Feierabend im Odenwald – und Zeit für eu"
+},
+{
+"d": "2026-12-18",
+"g": "seit_kalt",
+"k": "Das war der kälteste Tag seit dem 8. Dez"
+},
+{
+"d": "2026-12-18",
+"g": "nacht_trocken",
+"k": "Es bleibt trocken in der Nacht, der Himm"
+},
+{
+"d": "2026-12-18",
+"g": "nacht_temp",
+"k": "In den Tälern sinken die Werte auf 1 bis"
+},
+{
+"d": "2026-12-18",
+"g": "abend_ueberg_nacht",
+"k": "Werfen wir einen Blick auf die Nacht. "
+},
+{
+"d": "2026-12-18",
+"g": "tag",
+"k": "Samstag erwarten wir Regen – die Tempera"
+},
+{
+"d": "2026-12-18",
+"g": "alltag",
+"k": "Den Regenschirm also besser griffbereit "
+},
+{
+"d": "2026-12-18",
+"g": "tag",
+"k": "Sonntag bekommen wir viele Wolken – und "
+},
+{
+"d": "2026-12-18",
+"g": "zuziehen",
+"k": "Später am Tag zieht es zu."
+},
+{
+"d": "2026-12-18",
+"g": "folgen_abend",
+"k": "Fürs Wochenende bestens informiert: Folg"
+},
+{
+"d": "2026-12-18",
+"g": "abend_ende",
+"k": "Das war es für heute von mir."
+},
+{
+"d": "2026-12-18",
+"g": "abend_gute_nacht",
+"k": "Gute Nacht, Odenwald – bis morgen früh!"
+},
+{
+"d": "2026-12-18",
+"g": "abend_live",
+"k": "Die aktuellen Messwerte findet ihr jeder"
 }
 ]
