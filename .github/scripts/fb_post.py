@@ -230,7 +230,7 @@ def load():
     for d in days[:3]:   # Stundenwerte für die Wettergrafiken in den Videos (Station Bad König)
         try: d['stunden'] = stundenwerte(Hh, stunden, d['datum'].isoformat())
         except Exception as e: print('Stundenwerte nicht möglich:', e)
-    morgen_check(days)
+    if MORGEN_CHECK_AN: morgen_check(days)
     sicherheit(days)
     hoehen(days)
     try: days[0]['gestern'] = rueckblick(st)
@@ -243,6 +243,9 @@ def load():
     try: days[0]['himmel'] = himmel(om)
     except Exception as e: print('Himmel nicht möglich:', e)
     return days, warn
+
+
+MORGEN_CHECK_AN = False   # 18.12.2026, 21:39 Kingman: „Morgencheck aus“ (Stundenwerte + Reif-Glätte nach Messung)
 
 
 def morgen_check(days):
@@ -656,7 +659,7 @@ def nebel_live(tal, tag):
         print('Live-Nebel: %d von %d Orten nebelverdächtig (%s) -> %s' % (len(nass), len(orte), ', '.join(nass), tal.get('nebel')))
         # 17.12.2026 Morgen-Check (Kingman): melden Talorte jetzt Frost bei hoher Feuchte, ist Reif-Glätte möglich – auch wenn die Modelle nichts sehen
         reif = [o['name'] for o in orte if o.get('t') is not None and o['t'] <= 0.5 and o['rh'] >= 90 and o.get('el', 999) < 300]
-        if reif and tal.get('glaette', 'keine') == 'keine':
+        if reif and MORGEN_CHECK_AN and tal.get('glaette', 'keine') == 'keine':
             tal['glaette'] = 'reif'; tal['glaette_quelle'] = 'live'
             print('Live-Glätte: Reif möglich (%s)' % ', '.join(reif))
     except Exception as e:
