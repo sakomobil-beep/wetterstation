@@ -54,7 +54,7 @@ def main():
         # 16.12.2026 Live-Abgleich (Kingman): weicht die Messung jetzt um mindestens 1 Grad von der Mischung ab, wird die Abweichung
         # in die nächsten Stunden mitgenommen (kälter, z. B. Kaltluftsee im Tal: hält bis 9 Uhr morgens, dann Abbau; wärmer: klingt nach ~4 h ab).
         try:
-            if o.get('t') is not None and R['t'][0] is not None and (jetzt - dt.datetime.fromisoformat(o.get('zeit') or L['stand'])).total_seconds() <= 45 * 60:
+            if LIVE_ABGLEICH_AN and o.get('t') is not None and R['t'][0] is not None and (jetzt - dt.datetime.fromisoformat(o.get('zeit') or L['stand'])).total_seconds() <= 45 * 60:
                 A = max(-6.0, min(4.0, float(o['t']) - R['t'][0]))
                 if abs(A) >= 1.0:
                     def f(i):

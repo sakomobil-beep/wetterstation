@@ -792,12 +792,16 @@ def nacht_check_push():
     except Exception as e: print('Nacht-Check-Push fehlgeschlagen:', e)
 
 
+LIVE_ABGLEICH_AN = False
+
+
 def live_messung():
     """16.12.2026 (Kingman: „4 Grad angesagt, gemessen schon 1,9“): aktuelle Messwerte der Odenwald-Orte aus data/odenwald-live.json
     (höchstens 45 Minuten alt) -> {Name: (Temperatur, Wind km/h, Wetter-Schlüssel)}; Namen wie in TAELER/HOEHEN."""
     global LIVE_ANKER
     if LIVE_ANKER is not None: return LIVE_ANKER
     LIVE_ANKER = {}
+    if not LIVE_ABGLEICH_AN: return LIVE_ANKER   # 18.12.2026, 21:42 Kingman: „Live-Abgleich auch ausschalten“ – Max wieder wie vor dem 16.12.
     try:
         L = json.load(open(os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'odenwald-live.json'), encoding='utf-8'))
         jetzt = dt.datetime.now(TZ); rueck = {v: k for k, v in WEB_NAMEN.items()}
