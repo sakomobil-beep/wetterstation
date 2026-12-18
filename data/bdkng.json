@@ -1,7 +1,13 @@
 {
- "stand": "2026-12-18T09:51",
+ "stand": "2026-12-18T10:20",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "TERMINE & VERANSTALTUNGEN · Das Wochenende",
+   "url": "https://bdkng.de/termine.html#2026-12-18-termine",
+   "zeit": "2026-12-18T10:00",
+   "rubrik": "termine"
+  },
   {
    "titel": "Feuerwehren der Stadt Bad König",
    "url": "https://bdkng.de/aktuell.html#q-2026-12-18-mo725803354",
@@ -43,12 +49,6 @@
    "url": "https://bdkng.de/verkehr.html#stadtverkehr-543235581",
    "zeit": "2026-12-14T09:20",
    "rubrik": "verkehr"
-  },
-  {
-   "titel": "TERMINE & VERANSTALTUNGEN · Diese Woche",
-   "url": "https://bdkng.de/termine.html#2026-12-14-termine",
-   "zeit": "2026-12-14T09:20",
-   "rubrik": "termine"
   },
   {
    "titel": "Handball: Die Ergebnisse vom Wochenende",
