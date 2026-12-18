@@ -107,10 +107,6 @@
 ],
 "verlauf": [
 {
-"z": "2026-12-17T22:43+01:00",
-"s": "ok"
-},
-{
 "z": "2026-12-17T23:12+01:00",
 "s": "ok"
 },
@@ -297,6 +293,10 @@
 {
 "z": "2026-12-18T21:45+01:00",
 "s": "problem"
+},
+{
+"z": "2026-12-18T22:17+01:00",
+"s": "problem"
 }
 ],
 "texte": {
@@ -354,16 +354,16 @@
 },
 "posts_tag": "2026-12-18",
 "ablaeufe": {
-"n": 550,
+"n": 562,
 "fehler": 3
 },
 "live": {
-"Eigene Station": 5,
-"Odenwald-Orte": 6
+"Eigene Station": 7,
+"Odenwald-Orte": 8
 },
 "offen": [
 "Ablauf „Widget-Daten“ (21:00 Uhr) ist fehlgeschlagen.",
 "Ablauf „Vorhersage lernen“ (20:59 Uhr) ist fehlgeschlagen."
 ],
-"stand": "2026-12-18T21:45+01:00"
+"stand": "2026-12-18T22:17+01:00"
 }
