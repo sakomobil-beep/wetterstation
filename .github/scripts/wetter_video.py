@@ -80,6 +80,9 @@ def wort_tag(d):
     w = wort(d['code'])
     if w == 'Schnee' and d.get('schnee_stufe') == 'flocken': return 'Flocken'   # 24.11.2026: kaum Menge → nur einzelne Flocken
     if w == 'Nieselregen' and stufe(d) == 'regen' and (d.get('regen') or 0) >= 3: return 'Regen'
+    # 18.12.2026 (Kingman: „sagt Regen, obwohl nur einzelne Schauer möglich sind“): Wetterwort folgt der gemeinsamen Einstufung –
+    # Modell-Symbol „Regen“, aber Einstufung nur Schauer/vereinzelt -> „Schauer“ (wenig Menge) statt „nass“
+    if w in ('Regen', 'Nieselregen') and stufe(d) in ('schauer', 'vereinzelt', 'trocken'): return 'Schauer' if stufe(d) != 'trocken' else 'bedeckt'
     return w
 
 
@@ -505,7 +508,8 @@ def alltag(d, wann, rnd):
     L = lage(d); mo = dt.date.today().month; st = stufe(d); opt = []
     trocken = st == 'trocken' and L.get('nebel') in (None, 'keiner')
     if d['boe'] >= 50: opt += ['Tipp: Gartenmöbel und Mülltonnen lieber sichern.', 'Alles, was im Garten locker steht, besser festmachen.']
-    elif st in ('schauer', 'regen') and d['tmax'] > 2: opt += ['Den Regenschirm also besser griffbereit halten.', 'Wer viel unterwegs ist: Regenjacke einpacken.']
+    elif st == 'regen' and d['tmax'] > 2: opt += ['Den Regenschirm also besser griffbereit halten.', 'Wer viel unterwegs ist: Regenjacke einpacken.']
+    elif st == 'schauer' and d['tmax'] > 2: opt += ['Ein kleiner Schirm in der Tasche schadet nicht.', 'Für den Fall der Fälle: Schirm mitnehmen.']   # 18.12.2026: Schauer ≠ Dauerregen
     elif trocken and 9 <= mo <= 11 and d['sonne'] >= 3 and d['tmax'] >= 5: opt += ['Gutes Wetter, um im Garten noch Laub zu rechen.', 'Ein guter Tag für die letzten Gartenarbeiten.']
     elif trocken and 4 <= mo <= 9 and d['sonne'] >= 5 and d['tmax'] >= 15: opt += ['Wäsche draußen trocknen? Heute klappt das prima.', 'Perfekt, um die Wäsche mal draußen aufzuhängen.']
     elif trocken and d['tmax'] <= 3: opt += ['Für den Spaziergang: Mütze und Handschuhe nicht vergessen.', 'Wer rausgeht, packt sich am besten warm ein.']
