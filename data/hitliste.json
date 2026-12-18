@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-18T23:08+01:00",
+ "stand": "2026-12-18T23:55+01:00",
  "datum": "2026-12-18",
  "stationen": 9,
  "waermster": {
@@ -25,7 +25,7 @@
  "orte": {
   "Breuberg": {
    "tmax": 7.0,
-   "tmin": 1.9,
+   "tmin": 1.5,
    "regen": 0,
    "boe": 8.9
   },
@@ -67,7 +67,7 @@
   },
   "Lützelbach": {
    "tmax": 6.1,
-   "tmin": 1.4,
+   "tmin": 1.2,
    "regen": 0,
    "boe": 9.0
   },
