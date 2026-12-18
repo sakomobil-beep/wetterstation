@@ -1444,6 +1444,12 @@ html[data-theme="dark"] .mxk .av{background-color:#24324a}
 .pol table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px}
 .pol td,.pol th{padding:4px 3px;text-align:center}.pol th{font-size:11px;color:var(--muted);font-weight:600}.pol td:first-child,.pol th:first-child{text-align:left}
 .pst{display:inline-block;min-width:42px;padding:2px 5px;border-radius:6px;font-weight:600;font-size:11.5px}
+.him-b{display:flex;gap:3px;margin:10px 0 3px}.him-b>div{flex:1;text-align:center;font-size:10.5px;color:var(--muted)}.him-b span{display:block;height:20px;border-radius:4px;margin-bottom:3px}
+.him-l{font-size:11px;color:var(--muted)}
+.him-r svg{width:15px;height:15px;vertical-align:-2px;margin-right:3px}
+.him-r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.him-r>div{background:var(--bg,#f6f1ea);border-radius:10px;padding:6px 9px;font-size:12px;color:var(--muted)}.him-r b{display:block;color:var(--ink);font-size:13px}
+.him-e{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--ink)}.him-e li{margin:2px 0}
+.hdot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:0}
 @media (min-width:761px){
  .dcol>.outlook2 .tvcol{display:flex;flex-direction:column;gap:12px}
  .dcol>.outlook2 .tvcol>.tvbtn.tvbig{flex:none;flex-direction:row;text-align:left;justify-content:flex-start;padding:12px 16px;gap:14px}
@@ -1536,7 +1542,30 @@ document.addEventListener('DOMContentLoaded',function(){
    $('polTab').innerHTML='<table><tr><th></th><th>heute</th><th>morgen</th><th>überm.</th></tr>'+an.map(function(p){return '<tr><td>'+p.name+'</td><td>'+st(p.heute)+'</td><td>'+st(p.morgen)+'</td><td>'+st(p.uebermorgen)+'</td></tr>'}).join('')+'</table>'}
   $('polQ').textContent='Quelle: DWD-Pollenflug-Gefahrenindex · Stand '+(P.stand||'').replace(/^(\d{4})-(\d\d)-(\d\d)/,'$3.$2.$1');
  }).catch(function(){$('polT').textContent='Pollendaten gerade nicht abrufbar'})}
- function los(){if(!$('tvInfo'))return;if($('klsBox')){kls();setInterval(kls,600000)}pol();setInterval(pol,3600000)}   /* 18.12.2026: Kaltluftsee-Kasten entfernt (Kingman) */
+ /* 18.12.2026 (Kingman): Sternenhimmel-Ampel – Wolken aus data/odenwald-stunden.json (Bad König), Mond wie „Sonne und Mond“, Planeten/Ereignisse aus data/himmel.json */
+ function him(){Promise.all([fetch('data/odenwald-stunden.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}),fetch('data/himmel.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).catch(function(){return {}})]).then(function(a){
+  var S=a[0],H=a[1]||{},o=(S.orte||{})['Bad König'];if(!o)throw 0;
+  var jetzt=new Date(),basis=new Date(jetzt.getFullYear(),jetzt.getMonth(),jetzt.getDate()-(jetzt.getHours()<7?1:0),21);
+  var std=[],klar=0,luck=0;
+  for(var h=0;h<10;h++){var t=new Date(basis.getTime()+h*36e5);var iso=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)+'T'+('0'+t.getHours()).slice(-2)+':00';
+   var i=(S.zeiten||[]).indexOf(iso);if(i<0)continue;var w=o.wx[i];var k=w==='klar'?'g':w==='wolkig'?'y':'r';if(k==='g')klar++;if(k==='y')luck++;std.push([t.getHours(),k])}
+  if(!std.length)throw 0;
+  var mi=moonIllum(new Date(basis.getTime()+2*36e5)),mf=mi.fraction;
+  var mtA=moonTimes(new Date(basis.getFullYear(),basis.getMonth(),basis.getDate()),CONFIG.lat,CONFIG.lon),mtB=moonTimes(new Date(basis.getFullYear(),basis.getMonth(),basis.getDate()+1),CONFIG.lat,CONFIG.lon);
+  var unter=[mtA.set,mtB.set].filter(function(d){return d&&d>basis})[0],auf=[mtA.rise,mtB.rise].filter(function(d){return d&&d>basis})[0];
+  var hell=mf>=0.5;var farbe,T,Ssatz;
+  if(klar>=4&&!(hell&&!unter)){farbe='#1f9d55';T='Gute Sicht heute Nacht'}else if(klar>=2||luck+klar>=4){farbe='#d39b22';T='Zeitweise Lücken'}else{farbe='#d94a5c';T='Eher nichts zu sehen'}
+  var erst=std.findIndex(function(x){return x[1]!=='r'});
+  Ssatz=(klar+luck===0?'Die ganze Nacht dicht bewölkt.':erst>0?'Bis etwa '+std[erst][0]+' Uhr bedeckt, danach '+(klar>=2?'teils klar.':'nur einzelne Lücken.'):klar>=4?'Über weite Strecken klar.':'Wechselnd bewölkt mit Lücken.');
+  if(hell)Ssatz+=' Der helle Mond ('+Math.round(mf*100)+' %) stört'+(unter?' bis zum Untergang um '+hhmm(unter)+' Uhr.':' die ganze Nacht.');else if(mf<0.15)Ssatz+=' Kaum Mondlicht – gut für schwache Sterne.';
+  $('himT').innerHTML='<span class="hdot" style="background:'+farbe+'"></span>'+T;$('himS').textContent=Ssatz;
+  var F={g:'#1f9d55',y:'#d39b22',r:'#a3324a'};$('himB').innerHTML=std.map(function(x){return '<div><span style="background:'+F[x[1]]+'"></span>'+x[0]+'</div>'}).join('');
+  var P=(H.planeten||[]),pa=P.filter(function(p){return p.abends}),pm=P.filter(function(p){return !p.abends});
+  var pt=pa.length?pa.map(function(p){return p.name+' im '+p.richtung}).join(', '):'abends keine hellen';
+  $('himR').innerHTML='<div>'+moonPhaseIcon(mi.phase)+' Mond<b>'+Math.round(mf*100)+' %, '+moonPhaseName(mi.phase)+'</b>'+(unter?'Untergang '+hhmm(unter):auf?'Aufgang '+hhmm(auf):'')+'</div><div>🪐 Planeten am Abend<b>'+pt+'</b>'+(pm.length?'morgens: '+pm.map(function(p){return p.name}).join(', '):'')+'</div>';
+  $('himE').innerHTML=(H.ereignisse||[]).map(function(e){var d=e.datum.split('-');return '<li>'+e.ic+' <b>'+d[2]+'.'+d[1]+'.:</b> '+e.name+' – '+e.info+'</li>'}).join('');
+ }).catch(function(){$('himT').textContent='Himmelsdaten gerade nicht abrufbar'})}
+ function los(){if(!$('tvInfo'))return;if($('klsBox')){kls();setInterval(kls,600000)}pol();setInterval(pol,3600000);if($('himBox')){him();setInterval(him,1800000)}}   /* 18.12.2026: Kaltluftsee-Kasten entfernt (Kingman) */
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',los);else los();
 })();
 </script>
@@ -1882,6 +1911,7 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
     <!-- 17.12.2026 (Kingman): freier Platz unter den Videokacheln – Pollenflug (Kaltluftsee am 18.12.2026 wieder entfernt) -->
     <div class="tvinfo" id="tvInfo">
       <div class="tvk pol" id="polBox"><div class="label">Pollenflug · Rhein-Main · DWD</div><div class="kls-t" id="polT">Wird geladen …</div><div class="kls-s" id="polS"></div><div id="polTab"></div><div class="kls-n" id="polQ"></div></div>
+      <div class="tvk him" id="himBox"><div class="label">Sternenhimmel heute Nacht · Bad König</div><div class="kls-t" id="himT">Wird geladen …</div><div class="kls-s" id="himS"></div><div class="him-b" id="himB"></div><div class="him-l">grün klar · gelb Lücken · rot bedeckt</div><div class="him-r" id="himR"></div><ul class="him-e" id="himE"></ul></div>
     </div>
     </div>
     <a class="fbfollow" href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#fff" d="M14 8V6.2c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10.5 3.6 10.5 6v2H8v3h2.5v11h3.5V11h2.6l.4-3z"/></svg><span><b>Folge uns auf Facebook</b><small>Max' Wettervideo jeden Morgen &amp; Unwetterwarnungen sofort</small></span></a>
@@ -2637,7 +2667,7 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
 
   <p class="foot" id="ortLinks">Wetter im Odenwald, live gemessen: <a href="michelstadt.html">Michelstadt</a> · <a href="hoechst.html">Höchst</a> · <a href="breuberg.html">Breuberg</a> · <a href="mossautal.html">Mossautal</a> · <a href="oberzent.html">Oberzent</a> · <a href="reichelsheim.html">Reichelsheim</a> · <a href="brombachtal.html">Brombachtal</a> · <a href="luetzelbach.html">Lützelbach</a></p>
   <!-- SEO-JETZT ANFANG --><p class="foot" id="seoJetzt" data-std="18.12.2026 22">Aktuell in Bad König (eigene Station, 22:00 Uhr): 3,1 °C, 94 % Luftfeuchte, windstill, Luftdruck 1003 hPa, Regen heute 0,0 l/m².</p><!-- SEO-JETZT ENDE -->
-  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 18.12.2026, 21:49 Uhr</span></p>
+  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 18.12.2026, 22:04 Uhr</span></p>
 
 </div>
 
