@@ -60,6 +60,16 @@
 },
 "meldungen": [
 {
+"z": "2026-12-18T19:42+01:00",
+"text": "KI-Textprüfung Abendpost: Der Text sagt \"Bodenfrost möglich\" für die heutige Nacht, aber die Vorhersage für die Täler zeigt keinen Frost (tmin = 3 °C, frost_min = 3 °C), sodass Frost unwahrscheinlich ist.",
+"status": "hinweis"
+},
+{
+"z": "2026-12-18T19:42+01:00",
+"text": "KI-Textprüfung Abendvideo: Der Text sagt, in den Tälern sinken die Werte auf 0 bis 1 °C, aber die Daten zeigen einen Tmin von 3 °C (Tmax 7 °C).; Der Text behauptet, stellenweise geht es bis an den Gefrierpunkt, jedoch liegen alle gemessenen Tmin‑Werte über 0 °C.",
+"status": "hinweis"
+},
+{
 "z": "2026-12-18T08:12+01:00",
 "text": "KI-Textprüfung Morgenvideo: Der Text nennt ein Regenrisiko von bis zu 49 % am Nachmittag, die Daten zeigen jedoch maximal 20 % (rp_nm = 20) – das ist ein Widerspruch.; Der Text sagt, es gebe nachmittags Schauer bei 7 °C, aber die Messwerte für den Nachmittag (16 Uhr) zeigen 5,1 °C und kein Regenrisiko (rp = 0).",
 "status": "hinweis"
@@ -86,10 +96,6 @@
 }
 ],
 "verlauf": [
-{
-"z": "2026-12-17T19:42+01:00",
-"s": "ok"
-},
 {
 "z": "2026-12-17T20:12+01:00",
 "s": "ok"
@@ -277,6 +283,10 @@
 {
 "z": "2026-12-18T18:42+01:00",
 "s": "ok"
+},
+{
+"z": "2026-12-18T19:42+01:00",
+"s": "ok"
 }
 ],
 "texte": {
@@ -307,6 +317,26 @@
 "z": "2026-12-18T12:42+01:00",
 "modell": "Gemini gemini-3.5-flash-lite",
 "fehler": []
+},
+"Abendvideo": {
+"z": "2026-12-18T19:42+01:00",
+"modell": "gpt-oss-120b",
+"fehler": [
+"Der Text sagt, in den Tälern sinken die Werte auf 0 bis 1 °C, aber die Daten zeigen einen Tmin von 3 °C (Tmax 7 °C).",
+"Der Text behauptet, stellenweise geht es bis an den Gefrierpunkt, jedoch liegen alle gemessenen Tmin‑Werte über 0 °C."
+]
+},
+"Abendpost": {
+"z": "2026-12-18T19:42+01:00",
+"modell": "gpt-oss-120b",
+"fehler": [
+"Der Text sagt \"Bodenfrost möglich\" für die heutige Nacht, aber die Vorhersage für die Täler zeigt keinen Frost (tmin = 3 °C, frost_min = 3 °C), sodass Frost unwahrscheinlich ist."
+]
+},
+"Abend-Story": {
+"z": "2026-12-18T19:42+01:00",
+"modell": "Gemini gemini-3.5-flash-lite",
+"fehler": []
 }
 },
 "posts": {
@@ -316,13 +346,13 @@
 },
 "posts_tag": "2026-12-18",
 "ablaeufe": {
-"n": 541,
+"n": 539,
 "fehler": 0
 },
 "live": {
 "Eigene Station": 2,
-"Odenwald-Orte": 3
+"Odenwald-Orte": 2
 },
 "offen": [],
-"stand": "2026-12-18T18:42+01:00"
+"stand": "2026-12-18T19:42+01:00"
 }
