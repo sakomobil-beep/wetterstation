@@ -1,16 +1,6 @@
 [
 {
 "d": "2026-12-13",
-"g": "alltag",
-"k": "Wer viel unterwegs ist: Regenjacke einpa"
-},
-{
-"d": "2026-12-13",
-"g": "mw_ruhig",
-"k": "Den Blick auf morgen gibt’s heute Abend "
-},
-{
-"d": "2026-12-13",
 "g": "frage",
 "k": "Regnet es bei euch schon? Schreibt mir e"
 },
@@ -1936,33 +1926,53 @@
 },
 {
 "d": "2026-12-18",
-"g": "abend_gruss",
-"k": "Feierabend im Odenwald – und Zeit für eu"
+"g": "r_nass",
+"k": "Na ja, "
 },
 {
 "d": "2026-12-18",
-"g": "seit_kalt",
-"k": "Das war der kälteste Tag seit dem 8. Dez"
-},
-{
-"d": "2026-12-18",
-"g": "nacht_trocken",
-"k": "Es bleibt trocken in der Nacht, der Himm"
-},
-{
-"d": "2026-12-18",
-"g": "nacht_temp",
-"k": "In den Tälern sinken die Werte auf 1 bis"
-},
-{
-"d": "2026-12-18",
-"g": "abend_ueberg_nacht",
-"k": "Werfen wir einen Blick auf die Nacht. "
+"g": "ueberg_heute2",
+"k": "Schauen wir, was der Tag bringt. "
 },
 {
 "d": "2026-12-18",
 "g": "tag",
-"k": "Samstag erwarten wir Regen – die Tempera"
+"k": "Heute heißt es Jacke an – Regen, und nur"
+},
+{
+"d": "2026-12-18",
+"g": "schauerzeit",
+"k": "Schauer gibt es am ehesten am Nachmittag"
+},
+{
+"d": "2026-12-18",
+"g": "alltag",
+"k": "Wer viel unterwegs ist: Regenjacke einpa"
+},
+{
+"d": "2026-12-18",
+"g": "verlauf",
+"k": "Der Verlauf: am Morgen %s Grad, mittags "
+},
+{
+"d": "2026-12-18",
+"g": "wind_leicht",
+"k": "Der Wind ist heute zu spüren, in Böen um"
+},
+{
+"d": "2026-12-18",
+"g": "gestern_kaelter",
+"k": "Bei der Temperatur geht es gegenüber ges"
+},
+{
+"d": "2026-12-18",
+"g": "ueberg_tipp",
+"k": "Und jetzt mein Tipp: "
+},
+{
+"d": "2026-12-18",
+"g": "tag",
+"k": "Am Samstag bekommen wir Regen – und um d"
 },
 {
 "d": "2026-12-18",
@@ -1971,32 +1981,22 @@
 },
 {
 "d": "2026-12-18",
-"g": "tag",
-"k": "Sonntag bekommen wir viele Wolken – und "
+"g": "mw_ruhig",
+"k": "Und wie’s morgen weitergeht, erfahrt ihr"
 },
 {
 "d": "2026-12-18",
-"g": "zuziehen",
-"k": "Später am Tag zieht es zu."
+"g": "frage",
+"k": "Was habt ihr am Wochenende vor? Schreibt"
 },
 {
 "d": "2026-12-18",
-"g": "folgen_abend",
-"k": "Fürs Wochenende bestens informiert: Folg"
+"g": "folgen",
+"k": "Bevor’s ins Wochenende geht: Folgt uns, "
 },
 {
 "d": "2026-12-18",
-"g": "abend_ende",
-"k": "Das war es für heute von mir."
-},
-{
-"d": "2026-12-18",
-"g": "abend_gute_nacht",
-"k": "Gute Nacht, Odenwald – bis morgen früh!"
-},
-{
-"d": "2026-12-18",
-"g": "abend_live",
-"k": "Die aktuellen Messwerte findet ihr jeder"
+"g": "bdkng_morgen",
+"k": "Verkehr, Termine und alles Wichtige aus "
 }
 ]
