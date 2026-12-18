@@ -202,9 +202,24 @@
 {
 "z": "2026-12-18T06:42+01:00",
 "s": "ok"
+},
+{
+"z": "2026-12-18T07:42+01:00",
+"s": "ok"
 }
 ],
-"texte": {},
+"texte": {
+"Morgenvideo": {
+"z": "2026-12-18T07:42+01:00",
+"modell": "gpt-oss-120b",
+"fehler": []
+},
+"Morgen-Story": {
+"z": "2026-12-18T07:42+01:00",
+"modell": "Gemini gemini-3.5-flash-lite",
+"fehler": []
+}
+},
 "posts": {
 "7": "wartet",
 "12": "wartet",
@@ -212,7 +227,7 @@
 },
 "posts_tag": "2026-12-18",
 "ablaeufe": {
-"n": 557,
+"n": 566,
 "fehler": 0
 },
 "live": {
@@ -220,5 +235,5 @@
 "Odenwald-Orte": 3
 },
 "offen": [],
-"stand": "2026-12-18T06:42+01:00"
+"stand": "2026-12-18T07:42+01:00"
 }
