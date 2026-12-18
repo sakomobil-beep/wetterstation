@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-18T08:23+01:00",
+ "stand": "2026-12-18T09:08+01:00",
  "datum": "2026-12-18",
  "stationen": 9,
  "waermster": {
@@ -27,7 +27,7 @@
    "tmax": 4.5,
    "tmin": 2.5,
    "regen": 0,
-   "boe": 4.2
+   "boe": 6.8
   },
   "Höchst": {
    "tmax": 1.9,
@@ -49,7 +49,7 @@
   },
   "Oberzent": {
    "tmax": 7.0,
-   "tmin": 5.0,
+   "tmin": 4.6,
    "regen": 0,
    "boe": 5.5
   },
@@ -60,7 +60,7 @@
    "boe": 3.6
   },
   "Brombachtal": {
-   "tmax": 2.6,
+   "tmax": 2.8,
    "tmin": 1.5,
    "regen": 0,
    "boe": 0
@@ -69,7 +69,7 @@
    "tmax": 3.8,
    "tmin": 2.4,
    "regen": 0,
-   "boe": 8.3
+   "boe": 9.0
   },
   "Bad König": {
    "tmax": 4.3,
