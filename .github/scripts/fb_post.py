@@ -747,6 +747,7 @@ LIVE_ANKER = None
 NACHT_EXTRA = {}
 NACHT_HAETTE = {}   # 18.12.2026: was der Nacht-Check heute gesagt hätte (Kingman: „heute weglassen, morgen gucken“)
 NACHT_CHECK_PAUSE = dt.date(2026, 12, 18)
+NACHT_CHECK_AN = False   # 18.12.2026, 21:36 Kingman: „Nacht-Check aus“ – wird nur noch gerechnet und gemerkt (check_haette), nicht angewendet
 # 18.12.2026 Kaltluftsee prozentual (Rückrechnung 33 Nächte: mittl. Fehler 1,05 -> 0,92 Grad): Talorte bekommen p × −3 Grad,
 # p nach Wolken/Wind der Nacht in Bad König (Modellmischung 20–8 Uhr): <40 %% Wolken & <8 km/h 70 %%, <70 %% & <12 km/h 40 %%, sonst 10 %%
 KLS_VOLL = 0.0   # 18.12.2026, 21:26 Kingman: „lass den Kaltluftsee raus als Berechnung“ (Nacht 18./19.: ~1 Grad zu kalt) – vorher −3.0
@@ -864,7 +865,7 @@ def nacht_kratzen(days):
                         # Nebel/tiefe Wolke und bremst die Abkühlung -> nur halber Zuschlag
                         rh_ = lv[4] if len(lv) > 4 else None
                         if rh_ is not None and rh_ >= 95: extra *= 0.5
-                        if extra <= -0.5 and NACHT_CHECK_PAUSE == jetzt.date():
+                        if extra <= -0.5 and (NACHT_CHECK_PAUSE == jetzt.date() or not NACHT_CHECK_AN):
                             print('Nacht-Check PAUSE (nur gemerkt) %s: %+.1f Grad' % (o[0], extra)); NACHT_HAETTE[o[0]] = extra
                         elif extra <= -0.5:
                             print('Nacht-Check %s: %.1f Grad/h, Wind %.0f km/h, Feuchte %s %% -> %+.1f Grad Zuschlag' % (o[0], tr[0], tr[1], rh_, extra))
