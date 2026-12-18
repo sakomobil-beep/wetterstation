@@ -107,10 +107,6 @@
 ],
 "verlauf": [
 {
-"z": "2026-12-18T00:12+01:00",
-"s": "ok"
-},
-{
 "z": "2026-12-18T00:43+01:00",
 "s": "ok"
 },
@@ -297,64 +293,21 @@
 {
 "z": "2026-12-18T23:42+01:00",
 "s": "ok"
+},
+{
+"z": "2026-12-19T00:12+01:00",
+"s": "ok"
 }
 ],
-"texte": {
-"Morgenvideo": {
-"z": "2026-12-18T08:12+01:00",
-"modell": "gpt-oss-120b",
-"fehler": [
-"Der Text nennt ein Regenrisiko von bis zu 49 % am Nachmittag, die Daten zeigen jedoch maximal 20 % (rp_nm = 20) – das ist ein Widerspruch.",
-"Der Text sagt, es gebe nachmittags Schauer bei 7 °C, aber die Messwerte für den Nachmittag (16 Uhr) zeigen 5,1 °C und kein Regenrisiko (rp = 0)."
-]
-},
-"Morgen-Story": {
-"z": "2026-12-18T08:42+01:00",
-"modell": "Gemini gemini-3.5-flash-lite",
-"fehler": []
-},
-"Mittagspost": {
-"z": "2026-12-18T13:12+01:00",
-"modell": "gpt-oss-120b",
-"fehler": []
-},
-"Mittagsbild": {
-"z": "2026-12-18T12:42+01:00",
-"modell": "gpt-oss-120b",
-"fehler": []
-},
-"Mittags-Story": {
-"z": "2026-12-18T12:42+01:00",
-"modell": "Gemini gemini-3.5-flash-lite",
-"fehler": []
-},
-"Abendvideo": {
-"z": "2026-12-18T19:42+01:00",
-"modell": "gpt-oss-120b",
-"fehler": [
-"Der Text sagt, in den Tälern sinken die Werte auf 0 bis 1 °C, aber die Daten zeigen einen Tmin von 3 °C (Tmax 7 °C).",
-"Der Text behauptet, stellenweise geht es bis an den Gefrierpunkt, jedoch liegen alle gemessenen Tmin‑Werte über 0 °C."
-]
-},
-"Abendpost": {
-"z": "2026-12-18T21:42+01:00",
-"modell": "gpt-oss-120b",
-"fehler": []
-},
-"Abend-Story": {
-"z": "2026-12-18T21:42+01:00",
-"modell": "Gemini gemini-3.5-flash-lite",
-"fehler": []
-}
-},
+"texte": {},
 "posts": {
-"7": "ok",
-"12": "ok",
-"19": "ok"
+"7": "wartet",
+"12": "wartet",
+"19": "wartet"
 },
-"posts_tag": "2026-12-18",
+"posts_tag": "2026-12-19",
 "ablaeufe": {
-"n": 555,
+"n": 557,
 "fehler": 3
 },
 "live": {
@@ -362,5 +315,5 @@
 "Odenwald-Orte": 3
 },
 "offen": [],
-"stand": "2026-12-18T23:42+01:00"
+"stand": "2026-12-19T00:12+01:00"
 }
