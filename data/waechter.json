@@ -182,6 +182,10 @@
 {
 "z": "2026-12-18T04:12+01:00",
 "s": "ok"
+},
+{
+"z": "2026-12-18T04:42+01:00",
+"s": "ok"
 }
 ],
 "texte": {},
@@ -196,9 +200,9 @@
 "fehler": 0
 },
 "live": {
-"Eigene Station": 2,
-"Odenwald-Orte": 3
+"Eigene Station": 1,
+"Odenwald-Orte": 1
 },
 "offen": [],
-"stand": "2026-12-18T04:12+01:00"
+"stand": "2026-12-18T04:42+01:00"
 }
