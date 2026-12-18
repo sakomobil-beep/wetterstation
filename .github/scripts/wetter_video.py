@@ -642,7 +642,7 @@ def nacht_text(a, b, rnd):
                                               'In den Tälern kühlt es ab %s.' % tw], tage=3)
         if H is not None and H != lo: s += ' Auf den Höhen sind es %s Grad.' % zahl(H)
         if hi is not None and hi < 0: s += ' Es gibt also verbreitet Frost.'
-        elif lo < 0: s += ' Stellenweise gibt es leichten Frost.'
+        elif lo <= -1: s += ' Stellenweise gibt es leichten Frost.'   # 18.12.2026: nur wenn sicher unter 0 (17./18.: −1 gesagt, 0,7 gemessen)
         elif lo == 0: s += ' Stellenweise geht es bis an den Gefrierpunkt.'
         elif lo <= 3 and wo <= 30: s += ' Bei klarem Himmel ist Bodenfrost möglich.'   # 07.12.2026 (Wortschatz 1)
     s += winter_saetze(b, 'Morgen', rnd)

@@ -792,7 +792,7 @@ def live_messung():
         for o in (L.get('orte') or []) + (L.get('extra') or []):
             try:
                 if o.get('t') is None or (jetzt - dt.datetime.fromisoformat(o.get('zeit') or L['stand'])).total_seconds() > 45 * 60: continue
-                LIVE_ANKER[rueck.get(o['name'], o['name'])] = (float(o['t']), o.get('w'), o.get('wx'), abkuehl_trend(o['name'], jetzt))
+                LIVE_ANKER[rueck.get(o['name'], o['name'])] = (float(o['t']), o.get('w'), o.get('wx'), abkuehl_trend(o['name'], jetzt), o.get('rh'))
             except Exception: pass
     except Exception as e:
         print('Live-Abgleich: keine Messwerte –', e)
@@ -852,8 +852,12 @@ def nacht_kratzen(days):
                             if sw1 and T[k_] >= jk: mm.append(mx1 / sw1)
                         modell_fall = max(0.0, mx0 / sw0 - min(mm)) if mm else 0.0
                         extra = -min(4.0, max(0.0, -tr[0] * 2.5 - modell_fall))
+                        # 18.12.2026 (Nachtbilanz 17./18.: Höchst/Bad König/Lützelbach 0,8–1,7 Grad zu kalt): ab 95 % Feuchte bildet sich meist
+                        # Nebel/tiefe Wolke und bremst die Abkühlung -> nur halber Zuschlag
+                        rh_ = lv[4] if len(lv) > 4 else None
+                        if rh_ is not None and rh_ >= 95: extra *= 0.5
                         if extra <= -0.5:
-                            print('Nacht-Check %s: %.1f Grad/h, Wind %.0f km/h -> %+.1f Grad Zuschlag' % (o[0], tr[0], tr[1], extra))
+                            print('Nacht-Check %s: %.1f Grad/h, Wind %.0f km/h, Feuchte %s %% -> %+.1f Grad Zuschlag' % (o[0], tr[0], tr[1], rh_, extra))
                             NACHT_EXTRA[o[0]] = extra; ex = extra
             def ank(k_):
                 if ex:   # Zuschlag baut sich über ~3 h auf
@@ -899,6 +903,16 @@ def nacht_kratzen(days):
                 if anker <= -1.5 and lv and (lv[1] or 0) <= 3 and o[0] not in [h[0] for h in HOEHEN]:
                     orte[o[0]]['wolken'] = min(orte[o[0]]['wolken'] if orte[o[0]]['wolken'] is not None else 100, 30); d['nacht_klar'] = True
         if len(orte) < 4: continue
+        # 18.12.2026 (Nachtbilanz 17./18.: Brombachtal, Michelstadt, Reichelsheim, Mossautal 1,2–2,5 Grad zu warm, weil der Nacht-Check
+        # dort nicht griff): erkennt der Check in einem Teil der Täler einen Kaltluftsee, werden die übrigen Talorte mit dem halben
+        # mittleren Zuschlag abgesenkt (nicht unter den kältesten korrigierten Ort)
+        mit = [v['trend'] for k, v in orte.items() if v.get('trend') and k not in hoehen_n]
+        if mit:
+            z_ = 0.5 * sum(mit) / len(mit); kalt_ = min(v['tmin'] for k, v in orte.items() if v.get('trend') and k not in hoehen_n)
+            for k, v in orte.items():
+                if k in hoehen_n or v.get('trend'): continue
+                neu_ = max(kalt_, round(v['tmin'] + z_))
+                if neu_ < v['tmin']: print('Nacht-Check mitgezogen %s: %d -> %d Grad' % (k, v['tmin'], neu_)); v['tmin'] = neu_; v['mit'] = round(z_, 1)
         tal = {k: v for k, v in orte.items() if k not in hoehen_n}; hoch = {k: v for k, v in orte.items() if k in hoehen_n}
         # Ort kratzt nur, wenn auch sein Tiefstwert auf der Karte dazu passt (<= 0 Grad, oder <= 2 Grad in klarer Nacht)
         kr = [k for k, v in orte.items() if v['kratzen_p'] >= 50 and (v['tmin'] <= 0 or (v['tmin'] <= 2 and (v['wolken'] if v['wolken'] is not None else 100) <= 40))]
@@ -1564,7 +1578,7 @@ def text_abend(paar, wochenende, warn, rest=()):
         tal_txt, kalt = 'in den Tälern %d bis %d °C' % (round(lo_), round(hi_)), round(lo_)
     else:
         tal_txt, kalt = 'in den Tälern um %d °C' % a['tmin'], a['tmin']
-    zeilen.append('🌃 Heute Nacht: %s%s%s.' % (tal_txt, (' – Frost!' if a['tmin'] <= 0 else ' – stellenweise leichter Frost') if kalt <= 0 else ', Bodenfrost möglich' if kalt <= 3 and a.get('nacht_klar') else '',
+    zeilen.append('🌃 Heute Nacht: %s%s%s.' % (tal_txt, (' – Frost!' if a['tmin'] <= 0 else ' – stellenweise leichter Frost') if kalt <= -1 else ', Bodenfrost möglich' if kalt <= 3 and a.get('nacht_klar') else '',
                   (', auf den Höhen um %d °C' % a['hoch']['tmin']) if a.get('hoch') else ''))
     zeilen.append('')
     for name, d in ((('Samstag', a), ('Sonntag', b)) if wochenende else (('Morgen', a),)):
@@ -1592,6 +1606,9 @@ def nacht_merken(days, now):
         morgen = now.date() + dt.timedelta(days=1)
         d = next((x for x in days if x['datum'] == morgen), None)
         orte = ((d or {}).get('nacht') or {}).get('orte') or {}
+        alt_ = T.get(morgen.isoformat())
+        if alt_ and alt_.get('am', '')[:10] == now.date().isoformat() and int(alt_['am'][11:13]) >= 19:
+            print('Nachtbilanz: Abendwerte von %s bleiben (gepostet), spätere Läufe überschreiben nicht' % alt_['am'][11:16]); orte = {}
         if orte:
             T[morgen.isoformat()] = {'am': now.isoformat(timespec='minutes'), 'orte': {WEB_NAMEN.get(k, k): {'tmin': v['tmin'], 'trend': v.get('trend')} for k, v in orte.items()}}
         grenze = (now.date() - dt.timedelta(days=60)).isoformat()
