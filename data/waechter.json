@@ -253,6 +253,10 @@
 {
 "z": "2026-12-18T09:12+01:00",
 "s": "ok"
+},
+{
+"z": "2026-12-18T09:37+01:00",
+"s": "ok"
 }
 ],
 "texte": {
@@ -277,13 +281,13 @@
 },
 "posts_tag": "2026-12-18",
 "ablaeufe": {
-"n": 577,
+"n": 567,
 "fehler": 0
 },
 "live": {
-"Eigene Station": 2,
-"Odenwald-Orte": 3
+"Eigene Station": 7,
+"Odenwald-Orte": 7
 },
 "offen": [],
-"stand": "2026-12-18T09:12+01:00"
+"stand": "2026-12-18T09:37+01:00"
 }
