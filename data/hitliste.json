@@ -1,81 +1,81 @@
 {
- "stand": "2026-12-18T23:55+01:00",
- "datum": "2026-12-18",
+ "stand": "2026-12-19T03:00+01:00",
+ "datum": "2026-12-19",
  "stationen": 9,
  "waermster": {
-  "ort": "Breuberg",
-  "wert": 7.0
+  "ort": "Michelstadt",
+  "wert": 4.5
  },
  "kaeltester": {
   "ort": "Höchst",
-  "wert": 0.7
+  "wert": 0.0
  },
  "nassester": {
   "ort": "Breuberg",
   "wert": 0
  },
  "windigster": {
-  "ort": "Brombachtal",
-  "wert": 12.2
+  "ort": "Oberzent",
+  "wert": 11.1
  },
  "nacht": {
   "ort": "Höchst",
-  "wert": 0.7
+  "wert": 0.0
  },
  "orte": {
   "Breuberg": {
-   "tmax": 7.0,
-   "tmin": 1.5,
+   "tmax": 2.1,
+   "tmin": 0.8,
    "regen": 0,
-   "boe": 8.9
+   "boe": 0
   },
   "Höchst": {
-   "tmax": 6.9,
-   "tmin": 0.7,
+   "tmax": 1.5,
+   "tmin": 0.0,
    "regen": 0,
-   "boe": 5.5
+   "boe": 0
   },
   "Michelstadt": {
-   "tmax": 6.8,
-   "tmin": 2.5,
+   "tmax": 4.5,
+   "tmin": 2.3,
    "regen": 0,
-   "boe": 9.7
+   "boe": 0
   },
   "Mossautal": {
-   "tmax": 6.4,
-   "tmin": 1.9,
+   "tmax": 3.6,
+   "tmin": 2.3,
    "regen": 0,
-   "boe": 10.8
+   "boe": 7.2
   },
   "Oberzent": {
-   "tmax": 7.0,
-   "tmin": 2.3,
+   "tmax": 3.7,
+   "tmin": 2.8,
    "regen": 0,
    "boe": 11.1
   },
   "Reichelsheim": {
-   "tmax": 6.0,
-   "tmin": 1.4,
+   "tmax": 4.0,
+   "tmin": 2.3,
    "regen": 0,
-   "boe": 3.6
+   "boe": 0
   },
   "Brombachtal": {
-   "tmax": 6.8,
-   "tmin": 1.3,
+   "tmax": 2.6,
+   "tmin": 1.7,
    "regen": 0,
-   "boe": 12.2
+   "boe": 0
   },
   "Lützelbach": {
-   "tmax": 6.1,
-   "tmin": 1.2,
-   "regen": 0,
-   "boe": 9.0
-  },
-  "Bad König": {
-   "tmax": 6.3,
+   "tmax": 2.4,
    "tmin": 1.3,
    "regen": 0,
-   "boe": 6.8
+   "boe": 2.5
+  },
+  "Bad König": {
+   "tmax": 2.2,
+   "tmin": 0.7,
+   "regen": 0,
+   "boe": 0
   }
  }
 }
