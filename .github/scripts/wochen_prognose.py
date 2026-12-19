@@ -7,7 +7,7 @@ Gepostet wird von fb_senden.py wochenprognose (Facebook, Instagram; Threads seit
 Sicherheit (Kingman: „ab dem 2., 3. Tag ist es ja nur noch geraten“) – drei Stufen, im Bild als Punkte:
   ●●● Mo/Di und ●●○ Mi/Do: Werte und Regen-Einstufung aus derselben Grundlage wie Max und die Beiträge (fb_post.load():
       Stationskorrektur + gemeinsame Niederschlags-Einstufung der Odenwald-Orte × Modelle) – damit nichts widersprüchlich ist.
-  ●○○ Fr–So = TENDENZ: Temperatur als Spanne aus drei Modellen (DWD ICON, ECMWF, GFS), Wetter nur grob
+  ●○○ Fr–So = TENDENZ: Temperatur als Spanne aus drei Modellen (UKMO, ECMWF-KI, ICON global – seit 19.12.2026), Wetter nur grob
       („wechselhaft & nass“ …), „stürmisch möglich“ wenn mind. ein Modell Böen ≥ 55 km/h rechnet.
 Frost nur, wenn der Tiefstwert der gemeinsamen Grundlage ≤ 0 °C ist; Schnee nur nach der gemeinsamen Einstufung.
 Gerendert mit Chrome (headless) aus HTML – Hintergrund vorschau.jpg (Gemälde Schlossplatz), Max = max-kopf.png.
@@ -28,7 +28,7 @@ NASS = ('schauer', 'regen', 'gewitter')
 def modelle(start, ende):
     """Tageswerte von drei Modellen (für die Spannen der Tendenz-Tage)."""
     out = {}
-    for m in ('icon_seamless', 'ecmwf_ifs025', 'gfs_seamless'):
+    for m in ('ukmo_seamless', 'ecmwf_aifs025_single', 'icon_global'):   # 19.12.2026: wie Max ab Tag 5 (vorher ICON, ECMWF, GFS)
         try:
             d = fp.get('https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s&models=%s&start_date=%s&end_date=%s'
                        '&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_gusts_10m_max&timezone=Europe%%2FBerlin'
