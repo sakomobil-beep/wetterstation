@@ -294,17 +294,17 @@ function strahl() {
   const z = k => G[k + '_zeit'] || G[k];
   const arch = art => ARCH.find(e => e.datum === heute && (e.art || 'morgen') === art);
   const L = [];
-  if (ist('video')) { const e = arch('morgen'); if (e) L.push({ t: z('video'), m: 'VIDEO', titel: 'Morgenvideo', sub: 'Das Wetter für den ganzen Tag', vid: 'fb/archiv/' + e.datei, bild: 'fb/archiv/' + e.datei.replace('.mp4', '.jpg') }); }
+  if (ist('video')) { const e = arch('morgen'); if (e) L.push({ t: z('video'), m: 'VIDEO', titel: 'Morgenvideo', sub: 'Das Wetter für den ganzen Tag', vid: archPfad(e), bild: 'fb/archiv/' + e.datei.replace('.mp4', '.jpg') }); }
   if (ist('story')) L.push({ t: z('story'), m: 'STORY', titel: 'Morgen-Story', sub: 'Der Tag auf einen Blick', img: 'fb/story.jpg' });
   if (ist('warn2_story')) L.push({ t: z('warn2_story'), m: 'WARNUNG', w: 1, titel: 'DWD-Warnung', sub: schoen(G.warn2_titel || ''), img: 'fb/warn2-story.jpg' });
-  ARCH.filter(e => e.datum === heute && e.special).forEach(e => L.push({ t: e.erstellt, m: 'UNWETTER', w: 1, titel: 'Unwetter-Special', sub: (e.warn || [])[0] || 'Besondere Wetterlage', vid: 'fb/archiv/' + e.datei, bild: 'fb/archiv/' + e.datei.replace('.mp4', '.jpg') }));
+  ARCH.filter(e => e.datum === heute && e.special).forEach(e => L.push({ t: e.erstellt, m: 'UNWETTER', w: 1, titel: 'Unwetter-Special', sub: (e.warn || [])[0] || 'Besondere Wetterlage', vid: archPfad(e), bild: 'fb/archiv/' + e.datei.replace('.mp4', '.jpg') }));
   if (ist('mittag')) L.push({ t: z('mittag'), m: 'KARTE', titel: 'Mittagskarte', sub: 'Der Nachmittag im Odenwaldkreis', img: 'fb/mittag.jpg' });
   if (ist('mittagstory')) L.push({ t: z('mittagstory'), m: 'STORY', titel: 'Mittags-Story', sub: 'Wie geht der Tag weiter?', img: 'fb/mittagstory.jpg' });
   const ww = WISS.find(e => e.datum === heute);
   if (ww && jetztStd >= 15) L.push({ t: G.wissen === heute ? z('wissen') : ww.erstellt, m: 'WISSEN', titel: 'Wetterwissen · Folge ' + ww.folge, sub: ww.titel, vid: 'fb/wissen-archiv/' + ww.datei, bild: 'fb/wissen-archiv/' + ww.datei.replace('.mp4', '.jpg') });
-  if (ist('abend')) { const e = arch('abend'); if (e) L.push({ t: z('abend'), m: 'VIDEO', titel: 'Abendvideo', sub: 'Das Wetter für morgen', vid: 'fb/archiv/' + e.datei, bild: 'fb/archiv/' + e.datei.replace('.mp4', '.jpg') }); }
+  if (ist('abend')) { const e = arch('abend'); if (e) L.push({ t: z('abend'), m: 'VIDEO', titel: 'Abendvideo', sub: 'Das Wetter für morgen', vid: archPfad(e), bild: 'fb/archiv/' + e.datei.replace('.mp4', '.jpg') }); }
   if (ist('abendstory')) L.push({ t: z('abendstory'), m: 'STORY', titel: 'Abend-Story', sub: 'Morgen auf einen Blick', img: 'fb/abendstory.jpg' });
-  if (ist('woche')) { const e = arch('woche'); if (e) L.push({ t: z('woche'), m: 'VIDEO', titel: 'Wochenausblick', sub: 'Die neue Woche mit Max', vid: 'fb/archiv/' + e.datei, bild: 'fb/archiv/' + e.datei.replace('.mp4', '.jpg') }); }
+  if (ist('woche')) { const e = arch('woche'); if (e) L.push({ t: z('woche'), m: 'VIDEO', titel: 'Wochenausblick', sub: 'Die neue Woche mit Max', vid: archPfad(e), bild: 'fb/archiv/' + e.datei.replace('.mp4', '.jpg') }); }
   L.sort((a, b) => (a.t || '') < (b.t || '') ? -1 : 1);
   // Was noch kommt
   const K = [];
@@ -332,7 +332,7 @@ const THEMEN = [['polarwirbel', 'Polarwirbel'], ['elnino', 'El Niño'], ['vulkan
 const ARTN = { morgen: '☀️ Morgens', abend: '🌙 Abends', woche: '🗓️ Woche', monat: '📅 Monat', special: '⚠️ Special' };
 function videos(k) {
   let L = [];
-  if (k === 'bericht') L = ARCH.slice().sort((a, b) => (a.datum + (a.erstellt || '')) < (b.datum + (b.erstellt || '')) ? 1 : -1).map(e => ({ vid: 'fb/archiv/' + e.datei, bild: 'fb/archiv/' + e.datei.replace('.mp4', '.jpg'), m: e.special ? ARTN.special : (ARTN[e.art] || ARTN.morgen), sp: e.special, titel: tagName(e.datum), sub: Math.round(e.dauer || 0) + ' Sek.' }));
+  if (k === 'bericht') L = ARCH.slice().sort((a, b) => (a.datum + (a.erstellt || '')) < (b.datum + (b.erstellt || '')) ? 1 : -1).map(e => ({ vid: archPfad(e), bild: 'fb/archiv/' + e.datei.replace('.mp4', '.jpg'), m: e.special ? ARTN.special : (ARTN[e.art] || ARTN.morgen), sp: e.special, titel: tagName(e.datum), sub: Math.round(e.dauer || 0) + ' Sek.' }));
   if (k === 'wissen') L = WISS.filter(e => e.datum < heute || jetztStd >= 15).sort((a, b) => a.datum < b.datum ? 1 : -1).map(e => ({ vid: 'fb/wissen-archiv/' + e.datei, bild: 'fb/wissen-archiv/' + e.datei.replace('.mp4', '.jpg'), m: 'Folge ' + e.folge, titel: e.titel, sub: tagName(e.datum) + ' · ' + Math.round(e.dauer) + ' Sek.' }));
   if (k === 'thema') L = THEMEN.map(([d, t]) => ({ vid: 'video/max-erklaert-' + d + '.mp4', bild: 'video/max-erklaert-' + d + '.jpg', m: 'Max erklärt', titel: t, sub: 'Themenvideo' }));
   $('vGitter').innerHTML = L.length ? L.map((x, i) => `<button class="vid" data-i="${i}"><div class="bild" style="background-image:url('${B + x.bild}')"><em${x.sp ? ' class="sp"' : ''}>${x.m}</em></div><div class="t"><b>${x.titel}</b><small>${x.sub}</small></div></button>`).join('') : '<div class="leer" style="grid-column:1/-1">Noch keine Videos.</div>';
@@ -350,20 +350,37 @@ function odenwald(O) {
 }
 
 /* ---------- Abspieler ---------- */
+/* 19.12.2026 (Kingman, Speicher): Wettervideos nicht mehr als Kopie – von YouTube (Kennung aus fb/gepostet.json) */
+function archPfad(e) {
+  const a = e.art || (e.datei.includes('-special') ? 'special' : e.datei.includes('-woche') ? 'woche' : e.datei.includes('-abend') ? 'abend' : e.datei.includes('-monat') ? 'monat' : 'morgen');
+  const ya = { morgen: 'video', abend: 'abend', special: 'special', woche: 'woche', monat: 'monat' }[a];
+  const y = (G.youtube || []).find(x => x.ok && x.id && x.art === ya && (x.zeit || '').slice(0, 10) === e.datum);
+  if (y) return 'yt:' + y.id;
+  const akt = { morgen: 'wetter.mp4', abend: 'abendvideo.mp4', special: 'special.mp4', woche: 'woche.mp4', monat: 'monat.mp4' }[a] || 'wetter.mp4';
+  return e.datum === new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' }) ? 'fb/' + akt : 'fb/archiv/' + e.datei;
+}
 let fortT;
 function zeige(pfad, istVideo, titel, sub) {
   const o = $('over'), vd = $('oVid'), im = $('oImg');
   $('oTitel').textContent = titel; $('oSub').textContent = sub || '';
   vd.hidden = !istVideo; im.hidden = istVideo; $('oFort').hidden = istVideo;
-  if (istVideo) { vd.src = B + pfad; vd.play().catch(() => {}); }
+  const altF = o.querySelector('iframe'); if (altF) altF.remove();
+  if (istVideo && pfad.startsWith('yt:')) {
+    vd.hidden = true; const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + pfad.slice(3) + '?autoplay=1&rel=0&playsinline=1';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    f.style.cssText = 'width:100%;max-width:480px;aspect-ratio:9/16;max-height:72vh;border:0;border-radius:14px;margin:0 auto;display:block';
+    vd.after(f);
+  }
+  else if (istVideo) { vd.src = B + pfad; vd.play().catch(() => {}); }
   else {
     im.src = B + pfad + v(); const s = $('oFort').firstElementChild; s.style.transition = 'none'; s.style.width = '0';
     requestAnimationFrame(() => requestAnimationFrame(() => { s.style.transition = 'width 7s linear'; s.style.width = '100%'; }));
     clearTimeout(fortT); fortT = setTimeout(zu, 7000);
   }
-  o.dataset.url = new URL(B + pfad, location.href).href; o.classList.add('an');
+  o.dataset.url = pfad.startsWith('yt:') ? 'https://youtube.com/shorts/' + pfad.slice(3) : new URL(B + pfad, location.href).href; o.classList.add('an');
 }
-function zu() { clearTimeout(fortT); $('over').classList.remove('an'); $('oVid').pause(); $('oVid').removeAttribute('src'); }
+function zu() { clearTimeout(fortT); const f = $('over').querySelector('iframe'); if (f) f.remove(); $('over').classList.remove('an'); $('oVid').pause(); $('oVid').removeAttribute('src'); }
 $('oZu').onclick = zu; $('oImg').onclick = zu;
 $('oTeilen').onclick = () => teilen($('oTitel').textContent + ' – Odenwald-Wetter mit Max', $('over').dataset.url);
 function teilen(text, url) { if (navigator.share) navigator.share({ title: 'Odenwald-Wetter mit Max', text, url }).catch(() => {}); else { navigator.clipboard.writeText(url); alert('Link kopiert'); } }

@@ -4295,10 +4295,10 @@ def archiv(name, heute, special, warn, gesamt, tage=7):
     merk = {'morgen': 'video', 'abend': 'abend', 'woche': 'woche'}.get(art_)
     try: gep = json.load(open(os.path.join(FB, 'gepostet.json'), encoding='utf-8'))
     except Exception: gep = {}
-    if merk and gep.get(merk) == heute.isoformat() and os.path.exists(os.path.join(ad, datei)):
+    if merk and gep.get(merk) == heute.isoformat() and os.path.exists(os.path.join(ad, datei.replace('.mp4', '.jpg'))):
         print('Videothek: %s ist heute schon gepostet – die gepostete Fassung bleibt.' % datei); return
-    shutil.copy(os.path.join(FB, name + '.mp4'), os.path.join(ad, datei))
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', '3', '-i', os.path.join(ad, datei), '-frames:v', '1', '-vf', 'scale=270:-2', '-q:v', '5',
+    # 19.12.2026 (Kingman, Speicher): KEINE Videokopie mehr – die Videothek spielt die Videos von YouTube; nur das Vorschaubild (größer für den Player)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', '3', '-i', os.path.join(FB, name + '.mp4'), '-frames:v', '1', '-vf', 'scale=540:-2', '-q:v', '5',
                     os.path.join(ad, datei.replace('.mp4', '.jpg'))], check=False)
     lp = os.path.join(ad, 'liste.json')
     try: liste = json.load(open(lp, encoding='utf-8'))
