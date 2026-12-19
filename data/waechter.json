@@ -60,6 +60,11 @@
 },
 "meldungen": [
 {
+"z": "2026-12-19T12:42+01:00",
+"text": "KI-Textprüfung Mittagspost: Für Sonntag (2026-12-20) wird Nebel angegeben, obwohl die Daten \"nebel\":\"keiner\" melden.",
+"status": "hinweis"
+},
+{
 "z": "2026-12-19T07:45+01:00",
 "text": "Nachtbilanz: 2 Orte 2 Grad oder mehr daneben",
 "status": "hinweis"
@@ -116,10 +121,6 @@
 }
 ],
 "verlauf": [
-{
-"z": "2026-12-18T12:42+01:00",
-"s": "ok"
-},
 {
 "z": "2026-12-18T13:12+01:00",
 "s": "ok"
@@ -307,6 +308,10 @@
 {
 "z": "2026-12-19T11:42+01:00",
 "s": "ok"
+},
+{
+"z": "2026-12-19T12:42+01:00",
+"s": "ok"
 }
 ],
 "texte": {
@@ -321,6 +326,23 @@
 "z": "2026-12-19T07:42+01:00",
 "modell": "Gemini gemini-3.5-flash-lite",
 "fehler": []
+},
+"Mittagspost": {
+"z": "2026-12-19T12:42+01:00",
+"modell": "gpt-oss-120b",
+"fehler": [
+"Für Sonntag (2026-12-20) wird Nebel angegeben, obwohl die Daten \"nebel\":\"keiner\" melden."
+]
+},
+"Mittagsbild": {
+"z": "2026-12-19T12:42+01:00",
+"modell": "gpt-oss-120b",
+"fehler": []
+},
+"Mittags-Story": {
+"z": "2026-12-19T12:42+01:00",
+"modell": "Gemini gemini-3.5-flash-lite",
+"fehler": []
 }
 },
 "posts": {
@@ -330,7 +352,7 @@
 },
 "posts_tag": "2026-12-19",
 "ablaeufe": {
-"n": 543,
+"n": 540,
 "fehler": 4
 },
 "live": {
@@ -338,5 +360,5 @@
 "Odenwald-Orte": 3
 },
 "offen": [],
-"stand": "2026-12-19T11:42+01:00"
+"stand": "2026-12-19T12:42+01:00"
 }
