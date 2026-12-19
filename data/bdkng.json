@@ -1,7 +1,13 @@
 {
- "stand": "2026-12-19T15:21",
+ "stand": "2026-12-19T15:51",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "Odenwaldbahn: Störung ab Bad König",
+   "url": "https://bdkng.de/verkehr.html#bahn-2026-12-19",
+   "zeit": "2026-12-19T15:30",
+   "rubrik": "verkehr"
+  },
   {
    "titel": "TERMINE & VERANSTALTUNGEN · Das Wochenende",
    "url": "https://bdkng.de/termine.html#2026-12-18-termine",
@@ -84,12 +90,6 @@
    "titel": "Weihnachtsmenü am 25. Dezember in der Wandelhalle",
    "url": "https://bdkng.de/termine.html#hk-2026-12-10-699749679",
    "zeit": "2026-12-10T13:55",
-   "rubrik": "termine"
-  },
-  {
-   "titel": "Mittagsmenü in der Wandelhalle am 17. Dezember",
-   "url": "https://bdkng.de/termine.html#hk-2026-12-10-361020941",
-   "zeit": "2026-12-10T13:54",
    "rubrik": "termine"
   }
  ]
