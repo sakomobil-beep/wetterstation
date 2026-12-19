@@ -3495,7 +3495,9 @@ def regen_abschnitte(d, st):
     wort = 'Schnee' if schnee else 'Schauer' if stufe in ('schauer', 'vereinzelt') else 'Regen'
     def satz(k):
         if k == 0: return 'bleibt es trocken' if wenig else 'bleibt es meist trocken'
-        if wenig: return 'sind ein paar %s %s' % ('Flocken' if schnee else 'Tropfen', 'wahrscheinlich' if k == 2 else 'möglich')
+        if wenig and schnee: return 'fallen zeitweise ein paar Flocken' if k == 2 else 'kann es ein paar Flocken geben'   # 19.12.2026 (Kingman): natürlicher als „Tropfen sind möglich“
+        if wenig: return 'regnet es zeitweise leicht' if k == 2 else 'kann es leicht regnen'
+        if wort == 'Schauer' and k == 1: return 'kann es einen kurzen Schauer geben'
         if wort == 'Schauer': return 'sind Schauer %s' % ('wahrscheinlich' if k == 2 else 'möglich')
         return 'ist %s %s' % (wort, 'wahrscheinlich' if k == 2 else 'möglich')
     # gleiche Stufen nebeneinander zusammenfassen
