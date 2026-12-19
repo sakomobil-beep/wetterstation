@@ -3477,6 +3477,46 @@ def tafel_wind(d, titel='HEUTE', von=6, bis=23):
     return _fertig(leer, im, x0 - 4, x1 + 4)
 
 
+def regen_abschnitte(d, st):
+    """19.12.2026 (Kingman): Regenrisiko nach Tagesabschnitten statt „zwischen 6 und 22 Uhr … 92 Prozent“.
+    Je Abschnitt das höchste Risiko: ab 60 % wahrscheinlich, 30–59 % möglich, darunter trocken. Wort nach der gemeinsamen Einstufung."""
+    N = d.get('nied') or {}
+    stufe = N.get('stufe') or ''
+    mm = N.get('mm') if N.get('mm') is not None else (d.get('regen') or 0)
+    schnee = bool(N.get('schnee_tal'))
+    wenig = mm < 1
+    teile = [('morgens', 6, 10), ('mittags', 10, 14), ('nachmittags', 14, 18), ('abends', 18, 24)]
+    gr = []
+    for n, a, b in teile:
+        rp = [x['rp'] for x in st if a <= x['h'] < b]
+        if not rp: continue
+        m = max(rp); gr.append((n, 2 if m >= 60 else 1 if m >= 30 else 0))
+    if not gr: return 'Es bleibt meist trocken.'
+    wort = 'Schnee' if schnee else 'Schauer' if stufe in ('schauer', 'vereinzelt') else 'Regen'
+    def satz(k):
+        if k == 0: return 'bleibt es trocken' if wenig else 'bleibt es meist trocken'
+        if wenig: return 'sind ein paar %s %s' % ('Flocken' if schnee else 'Tropfen', 'wahrscheinlich' if k == 2 else 'möglich')
+        if wort == 'Schauer': return 'sind Schauer %s' % ('wahrscheinlich' if k == 2 else 'möglich')
+        return 'ist %s %s' % (wort, 'wahrscheinlich' if k == 2 else 'möglich')
+    # gleiche Stufen nebeneinander zusammenfassen
+    grp = []
+    for n, k in gr:
+        if grp and grp[-1][1] == k: grp[-1][0].append(n)
+        else: grp.append(([n], k))
+    if len(grp) == 1:
+        t = 'Den ganzen Tag über ' + satz(grp[0][1]) + '.'
+    else:
+        teile_t = []
+        for i, (ns, k) in enumerate(grp):
+            wo = ns[0] if len(ns) == 1 else ', '.join(ns[:-1]) + ' und ' + ns[-1]
+            if len(ns) > 1 and ns[0] == 'mittags' and ns[-1] == 'abends': wo = 'ab mittags'
+            teile_t.append(wo + ' ' + satz(k))
+        t = ', '.join(teile_t[:-1]) + ' und ' + teile_t[-1] + '.'
+        t = t[0].upper() + t[1:]
+    if wenig and any(k for _, k in gr): t += ' Insgesamt kommt aber kaum was zusammen.'
+    return t
+
+
 def grafik_saetze(d, grafiken, rnd, wann='heute', nacht=True):
     """Max erklärt die Grafiken – so bleibt jede Tafel lange genug stehen."""
     st = [x for x in d.get('stunden') or [] if 6 <= x['h'] <= 23]
@@ -3495,8 +3535,7 @@ def grafik_saetze(d, grafiken, rnd, wann='heute', nacht=True):
             nachtregen = nacht; nacht = [x for x in d.get('stunden') or [] if x['h'] < 6 and x['rp'] >= 30]   # 02.12.2026: nacht=False, wenn der Nacht-Abschnitt das sagt
             if wann != 'heute' and nacht and nachtregen:   # (18.11.2026) Regen in der Nacht davor nicht unterschlagen – die Tafel zeigt erst ab 6 Uhr
                 out.append('Schon in der Nacht ist Regen wahrscheinlich, mit bis zu %d Prozent.' % max(x['rp'] for x in nacht))
-            out.append('Bei den Regenbalken seht ihr: Tagsüber gibt es Niederschlag am ehesten zwischen %d und %d Uhr, da liegt das Risiko bei bis zu %d Prozent.'
-                       % (nass[0]['h'], nass[-1]['h'] + 1, max(x['rp'] for x in nass)))
+            out.append('Bei den Regenbalken seht ihr: ' + regen_abschnitte(d, st))   # 19.12.2026 (Kingman): morgens/mittags/nachmittags/abends, ohne Prozent
         else:
             out.append('Das Regenrisiko bleibt über den Tag gering, höchstens %d Prozent.' % max(x['rp'] for x in st))
     if 'wind' in grafiken:
