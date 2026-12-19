@@ -3485,7 +3485,7 @@ def regen_abschnitte(d, st):
     mm = N.get('mm') if N.get('mm') is not None else (d.get('regen') or 0)
     schnee = bool(N.get('schnee_tal'))
     wenig = mm < 1
-    teile = [('morgens', 6, 10), ('mittags', 10, 14), ('nachmittags', 14, 18), ('abends', 18, 24)]
+    teile = [('morgens', 6, 10), ('vormittags', 10, 12), ('mittags', 12, 14), ('nachmittags', 14, 18), ('abends', 18, 24)]   # 19.12.2026: vormittags/mittags getrennt
     gr = []
     for n, a, b in teile:
         rp = [x['rp'] for x in st if a <= x['h'] < b]
@@ -3509,7 +3509,8 @@ def regen_abschnitte(d, st):
         teile_t = []
         for i, (ns, k) in enumerate(grp):
             wo = ns[0] if len(ns) == 1 else ', '.join(ns[:-1]) + ' und ' + ns[-1]
-            if len(ns) > 1 and ns[0] == 'mittags' and ns[-1] == 'abends': wo = 'ab mittags'
+            if len(ns) >= 3: wo = 'von %s bis %s' % (ns[0], ns[-1])
+            if len(ns) > 1 and ns[0] != 'morgens' and ns[-1] == 'abends': wo = 'ab ' + ns[0]
             teile_t.append(wo + ' ' + satz(k))
         t = ', '.join(teile_t[:-1]) + ' und ' + teile_t[-1] + '.'
         t = t[0].upper() + t[1:]
@@ -3535,7 +3536,7 @@ def grafik_saetze(d, grafiken, rnd, wann='heute', nacht=True):
             nachtregen = nacht; nacht = [x for x in d.get('stunden') or [] if x['h'] < 6 and x['rp'] >= 30]   # 02.12.2026: nacht=False, wenn der Nacht-Abschnitt das sagt
             if wann != 'heute' and nacht and nachtregen:   # (18.11.2026) Regen in der Nacht davor nicht unterschlagen – die Tafel zeigt erst ab 6 Uhr
                 out.append('Schon in der Nacht ist Regen wahrscheinlich, mit bis zu %d Prozent.' % max(x['rp'] for x in nacht))
-            out.append('Bei den Regenbalken seht ihr: ' + regen_abschnitte(d, st))   # 19.12.2026 (Kingman): morgens/mittags/nachmittags/abends, ohne Prozent
+            out.append('Bei den Regenbalken seht ihr: ' + regen_abschnitte(d, st))   # 19.12.2026 (Kingman): morgens/vormittags/mittags/nachmittags/abends, ohne Prozent
         else:
             out.append('Das Regenrisiko bleibt über den Tag gering, höchstens %d Prozent.' % max(x['rp'] for x in st))
     if 'wind' in grafiken:
