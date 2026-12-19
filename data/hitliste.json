@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-19T15:08+01:00",
+ "stand": "2026-12-19T16:08+01:00",
  "datum": "2026-12-19",
  "stationen": 9,
  "waermster": {
@@ -12,7 +12,7 @@
  },
  "nassester": {
   "ort": "Oberzent",
-  "wert": 3.6
+  "wert": 3.8
  },
  "windigster": {
   "ort": "Mossautal",
@@ -30,7 +30,7 @@
    "boe": 8.9
   },
   "Höchst": {
-   "tmax": 7.2,
+   "tmax": 7.5,
    "tmin": -2.1,
    "regen": 2.5,
    "boe": 7.2
@@ -42,15 +42,15 @@
    "boe": 7.4
   },
   "Mossautal": {
-   "tmax": 6.3,
+   "tmax": 6.7,
    "tmin": 1.8,
-   "regen": 3.3,
+   "regen": 3.6,
    "boe": 23.8
   },
   "Oberzent": {
-   "tmax": 5.2,
+   "tmax": 5.5,
    "tmin": 2.1,
-   "regen": 3.6,
+   "regen": 3.8,
    "boe": 18.3
   },
   "Reichelsheim": {
@@ -60,7 +60,7 @@
    "boe": 1.8
   },
   "Brombachtal": {
-   "tmax": 6.7,
+   "tmax": 7.0,
    "tmin": -0.9,
    "regen": 3.0,
    "boe": 20.2
