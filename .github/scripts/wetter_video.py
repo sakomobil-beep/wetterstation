@@ -22,6 +22,7 @@ def F(n, bold=True): return ImageFont.truetype(B if bold else R, n)
 sys.path.insert(0, os.path.dirname(__file__))
 from fb_post import wort, icon  # gleiche Wetterwörter und Symbole wie das Facebook-Bild
 from fb_post import kratzen_stufe   # 02.12.2026: eigene Kratz-Einstufung (Nacht vor dem Tag)
+from fb_post import frost_stufe   # 19.12.2026: gemeinsame Frost-Regel
 from fb_post import regen_vergleich   # 17.12.2026: Tendenz deutlich nasser/weniger Regen
 
 
@@ -645,10 +646,10 @@ def nacht_text(a, b, rnd):
         s += ' ' + frisch(rnd, 'nacht_temp', ['In den Tälern geht es runter %s.' % tw, 'In den Tälern sinken die Werte %s.' % tw,
                                               'In den Tälern kühlt es ab %s.' % tw], tage=3)
         if H is not None and H != lo: s += ' Auf den Höhen sind es %s Grad.' % zahl(H)
-        if hi is not None and hi < 0: s += ' Es gibt also verbreitet Frost.'
-        elif lo <= -1: s += ' Stellenweise gibt es leichten Frost.'   # 18.12.2026: nur wenn sicher unter 0 (17./18.: −1 gesagt, 0,7 gemessen)
-        elif lo == 0: s += ' Stellenweise geht es bis an den Gefrierpunkt.'
-        elif lo <= 3 and wo <= 30: s += ' Bei klarem Himmel ist Bodenfrost möglich.'   # 07.12.2026 (Wortschatz 1)
+        fs_ = frost_stufe(lo, b.get('nacht_ruhig'))   # 19.12.2026 (Kingman): gemeinsame Frost-Regel
+        if fs_ == 'frost': s += ' Es gibt also verbreitet Frost.' if hi is not None and hi < -1 else ' Stellenweise gibt es leichten Frost.'
+        elif fs_ == 'moeglich': s += ' ' + frisch(rnd, 'frost_mgl', ['Frost ist möglich.', 'Leichter Frost ist dabei möglich.'], tage=3)
+        elif fs_ == 'boden': s += ' Bodenfrost ist möglich.'
     s += winter_saetze(b, 'Morgen', rnd)
     s += kratz_satz(b, rnd, nacht_abschnitt=True)
     s = homogen(s)   # 07.12.2026 (homogen): keine Doppelungen im Nacht-Abschnitt
@@ -819,6 +820,7 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=Fa
     if ex: s += ' ' + ' '.join(ex)
     s += wind_satz(d, rnd)   # (1) feste Reihenfolge: Wind gehört zum Tag
     i0 = len(s)   # 07.12.2026: Beginn Nacht-Teil (für nacht_vorn)
+    fs_ = frost_stufe(d.get('frost_min', d['tmin']), d.get('nacht_ruhig'))   # 19.12.2026 gemeinsame Frost-Regel
     if nachtfrost and round(d.get('frost_min', d['tmin'])) == 0:
         # 02.12.2026 (Kingman): genau 0 Grad am kältesten Ort ist kein „Frost“ – nur „bis an den Gefrierpunkt“
         tg_ = TAGE[d['datum'].weekday()]; zum = ('In der Nacht zum %s' % tg_) if Wk not in ('Heute',) else 'In der Nacht'
@@ -827,6 +829,11 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=Fa
                                              '%s geht es in den Tälern auf %s Grad runter, an den kältesten Stellen bis null Grad.' % (zum, zahl(d['tmin']))])
         else:
             s += ' ' + frisch(rnd, 'null1', ['%s geht es bis an den Gefrierpunkt.' % zum, '%s rutschen die Werte auf null Grad.' % zum])
+
+    elif nachtfrost and fs_ == 'moeglich':   # 19.12.2026: bis −1 Grad nur „Frost möglich“
+        tg_ = TAGE[d['datum'].weekday()]; zum = ('In der Nacht zum %s' % tg_) if Wk not in ('Heute',) else 'In der Nacht'
+        s += ' ' + frisch(rnd, 'frost_mgl1', ['%s geht es in den Tälern bis %s Grad runter, Frost ist möglich.' % (zum, zahl(d.get('frost_min', d['tmin']))),
+                                              '%s kühlt es stellenweise auf %s Grad ab – Frost ist möglich.' % (zum, zahl(d.get('frost_min', d['tmin'])))])
     elif nachtfrost and d.get('frost_min', d['tmin']) <= 0 and round(d['tmin']) != round(d.get('frost_min', d['tmin'])):
         # 23.11.2026 (Kingman, Variante 1): Tafel zeigt das Tal-Mittel, Max nennt beide Werte – passt dann zur Tafel
         t_, k_ = zahl(d['tmin']), zahl(d['frost_min']); tg_ = TAGE[d['datum'].weekday()]
@@ -846,9 +853,10 @@ def tagtext(d, wann, nachtfrost=True, hoch_temp=True, winter=True, nacht_vorn=Fa
                                          'In der Nacht rutschen die Werte auf %s Grad.' % n,
                                          'Nachts wird es mit %s Grad richtig frostig.' % n,
                                          'Und nachts? Frost, bis %s Grad.' % n])
-    elif nachtfrost and 0 < round(d.get('frost_min', d['tmin'])) <= 3 and d.get('nacht_klar'):   # 07.12.2026 (Wortschatz 1): wie im Facebook-Beitrag
+    elif nachtfrost and fs_ == 'boden':   # 19.12.2026 gemeinsame Frost-Regel (1 Grad immer, 2 Grad ohne dichte Wolken/Wind)
         tg_ = TAGE[d['datum'].weekday()]; zum = ('In der Nacht zum %s' % tg_) if Wk not in ('Heute',) else 'In der Nacht'
-        s += ' ' + frisch(rnd, 'bodenfrost', ['%s ist bei klarem Himmel Bodenfrost möglich.' % zum, '%s kann es in Bodennähe frieren – Bodenfrost ist drin.' % zum], tage=3)
+        s += ' ' + frisch(rnd, 'bodenfrost', ['%s ist Bodenfrost möglich.' % zum, '%s kann es in Bodennähe frieren – Bodenfrost ist drin.' % zum], tage=3)
+    if nachtfrost and fs_ == 'moeglich' and round(d.get('frost_min', d['tmin'])) == 0: s += ' Frost ist möglich.'   # 19.12.2026
     if nachtfrost: s += kratz_satz(d, rnd)   # 02.12.2026: Kratzen nur nach der Kratz-Einstufung
     i1 = len(s)
     H = d.get('hoch')   # Höhenlagen des Odenwaldkreises (Oberzent, Mossautal)

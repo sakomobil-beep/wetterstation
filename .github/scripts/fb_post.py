@@ -216,6 +216,7 @@ def load():
         _c = [Hh['cloud_cover'][k] for k in _nk if Hh['cloud_cover'][k] is not None]
         _w = [Hh['wind_speed_10m'][k] for k in _nk if Hh['wind_speed_10m'][k] is not None]
         days[-1]['nacht_klar'] = bool(_c) and sum(_c) / len(_c) <= 30 and (not _w or sum(_w) / len(_w) <= 10)
+        days[-1]['nacht_ruhig'] = bool(_c) and sum(_c) / len(_c) < 70 and (not _w or sum(_w) / len(_w) <= 15)   # 19.12.2026: keine dichten Wolken, kein Wind
         # 22.11.2026: Hitzestress – höchster geschätzter WBGT des Tages (9–19 Uhr), gleiche Rechnung wie die Website
         try:
             _tk = [k for k, t in enumerate(Hh['time']) if t[:10] == D['time'][i] and 9 <= int(t[11:13]) <= 19]
@@ -1361,6 +1362,18 @@ def wbgt(t, rh, s=None, ws=None):
     return w
 
 
+def frost_stufe(lo, ruhig=False):
+    """19.12.2026 (Kingman): Frost-Wortwahl nach dem kältesten Talwert (2 m) – gilt für Videos und Posts.
+    unter −1 → 'frost' (wie bisher), 0 bis −1 → 'moeglich' („Frost möglich“),
+    1 → 'boden' („Bodenfrost möglich“), 2 → 'boden' nur ohne dichte Wolken/Wind, sonst None."""
+    if lo is None: return None
+    r = round(lo)
+    if r < -1: return 'frost'
+    if r <= 0: return 'moeglich'
+    if r == 1 or (r == 2 and ruhig): return 'boden'
+    return None
+
+
 def hinweise(d):
     h = []
     W = d.get('wbgt')   # Hitzestress ab Stufe „hoch“ (WBGT 28 °C)
@@ -1375,9 +1388,10 @@ def hinweise(d):
     elif L.get('glaette') in ('naesse', 'reif'): h.append('Glätte möglich')
     if L.get('nebel') == 'wahrscheinlich': h.append('morgens Nebel in den Tälern')
     # 08.12.2026 (Kingman): Scheibenkratzen raus aus Bildern, Storys und Max
-    if round(fm) < 0: h.append('Frost bis %d °C' % fm)
-    elif round(fm) == 0: h.append('Nachts stellenweise bis an den Gefrierpunkt')
-    elif fm <= 3 and d.get('nacht_klar'): h.append('Bodenfrost möglich')   # nur klare, windstille Nacht
+    fs_ = frost_stufe(fm, d.get('nacht_ruhig'))   # 19.12.2026: gemeinsame Frost-Regel
+    if fs_ == 'frost': h.append('Frost bis %d °C' % fm)
+    elif fs_ == 'moeglich': h.append('Frost möglich')
+    elif fs_ == 'boden': h.append('Bodenfrost möglich')
     if d['boe'] >= 65: h.append('Sturmböen bis %d km/h' % round(d['boe']))   # DWD: Sturmböen ab 65 km/h
     elif d['boe'] >= 45: h.append('Windböen bis %d km/h' % round(d['boe']))
     if d['regen'] >= 10: h.append('viel Regen (%.0f l/m²)' % d['regen'])
@@ -1408,7 +1422,7 @@ def text(days, warn):
               '🌃 Heute Nacht: Täler um %d °C%s.' % (b['tmin'], (', Höhen um %d °C' % b['hoch']['tmin']) if b.get('hoch') else '')]
     # mittags zählt der Frost der kommenden Nacht (Tiefstwert von morgen früh), nicht der von heute früh
     # 17.12.2026 (Kingman): auch „klare Nacht“ und Glätte/Nebel-Einstufung der KOMMENDEN Nacht (sonst „Bodenfrost möglich“ aus der vergangenen klaren Nacht)
-    nacht = dict(a, tmin=b['tmin'], frost_min=b.get('frost_min', b['tmin']), nacht_klar=b.get('nacht_klar'), lage=b.get('lage', a.get('lage')), hoch=(dict(a['hoch'], tmin=b['hoch']['tmin']) if a.get('hoch') and b.get('hoch') else a.get('hoch')))
+    nacht = dict(a, tmin=b['tmin'], frost_min=b.get('frost_min', b['tmin']), nacht_klar=b.get('nacht_klar'), nacht_ruhig=b.get('nacht_ruhig'), lage=b.get('lage', a.get('lage')), hoch=(dict(a['hoch'], tmin=b['hoch']['tmin']) if a.get('hoch') and b.get('hoch') else a.get('hoch')))
     for x in hinweise(nacht): zeilen.append('⚠️ ' + x.replace('Frost bis', 'Heute Nacht Frost bis'))
     zeilen.append('Morgen (%s): %s %s, Täler %d bis %d °C%s' % (TAGE[b['datum'].weekday()], emoji(b['code']), wort_d(b), b['tmin'], b['tmax'],
                   (', Höhen um %d °C.' % b['hoch']['tmax']) if b.get('hoch') else '.'))
@@ -1520,7 +1534,7 @@ def bild(days, warn, path, labels=('HEUTE', 'MORGEN'), kopf=None, nacht=False):
     # Hinweisband
     ah = a
     if not nacht and kopf is None and len(days) > 1:   # Mittagsbeitrag: Frost der kommenden Nacht
-        b_ = days[1]; ah = dict(a, tmin=b_['tmin'], frost_min=b_.get('frost_min', b_['tmin']), nacht_klar=b_.get('nacht_klar'), lage=b_.get('lage', a.get('lage')), hoch=(dict(a['hoch'], tmin=b_['hoch']['tmin']) if a.get('hoch') and b_.get('hoch') else a.get('hoch')))
+        b_ = days[1]; ah = dict(a, tmin=b_['tmin'], frost_min=b_.get('frost_min', b_['tmin']), nacht_klar=b_.get('nacht_klar'), nacht_ruhig=b_.get('nacht_ruhig'), lage=b_.get('lage', a.get('lage')), hoch=(dict(a['hoch'], tmin=b_['hoch']['tmin']) if a.get('hoch') and b_.get('hoch') else a.get('hoch')))
     h = (['DWD: ' + w for w in warn[:1]] + [x.replace('Frost bis', 'Nachts Frost bis') if ah is not a else x for x in hinweise(ah)])[:2]
     if h:
         dr.rounded_rectangle([60, 900, W - 60, 1020], radius=28, fill=(255, 243, 205) if not warn else (255, 222, 210))
@@ -1613,7 +1627,7 @@ def text_abend(paar, wochenende, warn, rest=()):
         tal_txt, kalt = 'in den Tälern %d bis %d °C' % (round(lo_), round(hi_)), round(lo_)
     else:
         tal_txt, kalt = 'in den Tälern um %d °C' % a['tmin'], a['tmin']
-    zeilen.append('🌃 Heute Nacht: %s%s%s.' % (tal_txt, (' – Frost!' if a['tmin'] <= 0 else ' – stellenweise leichter Frost') if kalt <= -1 else ', Bodenfrost möglich' if kalt <= 3 and a.get('nacht_klar') else '',
+    zeilen.append('🌃 Heute Nacht: %s%s%s.' % (tal_txt, {'frost': ' – Frost!' if a['tmin'] <= 0 else ' – stellenweise leichter Frost', 'moeglich': ', Frost möglich', 'boden': ', Bodenfrost möglich'}.get(frost_stufe(kalt, a.get('nacht_ruhig')), ''),   # 19.12.2026 gemeinsame Frost-Regel
                   (', auf den Höhen um %d °C' % a['hoch']['tmin']) if a.get('hoch') else ''))
     zeilen.append('')
     for name, d in ((('Samstag', a), ('Sonntag', b)) if wochenende else (('Morgen', a),)):
@@ -1962,7 +1976,7 @@ def heute_anzeige(days):
     a = days[0]
     if len(days) < 2: return a
     b = days[1]
-    return dict(a, tmin=b['tmin'], frost_min=b.get('frost_min', b['tmin']), nacht_klar=b.get('nacht_klar'), lage=b.get('lage', a.get('lage')),
+    return dict(a, tmin=b['tmin'], frost_min=b.get('frost_min', b['tmin']), nacht_klar=b.get('nacht_klar'), nacht_ruhig=b.get('nacht_ruhig'), lage=b.get('lage', a.get('lage')),
                 hoch=(dict(a['hoch'], tmin=b['hoch']['tmin']) if a.get('hoch') and b.get('hoch') and b['hoch'].get('tmin') is not None else a.get('hoch')))
 
 
