@@ -10,7 +10,7 @@ TZ = ZoneInfo('Europe/Berlin')
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 LD = os.path.join(ROOT, 'data', 'lernen-kreis')
 WU_KEY = '43a8f308d89b471ba8f308d89b671b69'
-MODELLE = ('icon_d2', 'meteofrance_arome_france_hd', 'ecmwf_ifs025', 'icon_eu')
+MODELLE = ('icon_d2', 'meteofrance_arome_france_hd', 'ecmwf_ifs025', 'icon_eu', 'icon_global', 'ecmwf_aifs025_single', 'ukmo_seamless')   # 19.12.2026: neue Modelle für ab übermorgen mitlernen
 # Ort: (lat, lon, Höhe, Messquelle)  – dwd:<Stations-ID> oder wu:<Weather-Underground-ID>
 ORTE = {
     'badkoenig':   (49.743, 9.006, 185, 'wu:IBADKN33'),

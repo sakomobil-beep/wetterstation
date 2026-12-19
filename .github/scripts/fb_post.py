@@ -38,7 +38,7 @@ TAELER = [('Breuberg', 49.818, 9.040, 160), ('Höchst', 49.799, 8.994, 170), ('B
 # 19.11.2026 (Kingman): ab 25.11.2026, wenn ihre Lernkurve greift, zählen Brombachtal und Reichelsheim mit zu den Tälern (wie die Vorhersage-Karte der Website)
 if dt.date.today() >= dt.date(2026, 11, 25): TAELER = TAELER + [('Brombachtal', 49.733, 8.945, 250), ('Reichelsheim', 49.713, 8.838, 215)]
 KREIS_PUNKTE = [(LAT, LON), (49.567, 8.976), (49.678, 9.004)]   # Bad König, Oberzent, Michelstadt
-MODELLE = ('icon_d2', 'meteofrance_arome_france_hd', 'ecmwf_ifs025', 'icon_eu')
+MODELLE = ('icon_d2', 'meteofrance_arome_france_hd', 'ecmwf_ifs025', 'icon_eu', 'icon_global', 'ecmwf_aifs025_single', 'ukmo_seamless')   # 19.12.2026: + ICON global, ECMWF-KI (AIFS), UKMO für ab übermorgen
 TAGE = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag']
 MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']
 
@@ -437,9 +437,12 @@ def himmel(om):
 
 def gewicht(m, n):
     """Grundgewicht je Modell nach Vorhersagetag (wie auf der Website)."""
-    if n < 2: return {'icon_d2': 0.55, 'meteofrance_arome_france_hd': 0.05, 'ecmwf_ifs025': 0.10, 'icon_eu': 0.30}[m]   # 19.12.2026 Kingman: mehr ICON-D2/ICON-EU (Rückrechnung 5.–19.12.: Nacht 1,05 -> 0,94 Grad, Tag 0,71 -> 0,67); vorher 40/30/15/15
-    if n < 5: return {'ecmwf_ifs025': 0.55, 'icon_eu': 0.45}.get(m, 0)
-    return {'ecmwf_ifs025': 0.65, 'icon_eu': 0.35}.get(m, 0)
+    if n < 2: return {'icon_d2': 0.55, 'meteofrance_arome_france_hd': 0.05, 'ecmwf_ifs025': 0.10, 'icon_eu': 0.30}.get(m, 0)   # 19.12.2026 Kingman: mehr ICON-D2/ICON-EU (Rückrechnung 5.–19.12.: Nacht 1,05 -> 0,94 Grad, Tag 0,71 -> 0,67); vorher 40/30/15/15
+    # 19.12.2026 Kingman (Rückrechnung Previous Runs 5.–19.12.): ab übermorgen ICON-EU/ECMWF-KI/ICON global statt ECMWF/ICON-EU
+    # (2 Tage: Nacht 1,41 -> 1,32, Tag 1,30 -> 0,96 Grad; 3 Tage: 1,55/1,48 -> 1,39/1,08); ab Tag 5 UKMO/AIFS/ICON global (1,89/2,24 -> 1,66/1,28).
+    # vorher: Tag 2–4 ECMWF 55 / ICON-EU 45, ab Tag 5 ECMWF 65 / ICON-EU 35
+    if n < 5: return {'icon_eu': 0.40, 'ecmwf_aifs025_single': 0.30, 'icon_global': 0.30}.get(m, 0)
+    return {'ukmo_seamless': 0.40, 'ecmwf_aifs025_single': 0.30, 'icon_global': 0.30}.get(m, 0)
 
 
 ORT_CACHE = {}

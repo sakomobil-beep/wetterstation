@@ -18,7 +18,7 @@ TAGE_HALTEN = 365
 HALBWERT = 21.0            # Tage: jüngere Daten zählen mehr
 LAGEN = ('klar', 'wolkig', 'windig')
 GRENZE = {'tag': 4.0, 'nacht': 7.0}
-MODELLE = ('icon_d2', 'meteofrance_arome_france_hd', 'ecmwf_ifs025', 'icon_eu')
+MODELLE = ('icon_d2', 'meteofrance_arome_france_hd', 'ecmwf_ifs025', 'icon_eu', 'icon_global', 'ecmwf_aifs025_single', 'ukmo_seamless')   # 19.12.2026: neue Modelle für ab übermorgen mitlernen
 GUETE_TAGE = 14            # Trefferquote der Modelle über die letzten 14 Tage
 NASS = 0.1                 # mm pro Stunde: ab hier zählt eine Stunde als nass
 
