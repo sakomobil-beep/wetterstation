@@ -1,64 +1,69 @@
 {
 "nachtbilanz": {
-"datum": "2026-12-18",
+"datum": "2026-12-19",
 "orte": [
 {
 "ort": "Breuberg",
-"gesagt": 3,
-"gemessen": 2.5,
-"abw": -0.5
+"gesagt": 0,
+"gemessen": -1.1,
+"abw": -1.1
 },
 {
 "ort": "Höchst",
-"gesagt": 1,
-"gemessen": 0.7,
-"abw": -0.3
+"gesagt": 0,
+"gemessen": -2.1,
+"abw": -2.1
 },
 {
 "ort": "Bad König",
-"gesagt": 2,
-"gemessen": 1.3,
-"abw": -0.7
+"gesagt": 1,
+"gemessen": -1.6,
+"abw": -2.6
 },
 {
 "ort": "Michelstadt",
-"gesagt": 4,
-"gemessen": 2.6,
-"abw": -1.4
+"gesagt": 1,
+"gemessen": -0.2,
+"abw": -1.2
 },
 {
 "ort": "Brombachtal",
-"gesagt": 0,
-"gemessen": 1.5,
-"abw": 1.5
+"gesagt": 1,
+"gemessen": -0.9,
+"abw": -1.9
 },
 {
 "ort": "Reichelsheim",
-"gesagt": 4,
-"gemessen": 2.7,
-"abw": -1.3
+"gesagt": 1,
+"gemessen": -0.9,
+"abw": -1.9
 },
 {
 "ort": "Oberzent",
-"gesagt": 5,
-"gemessen": 5.4,
-"abw": 0.4
+"gesagt": 3,
+"gemessen": 2.1,
+"abw": -0.9
 },
 {
 "ort": "Mossautal",
-"gesagt": 4,
-"gemessen": 2.8,
+"gesagt": 3,
+"gemessen": 1.8,
 "abw": -1.2
 },
 {
 "ort": "Lützelbach",
-"gesagt": 2,
-"gemessen": 1.8,
-"abw": -0.2
+"gesagt": 0,
+"gemessen": -1.4,
+"abw": -1.4
 }
 ]
 },
 "meldungen": [
+{
+"z": "2026-12-19T07:45+01:00",
+"text": "Nachtbilanz: 2 Orte 2 Grad oder mehr daneben",
+"status": "hinweis"
+},
 {
 "z": "2026-12-19T07:42+01:00",
 "text": "KI-Textprüfung Morgenvideo: Im Text wird einerseits ein morgendlicher Temperaturwert von minus 2 °C angegeben, später wird von Regen bei 8 °C am Morgen gesprochen – das widerspricht den Messwerten (7 Uhr –1,6 °C).",
@@ -301,7 +306,7 @@
 },
 {
 "z": "2026-12-19T07:42+01:00",
-"s": "ok"
+"s": "hinweis"
 }
 ],
 "texte": {
@@ -333,5 +338,5 @@
 "Odenwald-Orte": 2
 },
 "offen": [],
-"stand": "2026-12-19T07:42+01:00"
+"stand": "2026-12-19T07:45+01:00"
 }
