@@ -1,6 +1,16 @@
 [
 {
 "d": "2026-12-14",
+"g": "folgen",
+"k": "Ihr schaut gerade zum ersten Mal zu? Dan"
+},
+{
+"d": "2026-12-14",
+"g": "bdkng_morgen",
+"k": "Was heute sonst in Bad König los ist, le"
+},
+{
+"d": "2026-12-14",
 "g": "r_nass",
 "k": "Puh. "
 },
@@ -1922,7 +1932,12 @@
 {
 "d": "2026-12-19",
 "g": "folgen",
-"k": "Kennt ihr jemanden im Odenwald, der imme"
+"k": "Bei Warnungen melden wir uns sofort – fo"
+},
+{
+"d": "2026-12-19",
+"g": "abend_gruss",
+"k": "Guten Abend aus dem Studio in Bad König!"
 },
 {
 "d": "2026-12-19",
@@ -1931,43 +1946,28 @@
 },
 {
 "d": "2026-12-19",
-"g": "ueberg_heute2",
-"k": "Kommen wir zum Wetter für heute. "
+"g": "nacht_nass",
+"k": "Die Nacht wird nass, es regnet öfter."
+},
+{
+"d": "2026-12-19",
+"g": "nacht_temp",
+"k": "In den Tälern sinken die Werte auf 4 bis"
+},
+{
+"d": "2026-12-19",
+"g": "abend_ueberg_nacht",
+"k": "Und was bringt die Nacht? "
+},
+{
+"d": "2026-12-19",
+"g": "abend_ueberg_morgen",
+"k": "Was bringt der nächste Tag? "
 },
 {
 "d": "2026-12-19",
 "g": "tag",
-"k": "Heute wird es nass. Die Temperatur: rund"
-},
-{
-"d": "2026-12-19",
-"g": "verlauf",
-"k": "Der Verlauf: am Morgen %s Grad, mittags "
-},
-{
-"d": "2026-12-19",
-"g": "wind_leicht",
-"k": "Dazu weht ein spürbarer Wind, mit Böen u"
-},
-{
-"d": "2026-12-19",
-"g": "gestern_waermer",
-"k": "Temperaturmäßig spürbar milder als geste"
-},
-{
-"d": "2026-12-19",
-"g": "klima_mild",
-"k": "Normal wären jetzt eher 3 Grad – 9 Grad "
-},
-{
-"d": "2026-12-19",
-"g": "ueberg_tipp",
-"k": "Mein Tipp für heute: "
-},
-{
-"d": "2026-12-19",
-"g": "tag",
-"k": "Am Sonntag bekommen wir einzelne Schauer"
+"k": "Morgen zeigt sich das Wetter wechselhaft"
 },
 {
 "d": "2026-12-19",
@@ -1977,21 +1977,26 @@
 {
 "d": "2026-12-19",
 "g": "auflockern",
-"k": "Im Laufe des Nachmittags zeigen sich Wol"
+"k": "Nach einem grauen Vormittag lockert es n"
 },
 {
 "d": "2026-12-19",
-"g": "mw_wechsel",
-"k": "Kleiner Vorgeschmack: Morgen wird’s deut"
+"g": "folgen_abend",
+"k": "Folgt ihr uns eigentlich schon? Dann ver"
 },
 {
 "d": "2026-12-19",
-"g": "frage",
-"k": "Regnet es bei euch schon? Schreibt mir e"
+"g": "abend_ende",
+"k": "Und damit Feierabend hier im Studio."
 },
 {
 "d": "2026-12-19",
-"g": "folgen",
-"k": "Helft mir, den ganzen Odenwald zu erreic"
+"g": "abend_gute_nacht",
+"k": "Macht’s gut und gute Nacht – wir sehen u"
+},
+{
+"d": "2026-12-19",
+"g": "abend_live",
+"k": "Live dabei seid ihr auf wetter-badkoenig"
 }
 ]
