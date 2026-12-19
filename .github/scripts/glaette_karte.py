@@ -25,7 +25,7 @@ ORTE = {'Bad König': (49.743, 9.006), 'Breuberg': (49.818, 9.040), 'Höchst i.O
         'Reichelsheim (Odenwald)': (49.713, 8.838), 'Fränkisch-Crumbach': (49.745, 8.857), 'Brensbach': (49.773, 8.884), 'Lützelbach': (49.789, 9.074)}
 NAME = {'Höchst i.Odw.': 'Höchst', 'Reichelsheim (Odenwald)': 'Reichelsheim'}
 MODELLE = ('icon_d2', 'meteofrance_arome_france_hd', 'ecmwf_ifs025', 'icon_eu')
-GEWICHT = {'icon_d2': 0.40, 'meteofrance_arome_france_hd': 0.30, 'ecmwf_ifs025': 0.15, 'icon_eu': 0.15}   # = fb_post.gewicht(m, 0)
+GEWICHT = {'icon_d2': 0.55, 'meteofrance_arome_france_hd': 0.05, 'ecmwf_ifs025': 0.10, 'icon_eu': 0.30}   # = fb_post.gewicht(m, 0)   # 19.12.2026 Kingman: mehr ICON-D2/ICON-EU (Rückrechnung 5.–19.12.: Nacht 1,05 -> 0,94 Grad, Tag 0,71 -> 0,67); vorher 40/30/15/15
 REIHE = ('keine', 'reif', 'naesse', 'schnee', 'glatteis')
 FARBE = {'gruen': (76, 175, 80), 'gelb': (250, 196, 40), 'rot': (229, 57, 53)}
 TAGE = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag']

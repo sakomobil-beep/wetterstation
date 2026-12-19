@@ -437,7 +437,7 @@ def himmel(om):
 
 def gewicht(m, n):
     """Grundgewicht je Modell nach Vorhersagetag (wie auf der Website)."""
-    if n < 2: return {'icon_d2': 0.40, 'meteofrance_arome_france_hd': 0.30, 'ecmwf_ifs025': 0.15, 'icon_eu': 0.15}[m]
+    if n < 2: return {'icon_d2': 0.55, 'meteofrance_arome_france_hd': 0.05, 'ecmwf_ifs025': 0.10, 'icon_eu': 0.30}[m]   # 19.12.2026 Kingman: mehr ICON-D2/ICON-EU (Rückrechnung 5.–19.12.: Nacht 1,05 -> 0,94 Grad, Tag 0,71 -> 0,67); vorher 40/30/15/15
     if n < 5: return {'ecmwf_ifs025': 0.55, 'icon_eu': 0.45}.get(m, 0)
     return {'ecmwf_ifs025': 0.65, 'icon_eu': 0.35}.get(m, 0)
 

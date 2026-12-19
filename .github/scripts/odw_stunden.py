@@ -13,7 +13,7 @@ LIVE_ABGLEICH_AN = False   # 18.12.2026, 21:42 Kingman: Live-Abgleich aus (Websi
 TZ = ZoneInfo('Europe/Berlin')
 BASIS = os.path.join(os.path.dirname(__file__), '..', '..')
 ZIEL = os.path.join(BASIS, 'data', 'odenwald-stunden.json')
-GEW = {'icon_d2': 0.40, 'meteofrance_arome_france_hd': 0.30, 'ecmwf_ifs025': 0.15, 'icon_eu': 0.15}
+GEW = {'icon_d2': 0.55, 'meteofrance_arome_france_hd': 0.05, 'ecmwf_ifs025': 0.10, 'icon_eu': 0.30}   # 19.12.2026 Kingman: mehr ICON-D2/ICON-EU (Rückrechnung 5.–19.12.: Nacht 1,05 -> 0,94 Grad, Tag 0,71 -> 0,67); vorher 40/30/15/15
 VARS = 'temperature_2m,relative_humidity_2m,precipitation,cloud_cover,snowfall,wind_gusts_10m'
 
 
