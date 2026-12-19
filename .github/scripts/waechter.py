@@ -135,7 +135,7 @@ def main():
 
 def nachtbilanz():
     """17.12.2026 (Kingman): 7:45 Uhr – Max' Nachtwerte vom Abendvideo gegen die gemessenen Tiefstwerte (20–8 Uhr).
-    Push nur, wenn ein Ort um 2 Grad oder mehr danebenlag."""
+    Seit 19.12.2026 jeden Morgen ein Push mit dem Vergleich der Varianten (gepostet / +Live / +Nacht-Check / +Kaltluftsee)."""
     heute = jetzt.date().isoformat()
     try: V = json.load(open(os.path.join(BASIS, 'fb', 'nachtbilanz.json'), encoding='utf-8')).get(heute)
     except Exception: V = None
@@ -152,7 +152,13 @@ def nachtbilanz():
         if len(t) < 10: continue
         ist = min(t); dif = ist - v['tmin']
         zeilen.append('%s: gesagt %d, gemessen %.1f (%+.1f)' % (ort, v['tmin'], ist, dif))
-        rows.append(dict(ort=ort.replace(' i. Odw.', ''), gesagt=v['tmin'], gemessen=round(ist, 1), abw=round(dif, 1)))
+        # 19.12.2026 (Kingman, Möglichkeit 2): was die abgeschalteten Korrekturen gesagt hätten
+        lh = v.get('live_haette') or 0.0; ch = v.get('check_haette') or 0.0; kh = v.get('kls_haette')
+        r_ = dict(ort=ort.replace(' i. Odw.', ''), gesagt=v['tmin'], gemessen=round(ist, 1), abw=round(dif, 1))
+        if 'live_haette' in v or 'check_haette' in v or 'kls_haette' in v:
+            r_['live'] = round(v['tmin'] + lh, 1); r_['check'] = round(v['tmin'] + lh + ch, 1)
+            if kh is not None: r_['kls'] = round(v['tmin'] + kh, 1)
+        rows.append(r_)
         if abs(dif) >= 2: schlimm = True
     print('Nachtbilanz %s:' % heute, *zeilen, sep='\n ')
     A_['nachtbilanz'] = dict(datum=heute, orte=rows)
@@ -160,7 +166,18 @@ def nachtbilanz():
         meldung('Nachtbilanz: %d Orte 2 Grad oder mehr daneben' % sum(1 for r in rows if abs(r['abw']) >= 2), 'hinweis')
         V = A_.setdefault('verlauf', [])
         if V: V[-1]['s'] = 'hinweis' if V[-1]['s'] == 'ok' else V[-1]['s']
-    if schlimm: push('Nachtbilanz: Nacht lag daneben', 'Max sagte gestern Abend:\n' + '\n'.join(zeilen), 'default', 'thermometer')
+    # 19.12.2026: jeden Morgen Push mit Vergleich der Varianten (mittlerer Fehler je Variante)
+    def mf(key):
+        if key != 'gesagt' and not any(key in r for r in rows): return None
+        e = [abs(r.get(key, r['gesagt']) - r['gemessen']) for r in rows]   # Orte ohne Korrektur zählen mit dem geposteten Wert
+        return (sum(e) / len(e), len(e)) if e else None
+    var = [('Gepostet (nur Modelle)', mf('gesagt')), ('+ Live-Abgleich', mf('live')), ('+ Live + Nacht-Check', mf('check')), ('+ Kaltluftsee-Anteil', mf('kls'))]
+    vtxt = '\n'.join('%s: %.1f Grad daneben' % (n_, m_[0]) for n_, m_ in var if m_)
+    A_['nachtbilanz']['varianten'] = [dict(name=n_, fehler=round(m_[0], 2)) for n_, m_ in var if m_]
+    if rows and A_['nachtbilanz'].get('varianten'):
+        b_ = min(A_['nachtbilanz']['varianten'], key=lambda x: x['fehler'])
+        meldung('Nachtbilanz: beste Variante „%s“ (%.1f Grad)' % (b_['name'], b_['fehler']), 'hinweis')
+    if rows: push('Nachtbilanz: ' + ('Nacht lag daneben' if schlimm else 'Max lag gut'), 'Im Schnitt pro Ort:\n' + vtxt + '\n\nMax sagte gestern Abend:\n' + '\n'.join(zeilen), 'default', 'thermometer')
 
 
 # ---------- Teil 4: KI-Textprüfung nach den Posts (17.12.2026, Kingman) ----------

@@ -801,7 +801,7 @@ def live_messung():
     global LIVE_ANKER
     if LIVE_ANKER is not None: return LIVE_ANKER
     LIVE_ANKER = {}
-    if not LIVE_ABGLEICH_AN: return LIVE_ANKER   # 18.12.2026, 21:42 Kingman: „Live-Abgleich auch ausschalten“ – Max wieder wie vor dem 16.12.
+    # 19.12.2026 (Kingman, Möglichkeit 2): Messungen werden immer gelesen; ob sie die Werte ändern, steuert LIVE_ABGLEICH_AN (sonst nur 'hätte')
     try:
         L = json.load(open(os.path.join(os.path.dirname(__file__), '..', '..', 'data', 'odenwald-live.json'), encoding='utf-8'))
         jetzt = dt.datetime.now(TZ); rueck = {v: k for k, v in WEB_NAMEN.items()}
@@ -877,6 +877,8 @@ def nacht_kratzen(days):
                         elif extra <= -0.5:
                             print('Nacht-Check %s: %.1f Grad/h, Wind %.0f km/h, Feuchte %s %% -> %+.1f Grad Zuschlag' % (o[0], tr[0], tr[1], rh_, extra))
                             NACHT_EXTRA[o[0]] = extra; ex = extra
+            live_h = anker
+            if not LIVE_ABGLEICH_AN: anker = 0.0   # 19.12.2026: nur im Hintergrund mitrechnen (live_haette), Werte bleiben reine Modellmischung
             def ank(k_):
                 if ex:   # Zuschlag baut sich über ~3 h auf
                     dh_ = max(0.0, (dt.datetime.fromisoformat(T[k_]).replace(tzinfo=TZ) - jetzt).total_seconds() / 3600)
@@ -917,6 +919,7 @@ def nacht_kratzen(days):
                 orte[o[0]] = dict(tmin=round(tn / sw), tn=tn / sw, wolken=round(cc / cw) if cw else None, wind=round(vv / vw, 1) if vw else None, kratzen_p=round(100 * ja / sw))
                 if NACHT_HAETTE.get(o[0]): orte[o[0]]['check_haette'] = NACHT_HAETTE.pop(o[0])
                 if anker: orte[o[0]]['live'] = round(anker, 1)
+                if live_h and not LIVE_ABGLEICH_AN: orte[o[0]]['live_haette'] = round(live_h, 1)
                 if ex:
                     orte[o[0]]['trend'] = ex
                     if orte[o[0]]['tmin'] <= 2: NACHT_CHECK.append('%s bis %d °C' % (WEB_NAMEN.get(o[0], o[0]), orte[o[0]]['tmin']))
@@ -926,6 +929,8 @@ def nacht_kratzen(days):
         if len(orte) < 4: continue
         bk_ = orte.get('Bad König') or {}
         p_ = kls_anteil(bk_.get('wolken'), bk_.get('wind'))
+        for k, v in orte.items():   # 19.12.2026: Kaltluftsee-Anteil nur im Hintergrund (kls_haette), solange KLS_VOLL = 0
+            if k not in hoehen_n and 'tn' in v and not KLS_VOLL: v['kls_haette'] = round(p_ * -3.0, 1)
         for k, v in orte.items():
             if k in hoehen_n or 'tn' not in v: continue
             v['ohne_kls'] = v['tmin']; v['tmin'] = round(v['tn'] + p_ * KLS_VOLL); v['kls'] = p_
@@ -1637,7 +1642,7 @@ def nacht_merken(days, now):
         if alt_ and alt_.get('am', '')[:10] == now.date().isoformat() and int(alt_['am'][11:13]) >= 19:
             print('Nachtbilanz: Abendwerte von %s bleiben (gepostet), spätere Läufe überschreiben nicht' % alt_['am'][11:16]); orte = {}
         if orte:
-            T[morgen.isoformat()] = {'am': now.isoformat(timespec='minutes'), 'orte': {WEB_NAMEN.get(k, k): {'tmin': v['tmin'], 'trend': v.get('trend'), 'ohne_kls': v.get('ohne_kls'), 'kls': v.get('kls'), 'check_haette': v.get('check_haette')} for k, v in orte.items()}}
+            T[morgen.isoformat()] = {'am': now.isoformat(timespec='minutes'), 'orte': {WEB_NAMEN.get(k, k): {'tmin': v['tmin'], 'trend': v.get('trend'), 'ohne_kls': v.get('ohne_kls'), 'kls': v.get('kls'), 'check_haette': v.get('check_haette'), 'live_haette': v.get('live_haette'), 'kls_haette': v.get('kls_haette')} for k, v in orte.items()}}
         grenze = (now.date() - dt.timedelta(days=60)).isoformat()
         json.dump({k: T[k] for k in sorted(T) if k >= grenze}, open(p, 'w', encoding='utf-8'), ensure_ascii=False)
     except Exception as e: print('Nachtbilanz nicht gemerkt:', e)
