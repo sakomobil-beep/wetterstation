@@ -60,6 +60,11 @@
 },
 "meldungen": [
 {
+"z": "2026-12-19T07:42+01:00",
+"text": "KI-Textprüfung Morgenvideo: Im Text wird einerseits ein morgendlicher Temperaturwert von minus 2 °C angegeben, später wird von Regen bei 8 °C am Morgen gesprochen – das widerspricht den Messwerten (7 Uhr –1,6 °C).",
+"status": "hinweis"
+},
+{
 "z": "2026-12-18T21:12+01:00",
 "text": "Ablauf „Vorhersage lernen“ (20:59 Uhr) ist fehlgeschlagen.",
 "status": "offen"
@@ -106,10 +111,6 @@
 }
 ],
 "verlauf": [
-{
-"z": "2026-12-18T07:42+01:00",
-"s": "ok"
-},
 {
 "z": "2026-12-18T08:12+01:00",
 "s": "ok"
@@ -297,9 +298,26 @@
 {
 "z": "2026-12-19T06:42+01:00",
 "s": "ok"
+},
+{
+"z": "2026-12-19T07:42+01:00",
+"s": "ok"
 }
 ],
-"texte": {},
+"texte": {
+"Morgenvideo": {
+"z": "2026-12-19T07:42+01:00",
+"modell": "gpt-oss-120b",
+"fehler": [
+"Im Text wird einerseits ein morgendlicher Temperaturwert von minus 2 °C angegeben, später wird von Regen bei 8 °C am Morgen gesprochen – das widerspricht den Messwerten (7 Uhr –1,6 °C)."
+]
+},
+"Morgen-Story": {
+"z": "2026-12-19T07:42+01:00",
+"modell": "Gemini gemini-3.5-flash-lite",
+"fehler": []
+}
+},
 "posts": {
 "7": "wartet",
 "12": "wartet",
@@ -307,13 +325,13 @@
 },
 "posts_tag": "2026-12-19",
 "ablaeufe": {
-"n": 560,
-"fehler": 3
+"n": 551,
+"fehler": 4
 },
 "live": {
-"Eigene Station": 2,
+"Eigene Station": 1,
 "Odenwald-Orte": 2
 },
 "offen": [],
-"stand": "2026-12-19T06:42+01:00"
+"stand": "2026-12-19T07:42+01:00"
 }
