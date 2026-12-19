@@ -60,6 +60,11 @@
 },
 "meldungen": [
 {
+"z": "2026-12-19T20:12+01:00",
+"text": "KI-Textprüfung Abendpost: Der Text nennt eine amtliche DWD-Warnung vor Windböen, doch die Daten enthalten keine Warnungen (\"warnungen\": []).",
+"status": "hinweis"
+},
+{
 "z": "2026-12-19T19:42+01:00",
 "text": "KI-Textprüfung Abendpost: Der Text nennt für die heutige Nacht in den Tälern 4‑5 °C, die Daten zeigen jedoch nur 2 °C (tmin) bzw. maximal 5,4 °C um 22 Uhr – die Angabe liegt mehr als 1 °C über den Messwerten.",
 "status": "hinweis"
@@ -131,10 +136,6 @@
 }
 ],
 "verlauf": [
-{
-"z": "2026-12-18T20:42+01:00",
-"s": "ok"
-},
 {
 "z": "2026-12-18T21:12+01:00",
 "s": "problem"
@@ -322,6 +323,10 @@
 {
 "z": "2026-12-19T19:42+01:00",
 "s": "ok"
+},
+{
+"z": "2026-12-19T20:12+01:00",
+"s": "ok"
 }
 ],
 "texte": {
@@ -355,14 +360,14 @@
 "fehler": []
 },
 "Abendpost": {
-"z": "2026-12-19T19:42+01:00",
+"z": "2026-12-19T20:12+01:00",
 "modell": "gpt-oss-120b",
 "fehler": [
-"Der Text nennt für die heutige Nacht in den Tälern 4‑5 °C, die Daten zeigen jedoch nur 2 °C (tmin) bzw. maximal 5,4 °C um 22 Uhr – die Angabe liegt mehr als 1 °C über den Messwerten."
+"Der Text nennt eine amtliche DWD-Warnung vor Windböen, doch die Daten enthalten keine Warnungen (\"warnungen\": [])."
 ]
 },
 "Abend-Story": {
-"z": "2026-12-19T19:42+01:00",
+"z": "2026-12-19T20:12+01:00",
 "modell": "Gemini gemini-3.5-flash-lite",
 "fehler": []
 }
@@ -370,11 +375,11 @@
 "posts": {
 "7": "ok",
 "12": "ok",
-"19": "wartet"
+"19": "ok"
 },
 "posts_tag": "2026-12-19",
 "ablaeufe": {
-"n": 586,
+"n": 587,
 "fehler": 4
 },
 "live": {
@@ -382,5 +387,5 @@
 "Odenwald-Orte": 3
 },
 "offen": [],
-"stand": "2026-12-19T19:42+01:00"
+"stand": "2026-12-19T20:12+01:00"
 }
