@@ -1,10 +1,10 @@
 {
- "stand": "2026-12-19T08:47+01:00",
+ "stand": "2026-12-19T09:08+01:00",
  "datum": "2026-12-19",
  "stationen": 9,
  "waermster": {
   "ort": "Mossautal",
-  "wert": 4.7
+  "wert": 4.9
  },
  "kaeltester": {
   "ort": "Höchst",
@@ -42,13 +42,13 @@
    "boe": 0
   },
   "Mossautal": {
-   "tmax": 4.7,
+   "tmax": 4.9,
    "tmin": 1.8,
    "regen": 0,
    "boe": 10.8
   },
   "Oberzent": {
-   "tmax": 3.9,
+   "tmax": 4.1,
    "tmin": 2.1,
    "regen": 0,
    "boe": 11.1
