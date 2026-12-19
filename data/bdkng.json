@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-19T16:51",
+ "stand": "2026-12-19T17:21",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
   {
@@ -7,6 +7,24 @@
    "url": "https://bdkng.de/verkehr.html#bahn-2026-12-19",
    "zeit": "2026-12-19T15:30",
    "rubrik": "verkehr"
+  },
+  {
+   "titel": "Backecke Straßner: Öffnungszeiten über Weihnachten und Neujahr",
+   "url": "https://bdkng.de/aktuell.html#strassner-weihnachten-2026",
+   "zeit": "2026-12-19T00:00",
+   "rubrik": "aktuell"
+  },
+  {
+   "titel": "Hey Sushi stellt das Nigiri Special Bento Nr. 16 vor",
+   "url": "https://bdkng.de/aktuell.html#hey-sushi-bento-16-2026-12-19",
+   "zeit": "2026-12-19T00:00",
+   "rubrik": "aktuell"
+  },
+  {
+   "titel": "Eulbacher Hof in Zell: Öffnungszeiten an den Feiertagen",
+   "url": "https://bdkng.de/aktuell.html#eulbacher-hof-weihnachten-2026",
+   "zeit": "2026-12-19T00:00",
+   "rubrik": "aktuell"
   },
   {
    "titel": "TERMINE & VERANSTALTUNGEN · Das Wochenende",
@@ -73,24 +91,6 @@
    "url": "https://bdkng.de/aktuell.html#hand-2026-12-12-919559655",
    "zeit": "2026-12-12T11:11",
    "rubrik": "aktuell"
-  },
-  {
-   "titel": "Haltverbot Am Rosengarten wegen Autokran",
-   "url": "https://bdkng.de/verkehr.html#stadtverkehr-390793629",
-   "zeit": "2026-12-11T10:00",
-   "rubrik": "verkehr"
-  },
-  {
-   "titel": "Sperrung eines Forstwegs",
-   "url": "https://bdkng.de/verkehr.html#q-2026-12-10-592006136",
-   "zeit": "2026-12-10T14:00",
-   "rubrik": "verkehr"
-  },
-  {
-   "titel": "Weihnachtsmenü am 25. Dezember in der Wandelhalle",
-   "url": "https://bdkng.de/termine.html#hk-2026-12-10-699749679",
-   "zeit": "2026-12-10T13:55",
-   "rubrik": "termine"
   }
  ]
 }
