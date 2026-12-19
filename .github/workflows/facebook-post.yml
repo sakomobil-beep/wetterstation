@@ -68,6 +68,9 @@ jobs:
             echo "::warning::$M"
             [ -n "$NTFY_TOPIC" ] && curl -s -H "Tags: warning" -H "Title: Morgenvideo" -d "$M" "https://ntfy.sh/$NTFY_TOPIC" >/dev/null || true
           }
+          # 19.12.2026 (Kingman, Speicher): bei Code-Änderungen (push) nur Daten/Bild neu, KEIN neues Video –
+          # jedes Video (ca. 8 MB) blieb sonst in der Versionsgeschichte (37× in einer Woche). Gepostet wird um 7 Uhr ohnehin frisch gebaut.
+          if [ "${{ github.event_name }}" = "push" ]; then python .github/scripts/fb_post.py || rueckfall; exit 0; fi
           baue() { python .github/scripts/fb_post.py $ARG && { if git status --porcelain fb | grep -q daten.json; then python .github/scripts/wetter_video.py; fi; }; }
           baue || rueckfall
       - name: Kurz vor dem Posten – Bild, Text und Video frisch erstellen
