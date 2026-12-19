@@ -1,7 +1,13 @@
 {
- "stand": "2026-12-19T17:51",
+ "stand": "2026-12-19T18:20",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "SG Bad König/Zell: Marco und Sven bleiben Trainer bis 2027/28",
+   "url": "https://bdkng.de/sport.html#hand-2026-12-19-545277313",
+   "zeit": "2026-12-19T18:10",
+   "rubrik": "sport"
+  },
   {
    "titel": "Odenwaldbahn: Störung ab Bad König",
    "url": "https://bdkng.de/verkehr.html#bahn-2026-12-19",
@@ -85,12 +91,6 @@
    "url": "https://bdkng.de/muell.html#2026-12-13-muell",
    "zeit": "2026-12-13T19:04",
    "rubrik": "muell"
-  },
-  {
-   "titel": "Bad Königer Malerbetrieb in Premium-Malerverbund",
-   "url": "https://bdkng.de/aktuell.html#hand-2026-12-12-919559655",
-   "zeit": "2026-12-12T11:11",
-   "rubrik": "aktuell"
   }
  ]
 }
