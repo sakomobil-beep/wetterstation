@@ -1,7 +1,13 @@
 {
- "stand": "2026-12-21T14:51",
+ "stand": "2026-12-21T15:21",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "Kommentar zu Müllablagerungen: Kameras machen Müllsündern das Leben schwer",
+   "url": "https://bdkng.de/aktuell.html#medien-2026-12-21-165992702",
+   "zeit": "2026-12-21T15:00",
+   "rubrik": "aktuell"
+  },
   {
    "titel": "Odenwaldbahn: Zugausfall ab Bad König",
    "url": "https://bdkng.de/verkehr.html#bahn-2026-12-21",
@@ -85,12 +91,6 @@
    "url": "https://bdkng.de/aktuell.html#medien-2026-12-15-132865083",
    "zeit": "2026-12-15T14:00",
    "rubrik": "aktuell"
-  },
-  {
-   "titel": "Handball-Bezirksoberliga: Odenwälder Mannschaften holen Siege vor Weihnachten",
-   "url": "https://bdkng.de/sport.html#medien-2026-12-14-136351592",
-   "zeit": "2026-12-14T16:00",
-   "rubrik": "sport"
   }
  ]
 }
