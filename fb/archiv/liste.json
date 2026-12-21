@@ -1,0 +1,125 @@
+[
+ {
+  "datum": "2026-12-21",
+  "datei": "2026-12-21.mp4",
+  "art": "morgen",
+  "erstellt": "2026-12-21T06:12+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 146.5
+ },
+ {
+  "datum": "2026-12-20",
+  "datei": "2026-12-20-abend.mp4",
+  "art": "abend",
+  "erstellt": "2026-12-20T19:56+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 79.9
+ },
+ {
+  "datum": "2026-12-20",
+  "datei": "2026-12-20.mp4",
+  "art": "morgen",
+  "erstellt": "2026-12-20T06:12+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 141.4
+ },
+ {
+  "datum": "2026-12-19",
+  "datei": "2026-12-19-abend.mp4",
+  "art": "abend",
+  "erstellt": "2026-12-19T18:10+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Windböen für Fränkisch-Crumbach, Reichelsheim"
+  ],
+  "dauer": 102.4
+ },
+ {
+  "datum": "2026-12-19",
+  "datei": "2026-12-19.mp4",
+  "art": "morgen",
+  "erstellt": "2026-12-19T06:09+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Windböen für Fränkisch-Crumbach, Reichelsheim"
+  ],
+  "dauer": 159.8
+ },
+ {
+  "datum": "2026-12-18",
+  "datei": "2026-12-18-abend.mp4",
+  "art": "abend",
+  "erstellt": "2026-12-18T18:10+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Windböen für Fränkisch-Crumbach, Reichelsheim"
+  ],
+  "dauer": 86.3
+ },
+ {
+  "datum": "2026-12-18",
+  "datei": "2026-12-18.mp4",
+  "art": "morgen",
+  "erstellt": "2026-12-18T06:12+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 141.3
+ },
+ {
+  "datum": "2026-12-17",
+  "datei": "2026-12-17-abend.mp4",
+  "art": "abend",
+  "erstellt": "2026-12-17T18:07+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 78.4
+ },
+ {
+  "datum": "2026-12-17",
+  "datei": "2026-12-17.mp4",
+  "art": "morgen",
+  "erstellt": "2026-12-17T06:08+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 131.0
+ },
+ {
+  "datum": "2026-12-16",
+  "datei": "2026-12-16-abend.mp4",
+  "art": "abend",
+  "erstellt": "2026-12-16T18:08+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 89.3
+ },
+ {
+  "datum": "2026-12-16",
+  "datei": "2026-12-16.mp4",
+  "art": "morgen",
+  "erstellt": "2026-12-16T06:09+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 100.8
+ },
+ {
+  "datum": "2026-12-15",
+  "datei": "2026-12-15-abend.mp4",
+  "art": "abend",
+  "erstellt": "2026-12-15T18:08+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 77.8
+ },
+ {
+  "datum": "2026-12-15",
+  "datei": "2026-12-15.mp4",
+  "art": "morgen",
+  "erstellt": "2026-12-15T06:10+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 130.2
+ }
+]

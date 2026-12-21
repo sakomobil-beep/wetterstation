@@ -1,0 +1,96 @@
+{
+ "erstellt": "2026-12-20T20:49+01:00",
+ "datum": "2026-12-20",
+ "probe": false,
+ "woche": [
+  "2026-12-21",
+  "2026-12-27"
+ ],
+ "satz": "Zum Wochenstart meist trocken, zur Wochenmitte nass. Am Wochenende wird es wohl nass.",
+ "tage": [
+  {
+   "tag": "Montag",
+   "datum": "21.12.",
+   "stufe": 3,
+   "extra": [],
+   "ic": "☁️",
+   "w": "bedeckt, trocken",
+   "hi": 7,
+   "lo": 2,
+   "nass": false
+  },
+  {
+   "tag": "Dienstag",
+   "datum": "22.12.",
+   "stufe": 3,
+   "extra": [
+    "☀️ 5 Std."
+   ],
+   "ic": "🌫️",
+   "w": "neblig-trüb",
+   "hi": 6,
+   "lo": 1,
+   "nass": false
+  },
+  {
+   "tag": "Mittwoch",
+   "datum": "23.12.",
+   "stufe": 2,
+   "extra": [
+    "💧 ca. 1 l/m²"
+   ],
+   "ic": "🌧️",
+   "w": "Regen",
+   "hi": 6,
+   "lo": 1,
+   "nass": true
+  },
+  {
+   "tag": "Donnerstag",
+   "datum": "24.12.",
+   "stufe": 2,
+   "extra": [
+    "💨 Böen bis 44"
+   ],
+   "ic": "🌦️",
+   "w": "Schauer",
+   "hi": 8,
+   "lo": 4,
+   "nass": true
+  },
+  {
+   "tag": "Freitag",
+   "datum": "25.12.",
+   "stufe": 1,
+   "extra": [],
+   "ic": "🌧️",
+   "w": "wechselhaft &amp; nass",
+   "spanne": "8–11°",
+   "nass": true,
+   "sturm": false
+  },
+  {
+   "tag": "Samstag",
+   "datum": "26.12.",
+   "stufe": 1,
+   "extra": [],
+   "ic": "🌧️",
+   "w": "wechselhaft &amp; nass",
+   "spanne": "8–11°",
+   "nass": true,
+   "sturm": false
+  },
+  {
+   "tag": "Sonntag",
+   "datum": "27.12.",
+   "stufe": 1,
+   "extra": [],
+   "ic": "🌧️",
+   "w": "wechselhaft &amp; nass",
+   "spanne": "7°",
+   "nass": true,
+   "sturm": false
+  }
+ ],
+ "text": "📅 Wetter-Prognose der Woche für den Odenwald (21.12.–27.12.)\n\n🧑‍💼 Max: „Zum Wochenstart meist trocken, zur Wochenmitte nass. Am Wochenende wird es wohl nass.“\n\n☁️ Montag: bedeckt, trocken, 7° / 2°\n🌫️ Dienstag: neblig-trüb, 6° / 1° · ☀️ 5 Std.\n🌧️ Mittwoch: Regen, 6° / 1° · 💧 ca. 1 l/m²\n🌦️ Donnerstag: Schauer, 8° / 4° · 💨 Böen bis 44\n\n🔭 Tendenz (kann sich noch ändern):\n🌧️ Freitag: wechselhaft & nass, 8–11°\n🌧️ Samstag: wechselhaft & nass, 8–11°\n🌧️ Sonntag: wechselhaft & nass, 7°\n\nSicherheit: Montag/Dienstag gut, Mittwoch/Donnerstag mittel, ab Freitag nur eine grobe Tendenz.\nJeden Tag neu: Morgen- und Abendvideo mit Max 👉 https://wetter-badkoenig.de\n\n#Odenwald #BadKönig #Odenwaldkreis #Wetter #Wetterprognose #Wochenwetter"
+}

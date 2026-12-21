@@ -1,0 +1,465 @@
+{
+"nachtbilanz": {
+"datum": "2026-12-21",
+"orte": [
+{
+"ort": "Breuberg",
+"gesagt": 0,
+"gemessen": 1.5,
+"abw": 1.5,
+"live": 1.1,
+"check": 1.1,
+"kls": -0.3
+},
+{
+"ort": "Höchst",
+"gesagt": 2,
+"gemessen": 0.5,
+"abw": -1.5,
+"live": 0.6,
+"check": 0.6,
+"kls": 1.7
+},
+{
+"ort": "Bad König",
+"gesagt": 2,
+"gemessen": -0.3,
+"abw": -2.3,
+"live": 0.3,
+"check": -0.7,
+"kls": 1.7
+},
+{
+"ort": "Michelstadt",
+"gesagt": 2,
+"gemessen": 0.7,
+"abw": -1.3,
+"live": 2.0,
+"check": 2.0,
+"kls": 1.7
+},
+{
+"ort": "Brombachtal",
+"gesagt": 2,
+"gemessen": 0.4,
+"abw": -1.6,
+"live": 0.0,
+"check": -0.7,
+"kls": 1.7
+},
+{
+"ort": "Reichelsheim",
+"gesagt": 2,
+"gemessen": 0.2,
+"abw": -1.8,
+"live": 0.8,
+"check": 0.0,
+"kls": 1.7
+},
+{
+"ort": "Oberzent",
+"gesagt": 3,
+"gemessen": 2.9,
+"abw": -0.1,
+"live": 3.0,
+"check": 3.0
+},
+{
+"ort": "Mossautal",
+"gesagt": 2,
+"gemessen": 0.2,
+"abw": -1.8,
+"live": 0.7,
+"check": 0.7
+},
+{
+"ort": "Lützelbach",
+"gesagt": 2,
+"gemessen": -0.7,
+"abw": -2.7,
+"live": -0.5,
+"check": -1.5,
+"kls": 1.7
+}
+],
+"varianten": [
+{
+"name": "Gepostet (nur Modelle)",
+"fehler": 1.62
+},
+{
+"name": "+ Live-Abgleich",
+"fehler": 0.47
+},
+{
+"name": "+ Live + Nacht-Check",
+"fehler": 0.54
+},
+{
+"name": "+ Kaltluftsee-Anteil",
+"fehler": 1.46
+}
+]
+},
+"meldungen": [
+{
+"z": "2026-12-21T07:45+01:00",
+"text": "Nachtbilanz: beste Variante „+ Live-Abgleich“ (0.5 Grad)",
+"status": "hinweis"
+},
+{
+"z": "2026-12-21T07:45+01:00",
+"text": "Nachtbilanz: 2 Orte 2 Grad oder mehr daneben",
+"status": "hinweis"
+},
+{
+"z": "2026-12-21T07:42+01:00",
+"text": "KI-Textprüfung Morgenvideo: Der Text sagt, nachmittags gibt es Schauer bei 7 °C, aber die Messwerte zeigen nur etwa 5–6 °C (max 5.8 °C) am Nachmittag – mehr als 1 °C Unterschied.",
+"status": "hinweis"
+},
+{
+"z": "2026-12-20T21:12+01:00",
+"text": "KI-Textprüfung Abendpost: Die Angabe \"Heute Nacht: in den Tälern 0 bis 2 °C\" stimmt nicht mit den Messwerten (tmin = 5 °C, tmin_tag = 2 °C) überein; die erwartete Temperatur liegt deutlich höher.; Die Aussage \"Frost möglich\" für die heutige Nacht ist falsch, weil die niedrigste erwartete Temperatur über 0 °C liegt (tmin = 5 °C, tmin_tag = 2 °C).",
+"status": "hinweis"
+},
+{
+"z": "2026-12-20T21:12+01:00",
+"text": "KI-Textprüfung Abendvideo: Die Aussage, dass die Nacht meist trocken bleibt, widerspricht dem hohen Regenrisiko (rp_vm 73 %) und dem Hinweis, dass die Nacht nicht klar ist.; Die Angabe, dass es in den Tälern auf 0 bis 2 °C abkühlt, passt nicht zu den Daten (tmin 5 °C bzw. tmin_tag 2 °C – 0 °C wird nicht erreicht).; Die Behauptung, dass Frost möglich ist, wird durch die Daten nicht gestützt, da keine Temperatur ≤ 0 °C gemessen wird.",
+"status": "hinweis"
+},
+{
+"z": "2026-12-20T20:12+01:00",
+"text": "Für 19 Uhr finde ich keinen erfolgreichen Post-Lauf – bitte in Wetter Control nachsehen.",
+"status": "offen"
+},
+{
+"z": "2026-12-20T19:42+01:00",
+"text": "Ablauf „Facebook-Vorhersage + Video“ (19:02 Uhr) ist fehlgeschlagen.",
+"status": "offen"
+},
+{
+"z": "2026-12-20T12:42+01:00",
+"text": "KI-Textprüfung Mittagspost: Die Formulierung „meist trocken“ widerspricht dem Regenrisiko von 73 % und einer erwarteten Regenmenge von 1,3 mm für den Sonntag.; Die Angabe „Täler um 2 °C“ für die Nacht stimmt nicht mit den gemessenen Nachttemperaturen (tmin 5 °C im Tal).; Die Angabe „Höhen um 2 °C“ für die Nacht stimmt nicht mit den gemessenen Nachttemperaturen (tmin 4 °C in den Höhen).; Der Hinweis „Bodenfrost möglich“ ist nicht durch die Daten gedeckt, da die nächtlichen Tiefsttemperaturen über 0 °C liegen.",
+"status": "hinweis"
+},
+{
+"z": "2026-12-20T07:45+01:00",
+"text": "Nachtbilanz: beste Variante „+ Kaltluftsee-Anteil“ (0.6 Grad)",
+"status": "hinweis"
+},
+{
+"z": "2026-12-20T07:42+01:00",
+"text": "KI-Textprüfung Morgenvideo: In der Nacht zum Montag wird die Temperatur in den Tälern mit 2 °C angegeben, aber die Daten zeigen einen nächtlichen Tiefstwert von 1 °C (tmin_tag) – Frost bzw. Gefrierpunkt sind damit nicht möglich.",
+"status": "hinweis"
+},
+{
+"z": "2026-12-20T06:42+01:00",
+"text": "Ablauf „Vorhersage lernen“ (06:33 Uhr) ist fehlgeschlagen.",
+"status": "offen"
+},
+{
+"z": "2026-12-20T01:12+01:00",
+"text": "Ablauf „Vorhersage lernen“ (00:58 Uhr) ist fehlgeschlagen.",
+"status": "offen"
+},
+{
+"z": "2026-12-19T20:12+01:00",
+"text": "KI-Textprüfung Abendpost: Der Text nennt eine amtliche DWD-Warnung vor Windböen, doch die Daten enthalten keine Warnungen (\"warnungen\": []).",
+"status": "hinweis"
+},
+{
+"z": "2026-12-19T19:42+01:00",
+"text": "KI-Textprüfung Abendpost: Der Text nennt für die heutige Nacht in den Tälern 4‑5 °C, die Daten zeigen jedoch nur 2 °C (tmin) bzw. maximal 5,4 °C um 22 Uhr – die Angabe liegt mehr als 1 °C über den Messwerten.",
+"status": "hinweis"
+},
+{
+"z": "2026-12-19T14:12+01:00",
+"text": "KI-Textprüfung Mittagspost: Nachts wird im Text 5 °C im Tal angegeben, die tmin‑Werte für den 19.12.2026 betragen jedoch nur 3 °C (mehr als 1 °C Unterschied).",
+"status": "hinweis"
+},
+{
+"z": "2026-12-19T12:42+01:00",
+"text": "KI-Textprüfung Mittagspost: Für Sonntag (2026-12-20) wird Nebel angegeben, obwohl die Daten \"nebel\":\"keiner\" melden.",
+"status": "hinweis"
+},
+{
+"z": "2026-12-19T07:45+01:00",
+"text": "Nachtbilanz: 2 Orte 2 Grad oder mehr daneben",
+"status": "hinweis"
+},
+{
+"z": "2026-12-19T07:42+01:00",
+"text": "KI-Textprüfung Morgenvideo: Im Text wird einerseits ein morgendlicher Temperaturwert von minus 2 °C angegeben, später wird von Regen bei 8 °C am Morgen gesprochen – das widerspricht den Messwerten (7 Uhr –1,6 °C).",
+"status": "hinweis"
+},
+{
+"z": "2026-12-18T21:12+01:00",
+"text": "Ablauf „Vorhersage lernen“ (20:59 Uhr) ist fehlgeschlagen.",
+"status": "offen"
+},
+{
+"z": "2026-12-18T21:12+01:00",
+"text": "Ablauf „Widget-Daten“ (21:00 Uhr) ist fehlgeschlagen.",
+"status": "offen"
+},
+{
+"z": "2026-12-18T19:42+01:00",
+"text": "KI-Textprüfung Abendpost: Der Text sagt \"Bodenfrost möglich\" für die heutige Nacht, aber die Vorhersage für die Täler zeigt keinen Frost (tmin = 3 °C, frost_min = 3 °C), sodass Frost unwahrscheinlich ist.",
+"status": "hinweis"
+},
+{
+"z": "2026-12-18T19:42+01:00",
+"text": "KI-Textprüfung Abendvideo: Der Text sagt, in den Tälern sinken die Werte auf 0 bis 1 °C, aber die Daten zeigen einen Tmin von 3 °C (Tmax 7 °C).; Der Text behauptet, stellenweise geht es bis an den Gefrierpunkt, jedoch liegen alle gemessenen Tmin‑Werte über 0 °C.",
+"status": "hinweis"
+},
+{
+"z": "2026-12-18T08:12+01:00",
+"text": "KI-Textprüfung Morgenvideo: Der Text nennt ein Regenrisiko von bis zu 49 % am Nachmittag, die Daten zeigen jedoch maximal 20 % (rp_nm = 20) – das ist ein Widerspruch.; Der Text sagt, es gebe nachmittags Schauer bei 7 °C, aber die Messwerte für den Nachmittag (16 Uhr) zeigen 5,1 °C und kein Regenrisiko (rp = 0).",
+"status": "hinweis"
+},
+{
+"z": "2026-12-17T20:42+01:00",
+"text": "KI-Textprüfung Abendpost: Der Text behauptet, der Nachmittag sei trocken, aber das Regenrisiko am Nachmittag beträgt 30 % (rp_ab = 30), was nicht als trocken gilt (<30 %).; Der Text spricht von \"stellenweise leichtem Frost\" in der heutigen Nacht, doch das Feld frost_min ist 0, was keinen Frost anzeigt.",
+"status": "hinweis"
+},
+{
+"z": "2026-12-17T19:42+01:00",
+"text": "KI-Textprüfung Abendpost: Die Angabe \"in den Tälern um 2 °C\" weicht von den Messwerten ab (Bad König 0 °C, durchschnittlich ≈1 °C), also > 1 °C Unterschied.",
+"status": "hinweis"
+},
+{
+"z": "2026-12-17T19:42+01:00",
+"text": "KI-Textprüfung Abendvideo: Die Nacht wird als meist bedeckt beschrieben, obwohl die Daten klare Nacht (nacht_klar:true) anzeigen.",
+"status": "hinweis"
+},
+{
+"z": "2026-12-17T11:26",
+"text": "KI-Textprüfung Abendpost: „Tendenz Samstag ähnlich wie morgen“ trotz 100 % Regen am Samstag",
+"status": "behoben"
+}
+],
+"verlauf": [
+{
+"z": "2026-12-20T08:12+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T08:42+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T09:12+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T09:42+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T10:12+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T10:42+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T11:12+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T11:42+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T12:42+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T13:12+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T13:42+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T13:45+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T14:12+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T14:42+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T15:12+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T15:42+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T16:12+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T16:42+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T17:12+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T17:42+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T18:12+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T18:42+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T19:42+01:00",
+"s": "problem"
+},
+{
+"z": "2026-12-20T20:12+01:00",
+"s": "problem"
+},
+{
+"z": "2026-12-20T21:12+01:00",
+"s": "problem"
+},
+{
+"z": "2026-12-20T21:42+01:00",
+"s": "problem"
+},
+{
+"z": "2026-12-20T22:12+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T22:42+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T23:12+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-20T23:42+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-21T00:12+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-21T00:42+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-21T00:45+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-21T01:12+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-21T01:42+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-21T02:12+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-21T02:42+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-21T03:12+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-21T03:42+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-21T04:12+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-21T04:42+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-21T05:12+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-21T05:42+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-21T06:12+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-21T06:42+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-21T07:42+01:00",
+"s": "hinweis"
+},
+{
+"z": "2026-12-21T08:12+01:00",
+"s": "ok"
+},
+{
+"z": "2026-12-21T08:43+01:00",
+"s": "ok"
+}
+],
+"texte": {
+"Morgenvideo": {
+"z": "2026-12-21T07:42+01:00",
+"modell": "gpt-oss-120b",
+"fehler": [
+"Der Text sagt, nachmittags gibt es Schauer bei 7 °C, aber die Messwerte zeigen nur etwa 5–6 °C (max 5.8 °C) am Nachmittag – mehr als 1 °C Unterschied."
+]
+},
+"Morgen-Story": {
+"z": "2026-12-21T07:42+01:00",
+"modell": "Gemini gemini-3.5-flash-lite",
+"fehler": []
+}
+},
+"posts": {
+"7": "ok",
+"12": "wartet",
+"19": "wartet"
+},
+"posts_tag": "2026-12-21",
+"ablaeufe": {
+"n": 524,
+"fehler": 1
+},
+"live": {
+"Eigene Station": 2,
+"Odenwald-Orte": 3
+},
+"offen": [],
+"stand": "2026-12-21T08:43+01:00"
+}

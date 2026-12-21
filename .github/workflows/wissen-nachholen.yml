@@ -1,0 +1,34 @@
+name: Wetterwissen 1–21 auf YouTube nachholen
+# 19.12.2026 (Kingman): alte Folgen nachträglich auf YouTube – wenige pro Tag (YouTube-Tageskontingent), bis alle 21 oben sind.
+on:
+  workflow_dispatch:
+    inputs:
+      anzahl: { description: 'Wie viele Folgen in diesem Lauf', default: '3' }
+  schedule:
+    - cron: '40 21 * * *'   # 22:40 Uhr Winterzeit – nach allen täglichen Uploads; nichts mehr offen = Lauf tut nichts
+permissions:
+  contents: write
+concurrency:
+  group: nachreichen
+  cancel-in-progress: false
+jobs:
+  hochladen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      ANZAHL: ${{ inputs.anzahl || '3' }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -u .github/scripts/wissen_nachholen.py
+      - name: Fortschritt speichern
+        if: always()
+        run: |
+          git config user.name "wetter-bot"; git config user.email "bot@wetter-badkoenig.de"
+          git add fb/wissen-yt.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Wetterwissen auf YouTube nachgeholt"
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push && break; sleep 5; done

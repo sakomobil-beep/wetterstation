@@ -1,0 +1,2624 @@
+{
+ "erstellt": "2026-12-21T07:16+01:00",
+ "orte": {
+  "badkoenig": {
+   "n": 505,
+   "tage": 22,
+   "bias": {
+    "icon_d2": [
+     -0.68,
+     -0.67,
+     -0.38,
+     -0.1,
+     -0.54,
+     -0.6
+    ],
+    "meteofrance_arome_france_hd": [
+     -0.82,
+     -0.66,
+     -0.27,
+     -0.16,
+     -0.66,
+     -0.92
+    ],
+    "ecmwf_ifs025": [
+     -0.96,
+     -0.68,
+     -0.45,
+     0.32,
+     -0.3,
+     -0.83
+    ],
+    "icon_eu": [
+     -1.26,
+     -1.12,
+     -0.68,
+     0.16,
+     -0.68,
+     -1.16
+    ],
+    "icon_global": [
+     -2.04,
+     -2.04,
+     -1.24,
+     -0.05,
+     -1.26,
+     -2.02
+    ],
+    "ecmwf_aifs025_single": [
+     -1.7,
+     -1.44,
+     -1.04,
+     0.25,
+     -0.8,
+     -1.61
+    ],
+    "ukmo_seamless": [
+     -2.39,
+     -2.33,
+     -0.8,
+     0.04,
+     -1.36,
+     -2.36
+    ]
+   },
+   "mae": {
+    "icon_d2": 0.85,
+    "meteofrance_arome_france_hd": 1.28,
+    "ecmwf_ifs025": 1.28,
+    "icon_eu": 1.11,
+    "icon_global": 1.7,
+    "ecmwf_aifs025_single": 1.5,
+    "ukmo_seamless": 1.98
+   },
+   "mae_roh": {
+    "icon_d2": 0.77,
+    "meteofrance_arome_france_hd": 1.25,
+    "ecmwf_ifs025": 1.23,
+    "icon_eu": 0.99,
+    "icon_global": 1.81,
+    "ecmwf_aifs025_single": 1.6,
+    "ukmo_seamless": 2.16
+   },
+   "n_lang": 2161,
+   "tage_lang": 91,
+   "quelle": "wu:IBADKN33",
+   "hoehe": 185,
+   "seit_lang": "2026-09-22",
+   "lagen": {
+    "klar": {
+     "n": [
+      46,
+      34,
+      50,
+      65,
+      75,
+      64
+     ],
+     "bias": {
+      "icon_d2": [
+       -1.97,
+       -1.54,
+       -0.91,
+       -0.2,
+       -1.43,
+       -1.7
+      ],
+      "meteofrance_arome_france_hd": [
+       -2.75,
+       -1.83,
+       -1.07,
+       -0.05,
+       -1.91,
+       -2.8
+      ],
+      "ecmwf_ifs025": [
+       -2.8,
+       -1.91,
+       -1.71,
+       0.02,
+       -1.6,
+       -2.93
+      ],
+      "icon_eu": [
+       -2.73,
+       -2.28,
+       -1.78,
+       0.17,
+       -1.86,
+       -2.8
+      ],
+      "icon_global": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ecmwf_aifs025_single": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ukmo_seamless": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "wolkig": {
+     "n": [
+      293,
+      304,
+      283,
+      256,
+      258,
+      275
+     ],
+     "bias": {
+      "icon_d2": [
+       -0.51,
+       -0.61,
+       -0.35,
+       -0.11,
+       -0.38,
+       -0.45
+      ],
+      "meteofrance_arome_france_hd": [
+       -0.57,
+       -0.58,
+       -0.21,
+       -0.23,
+       -0.44,
+       -0.65
+      ],
+      "ecmwf_ifs025": [
+       -0.8,
+       -0.67,
+       -0.43,
+       0.26,
+       -0.16,
+       -0.63
+      ],
+      "icon_eu": [
+       -1.1,
+       -1.07,
+       -0.62,
+       0.13,
+       -0.5,
+       -0.96
+      ],
+      "icon_global": [
+       -1.74,
+       -1.82,
+       -1.35,
+       -0.13,
+       -1.08,
+       -1.78
+      ],
+      "ecmwf_aifs025_single": [
+       -1.46,
+       -1.25,
+       -1.15,
+       0.2,
+       -0.69,
+       -1.46
+      ],
+      "ukmo_seamless": [
+       -2.13,
+       -2.13,
+       -0.94,
+       -0.13,
+       -1.27,
+       -2.28
+      ]
+     }
+    },
+    "windig": {
+     "n": [
+      21,
+      23,
+      27,
+      39,
+      27,
+      21
+     ],
+     "bias": {
+      "icon_d2": [
+       -0.18,
+       -0.13,
+       0.0,
+       0.07,
+       -0.09,
+       0.05
+      ],
+      "meteofrance_arome_france_hd": [
+       -0.23,
+       -0.02,
+       0.16,
+       0.15,
+       0.02,
+       -0.08
+      ],
+      "ecmwf_ifs025": [
+       0.75,
+       1.02,
+       1.02,
+       0.96,
+       1.11,
+       1.63
+      ],
+      "icon_eu": [
+       -0.35,
+       -0.09,
+       0.23,
+       0.32,
+       0.08,
+       0.19
+      ],
+      "icon_global": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ecmwf_aifs025_single": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ukmo_seamless": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    }
+   }
+  },
+  "breuberg": {
+   "n": 505,
+   "tage": 22,
+   "bias": {
+    "icon_d2": [
+     -1.51,
+     -1.49,
+     -1.2,
+     -0.45,
+     -1.18,
+     -1.32
+    ],
+    "meteofrance_arome_france_hd": [
+     -1.47,
+     -1.37,
+     -1.07,
+     -0.62,
+     -1.19,
+     -1.42
+    ],
+    "ecmwf_ifs025": [
+     -1.78,
+     -1.52,
+     -1.32,
+     -0.24,
+     -0.97,
+     -1.53
+    ],
+    "icon_eu": [
+     -1.88,
+     -1.7,
+     -1.34,
+     -0.21,
+     -1.17,
+     -1.65
+    ],
+    "icon_global": [
+     -2.56,
+     -2.38,
+     -1.93,
+     -0.7,
+     -2.16,
+     -2.72
+    ],
+    "ecmwf_aifs025_single": [
+     -2.65,
+     -2.38,
+     -2.23,
+     -0.48,
+     -1.47,
+     -2.37
+    ],
+    "ukmo_seamless": [
+     -3.4,
+     -3.07,
+     -1.82,
+     -0.59,
+     -2.36,
+     -3.22
+    ]
+   },
+   "mae": {
+    "icon_d2": 0.93,
+    "meteofrance_arome_france_hd": 1.25,
+    "ecmwf_ifs025": 1.35,
+    "icon_eu": 1.05,
+    "icon_global": 1.44,
+    "ecmwf_aifs025_single": 1.6,
+    "ukmo_seamless": 1.87
+   },
+   "mae_roh": {
+    "icon_d2": 1.26,
+    "meteofrance_arome_france_hd": 1.33,
+    "ecmwf_ifs025": 1.37,
+    "icon_eu": 1.46,
+    "icon_global": 2.08,
+    "ecmwf_aifs025_single": 2.03,
+    "ukmo_seamless": 2.46
+   },
+   "n_lang": 2161,
+   "tage_lang": 91,
+   "quelle": "wu:IBREUB7",
+   "hoehe": 160,
+   "seit_lang": "2026-09-22",
+   "lagen": {
+    "klar": {
+     "n": [
+      57,
+      41,
+      55,
+      58,
+      74,
+      74
+     ],
+     "bias": {
+      "icon_d2": [
+       -2.94,
+       -2.13,
+       -1.57,
+       -0.07,
+       -1.97,
+       -2.3
+      ],
+      "meteofrance_arome_france_hd": [
+       -3.49,
+       -2.54,
+       -1.98,
+       -0.33,
+       -2.35,
+       -3.21
+      ],
+      "ecmwf_ifs025": [
+       -3.81,
+       -2.22,
+       -2.32,
+       -0.13,
+       -2.04,
+       -3.46
+      ],
+      "icon_eu": [
+       -2.94,
+       -2.24,
+       -1.96,
+       0.27,
+       -1.96,
+       -2.64
+      ],
+      "icon_global": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ecmwf_aifs025_single": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ukmo_seamless": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "wolkig": {
+     "n": [
+      277,
+      302,
+      276,
+      258,
+      259,
+      265
+     ],
+     "bias": {
+      "icon_d2": [
+       -1.33,
+       -1.48,
+       -1.21,
+       -0.5,
+       -1.07,
+       -1.17
+      ],
+      "meteofrance_arome_france_hd": [
+       -1.19,
+       -1.29,
+       -0.99,
+       -0.68,
+       -1.01,
+       -1.11
+      ],
+      "ecmwf_ifs025": [
+       -1.62,
+       -1.55,
+       -1.33,
+       -0.32,
+       -0.9,
+       -1.31
+      ],
+      "icon_eu": [
+       -1.79,
+       -1.71,
+       -1.34,
+       -0.25,
+       -1.07,
+       -1.53
+      ],
+      "icon_global": [
+       -2.49,
+       -2.36,
+       -2.05,
+       -0.7,
+       -1.9,
+       -2.56
+      ],
+      "ecmwf_aifs025_single": [
+       -2.36,
+       -2.3,
+       -2.41,
+       -0.48,
+       -1.33,
+       -2.14
+      ],
+      "ukmo_seamless": [
+       -3.07,
+       -2.98,
+       -2.0,
+       -0.59,
+       -2.21,
+       -2.99
+      ]
+     }
+    },
+    "windig": {
+     "n": [
+      26,
+      18,
+      29,
+      44,
+      27,
+      21
+     ],
+     "bias": {
+      "icon_d2": [
+       -0.73,
+       -0.37,
+       -0.65,
+       -0.52,
+       -0.59,
+       -0.49
+      ],
+      "meteofrance_arome_france_hd": [
+       -0.7,
+       -0.4,
+       -0.55,
+       -0.49,
+       -0.46,
+       -0.62
+      ],
+      "ecmwf_ifs025": [
+       0.26,
+       0.76,
+       0.19,
+       0.18,
+       0.59,
+       0.95
+      ],
+      "icon_eu": [
+       -0.77,
+       -0.36,
+       -0.54,
+       -0.41,
+       -0.43,
+       -0.44
+      ],
+      "icon_global": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ecmwf_aifs025_single": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ukmo_seamless": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    }
+   }
+  },
+  "hoechst": {
+   "n": 505,
+   "tage": 22,
+   "bias": {
+    "icon_d2": [
+     -1.01,
+     -0.85,
+     -0.47,
+     0.51,
+     -0.75,
+     -1.01
+    ],
+    "meteofrance_arome_france_hd": [
+     -1.1,
+     -0.95,
+     -0.55,
+     0.21,
+     -0.97,
+     -1.26
+    ],
+    "ecmwf_ifs025": [
+     -1.32,
+     -1.0,
+     -0.63,
+     0.71,
+     -0.54,
+     -1.22
+    ],
+    "icon_eu": [
+     -1.53,
+     -1.33,
+     -0.74,
+     0.68,
+     -0.81,
+     -1.46
+    ],
+    "icon_global": [
+     -2.23,
+     -2.36,
+     -1.33,
+     -0.17,
+     -1.82,
+     -2.47
+    ],
+    "ecmwf_aifs025_single": [
+     -1.97,
+     -1.88,
+     -1.4,
+     0.25,
+     -1.02,
+     -1.96
+    ],
+    "ukmo_seamless": [
+     -2.63,
+     -2.58,
+     -1.04,
+     0.11,
+     -1.85,
+     -2.76
+    ]
+   },
+   "mae": {
+    "icon_d2": 1.03,
+    "meteofrance_arome_france_hd": 1.32,
+    "ecmwf_ifs025": 1.4,
+    "icon_eu": 1.26,
+    "icon_global": 1.79,
+    "ecmwf_aifs025_single": 1.71,
+    "ukmo_seamless": 2.06
+   },
+   "mae_roh": {
+    "icon_d2": 1.0,
+    "meteofrance_arome_france_hd": 1.32,
+    "ecmwf_ifs025": 1.35,
+    "icon_eu": 1.24,
+    "icon_global": 2.08,
+    "ecmwf_aifs025_single": 1.89,
+    "ukmo_seamless": 2.33
+   },
+   "n_lang": 2161,
+   "tage_lang": 91,
+   "quelle": "wu:IHCHST74",
+   "hoehe": 170,
+   "seit_lang": "2026-09-22",
+   "lagen": {
+    "klar": {
+     "n": [
+      59,
+      38,
+      47,
+      55,
+      73,
+      75
+     ],
+     "bias": {
+      "icon_d2": [
+       -2.68,
+       -1.66,
+       -1.35,
+       1.35,
+       -1.94,
+       -2.6
+      ],
+      "meteofrance_arome_france_hd": [
+       -3.54,
+       -2.29,
+       -2.17,
+       1.09,
+       -2.53,
+       -3.76
+      ],
+      "ecmwf_ifs025": [
+       -3.79,
+       -1.9,
+       -2.18,
+       1.16,
+       -1.98,
+       -3.73
+      ],
+      "icon_eu": [
+       -3.24,
+       -2.11,
+       -1.76,
+       1.6,
+       -1.94,
+       -3.21
+      ],
+      "icon_global": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ecmwf_aifs025_single": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ukmo_seamless": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "wolkig": {
+     "n": [
+      278,
+      300,
+      285,
+      260,
+      260,
+      263
+     ],
+     "bias": {
+      "icon_d2": [
+       -0.76,
+       -0.81,
+       -0.41,
+       0.41,
+       -0.56,
+       -0.77
+      ],
+      "meteofrance_arome_france_hd": [
+       -0.71,
+       -0.84,
+       -0.43,
+       0.05,
+       -0.72,
+       -0.85
+      ],
+      "ecmwf_ifs025": [
+       -1.01,
+       -1.03,
+       -0.59,
+       0.58,
+       -0.39,
+       -0.9
+      ],
+      "icon_eu": [
+       -1.3,
+       -1.34,
+       -0.7,
+       0.59,
+       -0.65,
+       -1.23
+      ],
+      "icon_global": [
+       -1.83,
+       -2.36,
+       -1.48,
+       -0.2,
+       -1.62,
+       -2.13
+      ],
+      "ecmwf_aifs025_single": [
+       -1.54,
+       -1.87,
+       -1.58,
+       0.22,
+       -0.94,
+       -1.75
+      ],
+      "ukmo_seamless": [
+       -2.18,
+       -2.56,
+       -1.23,
+       0.05,
+       -1.76,
+       -2.56
+      ]
+     }
+    },
+    "windig": {
+     "n": [
+      23,
+      23,
+      28,
+      45,
+      27,
+      22
+     ],
+     "bias": {
+      "icon_d2": [
+       -0.36,
+       -0.12,
+       0.06,
+       0.43,
+       -0.12,
+       0.08
+      ],
+      "meteofrance_arome_france_hd": [
+       -0.45,
+       -0.2,
+       0.16,
+       0.5,
+       -0.07,
+       -0.11
+      ],
+      "ecmwf_ifs025": [
+       0.54,
+       0.92,
+       0.77,
+       1.08,
+       0.96,
+       1.37
+      ],
+      "icon_eu": [
+       -0.41,
+       -0.0,
+       0.11,
+       0.5,
+       -0.04,
+       0.09
+      ],
+      "icon_global": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ecmwf_aifs025_single": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ukmo_seamless": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    }
+   }
+  },
+  "michelstadt": {
+   "n": 505,
+   "tage": 22,
+   "bias": {
+    "icon_d2": [
+     -0.56,
+     -0.71,
+     -1.15,
+     -0.48,
+     -0.24,
+     -0.29
+    ],
+    "meteofrance_arome_france_hd": [
+     -0.61,
+     -0.68,
+     -1.23,
+     -0.69,
+     -0.32,
+     -0.44
+    ],
+    "ecmwf_ifs025": [
+     -0.44,
+     -0.35,
+     -0.91,
+     0.1,
+     0.34,
+     -0.02
+    ],
+    "icon_eu": [
+     -0.77,
+     -0.85,
+     -1.2,
+     -0.02,
+     0.1,
+     -0.28
+    ],
+    "icon_global": [
+     -1.27,
+     -1.3,
+     -1.19,
+     -0.05,
+     0.0,
+     -0.72
+    ],
+    "ecmwf_aifs025_single": [
+     -0.9,
+     -0.73,
+     -0.99,
+     0.27,
+     0.46,
+     -0.31
+    ],
+    "ukmo_seamless": [
+     -1.7,
+     -1.65,
+     -0.77,
+     0.09,
+     -0.24,
+     -1.3
+    ]
+   },
+   "mae": {
+    "icon_d2": 0.5,
+    "meteofrance_arome_france_hd": 0.89,
+    "ecmwf_ifs025": 0.85,
+    "icon_eu": 0.81,
+    "icon_global": 1.04,
+    "ecmwf_aifs025_single": 1.0,
+    "ukmo_seamless": 1.41
+   },
+   "mae_roh": {
+    "icon_d2": 0.65,
+    "meteofrance_arome_france_hd": 0.93,
+    "ecmwf_ifs025": 0.86,
+    "icon_eu": 0.8,
+    "icon_global": 1.11,
+    "ecmwf_aifs025_single": 0.99,
+    "ukmo_seamless": 1.45
+   },
+   "n_lang": 2161,
+   "tage_lang": 91,
+   "quelle": "dwd:03284",
+   "hoehe": 208,
+   "seit_lang": "2026-09-22",
+   "lagen": {
+    "klar": {
+     "n": [
+      57,
+      49,
+      57,
+      62,
+      78,
+      73
+     ],
+     "bias": {
+      "icon_d2": [
+       -1.11,
+       -1.02,
+       -2.6,
+       -0.46,
+       -0.09,
+       -0.43
+      ],
+      "meteofrance_arome_france_hd": [
+       -1.71,
+       -1.24,
+       -2.83,
+       -0.44,
+       -0.47,
+       -1.33
+      ],
+      "ecmwf_ifs025": [
+       -1.44,
+       -0.91,
+       -2.84,
+       0.07,
+       0.33,
+       -0.88
+      ],
+      "icon_eu": [
+       -1.35,
+       -1.26,
+       -2.64,
+       0.35,
+       0.24,
+       -0.63
+      ],
+      "icon_global": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ecmwf_aifs025_single": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ukmo_seamless": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "wolkig": {
+     "n": [
+      288,
+      295,
+      286,
+      273,
+      265,
+      274
+     ],
+     "bias": {
+      "icon_d2": [
+       -0.47,
+       -0.66,
+       -0.96,
+       -0.46,
+       -0.23,
+       -0.25
+      ],
+      "meteofrance_arome_france_hd": [
+       -0.43,
+       -0.6,
+       -1.03,
+       -0.72,
+       -0.25,
+       -0.24
+      ],
+      "ecmwf_ifs025": [
+       -0.31,
+       -0.32,
+       -0.72,
+       0.08,
+       0.33,
+       0.09
+      ],
+      "icon_eu": [
+       -0.69,
+       -0.83,
+       -1.05,
+       -0.07,
+       0.09,
+       -0.22
+      ],
+      "icon_global": [
+       -1.16,
+       -1.33,
+       -1.25,
+       -0.03,
+       0.05,
+       -0.7
+      ],
+      "ecmwf_aifs025_single": [
+       -0.81,
+       -0.81,
+       -1.05,
+       0.3,
+       0.43,
+       -0.39
+      ],
+      "ukmo_seamless": [
+       -1.6,
+       -1.74,
+       -0.86,
+       0.12,
+       -0.27,
+       -1.32
+      ]
+     }
+    },
+    "windig": {
+     "n": [
+      15,
+      17,
+      17,
+      25,
+      17,
+      13
+     ],
+     "bias": {
+      "icon_d2": [
+       -0.91,
+       -0.73,
+       -0.98,
+       -0.76,
+       -0.85,
+       -0.72
+      ],
+      "meteofrance_arome_france_hd": [
+       -0.88,
+       -0.64,
+       -0.87,
+       -0.72,
+       -0.72,
+       -0.75
+      ],
+      "ecmwf_ifs025": [
+       0.12,
+       0.61,
+       0.37,
+       0.4,
+       0.47,
+       1.33
+      ],
+      "icon_eu": [
+       -0.71,
+       -0.15,
+       -0.39,
+       -0.1,
+       -0.19,
+       0.01
+      ],
+      "icon_global": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ecmwf_aifs025_single": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ukmo_seamless": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    }
+   }
+  },
+  "oberzent": {
+   "n": 505,
+   "tage": 22,
+   "bias": {
+    "icon_d2": [
+     -0.17,
+     -0.12,
+     -0.63,
+     -0.52,
+     -0.05,
+     -0.14
+    ],
+    "meteofrance_arome_france_hd": [
+     0.02,
+     -0.03,
+     -0.49,
+     -0.64,
+     -0.27,
+     -0.1
+    ],
+    "ecmwf_ifs025": [
+     0.57,
+     0.7,
+     -0.15,
+     -0.23,
+     0.27,
+     0.62
+    ],
+    "icon_eu": [
+     0.24,
+     0.28,
+     -0.38,
+     -0.31,
+     -0.02,
+     0.24
+    ],
+    "icon_global": [
+     -0.11,
+     0.01,
+     -0.6,
+     -0.48,
+     0.03,
+     0.05
+    ],
+    "ecmwf_aifs025_single": [
+     0.33,
+     0.79,
+     -0.5,
+     -0.65,
+     0.2,
+     0.64
+    ],
+    "ukmo_seamless": [
+     -0.25,
+     0.02,
+     -0.07,
+     -0.4,
+     -0.17,
+     -0.0
+    ]
+   },
+   "mae": {
+    "icon_d2": 0.47,
+    "meteofrance_arome_france_hd": 0.72,
+    "ecmwf_ifs025": 0.66,
+    "icon_eu": 0.59,
+    "icon_global": 0.58,
+    "ecmwf_aifs025_single": 0.91,
+    "ukmo_seamless": 0.56
+   },
+   "mae_roh": {
+    "icon_d2": 0.62,
+    "meteofrance_arome_france_hd": 0.8,
+    "ecmwf_ifs025": 0.7,
+    "icon_eu": 0.64,
+    "icon_global": 0.65,
+    "ecmwf_aifs025_single": 0.98,
+    "ukmo_seamless": 0.61
+   },
+   "n_lang": 2161,
+   "tage_lang": 91,
+   "quelle": "dwd:00330",
+   "hoehe": 430,
+   "seit_lang": "2026-09-22",
+   "lagen": {
+    "klar": {
+     "n": [
+      70,
+      60,
+      64,
+      44,
+      77,
+      78
+     ],
+     "bias": {
+      "icon_d2": [
+       0.29,
+       0.61,
+       -0.35,
+       -0.07,
+       0.47,
+       0.26
+      ],
+      "meteofrance_arome_france_hd": [
+       -0.18,
+       -0.23,
+       -0.39,
+       0.13,
+       -0.08,
+       -0.25
+      ],
+      "ecmwf_ifs025": [
+       0.66,
+       0.91,
+       -0.48,
+       0.04,
+       0.68,
+       0.79
+      ],
+      "icon_eu": [
+       1.16,
+       1.33,
+       0.18,
+       0.44,
+       0.56,
+       1.07
+      ],
+      "icon_global": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ecmwf_aifs025_single": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ukmo_seamless": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "wolkig": {
+     "n": [
+      256,
+      270,
+      245,
+      254,
+      245,
+      242
+     ],
+     "bias": {
+      "icon_d2": [
+       -0.26,
+       -0.23,
+       -0.71,
+       -0.56,
+       -0.16,
+       -0.23
+      ],
+      "meteofrance_arome_france_hd": [
+       0.09,
+       0.04,
+       -0.54,
+       -0.77,
+       -0.32,
+       -0.05
+      ],
+      "ecmwf_ifs025": [
+       0.53,
+       0.67,
+       -0.16,
+       -0.36,
+       0.13,
+       0.52
+      ],
+      "icon_eu": [
+       0.09,
+       0.15,
+       -0.49,
+       -0.38,
+       -0.14,
+       0.07
+      ],
+      "icon_global": [
+       -0.05,
+       0.02,
+       -0.65,
+       -0.47,
+       -0.05,
+       0.03
+      ],
+      "ecmwf_aifs025_single": [
+       0.3,
+       0.93,
+       -0.49,
+       -0.61,
+       0.09,
+       0.5
+      ],
+      "ukmo_seamless": [
+       -0.2,
+       0.05,
+       -0.14,
+       -0.42,
+       -0.22,
+       -0.06
+      ]
+     }
+    },
+    "windig": {
+     "n": [
+      34,
+      31,
+      51,
+      62,
+      38,
+      40
+     ],
+     "bias": {
+      "icon_d2": [
+       -0.23,
+       -0.3,
+       -0.45,
+       -0.57,
+       -0.22,
+       -0.16
+      ],
+      "meteofrance_arome_france_hd": [
+       -0.21,
+       -0.27,
+       -0.33,
+       -0.47,
+       -0.26,
+       -0.15
+      ],
+      "ecmwf_ifs025": [
+       0.74,
+       0.63,
+       0.25,
+       0.18,
+       0.5,
+       0.94
+      ],
+      "icon_eu": [
+       -0.24,
+       -0.25,
+       -0.31,
+       -0.42,
+       -0.14,
+       0.03
+      ],
+      "icon_global": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ecmwf_aifs025_single": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ukmo_seamless": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    }
+   }
+  },
+  "reichelsheim": {
+   "n": 505,
+   "tage": 22,
+   "bias": {
+    "icon_d2": [
+     -1.19,
+     -1.06,
+     -0.76,
+     -0.08,
+     -0.77,
+     -1.03
+    ],
+    "meteofrance_arome_france_hd": [
+     -0.76,
+     -0.67,
+     -0.36,
+     -0.05,
+     -0.7,
+     -0.87
+    ],
+    "ecmwf_ifs025": [
+     -1.11,
+     -0.85,
+     -0.69,
+     0.16,
+     -0.62,
+     -1.03
+    ],
+    "icon_eu": [
+     -1.71,
+     -1.51,
+     -0.98,
+     0.09,
+     -1.0,
+     -1.52
+    ],
+    "icon_global": [
+     -2.25,
+     -1.95,
+     -1.04,
+     -0.52,
+     -1.59,
+     -2.27
+    ],
+    "ecmwf_aifs025_single": [
+     -1.57,
+     -1.0,
+     -0.83,
+     -0.33,
+     -0.97,
+     -1.68
+    ],
+    "ukmo_seamless": [
+     -2.42,
+     -1.93,
+     -0.35,
+     0.07,
+     -1.45,
+     -2.74
+    ]
+   },
+   "mae": {
+    "icon_d2": 0.83,
+    "meteofrance_arome_france_hd": 1.1,
+    "ecmwf_ifs025": 1.12,
+    "icon_eu": 0.93,
+    "icon_global": 1.34,
+    "ecmwf_aifs025_single": 1.2,
+    "ukmo_seamless": 1.75
+   },
+   "mae_roh": {
+    "icon_d2": 1.02,
+    "meteofrance_arome_france_hd": 1.16,
+    "ecmwf_ifs025": 1.12,
+    "icon_eu": 1.16,
+    "icon_global": 1.7,
+    "ecmwf_aifs025_single": 1.42,
+    "ukmo_seamless": 1.98
+   },
+   "n_lang": 2161,
+   "tage_lang": 91,
+   "quelle": "wu:IREICH180",
+   "hoehe": 215,
+   "seit_lang": "2026-09-22",
+   "lagen": {
+    "klar": {
+     "n": [
+      67,
+      53,
+      54,
+      61,
+      79,
+      72
+     ],
+     "bias": {
+      "icon_d2": [
+       -1.98,
+       -1.58,
+       -1.76,
+       0.42,
+       -1.31,
+       -1.71
+      ],
+      "meteofrance_arome_france_hd": [
+       -2.28,
+       -1.68,
+       -1.84,
+       0.87,
+       -1.4,
+       -2.35
+      ],
+      "ecmwf_ifs025": [
+       -2.92,
+       -2.26,
+       -2.4,
+       0.9,
+       -1.34,
+       -2.67
+      ],
+      "icon_eu": [
+       -3.23,
+       -2.63,
+       -2.38,
+       0.92,
+       -1.91,
+       -3.02
+      ],
+      "icon_global": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ecmwf_aifs025_single": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ukmo_seamless": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "wolkig": {
+     "n": [
+      267,
+      280,
+      258,
+      241,
+      250,
+      261
+     ],
+     "bias": {
+      "icon_d2": [
+       -1.11,
+       -1.06,
+       -0.7,
+       -0.18,
+       -0.69,
+       -0.97
+      ],
+      "meteofrance_arome_france_hd": [
+       -0.51,
+       -0.59,
+       -0.23,
+       -0.28,
+       -0.61,
+       -0.64
+      ],
+      "ecmwf_ifs025": [
+       -0.9,
+       -0.78,
+       -0.63,
+       -0.05,
+       -0.57,
+       -0.88
+      ],
+      "icon_eu": [
+       -1.53,
+       -1.48,
+       -0.9,
+       -0.04,
+       -0.87,
+       -1.36
+      ],
+      "icon_global": [
+       -2.05,
+       -2.15,
+       -1.12,
+       -0.58,
+       -1.22,
+       -2.01
+      ],
+      "ecmwf_aifs025_single": [
+       -1.53,
+       -1.21,
+       -0.96,
+       -0.46,
+       -0.9,
+       -1.68
+      ],
+      "ukmo_seamless": [
+       -2.19,
+       -2.25,
+       -0.52,
+       -0.08,
+       -1.0,
+       -2.54
+      ]
+     }
+    },
+    "windig": {
+     "n": [
+      26,
+      28,
+      48,
+      58,
+      31,
+      27
+     ],
+     "bias": {
+      "icon_d2": [
+       -0.57,
+       -0.37,
+       -0.32,
+       0.01,
+       -0.34,
+       -0.24
+      ],
+      "meteofrance_arome_france_hd": [
+       -0.52,
+       -0.13,
+       0.1,
+       0.26,
+       0.01,
+       -0.17
+      ],
+      "ecmwf_ifs025": [
+       0.32,
+       0.5,
+       0.27,
+       0.51,
+       0.42,
+       0.96
+      ],
+      "icon_eu": [
+       -0.53,
+       -0.31,
+       -0.33,
+       0.05,
+       -0.26,
+       -0.07
+      ],
+      "icon_global": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ecmwf_aifs025_single": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ukmo_seamless": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    }
+   }
+  },
+  "brombachtal": {
+   "n": 505,
+   "tage": 22,
+   "bias": {
+    "icon_d2": [
+     -1.56,
+     -1.45,
+     -0.72,
+     0.24,
+     -0.43,
+     -1.22
+    ],
+    "meteofrance_arome_france_hd": [
+     -0.87,
+     -0.85,
+     -0.38,
+     0.19,
+     -0.22,
+     -0.71
+    ],
+    "ecmwf_ifs025": [
+     -0.82,
+     -0.58,
+     -0.33,
+     0.55,
+     0.0,
+     -0.5
+    ],
+    "icon_eu": [
+     -1.31,
+     -1.15,
+     -0.57,
+     0.41,
+     -0.5,
+     -1.03
+    ],
+    "icon_global": [
+     -2.18,
+     -2.2,
+     -1.45,
+     -0.33,
+     -1.17,
+     -1.92
+    ],
+    "ecmwf_aifs025_single": [
+     -1.14,
+     -0.96,
+     -0.92,
+     0.23,
+     -0.17,
+     -0.92
+    ],
+    "ukmo_seamless": [
+     -1.74,
+     -1.67,
+     -0.61,
+     0.0,
+     -0.59,
+     -1.53
+    ]
+   },
+   "mae": {
+    "icon_d2": 0.97,
+    "meteofrance_arome_france_hd": 1.08,
+    "ecmwf_ifs025": 0.94,
+    "icon_eu": 0.94,
+    "icon_global": 1.45,
+    "ecmwf_aifs025_single": 1.13,
+    "ukmo_seamless": 1.41
+   },
+   "mae_roh": {
+    "icon_d2": 0.99,
+    "meteofrance_arome_france_hd": 1.13,
+    "ecmwf_ifs025": 1.06,
+    "icon_eu": 1.03,
+    "icon_global": 1.76,
+    "ecmwf_aifs025_single": 1.22,
+    "ukmo_seamless": 1.63
+   },
+   "n_lang": 2143,
+   "tage_lang": 91,
+   "quelle": "wu:IBROMB4",
+   "hoehe": 250,
+   "seit_lang": "2026-09-22",
+   "lagen": {
+    "klar": {
+     "n": [
+      75,
+      50,
+      58,
+      56,
+      80,
+      72
+     ],
+     "bias": {
+      "icon_d2": [
+       -3.69,
+       -3.77,
+       -1.64,
+       1.06,
+       -1.11,
+       -2.95
+      ],
+      "meteofrance_arome_france_hd": [
+       -3.12,
+       -3.12,
+       -1.34,
+       1.28,
+       -0.83,
+       -2.35
+      ],
+      "ecmwf_ifs025": [
+       -3.07,
+       -2.73,
+       -1.56,
+       1.37,
+       -0.67,
+       -2.3
+      ],
+      "icon_eu": [
+       -2.95,
+       -2.78,
+       -1.11,
+       1.49,
+       -1.22,
+       -2.51
+      ],
+      "icon_global": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ecmwf_aifs025_single": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ukmo_seamless": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "wolkig": {
+     "n": [
+      233,
+      258,
+      232,
+      217,
+      217,
+      233
+     ],
+     "bias": {
+      "icon_d2": [
+       -1.35,
+       -1.37,
+       -0.75,
+       0.13,
+       -0.42,
+       -1.16
+      ],
+      "meteofrance_arome_france_hd": [
+       -0.55,
+       -0.74,
+       -0.37,
+       -0.04,
+       -0.21,
+       -0.61
+      ],
+      "ecmwf_ifs025": [
+       -0.57,
+       -0.5,
+       -0.37,
+       0.35,
+       -0.07,
+       -0.48
+      ],
+      "icon_eu": [
+       -1.16,
+       -1.15,
+       -0.67,
+       0.27,
+       -0.5,
+       -1.0
+      ],
+      "icon_global": [
+       -2.39,
+       -2.75,
+       -1.89,
+       -0.44,
+       -1.4,
+       -2.51
+      ],
+      "ecmwf_aifs025_single": [
+       -1.38,
+       -1.35,
+       -1.24,
+       0.23,
+       -0.49,
+       -1.6
+      ],
+      "ukmo_seamless": [
+       -2.07,
+       -2.25,
+       -1.0,
+       -0.21,
+       -0.78,
+       -2.34
+      ]
+     }
+    },
+    "windig": {
+     "n": [
+      48,
+      49,
+      68,
+      86,
+      60,
+      51
+     ],
+     "bias": {
+      "icon_d2": [
+       -0.1,
+       -0.0,
+       -0.03,
+       0.14,
+       0.25,
+       0.17
+      ],
+      "meteofrance_arome_france_hd": [
+       0.17,
+       0.39,
+       0.21,
+       0.27,
+       0.38,
+       0.45
+      ],
+      "ecmwf_ifs025": [
+       0.58,
+       0.7,
+       0.6,
+       0.66,
+       0.97,
+       1.17
+      ],
+      "icon_eu": [
+       -0.13,
+       0.11,
+       0.12,
+       0.29,
+       0.29,
+       0.27
+      ],
+      "icon_global": [
+       null,
+       0.5,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ecmwf_aifs025_single": [
+       null,
+       0.96,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ukmo_seamless": [
+       null,
+       1.01,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    }
+   }
+  },
+  "mossautal": {
+   "n": 504,
+   "tage": 22,
+   "bias": {
+    "icon_d2": [
+     -0.77,
+     -0.76,
+     -0.39,
+     -0.29,
+     -0.44,
+     -0.73
+    ],
+    "meteofrance_arome_france_hd": [
+     -0.15,
+     -0.19,
+     0.05,
+     -0.25,
+     -0.31,
+     -0.26
+    ],
+    "ecmwf_ifs025": [
+     -0.2,
+     -0.06,
+     0.05,
+     0.09,
+     -0.1,
+     -0.14
+    ],
+    "icon_eu": [
+     -0.55,
+     -0.54,
+     -0.16,
+     0.11,
+     -0.23,
+     -0.4
+    ],
+    "icon_global": [
+     -0.57,
+     -0.67,
+     -0.4,
+     -0.3,
+     -0.29,
+     -0.68
+    ],
+    "ecmwf_aifs025_single": [
+     -0.2,
+     -0.1,
+     -0.19,
+     0.02,
+     0.17,
+     -0.27
+    ],
+    "ukmo_seamless": [
+     -0.86,
+     -0.76,
+     0.1,
+     -0.19,
+     -0.28,
+     -1.07
+    ]
+   },
+   "mae": {
+    "icon_d2": 0.56,
+    "meteofrance_arome_france_hd": 0.74,
+    "ecmwf_ifs025": 0.68,
+    "icon_eu": 0.72,
+    "icon_global": 0.82,
+    "ecmwf_aifs025_single": 0.74,
+    "ukmo_seamless": 1.03
+   },
+   "mae_roh": {
+    "icon_d2": 0.72,
+    "meteofrance_arome_france_hd": 0.8,
+    "ecmwf_ifs025": 0.74,
+    "icon_eu": 0.81,
+    "icon_global": 0.86,
+    "ecmwf_aifs025_single": 0.74,
+    "ukmo_seamless": 1.07
+   },
+   "n_lang": 2146,
+   "tage_lang": 91,
+   "quelle": "wu:IMOSSA13",
+   "hoehe": 315,
+   "seit_lang": "2026-09-22",
+   "lagen": {
+    "klar": {
+     "n": [
+      78,
+      61,
+      60,
+      56,
+      84,
+      84
+     ],
+     "bias": {
+      "icon_d2": [
+       -1.56,
+       -1.69,
+       -0.46,
+       0.04,
+       -0.67,
+       -1.72
+      ],
+      "meteofrance_arome_france_hd": [
+       -1.18,
+       -1.41,
+       0.16,
+       0.37,
+       -0.66,
+       -1.61
+      ],
+      "ecmwf_ifs025": [
+       -1.33,
+       -1.24,
+       -0.15,
+       0.42,
+       -0.43,
+       -1.52
+      ],
+      "icon_eu": [
+       -1.17,
+       -1.41,
+       -0.02,
+       0.91,
+       -0.42,
+       -1.24
+      ],
+      "icon_global": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ecmwf_aifs025_single": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ukmo_seamless": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "wolkig": {
+     "n": [
+      253,
+      268,
+      255,
+      231,
+      230,
+      226
+     ],
+     "bias": {
+      "icon_d2": [
+       -0.63,
+       -0.66,
+       -0.4,
+       -0.37,
+       -0.45,
+       -0.57
+      ],
+      "meteofrance_arome_france_hd": [
+       0.11,
+       -0.02,
+       0.06,
+       -0.41,
+       -0.26,
+       0.06
+      ],
+      "ecmwf_ifs025": [
+       0.01,
+       0.06,
+       0.04,
+       -0.02,
+       -0.14,
+       0.03
+      ],
+      "icon_eu": [
+       -0.45,
+       -0.48,
+       -0.25,
+       -0.05,
+       -0.26,
+       -0.31
+      ],
+      "icon_global": [
+       -0.4,
+       -0.66,
+       -0.48,
+       -0.32,
+       -0.38,
+       -0.66
+      ],
+      "ecmwf_aifs025_single": [
+       -0.09,
+       -0.1,
+       -0.28,
+       -0.01,
+       -0.13,
+       -0.39
+      ],
+      "ukmo_seamless": [
+       -0.69,
+       -0.81,
+       -0.05,
+       -0.41,
+       -0.48,
+       -1.28
+      ]
+     }
+    },
+    "windig": {
+     "n": [
+      29,
+      32,
+      42,
+      66,
+      43,
+      48
+     ],
+     "bias": {
+      "icon_d2": [
+       -0.25,
+       -0.21,
+       -0.28,
+       -0.24,
+       -0.13,
+       -0.24
+      ],
+      "meteofrance_arome_france_hd": [
+       -0.23,
+       0.1,
+       -0.08,
+       -0.11,
+       -0.03,
+       0.05
+      ],
+      "ecmwf_ifs025": [
+       0.43,
+       0.73,
+       0.29,
+       0.24,
+       0.56,
+       0.75
+      ],
+      "icon_eu": [
+       0.02,
+       0.29,
+       0.23,
+       0.15,
+       0.2,
+       0.22
+      ],
+      "icon_global": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ecmwf_aifs025_single": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ukmo_seamless": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    }
+   }
+  },
+  "luetzelbach": {
+   "n": 505,
+   "tage": 22,
+   "bias": {
+    "icon_d2": [
+     -1.21,
+     -0.99,
+     -0.43,
+     -0.45,
+     -0.88,
+     -0.95
+    ],
+    "meteofrance_arome_france_hd": [
+     -0.66,
+     -0.7,
+     -0.05,
+     -0.36,
+     -0.66,
+     -0.67
+    ],
+    "ecmwf_ifs025": [
+     -0.59,
+     -0.45,
+     -0.05,
+     0.01,
+     -0.42,
+     -0.62
+    ],
+    "icon_eu": [
+     -0.69,
+     -0.53,
+     -0.16,
+     -0.23,
+     -0.82,
+     -0.81
+    ],
+    "icon_global": [
+     -1.0,
+     -0.56,
+     -0.05,
+     -0.08,
+     -1.21,
+     -1.47
+    ],
+    "ecmwf_aifs025_single": [
+     -1.43,
+     -1.05,
+     -0.68,
+     0.04,
+     -0.94,
+     -1.54
+    ],
+    "ukmo_seamless": [
+     -2.03,
+     -1.72,
+     -0.33,
+     -0.13,
+     -1.63,
+     -2.25
+    ]
+   },
+   "mae": {
+    "icon_d2": 0.89,
+    "meteofrance_arome_france_hd": 1.08,
+    "ecmwf_ifs025": 0.96,
+    "icon_eu": 0.65,
+    "icon_global": 0.84,
+    "ecmwf_aifs025_single": 1.18,
+    "ukmo_seamless": 1.46
+   },
+   "mae_roh": {
+    "icon_d2": 0.99,
+    "meteofrance_arome_france_hd": 1.19,
+    "ecmwf_ifs025": 1.04,
+    "icon_eu": 0.82,
+    "icon_global": 1.01,
+    "ecmwf_aifs025_single": 1.27,
+    "ukmo_seamless": 1.66
+   },
+   "n_lang": 584,
+   "tage_lang": 25,
+   "quelle": "wu:ILTZEL16",
+   "hoehe": 230,
+   "seit_lang": "2026-11-27",
+   "lagen": {
+    "klar": {
+     "n": [
+      10,
+      9,
+      6,
+      2,
+      9,
+      12
+     ],
+     "bias": {
+      "icon_d2": [
+       -4.58,
+       -2.11,
+       null,
+       null,
+       -1.67,
+       -2.46
+      ],
+      "meteofrance_arome_france_hd": [
+       -4.72,
+       -2.64,
+       null,
+       null,
+       -2.1,
+       -2.52
+      ],
+      "ecmwf_ifs025": [
+       -3.53,
+       -1.17,
+       null,
+       null,
+       -1.75,
+       -2.55
+      ],
+      "icon_eu": [
+       -2.33,
+       -1.43,
+       null,
+       null,
+       -1.9,
+       -1.77
+      ],
+      "icon_global": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ecmwf_aifs025_single": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ukmo_seamless": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    },
+    "wolkig": {
+     "n": [
+      86,
+      88,
+      81,
+      85,
+      78,
+      83
+     ],
+     "bias": {
+      "icon_d2": [
+       -0.84,
+       -0.91,
+       -0.47,
+       -0.46,
+       -0.89,
+       -0.73
+      ],
+      "meteofrance_arome_france_hd": [
+       -0.19,
+       -0.54,
+       0.01,
+       -0.34,
+       -0.6,
+       -0.42
+      ],
+      "ecmwf_ifs025": [
+       -0.3,
+       -0.42,
+       -0.08,
+       -0.03,
+       -0.43,
+       -0.36
+      ],
+      "icon_eu": [
+       -0.5,
+       -0.46,
+       -0.17,
+       -0.24,
+       -0.78,
+       -0.68
+      ],
+      "icon_global": [
+       -0.8,
+       -0.56,
+       -0.1,
+       -0.09,
+       -1.08,
+       -1.37
+      ],
+      "ecmwf_aifs025_single": [
+       -1.11,
+       -1.09,
+       -0.86,
+       0.02,
+       -0.89,
+       -1.4
+      ],
+      "ukmo_seamless": [
+       -1.72,
+       -1.74,
+       -0.52,
+       -0.22,
+       -1.62,
+       -2.18
+      ]
+     }
+    },
+    "windig": {
+     "n": [
+      4,
+      3,
+      9,
+      9,
+      9,
+      1
+     ],
+     "bias": {
+      "icon_d2": [
+       null,
+       null,
+       -0.14,
+       -0.12,
+       -0.06,
+       null
+      ],
+      "meteofrance_arome_france_hd": [
+       null,
+       null,
+       0.08,
+       -0.11,
+       0.21,
+       null
+      ],
+      "ecmwf_ifs025": [
+       null,
+       null,
+       0.54,
+       0.55,
+       0.96,
+       null
+      ],
+      "icon_eu": [
+       null,
+       null,
+       0.05,
+       -0.14,
+       -0.12,
+       null
+      ],
+      "icon_global": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ecmwf_aifs025_single": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      "ukmo_seamless": [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ]
+     }
+    }
+   }
+  }
+ }
+}

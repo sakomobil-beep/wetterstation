@@ -1,0 +1,43 @@
+name: Wetter-Wächter
+# Hauptauslöser: cron-job.org „Wächter Weckruf“ (:12/:42) und „Wächter Nachtbilanz Weckruf“ (7:45, inputs.nachtbilanz) – GitHub-Zeitplan nur Rückfall.
+# 17.12.2026 (Kingman): feste Prüfungen alle 30 Minuten, nur Lesen + Push bei Problemen. Ändert/postet nichts.
+on:
+  schedule:
+    - cron: '27 */2 * * *'   # nur Rückfall, falls cron-job.org ausfällt (Nachtbilanz nur über den Weckruf, sonst doppelt)
+  workflow_dispatch:
+    inputs:
+      nachtbilanz: { description: 'Nachtbilanz statt Prüfung (Weckruf 7:45)', type: boolean, default: false }
+      alle_texte: { description: 'Alle Texte jetzt mit der KI prüfen (Test)', type: boolean, default: false }
+      ohne_push: { description: 'Nur ins Protokoll schreiben, kein Push (Test)', type: boolean, default: false }
+permissions:
+  contents: write
+  actions: read
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: { path: "waechter-stand.json\nwaechter-texte.json", key: 'waechter-${{ github.run_id }}', restore-keys: 'waechter-' }
+      - run: python3 -u .github/scripts/waechter.py $([ "${{ github.event.schedule }}" = '45 6 * * *' ] && echo --nachtbilanz) $([ "${{ inputs.nachtbilanz }}" = 'true' ] && echo --nachtbilanz) $([ "${{ inputs.alle_texte }}" = 'true' ] && echo --alle-texte)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          OHNE_PUSH: ${{ inputs.ohne_push }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Anzeige für die Zentrale speichern (nicht in Postzeiten)
+        if: always()
+        run: |
+          python3 .github/scripts/sperrzeit.py && { echo "Postzeit – Anzeige wird beim nächsten Lauf gespeichert"; exit 0; }
+          git diff --quiet -- data/waechter.json && exit 0
+          git config user.name "Wetter-Wächter"; git config user.email "actions@github.com"
+          cp data/waechter.json /tmp/w.json
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main && cp /tmp/w.json data/waechter.json && git add data/waechter.json \
+              && git commit -qm "Wächter-Anzeige" && git push -q && break; sleep 5
+          done
+      - uses: actions/cache/save@v4
+        if: always()
+        with: { path: "waechter-stand.json\nwaechter-texte.json", key: 'waechter-${{ github.run_id }}' }
