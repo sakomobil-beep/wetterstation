@@ -250,10 +250,6 @@
 ],
 "verlauf": [
 {
-"z": "2026-12-20T18:12+01:00",
-"s": "ok"
-},
-{
 "z": "2026-12-20T18:42+01:00",
 "s": "ok"
 },
@@ -440,6 +436,10 @@
 {
 "z": "2026-12-21T19:42+01:00",
 "s": "ok"
+},
+{
+"z": "2026-12-21T20:12+01:00",
+"s": "ok"
 }
 ],
 "texte": {
@@ -485,16 +485,21 @@
 "Heute Nacht: auf den Höhen um 0 °C – Daten für 21.12.2026 (Höhen) zeigen Tmin 3 °C, Tmax 5 °C, also >1 °C Unterschied.",
 "Morgen (Dienstag): neblig – Daten geben nur \"nebel möglich\" mit 39 % Wahrscheinlichkeit, nicht sichere Nebelangabe."
 ]
+},
+"Abend-Story": {
+"z": "2026-12-21T20:12+01:00",
+"modell": "Gemini gemini-3.5-flash-lite",
+"fehler": []
 }
 },
 "posts": {
 "7": "ok",
 "12": "ok",
-"19": "wartet"
+"19": "ok"
 },
 "posts_tag": "2026-12-21",
 "ablaeufe": {
-"n": 524,
+"n": 522,
 "fehler": 0
 },
 "live": {
@@ -502,5 +507,5 @@
 "Odenwald-Orte": 3
 },
 "offen": [],
-"stand": "2026-12-21T19:42+01:00"
+"stand": "2026-12-21T20:12+01:00"
 }
