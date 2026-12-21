@@ -1,61 +1,6 @@
 [
 {
 "d": "2026-12-16",
-"g": "tag",
-"k": "Heute heißt es: viele Wolken, bei etwa 1"
-},
-{
-"d": "2026-12-16",
-"g": "verlauf",
-"k": "Zum Anziehen: morgens %s Grad, mittags %"
-},
-{
-"d": "2026-12-16",
-"g": "klima_mild",
-"k": "Normal wären jetzt eher 3 Grad – 10 Grad"
-},
-{
-"d": "2026-12-16",
-"g": "mundart",
-"k": "Ei jo, so is es halt im Odenwald."
-},
-{
-"d": "2026-12-16",
-"g": "ueberg_tipp",
-"k": "Kleiner Tipp am Rande: "
-},
-{
-"d": "2026-12-16",
-"g": "tag",
-"k": "Am Donnerstag heißt es: viele Wolken, be"
-},
-{
-"d": "2026-12-16",
-"g": "zuziehen",
-"k": "Am Nachmittag ziehen dann Wolken auf."
-},
-{
-"d": "2026-12-16",
-"g": "null2",
-"k": "In der Nacht zum Donnerstag geht es in d"
-},
-{
-"d": "2026-12-16",
-"g": "hoch_ohne_zahl",
-"k": "Oben auf den Höhen bleibt es ein paar Gr"
-},
-{
-"d": "2026-12-16",
-"g": "kaltluft",
-"k": "In der klaren Nacht sammelt sich die kal"
-},
-{
-"d": "2026-12-16",
-"g": "alltag",
-"k": "Wer kann, nutzt die Sonne für eine Runde"
-},
-{
-"d": "2026-12-16",
 "g": "mw_nacht",
 "k": "Kurz noch zur kommenden Nacht: "
 },
@@ -1998,5 +1943,60 @@
 "d": "2026-12-21",
 "g": "wissen_thema",
 "k": "Unser Thema heute: %s"
+},
+{
+"d": "2026-12-21",
+"g": "abend_gruss",
+"k": "Schön, dass ihr einschaltet: Max hier mi"
+},
+{
+"d": "2026-12-21",
+"g": "nacht_trocken",
+"k": "Die Nacht bleibt trocken und meist bedec"
+},
+{
+"d": "2026-12-21",
+"g": "nacht_temp",
+"k": "In den Tälern geht es runter auf 0 bis 2"
+},
+{
+"d": "2026-12-21",
+"g": "frost_mgl",
+"k": "Leichter Frost ist dabei möglich."
+},
+{
+"d": "2026-12-21",
+"g": "abend_ueberg_nacht",
+"k": "Kommen wir zur Nacht. "
+},
+{
+"d": "2026-12-21",
+"g": "abend_ueberg_morgen",
+"k": "Jetzt der Blick nach vorn. "
+},
+{
+"d": "2026-12-21",
+"g": "tag",
+"k": "Morgen heißt es: nach Nebel am Morgen au"
+},
+{
+"d": "2026-12-21",
+"g": "folgen_abend",
+"k": "Kennt ihr jemanden im Odenwald, der wiss"
+},
+{
+"d": "2026-12-21",
+"g": "abend_ende",
+"k": "So viel für heute aus dem Studio."
+},
+{
+"d": "2026-12-21",
+"g": "abend_gute_nacht",
+"k": "Schlaft gut – morgen früh bin ich mit de"
+},
+{
+"d": "2026-12-21",
+"g": "abend_live",
+"k": "Alle Live-Werte gibt es auf wetter-badko"
 }
 ]
