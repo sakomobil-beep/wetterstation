@@ -1,18 +1,18 @@
 {
- "stand": "2026-12-21T12:50",
+ "stand": "2026-12-21T13:21",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "Odenwaldbahn: Zugausfall ab Bad König",
+   "url": "https://bdkng.de/verkehr.html#bahn-2026-12-21",
+   "zeit": "2026-12-21T13:00",
+   "rubrik": "verkehr"
+  },
   {
    "titel": "Weihnachtskugel-Wettbewerb der CWS",
    "url": "https://bdkng.de/aktuell.html#medien-2026-12-21-166080125",
    "zeit": "2026-12-21T12:00",
    "rubrik": "aktuell"
-  },
-  {
-   "titel": "Odenwaldbahn: Zugausfall ab Bad König",
-   "url": "https://bdkng.de/verkehr.html#bahn-2026-12-21",
-   "zeit": "2026-12-21T09:40",
-   "rubrik": "verkehr"
   },
   {
    "titel": "TERMINE & VERANSTALTUNGEN · Diese Woche",
