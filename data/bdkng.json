@@ -1,7 +1,13 @@
 {
- "stand": "2026-12-21T11:51",
+ "stand": "2026-12-21T12:21",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "Weihnachtskugel-Wettbewerb der CWS",
+   "url": "https://bdkng.de/aktuell.html#medien-2026-12-21-166080125",
+   "zeit": "2026-12-21T12:00",
+   "rubrik": "aktuell"
+  },
   {
    "titel": "Odenwaldbahn: Zugausfall ab Bad König",
    "url": "https://bdkng.de/verkehr.html#bahn-2026-12-21",
@@ -85,12 +91,6 @@
    "url": "https://bdkng.de/sport.html#medien-2026-12-14-136351592",
    "zeit": "2026-12-14T16:00",
    "rubrik": "sport"
-  },
-  {
-   "titel": "Haltverbot in der Straße Am Rosengarten wegen Autokran",
-   "url": "https://bdkng.de/verkehr.html#stadtverkehr-543235581",
-   "zeit": "2026-12-14T09:20",
-   "rubrik": "verkehr"
   }
  ]
 }
