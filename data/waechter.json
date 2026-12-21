@@ -250,10 +250,6 @@
 ],
 "verlauf": [
 {
-"z": "2026-12-20T23:12+01:00",
-"s": "ok"
-},
-{
 "z": "2026-12-20T23:42+01:00",
 "s": "ok"
 },
@@ -440,72 +436,27 @@
 {
 "z": "2026-12-21T23:42+01:00",
 "s": "ok"
+},
+{
+"z": "2026-12-22T00:11+01:00",
+"s": "ok"
 }
 ],
-"texte": {
-"Morgenvideo": {
-"z": "2026-12-21T07:42+01:00",
-"modell": "gpt-oss-120b",
-"fehler": [
-"Der Text sagt, nachmittags gibt es Schauer bei 7 °C, aber die Messwerte zeigen nur etwa 5–6 °C (max 5.8 °C) am Nachmittag – mehr als 1 °C Unterschied."
-]
-},
-"Morgen-Story": {
-"z": "2026-12-21T07:42+01:00",
-"modell": "Gemini gemini-3.5-flash-lite",
-"fehler": []
-},
-"Mittagspost": {
-"z": "2026-12-21T12:42+01:00",
-"modell": "gpt-oss-120b",
-"fehler": [
-"Höhen nachts wird 0 °C angegeben, Daten zeigen ca. 2 °C (tmin_kalt) – Unterschied >1 °C",
-"Nebelaussage für Dienstag ist zu sicher, Daten geben nur mögliche Nebelwahrscheinlichkeit von 48 %"
-]
-},
-"Mittagsbild": {
-"z": "2026-12-21T12:42+01:00",
-"modell": "gpt-oss-120b",
-"fehler": []
-},
-"Mittags-Story": {
-"z": "2026-12-21T12:42+01:00",
-"modell": "Gemini gemini-3.5-flash-lite",
-"fehler": []
-},
-"Abendvideo": {
-"z": "2026-12-21T19:42+01:00",
-"modell": "gpt-oss-120b",
-"fehler": []
-},
-"Abendpost": {
-"z": "2026-12-21T19:42+01:00",
-"modell": "gpt-oss-120b",
-"fehler": [
-"Heute Nacht: auf den Höhen um 0 °C – Daten für 21.12.2026 (Höhen) zeigen Tmin 3 °C, Tmax 5 °C, also >1 °C Unterschied.",
-"Morgen (Dienstag): neblig – Daten geben nur \"nebel möglich\" mit 39 % Wahrscheinlichkeit, nicht sichere Nebelangabe."
-]
-},
-"Abend-Story": {
-"z": "2026-12-21T20:12+01:00",
-"modell": "Gemini gemini-3.5-flash-lite",
-"fehler": []
-}
-},
+"texte": {},
 "posts": {
-"7": "ok",
-"12": "ok",
-"19": "ok"
+"7": "wartet",
+"12": "wartet",
+"19": "wartet"
 },
-"posts_tag": "2026-12-21",
+"posts_tag": "2026-12-22",
 "ablaeufe": {
 "n": 503,
 "fehler": 0
 },
 "live": {
-"Eigene Station": 2,
+"Eigene Station": 1,
 "Odenwald-Orte": 2
 },
 "offen": [],
-"stand": "2026-12-21T23:42+01:00"
+"stand": "2026-12-22T00:11+01:00"
 }
