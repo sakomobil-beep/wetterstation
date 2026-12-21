@@ -1,10 +1,10 @@
 {
- "stand": "2026-12-21T09:46+01:00",
+ "stand": "2026-12-21T10:08+01:00",
  "datum": "2026-12-21",
  "stationen": 9,
  "waermster": {
-  "ort": "Michelstadt",
-  "wert": 5.0
+  "ort": "Reichelsheim",
+  "wert": 5.5
  },
  "kaeltester": {
   "ort": "Höchst",
@@ -30,7 +30,7 @@
    "boe": 0
   },
   "Höchst": {
-   "tmax": 2.4,
+   "tmax": 2.9,
    "tmin": 0.5,
    "regen": 0.3,
    "boe": 0
@@ -42,7 +42,7 @@
    "boe": 0
   },
   "Mossautal": {
-   "tmax": 4.6,
+   "tmax": 4.7,
    "tmin": 0.9,
    "regen": 0,
    "boe": 4.7
@@ -54,25 +54,25 @@
    "boe": 11.1
   },
   "Reichelsheim": {
-   "tmax": 4.8,
+   "tmax": 5.5,
    "tmin": 1.6,
    "regen": 0,
    "boe": 0
   },
   "Brombachtal": {
-   "tmax": 2.9,
+   "tmax": 3.3,
    "tmin": 1.5,
    "regen": 0,
    "boe": 4.0
   },
   "Lützelbach": {
-   "tmax": 2.7,
+   "tmax": 3.1,
    "tmin": 1.0,
    "regen": 0,
    "boe": 2.9
   },
   "Bad König": {
-   "tmax": 2.9,
+   "tmax": 3.4,
    "tmin": 0.8,
    "regen": 0,
    "boe": 0
