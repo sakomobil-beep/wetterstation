@@ -103,6 +103,11 @@
 },
 "meldungen": [
 {
+"z": "2026-12-21T19:42+01:00",
+"text": "KI-Textprüfung Abendpost: Heute Nacht: auf den Höhen um 0 °C – Daten für 21.12.2026 (Höhen) zeigen Tmin 3 °C, Tmax 5 °C, also >1 °C Unterschied.; Morgen (Dienstag): neblig – Daten geben nur \"nebel möglich\" mit 39 % Wahrscheinlichkeit, nicht sichere Nebelangabe.",
+"status": "hinweis"
+},
+{
 "z": "2026-12-21T12:42+01:00",
 "text": "KI-Textprüfung Mittagspost: Höhen nachts wird 0 °C angegeben, Daten zeigen ca. 2 °C (tmin_kalt) – Unterschied >1 °C; Nebelaussage für Dienstag ist zu sicher, Daten geben nur mögliche Nebelwahrscheinlichkeit von 48 %",
 "status": "hinweis"
@@ -244,10 +249,6 @@
 }
 ],
 "verlauf": [
-{
-"z": "2026-12-20T17:42+01:00",
-"s": "ok"
-},
 {
 "z": "2026-12-20T18:12+01:00",
 "s": "ok"
@@ -435,6 +436,10 @@
 {
 "z": "2026-12-21T18:42+01:00",
 "s": "ok"
+},
+{
+"z": "2026-12-21T19:42+01:00",
+"s": "ok"
 }
 ],
 "texte": {
@@ -467,6 +472,19 @@
 "z": "2026-12-21T12:42+01:00",
 "modell": "Gemini gemini-3.5-flash-lite",
 "fehler": []
+},
+"Abendvideo": {
+"z": "2026-12-21T19:42+01:00",
+"modell": "gpt-oss-120b",
+"fehler": []
+},
+"Abendpost": {
+"z": "2026-12-21T19:42+01:00",
+"modell": "gpt-oss-120b",
+"fehler": [
+"Heute Nacht: auf den Höhen um 0 °C – Daten für 21.12.2026 (Höhen) zeigen Tmin 3 °C, Tmax 5 °C, also >1 °C Unterschied.",
+"Morgen (Dienstag): neblig – Daten geben nur \"nebel möglich\" mit 39 % Wahrscheinlichkeit, nicht sichere Nebelangabe."
+]
 }
 },
 "posts": {
@@ -476,13 +494,13 @@
 },
 "posts_tag": "2026-12-21",
 "ablaeufe": {
-"n": 522,
-"fehler": 1
+"n": 524,
+"fehler": 0
 },
 "live": {
 "Eigene Station": 2,
-"Odenwald-Orte": 2
+"Odenwald-Orte": 3
 },
 "offen": [],
-"stand": "2026-12-21T18:42+01:00"
+"stand": "2026-12-21T19:42+01:00"
 }
