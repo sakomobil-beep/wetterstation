@@ -1,5 +1,14 @@
 [
  {
+  "datum": "2026-12-22",
+  "datei": "2026-12-22.mp4",
+  "art": "morgen",
+  "erstellt": "2026-12-22T06:08+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 133.9
+ },
+ {
   "datum": "2026-12-21",
   "datei": "2026-12-21-abend.mp4",
   "art": "abend",
@@ -112,23 +121,5 @@
   "special": false,
   "warn": [],
   "dauer": 100.8
- },
- {
-  "datum": "2026-12-15",
-  "datei": "2026-12-15-abend.mp4",
-  "art": "abend",
-  "erstellt": "2026-12-15T18:08+00:00",
-  "special": false,
-  "warn": [],
-  "dauer": 77.8
- },
- {
-  "datum": "2026-12-15",
-  "datei": "2026-12-15.mp4",
-  "art": "morgen",
-  "erstellt": "2026-12-15T06:10+00:00",
-  "special": false,
-  "warn": [],
-  "dauer": 130.2
  }
 ]

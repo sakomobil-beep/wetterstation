@@ -1,70 +1,5 @@
 [
 {
-"d": "2026-12-16",
-"g": "mw_nacht",
-"k": "Kurz noch zur kommenden Nacht: "
-},
-{
-"d": "2026-12-16",
-"g": "mw_ruhig",
-"k": "Wie’s morgen wird, verrate ich euch heut"
-},
-{
-"d": "2026-12-16",
-"g": "frage",
-"k": "Passt meine Vorhersage bei euch? Sagt’s "
-},
-{
-"d": "2026-12-16",
-"g": "folgen",
-"k": "Das Wetter kommt hier direkt von unserer"
-},
-{
-"d": "2026-12-17",
-"g": "ueberg_heute2",
-"k": "Und nun zum Tag. "
-},
-{
-"d": "2026-12-17",
-"g": "tag",
-"k": "Heute wird es ziemlich grau, bei rund 10"
-},
-{
-"d": "2026-12-17",
-"g": "nebel_w",
-"k": "Heute früh liegt in den Tälern Nebel bis"
-},
-{
-"d": "2026-12-17",
-"g": "kaltluft",
-"k": "Typisch Odenwald: In der klaren Nacht sa"
-},
-{
-"d": "2026-12-17",
-"g": "verlauf",
-"k": "Am Morgen sind es %s Grad, mittags %s, a"
-},
-{
-"d": "2026-12-17",
-"g": "wind_leicht",
-"k": "Dazu weht ein spürbarer Wind, mit Böen u"
-},
-{
-"d": "2026-12-17",
-"g": "klima_mild",
-"k": "Ganz schön mild für Mitte Dezember, dies"
-},
-{
-"d": "2026-12-17",
-"g": "ueberg_tipp",
-"k": "Übrigens, mein Tipp für heute: "
-},
-{
-"d": "2026-12-17",
-"g": "tag",
-"k": "Am Freitag bleibt die Sonne hinter den W"
-},
-{
 "d": "2026-12-17",
 "g": "mw_ruhig",
 "k": "Den Blick auf morgen gibt’s heute Abend "
@@ -1998,5 +1933,70 @@
 "d": "2026-12-21",
 "g": "abend_live",
 "k": "Alle Live-Werte gibt es auf wetter-badko"
+},
+{
+"d": "2026-12-22",
+"g": "ueberg_heute2",
+"k": "Dann mal zum Wetter für heute. "
+},
+{
+"d": "2026-12-22",
+"g": "tag",
+"k": "Heute heißt es: nach Nebel am Morgen auc"
+},
+{
+"d": "2026-12-22",
+"g": "nebel_w",
+"k": "Heute früh gibt es in den Tälern Nebel b"
+},
+{
+"d": "2026-12-22",
+"g": "verlauf",
+"k": "Am Morgen sind es %s Grad, mittags %s un"
+},
+{
+"d": "2026-12-22",
+"g": "seit_kalt",
+"k": "So kalt war es tagsüber zuletzt am 12. D"
+},
+{
+"d": "2026-12-22",
+"g": "ueberg_tipp",
+"k": "Kleiner Tipp am Rande: "
+},
+{
+"d": "2026-12-22",
+"g": "tag",
+"k": "Am Mittwoch haben wir Regen, bei bis zu "
+},
+{
+"d": "2026-12-22",
+"g": "null1",
+"k": "In der Nacht zum Mittwoch geht es bis an"
+},
+{
+"d": "2026-12-22",
+"g": "mw_nacht",
+"k": "Kurz noch zur kommenden Nacht: "
+},
+{
+"d": "2026-12-22",
+"g": "mw_wechsel",
+"k": "Und morgen? Da wird’s nass und ungemütli"
+},
+{
+"d": "2026-12-22",
+"g": "frage",
+"k": "Wie dicht ist der Nebel bei euch? Schrei"
+},
+{
+"d": "2026-12-22",
+"g": "folgen",
+"k": "Ihr schaut gerade zum ersten Mal zu? Dan"
+},
+{
+"d": "2026-12-22",
+"g": "schluss_nebel",
+"k": "Licht an im Nebel, fahrt vorsichtig – un"
 }
 ]
