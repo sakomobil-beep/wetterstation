@@ -10,8 +10,9 @@
   "gewaehlt": "2026-12-17T08:20+01:00"
  },
  "Lützelbach": {
-  "id": "ILTZEL13",
-  "km": 0.93,
-  "gewaehlt": "2026-12-22T05:31+01:00"
+  "id": "ILTZEL16",
+  "km": 0,
+  "gewaehlt": "2026-12-22T05:40+01:00",
+  "fest": true
  }
 }
