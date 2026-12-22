@@ -1,107 +1,112 @@
 {
 "nachtbilanz": {
-"datum": "2026-12-21",
+"datum": "2026-12-22",
 "orte": [
 {
 "ort": "Breuberg",
 "gesagt": 0,
-"gemessen": 1.5,
-"abw": 1.5,
-"live": 1.1,
-"check": 1.1,
+"gemessen": 1.3,
+"abw": 1.3,
+"live": 1.5,
+"check": 1.5,
 "kls": -0.3
 },
 {
 "ort": "Höchst",
-"gesagt": 2,
-"gemessen": 0.5,
-"abw": -1.5,
-"live": 0.6,
-"check": 0.6,
-"kls": 1.7
+"gesagt": 0,
+"gemessen": -0.5,
+"abw": -0.5,
+"live": 2.1,
+"check": 2.1,
+"kls": -0.3
 },
 {
 "ort": "Bad König",
-"gesagt": 2,
-"gemessen": -0.3,
-"abw": -2.3,
-"live": 0.3,
-"check": -0.7,
-"kls": 1.7
+"gesagt": 0,
+"gemessen": 0.1,
+"abw": 0.1,
+"live": 0.0,
+"check": 0.0,
+"kls": -0.3
 },
 {
 "ort": "Michelstadt",
-"gesagt": 2,
-"gemessen": 0.7,
-"abw": -1.3,
-"live": 2.0,
-"check": 2.0,
-"kls": 1.7
+"gesagt": 1,
+"gemessen": 0.9,
+"abw": -0.1,
+"live": 1.0,
+"check": 1.0,
+"kls": 0.7
 },
 {
 "ort": "Brombachtal",
-"gesagt": 2,
-"gemessen": 0.4,
-"abw": -1.6,
-"live": 0.0,
-"check": -0.7,
-"kls": 1.7
+"gesagt": 1,
+"gemessen": 0.6,
+"abw": -0.4,
+"live": 1.0,
+"check": 1.0,
+"kls": 0.7
 },
 {
 "ort": "Reichelsheim",
-"gesagt": 2,
-"gemessen": 0.2,
-"abw": -1.8,
-"live": 0.8,
+"gesagt": 0,
+"gemessen": 1.5,
+"abw": 1.5,
+"live": 0.0,
 "check": 0.0,
-"kls": 1.7
+"kls": -0.3
 },
 {
 "ort": "Oberzent",
-"gesagt": 3,
-"gemessen": 2.9,
-"abw": -0.1,
-"live": 3.0,
-"check": 3.0
+"gesagt": 1,
+"gemessen": 1.7,
+"abw": 0.7,
+"live": 1.0,
+"check": 1.0
 },
 {
 "ort": "Mossautal",
-"gesagt": 2,
-"gemessen": 0.2,
-"abw": -1.8,
-"live": 0.7,
-"check": 0.7
+"gesagt": 0,
+"gemessen": 1.2,
+"abw": 1.2,
+"live": 0.0,
+"check": 0.0
 },
 {
 "ort": "Lützelbach",
 "gesagt": 2,
-"gemessen": -0.7,
-"abw": -2.7,
-"live": -0.5,
-"check": -1.5,
+"gemessen": 0.8,
+"abw": -1.2,
+"live": 2.0,
+"check": 2.0,
 "kls": 1.7
 }
 ],
 "varianten": [
 {
 "name": "Gepostet (nur Modelle)",
-"fehler": 1.62
+"fehler": 0.78
 },
 {
 "name": "+ Live-Abgleich",
-"fehler": 0.47
+"fehler": 0.89
 },
 {
 "name": "+ Live + Nacht-Check",
-"fehler": 0.54
+"fehler": 0.89
 },
 {
 "name": "+ Kaltluftsee-Anteil",
-"fehler": 1.46
+"fehler": 0.79
 }
 ]
 },
 "meldungen": [
+{
+"z": "2026-12-22T07:45+01:00",
+"text": "Nachtbilanz: beste Variante „Gepostet (nur Modelle)“ (0.8 Grad)",
+"status": "hinweis"
+},
 {
 "z": "2026-12-22T07:42+01:00",
 "text": "KI-Textprüfung Morgenvideo: Der Text behauptet, die kälteste Ecke heute Nacht (Höchst) habe 0,3 °C, aber die Daten zeigen für Höchst nachts mindestens 2 °C (nach 0,3 °C mehr als 1 °C Unterschied).; Der Text sagt, die Nacht zum Mittwoch gehe bis an den Gefrierpunkt und Frost sei möglich, doch die Daten für die Nacht zum Mittwoch zeigen minimale Temperaturen von 1 °C und kein Frostrisiko (rp = 0).; Der Text nennt für den Nachmittag eine Temperatur von etwa 6 °C, während die Messwerte für den Nachmittag (16 Uhr) 3,9 °C (≈4 °C) betragen – mehr als 1 °C Abweichung.",
@@ -478,5 +483,5 @@
 "Odenwald-Orte": 3
 },
 "offen": [],
-"stand": "2026-12-22T07:42+01:00"
+"stand": "2026-12-22T07:45+01:00"
 }
