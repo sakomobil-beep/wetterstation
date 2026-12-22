@@ -2059,7 +2059,7 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
     <div class="w-meta" id="warnMeta2"></div>
   </section>
   <section class="chart" id="fcSection" aria-label="Wettervorhersage">
-    <div class="fcsw" id="fcSw" role="tablist" aria-label="Ansicht wählen"><button type="button" role="tab" data-v="bk" aria-selected="true"><span class="i">📍</span><span><b>Bad König</b><small>Station · Radar · Stundenverlauf</small></span></button><button type="button" role="tab" data-v="kreis" aria-selected="false"><span class="i">🗺️</span><span><b>Odenwaldkreis</b><small>Karte · alle Orte · 3 Tage</small></span></button></div>
+    <div class="fcsw" id="fcSw" role="tablist" aria-label="Ansicht wählen"><button type="button" role="tab" data-v="bk" aria-selected="true"><span class="i">📍</span><span><b>Bad König</b><small>Station · Radar · Stundenverlauf</small></span></button><button type="button" role="tab" data-v="kreis" aria-selected="false"><span class="i">🗺️</span><span><b>Odenwaldkreis</b><small>Karte · alle Orte · Täler und Höhen</small></span></button></div>
     <div class="fc-kopf"><h2 class="fc-h2" id="fcH2">Vorhersage für die Station <span class="place">Bad König</span></h2><div class="stamp num" id="fcStamp"></div></div>
     <div id="ncTab" class="nowcast" hidden></div>
     <p id="fcMsg" class="note" hidden></p>
@@ -2671,7 +2671,7 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
 
   <p class="foot" id="ortLinks">Wetter im Odenwald, live gemessen: <a href="michelstadt.html">Michelstadt</a> · <a href="hoechst.html">Höchst</a> · <a href="breuberg.html">Breuberg</a> · <a href="mossautal.html">Mossautal</a> · <a href="oberzent.html">Oberzent</a> · <a href="reichelsheim.html">Reichelsheim</a> · <a href="brombachtal.html">Brombachtal</a> · <a href="luetzelbach.html">Lützelbach</a></p>
   <!-- SEO-JETZT ANFANG --><p class="foot" id="seoJetzt" data-std="22.12.2026 21">Aktuell in Bad König (eigene Station, 21:00 Uhr): 1,8 °C, 99 % Luftfeuchte, windstill, Luftdruck 1016 hPa, Regen heute 0,4 l/m².</p><!-- SEO-JETZT ENDE -->
-  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 22.12.2026, 21:36 Uhr</span></p>
+  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 22.12.2026, 21:46 Uhr</span></p>
 
 </div>
 
@@ -9782,6 +9782,241 @@ window.pgLaden = function () {
   }).catch(function () { var a = document.getElementById('pgAmpel'); if (a) a.textContent = 'Pegeldaten zurzeit nicht verfügbar.'; });
 };
 if (typeof currentTab !== 'undefined' && currentTab === 'pegel') window.pgLaden();
+</script>
+<style id="fxNeu">
+/* Neue Vorhersageseite (22.12.2026, Kingman: Vorschau freigegeben): Zusammenfassung mit Hinweisen, Tagesabschnitte, „Gut zu wissen“, Kreis-Tage mit Tal/Höhen */
+.fxmax { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px 16px; margin: 0 0 12px; border-radius: 16px; border: 1px solid var(--line); background: linear-gradient(135deg, rgba(26,107,166,.10), rgba(26,107,166,.03)); }
+.fxmax img { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); background: #fff; }
+.fxmax .fxk { display: block; font: 600 11.5px/1.3 var(--font-data, inherit); letter-spacing: .07em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.fxmax p { margin: 0; font-size: 15.5px; line-height: 1.55; }
+.fxchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.fxchip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(18,37,46,.07); }
+.fxchip.w { background: #FFF1D6; color: #7A4B00; } .fxchip.b { background: #DCEBF8; color: #134C78; } .fxchip.g { background: #DFF3E7; color: #14613E; }
+html[data-theme="dark"] .fxmax { background: linear-gradient(135deg, rgba(74,163,255,.16), rgba(74,163,255,.04)); border-color: rgba(255,255,255,.14); }
+html[data-theme="dark"] .fxmax .fxk { color: #8cc4ff; }
+html[data-theme="dark"] .fxchip { background: rgba(255,255,255,.1); }
+html[data-theme="dark"] .fxchip.w { background: #4a3a12; color: #ffd978; } html[data-theme="dark"] .fxchip.b { background: #173a5c; color: #a9d4ff; } html[data-theme="dark"] .fxchip.g { background: #143d2c; color: #9be3bd; }
+#fcSection:not(.v-kreis) #fcDayText { display: none; }
+#fcSection.v-kreis #fxMax, #fcSection.v-kreis #fxTeile, #fcSection.v-kreis #fxGut { display: none; }
+.fxh { font: 600 11.5px/1.3 var(--font-data, inherit); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; }
+.fxparts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.fxpart { display: grid; justify-items: center; gap: 3px; padding: 10px 6px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); text-align: center; }
+.fxpart small { font-size: 12px; color: var(--muted); } .fxpart svg { width: 34px; height: 34px; } .fxpart b { font-size: 15.5px; font-variant-numeric: tabular-nums; }
+.fxpart em { font-style: normal; font-size: 12px; font-weight: 600; line-height: 1.25; } .fxpart em.e0 { color: var(--live); } .fxpart em.e1 { color: #B26A00; } .fxpart em.e2 { color: var(--accent); }
+.fxparts.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fxparts.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fxparts.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+html[data-theme="dark"] .fxpart, html[data-theme="dark"] .fxtile, html[data-theme="dark"] .fxth { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.12); }
+html[data-theme="dark"] .fxpart em.e0 { color: #6fdca5; } html[data-theme="dark"] .fxpart em.e1 { color: #ffc94d; } html[data-theme="dark"] .fxpart em.e2 { color: #8cc4ff; }
+.fxtiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.fxtile { display: grid; gap: 2px; align-content: start; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.fxtile .e { font-size: 20px; line-height: 1.2; } .fxtile small { font-size: 12px; color: var(--muted); } .fxtile b { font-size: 14.5px; line-height: 1.3; } .fxtile a { font-size: 12px; }
+.fday .fct-sic { margin: 2px 0 0; font-size: 10.5px; }
+/* Kreis: Tage mit Tal- und Höhenbalken */
+#fcKreisDays.fxk4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+#fcKreisDays.fxk4 button { display: grid; justify-items: center; gap: 4px; padding: 12px 8px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); color: inherit; font: inherit; cursor: pointer; text-align: center; }
+#fcKreisDays.fxk4 button[aria-pressed="true"] { background: var(--surface); color: inherit; border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+html[data-theme="dark"] #fcKreisDays.fxk4 button, html[data-theme="dark"] #fcKreisDays.fxk4 button[aria-pressed="true"] { background: rgba(255,255,255,.05); color: inherit; border-color: rgba(255,255,255,.12); }
+html[data-theme="dark"] #fcKreisDays.fxk4 button[aria-pressed="true"] { border-color: #8cc4ff; box-shadow: 0 0 0 2px #8cc4ff inset; }
+.fxk4 .d { font: 600 11.5px/1.3 var(--font-data, inherit); letter-spacing: .05em; text-transform: uppercase; }
+.fxk4 svg { width: 38px; height: 38px; }
+.fxk4 .z { display: grid; grid-template-columns: auto auto; gap: 1px 8px; font-size: 13px; font-variant-numeric: tabular-nums; text-align: left; }
+.fxk4 .z span { color: var(--muted); font-size: 12px; } .fxk4 .z b { font-weight: 700; } .fxk4 .z b i { font-style: normal; font-weight: 500; opacity: .75; }
+.fxk4 .p { font-size: 12px; color: var(--muted); }
+.fxth2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 4px; }
+.fxth { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.fxth h4 { margin: 0 0 4px; font-size: 14px; } .fxth h4 small { font-weight: 400; color: var(--muted); }
+.fxth .v { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; } .fxth .v small { font-size: .95rem; font-weight: 500; opacity: .75; }
+.fxth ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.rtab td.hw { white-space: nowrap; } .rtab td.hw .fxchip { padding: 3px 8px; font-size: 11.5px; margin-right: 3px; }
+.rtab td.hw .ok { color: var(--muted); font-size: 12.5px; }
+.region2 .rtext.fxr { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; align-items: start; }
+.region2 .rtext.fxr img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); background: #fff; }
+.region2 .rtext.fxr .fxk { display: block; font: 600 11px/1.3 var(--font-data, inherit); letter-spacing: .07em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+html[data-theme="dark"] .region2 .rtext.fxr .fxk { color: #8cc4ff; }
+#fxGutK { margin-top: 6px; } #fxGutK .fxtiles { grid-template-columns: 1fr 1fr; }
+@media (max-width: 820px) { .fxtiles { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) {
+  .fxmax { grid-template-columns: 44px minmax(0, 1fr); gap: 10px; padding: 12px; } .fxmax img { width: 44px; height: 44px; } .fxmax p { font-size: 14.5px; }
+  .fxparts, .fxparts.n4 { grid-template-columns: repeat(5, minmax(74px, 1fr)); overflow-x: auto; padding-bottom: 4px; }
+  #fcKreisDays.fxk4 { grid-template-columns: repeat(4, minmax(98px, 1fr)); overflow-x: auto; padding-bottom: 4px; }
+  .fxth2 { grid-template-columns: 1fr; }
+  #fcKreisDays.fxk4, .fxparts { contain: inline-size; }
+  /* Stundentabelle passt aufs Handy (vorher rechts abgeschnitten) */
+  #fcBody.histbody { grid-template-columns: minmax(0, 1fr); } #fcHours { overflow-x: auto; }
+  .h3tab { font-size: 12.5px; } .h3tab th, .h3tab td { padding: 8px 3px; } .h3tab th:first-child { padding-left: 8px; } .h3tab thead th { font-size: 0; }
+  .h3tab thead th::after { font-size: 10.5px; } .h3tab thead th:nth-child(1)::after { content: 'Zeit'; } .h3tab thead th:nth-child(3)::after { content: 'Temp.'; } .h3tab thead th:nth-child(4)::after { content: 'Risiko'; } .h3tab thead th:nth-child(5)::after { content: 'Menge'; }
+  .fchero { min-width: 0; } .fchips { flex-wrap: wrap; }
+  #fcSection.chart { grid-template-columns: minmax(0, 1fr); }
+  .rtab th.hw, .rtab td.hw { display: none; }
+}
+</style>
+<script>
+/* Neue Vorhersageseite (22.12.2026, von Kingman nach Vorschau freigegeben). Alle Zahlen kommen aus der bestehenden Vorhersage der Seite (FC, RG);
+   Regen-, Nebel-, Schnee- und Glätte-Aussagen aus der gemeinsamen Einstufung (NIED, LAGE). Keine neue Datenquelle. */
+(function () {
+  if (typeof selectFcDay !== 'function' || typeof renderRegion !== 'function') return;
+  function chip(k, t) { return '<span class="fxchip ' + k + '">' + t + '</span>'; }
+  function fxFrost(v) { if (v === null || v === undefined || isNaN(v)) return ''; var r = Math.round(v); return r < -1 ? 'Frost bis ' + nf(r, 0) + ' °C' : r <= 0 ? 'Frost möglich' : r === 1 ? 'Bodenfrost möglich' : ''; }
+  function gross(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function tagWort(ds) { return ds === todayStr() ? 'heute' : ds === addDays(todayStr(), 1) ? 'morgen' : WDL[parseYmd(ds).getDay()]; }
+  function nass(st) { return ['schauer', 'regen', 'gewitter'].indexOf(st) >= 0; }
+  function stunden(d, ds, von, bis) {   /* Stunden des Tages zwischen von und bis (bis ausgeschlossen); heute nur, was noch kommt */
+    var heute = ds === todayStr(), jetzt = Date.now() - 3600000;
+    return (d.hours || []).filter(function (h) { return h.day === ds || !h.day; }).filter(function (h) { var x = h.t.getHours(); return ymd(h.t) === ds && x >= von && x < bis && (!heute || h.t.getTime() >= jetzt); });
+  }
+  function fenster(d, ds) {   /* längstes trockenes Stück zwischen 8 und 20 Uhr */
+    var hs = stunden(d, ds, 8, 20).sort(function (a, b) { return a.t - b.t; }), best = null, cur = null;
+    hs.forEach(function (h) {
+      var tr = (h.prob === null || h.prob === undefined || h.prob < 30) && (h.rain || 0) < 0.1;
+      if (tr) { if (cur && h.t.getHours() === cur.b) cur.b++; else cur = { a: h.t.getHours(), b: h.t.getHours() + 1 }; if (!best || cur.b - cur.a > best.b - best.a) best = { a: cur.a, b: cur.b }; }
+      else cur = null;
+    });
+    return { best: best, n: hs.length };
+  }
+  function nebelTxt(ds) {
+    var L = typeof LAGE !== 'undefined' ? LAGE[ds] : null; if (!L || !L.nebel) return null;
+    if (ds === todayStr() && new Date().getHours() >= (L.nebel_bis || 10)) return null;   /* der Morgen ist vorbei */
+    return L.nebel === 'wahrscheinlich' ? ['Nebel wahrscheinlich', L] : /m.glich/.test(L.nebel) ? ['Nebel möglich', L] : ['Kaum Nebel', L];
+  }
+  function hinweise(d, ds, kreis, tn, gust) {
+    var c = [], N = (typeof NIED !== 'undefined' && NIED[ds]) || null, f = fxFrost(tn), gl = glaetteNacht(ds), nb = nebelTxt(ds);
+    if (f) c.push(chip('w', '❄️ ' + f + (/^Frost bis/.test(f) ? '' : ' (bis ' + nf(Math.round(tn), 0) + ' °C)') + ' in der Nacht'));
+    if (gl) c.push(chip('w', '🧊 ' + gross(gl)));
+    if (nb && nb[0] !== 'Kaum Nebel') c.push(chip('w', '🌫️ Am Morgen ' + nb[0]));
+    var schirm = N ? nass(N.stufe) : (d.prob !== null && d.prob >= 50);
+    if (ds === todayStr() && d.prob !== null && d.prob < 30) schirm = false;
+    if (schirm) c.push(chip('b', '☂️ Schirm einpacken'));
+    if (gust !== null && gust !== undefined && gust >= 50) c.push(chip('w', '💨 Böen bis ' + nf(gust, 0) + ' km/h'));
+    if (schirm && !kreis) { var fe = fenster(d, ds).best; if (fe && fe.b - fe.a >= 3) c.push(chip('g', '🌤️ Trocken von ' + fe.a + ' bis ' + fe.b + ' Uhr')); }
+    if (!c.length) c.push(chip('g', '👍 Keine besonderen Hinweise'));
+    return c.join('');
+  }
+  /* ---------- Ansicht Bad König ---------- */
+  var sec = $('fcSection'), days = $('fcDays'), body = $('fcBody');
+  var mx = document.createElement('div'); mx.id = 'fxMax'; mx.className = 'fxmax'; mx.hidden = true; days.parentNode.insertBefore(mx, days);
+  var teile = document.createElement('div'); teile.id = 'fxTeile'; var ch = body.querySelector('.chart-head'); body.insertBefore(teile, ch);
+  var gut = document.createElement('div'); gut.id = 'fxGut'; body.appendChild(gut);
+  var TEILE = [['Morgens', 6, 10, 'vm'], ['Vormittags', 10, 12, 'vm'], ['Mittags', 12, 14, 'nm'], ['Nachmittags', 14, 18, 'nm'], ['Abends', 18, 24, 'ab']];
+  function teilHtml(d, ds) {
+    var N = (typeof NIED !== 'undefined' && NIED[ds]) || null, heute = ds === todayStr(), out = '', da = 0;
+    TEILE.forEach(function (T) {
+      var alle = (d.hours || []).filter(function (h) { var x = h.t.getHours(); return ymd(h.t) === ds && x >= T[1] && x < T[2]; });
+      var hs = heute ? alle.filter(function (h) { return h.t.getTime() >= Date.now() - 3600000; }) : alle;
+      if (!alle.length) return;
+      if (!hs.length) return;
+      da++;
+      var tt = hs.map(function (h) { return h.temp; }).filter(function (v) { return v !== null && v !== undefined; });
+      var pp = hs.map(function (h) { return h.prob; }).filter(function (v) { return v !== null && v !== undefined; }), pm = pp.length ? Math.max.apply(null, pp) : 0;
+      var st = N ? N[T[3]] : null, nt = niedTeil(ds, T[3]), art = nt && nt.schnee ? 'Schnee' : (st === 'regen' || (!st && true)) ? 'Regen' : 'Schauer', k, txt;
+      if (st === 'trocken') { k = 0; txt = 'trocken'; }
+      else if (st === 'vereinzelt') { k = pm >= 30 ? 1 : 0; txt = pm >= 30 ? 'einzelne Schauer möglich' : 'meist trocken'; }
+      else { k = pm >= 60 ? 2 : pm >= 30 ? 1 : 0; txt = k === 2 ? art + ' wahrscheinlich' : k === 1 ? art + ' möglich' : (st ? 'meist trocken' : 'trocken'); }
+      var ri = hs.filter(function (x) { return /rain|snow|sleet|thunder|hail|showers/.test(x.icon || ''); })[0], mid = hs[Math.floor(hs.length / 2)];
+      var ic = k > 0 && ri ? ri.icon : (mid && mid.icon) || 'cloudy';
+      if (k === 0 && /rain|snow|sleet|thunder|hail|showers/.test(ic)) ic = 'cloudy';
+      var lo = tt.length ? Math.round(minOf(tt)) : null, hi = tt.length ? Math.round(maxOf(tt)) : null;
+      out += '<div class="fxpart"><small>' + T[0] + '</small>' + wxIcon(ic) + '<b>' + (lo === null ? '–' : lo === hi ? nf(lo, 0) + '°' : nf(lo, 0) + ' bis ' + nf(hi, 0) + '°') + '</b><em class="e' + k + '">' + txt + '</em></div>';
+    });
+    return da >= 2 ? '<div class="fxh">' + (heute ? 'Der Rest des Tages' : 'Der Tag in Abschnitten') + '</div><div class="fxparts n' + da + '">' + out + '</div>' : '';
+  }
+  function tile(e, k, b, s) { return '<div class="fxtile"><div class="e">' + e + '</div><small>' + k + '</small><b>' + b + '</b>' + (s ? '<small>' + s + '</small>' : '') + '</div>'; }
+  function glTile(ds, kreis) {
+    var gl = glaetteNacht(ds); if (gl === null) return '';
+    return tile('🧊', 'Glätte in der Nacht', gl ? gross(gl) : 'Keine Glätte erwartet', kreis ? '<a href="#glaette" data-tab="glaette">zur Glätte-Karte →</a>' : '');
+  }
+  function nbTile(ds) {
+    var nb = nebelTxt(ds); if (!nb) return '';
+    return tile('🌫️', 'Nebel am Morgen', nb[0], nb[0] !== 'Kaum Nebel' && nb[1].nebel_bis ? 'bis etwa ' + nb[1].nebel_bis + ' Uhr' : '');
+  }
+  function fxBk() {
+    var ds = FC.sel, d = FC.loaded && FC.days.filter(function (x) { return x.date === ds; })[0];
+    if (!d) { mx.hidden = true; teile.innerHTML = ''; gut.innerHTML = ''; return; }
+    var tend = isTendenz(d);
+    mx.hidden = false;
+    mx.innerHTML = '<img src="max-kopf.png" alt="" loading="lazy"><div><span class="fxk">Max fasst zusammen · ' + esc(tend ? dayLabel(ds) : gross(tagWort(ds))) + '</span><p>' + esc($('fcDayText').textContent) + '</p>' +
+      (tend ? '' : '<div class="fxchips">' + hinweise(d, ds, false, nachtOder(d), d.gust) + '</div>') + '</div>';
+    if (tend || !(d.hours || []).length) { teile.innerHTML = ''; gut.innerHTML = ''; return; }
+    teile.innerHTML = teilHtml(d, ds);
+    var fe = fenster(d, ds), t = '';
+    t += glTile(ds, false) + nbTile(ds);
+    if (fe.n >= 3) t += tile('🚶', 'Bestes Fenster draußen', fe.best && fe.best.b - fe.best.a >= fe.n ? (ds === todayStr() ? 'Bis zum Abend trocken' : 'Den ganzen Tag trocken') : fe.best && fe.best.b - fe.best.a >= 2 ? fe.best.a + ' bis ' + fe.best.b + ' Uhr' : 'Kein längeres trockenes Fenster', 'zwischen 8 und 20 Uhr');
+    if (d.sun !== null && d.sun !== undefined) t += tile('☀️', 'Sonne', nf(d.sun / 60, 1) + ' Stunden', d.sun >= 240 ? 'freundlicher Tag' : d.sun >= 60 ? 'ab und zu Sonne' : 'meist grau');
+    gut.innerHTML = t ? '<div class="fxh">Gut zu wissen für ' + esc(tagWort(ds)) + '</div><div class="fxtiles">' + t + '</div>' : '';
+    /* Sicherheit der Vorhersage auch an den Tageskacheln */
+    Array.prototype.forEach.call(days.querySelectorAll('button.fday'), function (b) {
+      if (b.querySelector('.fct-sic')) return; var x = FC.days.filter(function (y) { return y.date === b.getAttribute('data-date'); })[0];
+      if (x && x.conf) b.insertAdjacentHTML('beforeend', fcSicher(x.conf));
+    });
+  }
+  /* ---------- Ansicht Odenwaldkreis ---------- */
+  function gruppe(ds) {
+    var tage = RG_TOWNS.map(function (t) { return { t: t, d: ortTag(t, ds) }; }).filter(function (x) { return x.d; });
+    function w(a, f, k) { var v = a.map(function (x) { return k(x.d); }).filter(function (v) { return v !== null && v !== undefined && !isNaN(v); }); return v.length ? f.apply(null, v) : null; }
+    function nacht(d) { return d.tnacht !== undefined && d.tnacht !== null ? d.tnacht : d.tmin; }
+    function teil(a) { return a.length ? { n: a.length, hi: w(a, Math.max, function (d) { return d.tmax; }), lo: w(a, Math.min, nacht), prob: w(a, Math.max, function (d) { return d.prob; }), gust: w(a, Math.max, function (d) { return d.gust; }),
+      rain: (function () { var v = a.map(function (x) { return x.d.rain; }).filter(function (v) { return v !== null && v !== undefined; }); return v.length ? sumOf(v) / v.length : null; })() } : null; }
+    return { tage: tage, nacht: nacht, tal: teil(tage.filter(function (x) { return x.t.el < 300; })), hoch: teil(tage.filter(function (x) { return x.t.el >= 300; })), alle: teil(tage) };
+  }
+  function ortTag(t, ds) {   /* wie die Ortstabelle: heute fließt schon Gemessenes in den Höchstwert ein */
+    var d = rgDay(t, ds);
+    if (d && ds === todayStr() && !t.home && typeof OW !== 'undefined' && OW.d && OW.d.datum === ds) {
+      var L = (OW.d.verlauf || {})[t.n.replace('Station ', '')] || [], gm = L.length ? Math.max.apply(null, L.map(function (p) { return p[1]; })) : null;
+      if (gm !== null && gm > d.tmax) d = Object.assign({}, d, { tmax: gm });
+    }
+    return d;
+  }
+  function g0(v) { return v === null || v === undefined ? '–' : nf(v, 0) + '°'; }
+  var altKreisDays = fcKreisDays;
+  fcKreisDays = function () {
+    var box = $('fcKreisDays'); if (!box || !FC.loaded) return;
+    box.className = 'fcdsel fxk4';
+    box.innerHTML = FC.days.filter(function (d) { return !isTendenz(d) && !d.night; }).slice(0, 4).map(function (d) {
+      var G = gruppe(d.date), kt = G.tage.length >= 3 ? rgKreisTag(d.date) : null, ic = kt ? kt.icon : d.icon;
+      return '<button type="button" data-date="' + d.date + '" aria-pressed="' + (d.date === FC.sel ? 'true' : 'false') + '"><span class="d">' + esc(dayLabel(d.date)) + '</span>' + wxIcon(ic) +
+        (G.tal && G.tage.length >= 3 ? '<span class="z"><span>Täler</span><b>' + g0(G.tal.hi) + ' <i>/ ' + g0(G.tal.lo) + '</i></b>' + (G.hoch ? '<span>Höhen</span><b>' + g0(G.hoch.hi) + ' <i>/ ' + g0(G.hoch.lo) + '</i></b>' : '') + '</span>' +
+          (G.alle.prob !== null ? '<span class="p">Regenrisiko ' + nf(G.alle.prob, 0) + ' %</span>' : '') : '<span class="p">wird geladen …</span>') + '</button>';
+    }).join('');
+  };
+  function fxKreis() {
+    var box = $('fcRegion'), ds = FC.sel; if (!box || !ds) return;
+    var links = box.querySelector('.rleft'), tab = box.querySelector('.rtab'); if (!links || !tab) return;
+    var G = gruppe(ds), N = (typeof NIED !== 'undefined' && NIED[ds]) || null, ok = G.tage.length >= 3;
+    /* Zusammenfassung mit Max und Hinweisen */
+    var rt = links.querySelector('.rtext');
+    if (rt && ok) { rt.classList.add('fxr'); rt.innerHTML = '<img src="max-kopf.png" alt="" loading="lazy"><div><span class="fxk">Max fasst zusammen · ' + esc(gross(tagWort(ds))) + ' im Odenwaldkreis</span>' + rt.innerHTML +
+      '<div class="fxchips">' + hinweise({ prob: G.alle.prob }, ds, true, G.alle.lo, G.alle.gust) + '</div></div>'; }
+    /* Spalte „Hinweise“ je Ort */
+    var kopf = tab.querySelector('tr'); if (kopf) kopf.insertAdjacentHTML('beforeend', '<th class="hw">Hinweise</th>');
+    Array.prototype.forEach.call(tab.querySelectorAll('tr[data-ort]'), function (tr) {
+      var t = RG_TOWNS[+tr.getAttribute('data-ort')], d = t && rgDay(t, ds), h = '';
+      if (d) { var f = fxFrost(G.nacht(d)); h = f ? chip('w', '❄️ ' + f) : '<span class="ok">frostfrei</span>'; if (d.gust !== null && d.gust !== undefined && d.gust >= 50) h += chip('w', '💨 windig'); }
+      tr.insertAdjacentHTML('beforeend', '<td class="hw">' + h + '</td>');
+    });
+    if (!ok) return;
+    /* Täler und Höhen im Vergleich */
+    function karte(e, n, hm, T) { if (!T) return ''; return '<div class="fxth"><h4>' + e + ' ' + n + ' <small>' + hm + '</small></h4><div class="v">' + g0(T.hi) + ' <small>/ ' + g0(T.lo) + '</small></div><ul>' +
+      (T.prob !== null ? '<li>Regenrisiko ' + nf(T.prob, 0) + ' %' + (T.rain !== null && T.rain >= 0.05 ? ', etwa ' + nf(T.rain, 1) + ' mm' : '') + '</li>' : '') +
+      (T.gust !== null ? '<li>Böen bis ' + nf(T.gust, 0) + ' km/h</li>' : '') + (fxFrost(T.lo) ? '<li>In der Nacht ' + fxFrost(T.lo).replace(/^F/, 'F') + '</li>' : '<li>In der Nacht frostfrei</li>') + '</ul></div>'; }
+    var hinw = tab.nextElementSibling;
+    var th = '<div class="fxh">Täler und Höhen im Vergleich</div><div class="fxth2">' + karte('🏞️', 'Täler', 'bis 300 m', G.tal) + karte('⛰️', 'Höhen', 'ab 300 m', G.hoch) + '</div>';
+    (hinw || tab).insertAdjacentHTML('afterend', th);
+    /* Gut zu wissen im Kreis */
+    var t = glTile(ds, true) + nbTile(ds);
+    if (N) { var NN = niedTeil(ds, 'nacht'), sn = N.schnee_tal ? 'Schnee bis in die Täler möglich' : (N.schnee_hoch || N.matsch || (NN && NN.matsch)) ? 'Auf den Höhen Schnee möglich' : N.flocken_h ? 'Auf den Höhen einzelne Flocken möglich' : 'Kein Schnee erwartet';
+      var lz = typeof OW !== 'undefined' && OW.d ? (OW.d.orte || []).concat(OW.d.extra || []).filter(function (o) { return o.name === 'Lützelbach' && o.schnee !== undefined && o.schnee !== null; })[0] : null;
+      t += tile('❄️', 'Schnee', sn, lz && ds === todayStr() ? 'Schneehöhe Lützelbach gemessen: ' + nf(lz.schnee, 0) + ' cm' : ''); }
+    var kalt = null, warm = null;
+    G.tage.forEach(function (x) { var n = G.nacht(x.d); if (n !== null && n !== undefined && (!kalt || n < kalt.v)) kalt = { v: n, n: x.t.n }; if (x.d.tmax !== null && (!warm || x.d.tmax > warm.v)) warm = { v: x.d.tmax, n: x.t.n }; });
+    if (kalt && warm) t += tile('📏', 'Kältester und wärmster Ort', esc(kalt.n.replace('Station ', '').replace(' i. Odw.', '')) + ' ' + g0(kalt.v) + ' · ' + esc(warm.n.replace('Station ', '').replace(' i. Odw.', '')) + ' ' + g0(warm.v), 'Nacht · Tag');
+    var ziel = (window.matchMedia && window.matchMedia('(max-width: 820px)').matches) ? box : (box.querySelector('.rmapcol') || box); if (t) ziel.insertAdjacentHTML('beforeend', '<div id="fxGutK"><div class="fxh">Gut zu wissen im Kreis · ' + esc(tagWort(ds)) + '</div><div class="fxtiles">' + t + '</div></div>');
+  }
+  /* Karte: „Werte“ ist beim Öffnen immer eingeschaltet (22.12.2026, Kingman) – eine früher gespeicherte Abwahl gilt nicht mehr */
+  try { if (typeof RGV !== 'undefined' && RGV.aus && RGV.aus.wert) delete RGV.aus.wert; } catch (e) {}
+  var altSel = selectFcDay, altReg = renderRegion, drin = false;
+  renderRegion = function () { altReg.apply(this, arguments); try { fxKreis(); if (!drin) fcKreisDays(); } catch (e) { if (window.console) console.warn('fxKreis', e); } };
+  selectFcDay = function (ds) { drin = true; try { altSel.apply(this, arguments); } finally { drin = false; } try { fxBk(); } catch (e) { if (window.console) console.warn('fxBk', e); } };
+  var sw = $('fcSw'); if (sw) { var kl = sw.querySelector('[data-v="kreis"] small'); if (kl) kl.textContent = 'Karte · alle Orte · Täler und Höhen'; }
+  if (FC.loaded && FC.sel) selectFcDay(FC.sel);
+})();
 </script>
 </body>
 
