@@ -103,6 +103,16 @@
 },
 "meldungen": [
 {
+"z": "2026-12-22T19:42+01:00",
+"text": "KI-Textprüfung Abendpost: Die angegebene Temperaturspanne für die heutige Nacht (-1 bis 1 °C) stimmt nicht mit dem prognostizierten Tmin von 2 °C für den 22.12. überein.; Frost wird für die heutige Nacht angekündigt, obwohl der prognostizierte Tmin von 2 °C über dem Gefrierpunkt liegt.",
+"status": "hinweis"
+},
+{
+"z": "2026-12-22T19:42+01:00",
+"text": "KI-Textprüfung Abendvideo: Max sagt, in den Tälern gehe es runter auf –1 bis 1 °C, aber die Vorhersage für den 22.12. gibt eine Tmin von 2 °C (mehr als 1 °C Unterschied).; Er behauptet, Frost sei möglich, obwohl die Daten für den 22.12. keinen Frost (Tmin 2 °C, Frost‑Min 1) anzeigen.",
+"status": "hinweis"
+},
+{
 "z": "2026-12-22T12:42+01:00",
 "text": "KI-Textprüfung Mittagsbild: Neblig wird behauptet, obwohl die Daten nur 'möglich' mit 31 % Wahrscheinlichkeit angeben",
 "status": "hinweis"
@@ -269,10 +279,6 @@
 }
 ],
 "verlauf": [
-{
-"z": "2026-12-21T18:42+01:00",
-"s": "ok"
-},
 {
 "z": "2026-12-21T19:42+01:00",
 "s": "ok"
@@ -460,6 +466,10 @@
 {
 "z": "2026-12-22T18:42+01:00",
 "s": "ok"
+},
+{
+"z": "2026-12-22T19:42+01:00",
+"s": "ok"
 }
 ],
 "texte": {
@@ -493,6 +503,27 @@
 "z": "2026-12-22T12:42+01:00",
 "modell": "Gemini gemini-3.5-flash-lite",
 "fehler": []
+},
+"Abendvideo": {
+"z": "2026-12-22T19:42+01:00",
+"modell": "gpt-oss-120b",
+"fehler": [
+"Max sagt, in den Tälern gehe es runter auf –1 bis 1 °C, aber die Vorhersage für den 22.12. gibt eine Tmin von 2 °C (mehr als 1 °C Unterschied).",
+"Er behauptet, Frost sei möglich, obwohl die Daten für den 22.12. keinen Frost (Tmin 2 °C, Frost‑Min 1) anzeigen."
+]
+},
+"Abendpost": {
+"z": "2026-12-22T19:42+01:00",
+"modell": "gpt-oss-120b",
+"fehler": [
+"Die angegebene Temperaturspanne für die heutige Nacht (-1 bis 1 °C) stimmt nicht mit dem prognostizierten Tmin von 2 °C für den 22.12. überein.",
+"Frost wird für die heutige Nacht angekündigt, obwohl der prognostizierte Tmin von 2 °C über dem Gefrierpunkt liegt."
+]
+},
+"Abend-Story": {
+"z": "2026-12-22T19:42+01:00",
+"modell": "Gemini gemini-3.5-flash-lite",
+"fehler": []
 }
 },
 "posts": {
@@ -510,5 +541,5 @@
 "Odenwald-Orte": 3
 },
 "offen": [],
-"stand": "2026-12-22T18:42+01:00"
+"stand": "2026-12-22T19:42+01:00"
 }
