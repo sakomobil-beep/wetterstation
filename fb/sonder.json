@@ -1,4 +1,14 @@
 {
- "erstellt": "2026-12-19T21:29+01:00",
- "meldungen": []
+ "erstellt": "2026-12-23T00:29+01:00",
+ "meldungen": [
+  {
+   "typ": "nebel",
+   "titel": "Dichter Nebel",
+   "emoji": "🌫️",
+   "amtlich": true,
+   "stufe": "Stufe 1 – Wetterwarnung",
+   "bild": "sonder-nebel.jpg",
+   "text": "🌫️ WETTER-SONDERMELDUNG für den Odenwald: Dichter Nebel 🌫️\n\n⚠️ Stufe 1 – Wetterwarnung\n📍 Gilt für: ganzer Odenwaldkreis\n• DWD: Amtliche WARNUNG vor NEBEL\n🕒 Gültig von Dienstag 19:51 Uhr bis heute 10:00 Uhr\n\n👉 Hinweis auf: mögliche starke Sichteinschränkungen. \n\nLive-Werte, Radar & Warnungen 👉 https://wetter-badkoenig.de\n#Odenwald #Odenwaldkreis #BadKönig #Wetter #Nebel #Unwetter"
+  }
+ ]
 }
