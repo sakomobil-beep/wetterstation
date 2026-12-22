@@ -1,7 +1,13 @@
 {
- "stand": "2026-12-22T12:51",
+ "stand": "2026-12-22T13:21",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "La Calabrisella: Öffnungszeiten in der Weihnachtswoche",
+   "url": "https://bdkng.de/aktuell.html#hand-2026-12-22-881191038",
+   "zeit": "2026-12-22T13:00",
+   "rubrik": "aktuell"
+  },
   {
    "titel": "Fafnirkeller: Winterpause und Öffnung am 28.12.",
    "url": "https://bdkng.de/termine.html#hand-2026-12-22-965273209",
@@ -84,12 +90,6 @@
    "titel": "Eulbacher Hof in Zell: Öffnungszeiten an den Feiertagen",
    "url": "https://bdkng.de/aktuell.html#eulbacher-hof-weihnachten-2026",
    "zeit": "2026-12-19T00:00",
-   "rubrik": "aktuell"
-  },
-  {
-   "titel": "Feuerwehren der Stadt Bad König",
-   "url": "https://bdkng.de/aktuell.html#q-2026-12-18-mo725803354",
-   "zeit": "2026-12-18T07:00",
    "rubrik": "aktuell"
   }
  ]
