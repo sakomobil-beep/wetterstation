@@ -103,6 +103,16 @@
 },
 "meldungen": [
 {
+"z": "2026-12-22T12:42+01:00",
+"text": "KI-Textprüfung Mittagsbild: Neblig wird behauptet, obwohl die Daten nur 'möglich' mit 31 % Wahrscheinlichkeit angeben",
+"status": "hinweis"
+},
+{
+"z": "2026-12-22T12:42+01:00",
+"text": "KI-Textprüfung Mittagspost: Der Text behauptet Nebel am Dienstag, aber die Daten geben nur \"moeglich\" (31 %) an, kein sicheres Nebelereignis.",
+"status": "hinweis"
+},
+{
 "z": "2026-12-22T07:45+01:00",
 "text": "Nachtbilanz: beste Variante „Gepostet (nur Modelle)“ (0.8 Grad)",
 "status": "hinweis"
@@ -259,10 +269,6 @@
 }
 ],
 "verlauf": [
-{
-"z": "2026-12-21T11:42+01:00",
-"s": "ok"
-},
 {
 "z": "2026-12-21T12:42+01:00",
 "s": "ok"
@@ -450,6 +456,10 @@
 {
 "z": "2026-12-22T11:42+01:00",
 "s": "ok"
+},
+{
+"z": "2026-12-22T12:42+01:00",
+"s": "ok"
 }
 ],
 "texte": {
@@ -466,6 +476,25 @@
 "z": "2026-12-22T07:42+01:00",
 "modell": "Gemini gemini-3.5-flash-lite",
 "fehler": []
+},
+"Mittagspost": {
+"z": "2026-12-22T12:42+01:00",
+"modell": "gpt-oss-120b",
+"fehler": [
+"Der Text behauptet Nebel am Dienstag, aber die Daten geben nur \"moeglich\" (31 %) an, kein sicheres Nebelereignis."
+]
+},
+"Mittagsbild": {
+"z": "2026-12-22T12:42+01:00",
+"modell": "gpt-oss-120b",
+"fehler": [
+"Neblig wird behauptet, obwohl die Daten nur 'möglich' mit 31 % Wahrscheinlichkeit angeben"
+]
+},
+"Mittags-Story": {
+"z": "2026-12-22T12:42+01:00",
+"modell": "Gemini gemini-3.5-flash-lite",
+"fehler": []
 }
 },
 "posts": {
@@ -475,7 +504,7 @@
 },
 "posts_tag": "2026-12-22",
 "ablaeufe": {
-"n": 502,
+"n": 500,
 "fehler": 0
 },
 "live": {
@@ -483,5 +512,5 @@
 "Odenwald-Orte": 3
 },
 "offen": [],
-"stand": "2026-12-22T11:42+01:00"
+"stand": "2026-12-22T12:42+01:00"
 }
