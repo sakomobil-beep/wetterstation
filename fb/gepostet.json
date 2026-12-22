@@ -17,8 +17,8 @@
  "fb_mittagstory_zeit": "2026-12-22T12:06+01:00",
  "fb_abendstory": "2026-12-21",
  "fb_abendstory_zeit": "2026-12-21T19:10+01:00",
- "wissen": "2026-12-21",
- "wissen_zeit": "2026-12-21T15:04+01:00",
+ "wissen": "2026-12-22",
+ "wissen_zeit": "2026-12-22T15:04+01:00",
  "warn2_story": "2026-12-07T13:20+01:00",
  "warn2_story_zeit": "2026-12-07T13:22+01:00",
  "fb_warn2_story": "2026-12-07T13:20+01:00",
@@ -85,6 +85,14 @@
  "th_wochenprognose": "2026-12-13",
  "th_wochenprognose_zeit": "2026-12-13T20:31+01:00",
  "youtube": [
+  {
+   "art": "wissen",
+   "zeit": "2026-12-22T15:04+01:00",
+   "titel": "Wetterwissen mit Max – Folge 28: Sonnenbrand im Winter?",
+   "id": "K91wYhkp6cU",
+   "ok": true,
+   "fehler": null
+  },
   {
    "art": "video",
    "zeit": "2026-12-22T07:11+01:00",
