@@ -1,7 +1,13 @@
 {
- "stand": "2026-12-22T08:21",
+ "stand": "2026-12-22T08:51",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "Kinnicher Budenzauber 2026: Die fünf Teams stehen!",
+   "url": "https://bdkng.de/sport.html#hand-2026-12-22-690274492",
+   "zeit": "2026-12-22T08:22",
+   "rubrik": "sport"
+  },
   {
    "titel": "Hüttenzauber im Sportlerheim des SV Heubach",
    "url": "https://bdkng.de/termine.html#hk-2026-12-22-923690636",
@@ -85,12 +91,6 @@
    "url": "https://bdkng.de/aktuell.html#medien-2026-12-17-135693338",
    "zeit": "2026-12-17T14:00",
    "rubrik": "aktuell"
-  },
-  {
-   "titel": "Wie die evangelische Kirchengemeinde Zell den Brückenarbeitern dankt",
-   "url": "https://bdkng.de/verkehr.html#medien-2026-12-17-165007835",
-   "zeit": "2026-12-17T13:00",
-   "rubrik": "verkehr"
   }
  ]
 }
