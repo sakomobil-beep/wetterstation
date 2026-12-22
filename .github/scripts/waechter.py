@@ -272,8 +272,13 @@ def ki_bild(pfad):
     return None, None
 
 
+KI_PRUEFUNG_AN = False   # 22.12.2026 (Kingman): externe KI-Prüfung (Groq/Gemini, Texte + Story-Bilder) aus – meldete zu oft Falsches
+                         # (z. B. Tal-Tiefstwert −1 bis 1 gegen Tageswert 2 verglichen). Von Hand weiter über „alle_texte“ möglich.
+
+
 def textpruefung(alle=False):
     import hashlib
+    if not KI_PRUEFUNG_AN and not alle: return
     datei = os.environ.get('WAECHTER_TEXTE', 'waechter-texte.json')
     try: G = json.load(open(datei, encoding='utf-8'))
     except Exception: G = {}
