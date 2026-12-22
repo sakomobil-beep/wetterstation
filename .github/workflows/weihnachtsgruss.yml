@@ -1,0 +1,72 @@
+name: Weihnachtsgruß 24.12. (Video 10 Uhr, Karte 17 Uhr)
+# 22.12.2026 (Kingman, freigegeben): am 24.12. um 10 Uhr das Weihnachtsvideo mit Max (FB, IG, YouTube), um 17 Uhr die Grußkarte (FB, IG).
+# Start über cron-job.org-Weckruf bzw. von Hand; GitHub-Zeitplan als Rückfall. Das Skript postet nur am 24.12.2026 und je Teil nur einmal.
+on:
+  workflow_dispatch:
+    inputs:
+      teil: { description: 'video oder karte', required: true, default: 'video' }
+  schedule:
+    - cron: '0 9 24 12 *'    # 10:00 Uhr Winterzeit – Video
+    - cron: '0 16 24 12 *'   # 17:00 Uhr Winterzeit – Karte
+permissions:
+  contents: write
+concurrency:
+  group: weihnachtsgruss
+  cancel-in-progress: false
+jobs:
+  gruss:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      PROBE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Teil bestimmen und prüfen
+        id: t
+        run: |
+          T="${{ inputs.teil }}"
+          if [ -z "$T" ]; then if [ "$(TZ=Europe/Berlin date +%H)" -lt 14 ]; then T=video; else T=karte; fi; fi
+          echo "teil=$T" >> $GITHUB_OUTPUT
+          if [ "$(TZ=Europe/Berlin date +%F)" != "2026-12-24" ]; then echo "Nicht der 24.12.2026 – Ende."; echo "los=0" >> $GITHUB_OUTPUT; exit 0; fi
+          if grep -q "\"weihnachtsgruss_$T\"" fb/gepostet.json; then echo "Schon gepostet – Ende."; echo "los=0" >> $GITHUB_OUTPUT; exit 0; fi
+          echo "los=1" >> $GITHUB_OUTPUT
+      - uses: actions/setup-python@v5
+        if: steps.t.outputs.los == '1'
+        with: { python-version: '3.12' }
+      - uses: FedericoCarboni/setup-ffmpeg@v3
+        if: steps.t.outputs.los == '1' && steps.t.outputs.teil == 'video'
+        timeout-minutes: 5
+        continue-on-error: true
+      - name: Video am 24.12. frisch bauen (aktueller Wettersatz); bei Fehler oder fehlender Stimme bleibt das geprüfte Video vom 22.12.
+        if: steps.t.outputs.los == '1' && steps.t.outputs.teil == 'video'
+        run: |
+          command -v ffprobe >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          pip install -q pillow numpy edge-tts
+          cp fb/weihnachtsgruss.mp4 /tmp/alt.mp4; cp fb/weihnachtsgruss.json /tmp/alt.json
+          ok=1
+          python .github/scripts/weihnachtsgruss_video.py > /tmp/bau.log 2>&1 || ok=0
+          cat /tmp/bau.log | tail -5
+          grep -q "stumme Testspur" /tmp/bau.log && ok=0
+          L=$(ffmpeg -i fb/weihnachtsgruss.mp4 -af volumedetect -vn -f null - 2>&1 | grep -oE "mean_volume: -?[0-9.]+" | grep -oE "\-?[0-9.]+$" || echo -99)
+          echo "Lautstärke: $L dB"; python3 -c "import sys; sys.exit(0 if float('$L') > -32 else 1)" || ok=0
+          if [ "$ok" = 0 ]; then echo "Neubau nicht brauchbar – nehme das geprüfte Video vom 22.12."; cp /tmp/alt.mp4 fb/weihnachtsgruss.mp4; cp /tmp/alt.json fb/weihnachtsgruss.json; fi
+          git config user.name "wetter-bot"; git config user.email "bot@wetter-badkoenig.de"
+          git add fb/weihnachtsgruss.mp4 fb/weihnachtsgruss.json
+          git diff --cached --quiet || { git commit -qm "Weihnachtsgruß-Video 24.12."; for i in 1 2 3 4 5; do git pull -q --rebase -X theirs && git push -q && break; sleep 5; done; }
+      - name: Posten
+        if: steps.t.outputs.los == '1'
+        run: python3 .github/scripts/weihnachtsgruss_post.py "${{ steps.t.outputs.teil }}"
+      - name: Merkzettel speichern
+        if: always() && steps.t.outputs.los == '1'
+        run: |
+          git config user.name "wetter-bot"; git config user.email "bot@wetter-badkoenig.de"
+          git add fb/gepostet.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "Weihnachtsgruß gepostet (${{ steps.t.outputs.teil }})"
+          for i in 1 2 3 4 5; do git pull -q --rebase -X theirs && git push -q && exit 0; sleep 5; done
