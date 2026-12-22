@@ -103,6 +103,11 @@
 },
 "meldungen": [
 {
+"z": "2026-12-22T07:42+01:00",
+"text": "KI-Textprüfung Morgenvideo: Der Text behauptet, die kälteste Ecke heute Nacht (Höchst) habe 0,3 °C, aber die Daten zeigen für Höchst nachts mindestens 2 °C (nach 0,3 °C mehr als 1 °C Unterschied).; Der Text sagt, die Nacht zum Mittwoch gehe bis an den Gefrierpunkt und Frost sei möglich, doch die Daten für die Nacht zum Mittwoch zeigen minimale Temperaturen von 1 °C und kein Frostrisiko (rp = 0).; Der Text nennt für den Nachmittag eine Temperatur von etwa 6 °C, während die Messwerte für den Nachmittag (16 Uhr) 3,9 °C (≈4 °C) betragen – mehr als 1 °C Abweichung.",
+"status": "hinweis"
+},
+{
 "z": "2026-12-21T19:42+01:00",
 "text": "KI-Textprüfung Abendpost: Heute Nacht: auf den Höhen um 0 °C – Daten für 21.12.2026 (Höhen) zeigen Tmin 3 °C, Tmax 5 °C, also >1 °C Unterschied.; Morgen (Dienstag): neblig – Daten geben nur \"nebel möglich\" mit 39 % Wahrscheinlichkeit, nicht sichere Nebelangabe.",
 "status": "hinweis"
@@ -249,10 +254,6 @@
 }
 ],
 "verlauf": [
-{
-"z": "2026-12-21T06:12+01:00",
-"s": "ok"
-},
 {
 "z": "2026-12-21T06:42+01:00",
 "s": "ok"
@@ -440,9 +441,28 @@
 {
 "z": "2026-12-22T06:42+01:00",
 "s": "ok"
+},
+{
+"z": "2026-12-22T07:42+01:00",
+"s": "ok"
 }
 ],
-"texte": {},
+"texte": {
+"Morgenvideo": {
+"z": "2026-12-22T07:42+01:00",
+"modell": "gpt-oss-120b",
+"fehler": [
+"Der Text behauptet, die kälteste Ecke heute Nacht (Höchst) habe 0,3 °C, aber die Daten zeigen für Höchst nachts mindestens 2 °C (nach 0,3 °C mehr als 1 °C Unterschied).",
+"Der Text sagt, die Nacht zum Mittwoch gehe bis an den Gefrierpunkt und Frost sei möglich, doch die Daten für die Nacht zum Mittwoch zeigen minimale Temperaturen von 1 °C und kein Frostrisiko (rp = 0).",
+"Der Text nennt für den Nachmittag eine Temperatur von etwa 6 °C, während die Messwerte für den Nachmittag (16 Uhr) 3,9 °C (≈4 °C) betragen – mehr als 1 °C Abweichung."
+]
+},
+"Morgen-Story": {
+"z": "2026-12-22T07:42+01:00",
+"modell": "Gemini gemini-3.5-flash-lite",
+"fehler": []
+}
+},
 "posts": {
 "7": "wartet",
 "12": "wartet",
@@ -450,13 +470,13 @@
 },
 "posts_tag": "2026-12-22",
 "ablaeufe": {
-"n": 505,
+"n": 499,
 "fehler": 0
 },
 "live": {
-"Eigene Station": 1,
-"Odenwald-Orte": 2
+"Eigene Station": 2,
+"Odenwald-Orte": 3
 },
 "offen": [],
-"stand": "2026-12-22T06:42+01:00"
+"stand": "2026-12-22T07:42+01:00"
 }
