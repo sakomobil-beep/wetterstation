@@ -10,7 +10,7 @@ on:
         description: 'Welches Video? (tag = Morgenvideo, thema = Themenvideo Max erklärt, mittag = Mittagsbeitrag mit der Kreiskarte, abend = Abendvideo aus dem Studio, special-test = Probe-Special bei extremem Gewitter (fb/special-test.mp4, nie gepostet), monat = Monatsrückblick, wissen = Wetterwissen mit Max)'
         default: 'tag'
         type: choice
-        options: [tag, stories, thema, mittag, abend, monat, wissen, premiere, polarwirbel, vulkan, sommer, muemlingtal, vorhersage, special-test, warnbild, vorstellung, vorstellung2, vorstellung3, glatteis-test]
+        options: [weihnachtsgruss, tag, stories, thema, mittag, abend, monat, wissen, premiere, polarwirbel, vulkan, sommer, muemlingtal, vorhersage, special-test, warnbild, vorstellung, vorstellung2, vorstellung3, glatteis-test]
       bdkng:
         description: 'Probe: BDKNG-Partner-Hinweis am Schluss (nur Probevideo, 05.12.2026)'
         default: false
@@ -53,6 +53,7 @@ jobs:
         run: python .github/scripts/monatsrueckblick.py
       - if: inputs.art != 'mittag' && inputs.art != 'monat' && inputs.art != 'stories'
         run: |
+          if [ "${{ inputs.art }}" = "weihnachtsgruss" ]; then python .github/scripts/weihnachtsgruss_video.py; exit 0; fi   # 22.12.2026: Weihnachtsgruß mit Max (kein Autopost)
           if [ "${{ inputs.art }}" = "wissen" ]; then python .github/scripts/wissen_video.py --neu; exit 0; fi
           if [ "${{ inputs.art }}" = "polarwirbel" ]; then python .github/scripts/polarwirbel_video.py; exit 0; fi   # Themenvideo Polarwirbel (kein Autopost)
           if [ "${{ inputs.art }}" = "vulkan" ]; then python .github/scripts/vulkan_video.py; exit 0; fi   # Themenvideo Vulkane (kein Autopost)
