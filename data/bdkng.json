@@ -1,7 +1,13 @@
 {
- "stand": "2026-12-22T11:21",
+ "stand": "2026-12-22T11:51",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "Fafnirkeller: Winterpause und Öffnung am 28.12.",
+   "url": "https://bdkng.de/termine.html#hand-2026-12-22-965273209",
+   "zeit": "2026-12-22T11:39",
+   "rubrik": "termine"
+  },
   {
    "titel": "Kinnicher Budenzauber 2026: Die fünf Teams stehen!",
    "url": "https://bdkng.de/sport.html#hand-2026-12-22-690274492",
@@ -84,12 +90,6 @@
    "titel": "Feuerwehren der Stadt Bad König",
    "url": "https://bdkng.de/aktuell.html#q-2026-12-18-mo725803354",
    "zeit": "2026-12-18T07:00",
-   "rubrik": "aktuell"
-  },
-  {
-   "titel": "Gegen Branchentrend: Ober-Kinziger Malerbetrieb Ballheimer wächst weiter",
-   "url": "https://bdkng.de/aktuell.html#medien-2026-12-17-135693338",
-   "zeit": "2026-12-17T14:00",
    "rubrik": "aktuell"
   }
  ]
