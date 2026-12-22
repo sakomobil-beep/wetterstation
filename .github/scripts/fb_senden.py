@@ -582,7 +582,7 @@ def main():
         if frisch_gepostet('woche', heute): return
         txt = '\n'.join(['📅 Euer Wochenausblick für den Odenwald – mit Max, eurem Wettersprecher!', ''] +
                         ['• ' + z for z in j.get('zeilen', [])] +
-                        ['', '📍 Vorhersage für den Odenwaldkreis aus vier Wettermodellen – Messwerte von unserer Station in Bad König.',
+                        ['', '📍 Vorhersage für den Odenwaldkreis aus mehreren Wettermodellen – Messwerte von unserer Station in Bad König.',
                          'Live-Werte & Vorhersage 👉 https://wetter-badkoenig.de', '#Odenwald #Odenwaldkreis #BadKönig #Wetter #Wochenausblick #Wettervideo'])
         if video_senden('woche.mp4', txt):
             M['woche'] = heute; M['woche_zeit'] = dt.datetime.now(TZ).isoformat(timespec='minutes'); push('Wochenausblick gepostet', 'Max mit dem Wochenausblick ist jetzt auf Facebook online.', tags='calendar,white_check_mark')

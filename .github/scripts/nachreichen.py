@@ -50,7 +50,7 @@ def text_fuer(datei):
     if datei == 'wissen.mp4': return lade('wissen.json').get('beitrag') or ''
     if datei == 'woche.mp4':
         return '\n'.join(['📅 Euer Wochenausblick für den Odenwald – mit Max, eurem Wettersprecher!', ''] + ['• ' + z for z in lade('woche.json').get('zeilen', [])] +
-                         ['', '📍 Vorhersage für den Odenwaldkreis aus vier Wettermodellen – Messwerte von unserer Station in Bad König.',
+                         ['', '📍 Vorhersage für den Odenwaldkreis aus mehreren Wettermodellen – Messwerte von unserer Station in Bad König.',
                           'Live-Werte & Vorhersage 👉 https://wetter-badkoenig.de', '#Odenwald #Odenwaldkreis #BadKönig #Wetter #Wochenausblick #Wettervideo'])
     if datei in ('story.jpg', 'mittagstory.jpg', 'abendstory.jpg'):
         return s.TH_STORY.get(datei[:-4], '🌤️ Das Wetter im Odenwald.') + '\nLive-Werte & Vorhersage 👉 https://wetter-badkoenig.de'

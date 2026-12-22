@@ -756,6 +756,13 @@ def lage_winter(days):
             if tal.get(k_) == 'glatteis' and not echt and not N_.get('gefr'): tal[k_] = 'naesse'
         tal['glatteis_dwd'] = dwd_warn_zeit(('GLATTEIS',), vt, 18, 35)
         d['lage'] = tal
+        # 22.12.2026 (Kingman, Website-Check): Wetterwort „neblig“ (Modell-Symbol 45/48) nur, wenn die gemeinsame Nebel-Einstufung
+        # „wahrscheinlich“ sagt – sonst Symbol nach Sonnenstunden (22.12.: „neblig“ bei Nebel nur möglich 31 % und 4,5 h Sonne).
+        if tal.get('nebel') != 'wahrscheinlich':
+            for x_ in (d, d.get('hoch') or {}):
+                if x_.get('code') in (45, 48):
+                    so_ = x_.get('sonne') if x_.get('sonne') is not None else (d.get('sonne') or 0)
+                    x_['code_modell'] = x_['code']; x_['code'] = 1 if so_ >= 4 else 2 if so_ >= 1.5 else 3
         print('Lage %s: Nebel %s (%d %%, bis %s Uhr), Glätte Tal %s / Höhen %s, Kaltluft %s (%+d)' % (
             tag, tal['nebel'], tal['nebel_p'], tal['nebel_bis'], tal['glaette'], tal['glaette_hoch'], tal['kaltluft'], diff))
 
@@ -1437,7 +1444,7 @@ def text(days, warn):
     zeilen.append('Morgen (%s): %s %s, Täler %d bis %d °C%s' % (TAGE[b['datum'].weekday()], emoji(b['code']), wort_d(b), b['tmin'], b['tmax'],
                   (', Höhen um %d °C.' % b['hoch']['tmax']) if b.get('hoch') else '.'))
     for w in warn_zeilen(warn, 3): zeilen.append('🚨 DWD: ' + w)
-    zeilen += ['', '📍 Vorhersage für den Odenwaldkreis (Täler und Höhen) aus vier Wettermodellen – Messwerte von unserer Station in Bad König.',
+    zeilen += ['', '📍 Vorhersage für den Odenwaldkreis (Täler und Höhen) aus mehreren Wettermodellen – Messwerte von unserer Station in Bad König.',
                'Live-Werte & Vorhersage 👉 https://wetter-badkoenig.de', '#Odenwald #Odenwaldkreis #BadKönig #Wetter']
     return '\n'.join(zeilen)
 
@@ -1651,7 +1658,7 @@ def text_abend(paar, wochenende, warn, rest=()):
         zeilen.append('🔭 Tendenz %s: %s' % (TAGE[b['datum'].weekday()], tendenz_kurz(a, b)))
     for w in warn_zeilen(warn, 3): zeilen.append('🚨 DWD: ' + w)
     zeilen += ['', 'Gute Nacht und bis morgen früh beim Wettervideo! 🎬',
-               '📍 Vorhersage für den Odenwaldkreis aus vier Wettermodellen – Messwerte von unserer Station in Bad König.',
+               '📍 Vorhersage für den Odenwaldkreis aus mehreren Wettermodellen – Messwerte von unserer Station in Bad König.',
                'Live-Werte & Vorhersage 👉 https://wetter-badkoenig.de', '#Odenwald #Odenwaldkreis #BadKönig #Wetter #Wetterbericht']
     return '\n'.join(zeilen)
 
@@ -1929,7 +1936,7 @@ def text_mittag(days, rest, live, warn):
                            ', Regenrisiko %d %%' % d['rp'] if d['rp'] >= 30 else ', meist trocken'))
     if d.get('hoch'): z.append('⛰️ Auf den Höhen (Oberzent, Mossautal) bis %d °C.' % hoehen_max(rest, d))
     for w in warn_zeilen(warn, 2): z.append('🚨 DWD: ' + w)
-    z += ['', 'Gemessen wird in Bad König, die übrigen Orte kommen aus unserer Modellmischung (ICON-D2, AROME, ECMWF, ICON-EU) – je Ort mit seiner Höhe.',
+    z += ['', 'Gemessen wird in Bad König, die übrigen Orte kommen aus unserer Modellmischung (u. a. ICON-D2, ICON-EU, ECMWF) – je Ort mit seiner Höhe.',
           'Live-Werte, Radar & Vorhersage 👉 https://wetter-badkoenig.de',
           '#Odenwald #Odenwaldkreis #BadKönig #Wetter #Michelstadt #Erbach #Höchst #Breuberg']
     return '\n'.join(z)
