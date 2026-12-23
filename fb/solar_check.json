@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23T00:10+01:00",
+ "stand": "2026-12-23T07:05+01:00",
  "quellen": {
   "Sonnenwind (Plasma)": "ok",
   "Magnetfeld Bz": "ok",
@@ -7,7 +7,7 @@
   "Kp-Prognose": "ok",
   "Kurzzeit-Kp": "ok",
   "Flare-Wahrscheinlichkeiten": "ok",
-  "Röntgenstrahlung GOES": "ok",
+  "Röntgenstrahlung GOES": "keine gültigen Daten",
   "Protonen GOES": "ok",
   "Polarlicht OVATION": "ok",
   "NOAA-Skalen": "ok",
@@ -16,6 +16,10 @@
   "Polarlichtoval-Animation": "ok",
   "Sonnenbild SDO": "ok"
  },
- "fehler": {},
- "gemeldet": {}
+ "fehler": {
+  "Röntgenstrahlung GOES": "keine gültigen Daten"
+ },
+ "gemeldet": {
+  "Röntgenstrahlung GOES": "2026-12-23"
+ }
 }
