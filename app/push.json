@@ -1,16 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "abend-2026-12-15",
-   "themen": [
-    "video"
-   ],
-   "titel": "🌙 Abendvideo: So wird morgen",
-   "text": "Max mit dem Wetter für morgen im Odenwald.",
-   "url": "./#heute",
-   "zeit": "2026-12-15T19:12:53+01:00"
-  },
-  {
    "id": "video-2026-12-16",
    "themen": [
     "video"
@@ -299,6 +289,16 @@
    "text": "Heute 2 bis 7 Grad. Schauer vormittags und nachmittags und abends.",
    "url": "./",
    "zeit": "2026-12-23T07:17:41+01:00"
+  },
+  {
+   "id": "dwd-000.23f21d5c-be0d-479e-80a0-21e01e2a2551",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Wetterwarnung: Windböen",
+   "text": "Gültig morgen 00:00 Uhr bis morgen 18:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-12-23T12:08:16+01:00"
   }
  ]
 }
