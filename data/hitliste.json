@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23T22:09+01:00",
+ "stand": "2026-12-23T23:08+01:00",
  "datum": "2026-12-23",
  "stationen": 9,
  "waermster": {
@@ -16,7 +16,7 @@
  },
  "windigster": {
   "ort": "Oberzent",
-  "wert": 25.6
+  "wert": 27.7
  },
  "nacht": {
   "ort": "Höchst",
@@ -51,7 +51,7 @@
    "tmax": 4.5,
    "tmin": 1.6,
    "regen": 5.0,
-   "boe": 25.6
+   "boe": 27.7
   },
   "Reichelsheim": {
    "tmax": 6.4,
