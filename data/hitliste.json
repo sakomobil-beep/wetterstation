@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23T13:08+01:00",
+ "stand": "2026-12-23T14:08+01:00",
  "datum": "2026-12-23",
  "stationen": 9,
  "waermster": {
@@ -27,7 +27,7 @@
    "tmax": 7.9,
    "tmin": 3.9,
    "regen": 1.0,
-   "boe": 5.6
+   "boe": 7.9
   },
   "Höchst": {
    "tmax": 7.7,
@@ -39,7 +39,7 @@
    "tmax": 7.0,
    "tmin": 3.5,
    "regen": 1.8,
-   "boe": 6.4
+   "boe": 7.9
   },
   "Mossautal": {
    "tmax": 5.6,
@@ -48,7 +48,7 @@
    "boe": 22.7
   },
   "Oberzent": {
-   "tmax": 4.1,
+   "tmax": 4.3,
    "tmin": 1.6,
    "regen": 4.8,
    "boe": 14.8
@@ -69,7 +69,7 @@
    "tmax": 6.9,
    "tmin": 3.1,
    "regen": 1.7,
-   "boe": 7.2
+   "boe": 11.5
   },
   "Bad König": {
    "tmax": 7.4,
