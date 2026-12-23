@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23T11:08+01:00",
+ "stand": "2026-12-23T13:08+01:00",
  "nacht": {
   "von": "2026-12-23T18:00",
   "bis": "2026-12-24T10:00",
@@ -11,7 +11,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 5.7,
+   "tmin": 5.6,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -39,7 +39,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 5.7,
+   "tmin": 5.8,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -53,7 +53,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 5.7,
+   "tmin": 5.6,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -67,7 +67,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 5.5,
+   "tmin": 5.4,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -109,7 +109,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 4.8,
+   "tmin": 4.9,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -165,7 +165,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 5.3,
+   "tmin": 5.2,
    "arten": {
     "keine": 100,
     "reif": 0,
