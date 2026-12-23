@@ -1,107 +1,117 @@
 {
 "nachtbilanz": {
-"datum": "2026-12-22",
+"datum": "2026-12-23",
 "orte": [
 {
 "ort": "Breuberg",
-"gesagt": 0,
-"gemessen": 1.3,
-"abw": 1.3,
-"live": 1.5,
-"check": 1.5,
-"kls": -0.3
+"gesagt": -1,
+"gemessen": 2.9,
+"abw": 3.9,
+"live": 0.4,
+"check": 0.4,
+"kls": -1.3
 },
 {
 "ort": "Höchst",
 "gesagt": 0,
-"gemessen": -0.5,
-"abw": -0.5,
-"live": 2.1,
-"check": 2.1,
+"gemessen": 1.4,
+"abw": 1.4,
+"live": -1.7,
+"check": -2.7,
 "kls": -0.3
 },
 {
 "ort": "Bad König",
 "gesagt": 0,
-"gemessen": 0.1,
-"abw": 0.1,
+"gemessen": 0.9,
+"abw": 0.9,
 "live": 0.0,
 "check": 0.0,
 "kls": -0.3
 },
 {
 "ort": "Michelstadt",
-"gesagt": 1,
-"gemessen": 0.9,
-"abw": -0.1,
-"live": 1.0,
-"check": 1.0,
-"kls": 0.7
-},
-{
-"ort": "Brombachtal",
-"gesagt": 1,
-"gemessen": 0.6,
-"abw": -0.4,
-"live": 1.0,
-"check": 1.0,
-"kls": 0.7
-},
-{
-"ort": "Reichelsheim",
 "gesagt": 0,
-"gemessen": 1.5,
-"abw": 1.5,
+"gemessen": 1.8,
+"abw": 1.8,
 "live": 0.0,
 "check": 0.0,
 "kls": -0.3
 },
 {
+"ort": "Brombachtal",
+"gesagt": 0,
+"gemessen": 0.9,
+"abw": 0.9,
+"live": 0.0,
+"check": 0.0,
+"kls": -0.3
+},
+{
+"ort": "Reichelsheim",
+"gesagt": -1,
+"gemessen": 3.1,
+"abw": 4.1,
+"live": 1.6,
+"check": 1.6,
+"kls": -1.3
+},
+{
 "ort": "Oberzent",
 "gesagt": 1,
-"gemessen": 1.7,
-"abw": 0.7,
+"gemessen": 1.6,
+"abw": 0.6,
 "live": 1.0,
 "check": 1.0
 },
 {
 "ort": "Mossautal",
-"gesagt": 0,
-"gemessen": 1.2,
-"abw": 1.2,
-"live": 0.0,
-"check": 0.0
+"gesagt": -1,
+"gemessen": 1.1,
+"abw": 2.1,
+"live": -1.0,
+"check": -1.0
 },
 {
 "ort": "Lützelbach",
-"gesagt": 2,
-"gemessen": 0.8,
-"abw": -1.2,
-"live": 2.0,
-"check": 2.0,
-"kls": 1.7
+"gesagt": 1,
+"gemessen": 3.1,
+"abw": 2.1,
+"live": 1.0,
+"check": 1.0,
+"kls": 0.7
 }
 ],
 "varianten": [
 {
 "name": "Gepostet (nur Modelle)",
-"fehler": 0.78
+"fehler": 1.98
 },
 {
 "name": "+ Live-Abgleich",
-"fehler": 0.89
+"fehler": 1.72
 },
 {
 "name": "+ Live + Nacht-Check",
-"fehler": 0.89
+"fehler": 1.83
 },
 {
 "name": "+ Kaltluftsee-Anteil",
-"fehler": 0.79
+"fehler": 2.21
 }
 ]
 },
 "meldungen": [
+{
+"z": "2026-12-23T07:46+01:00",
+"text": "Nachtbilanz: beste Variante „+ Live-Abgleich“ (1.7 Grad)",
+"status": "hinweis"
+},
+{
+"z": "2026-12-23T07:46+01:00",
+"text": "Nachtbilanz: 4 Orte 2 Grad oder mehr daneben",
+"status": "hinweis"
+},
 {
 "z": "2026-12-22T19:42+01:00",
 "text": "KI-Textprüfung Abendpost: Die angegebene Temperaturspanne für die heutige Nacht (-1 bis 1 °C) stimmt nicht mit dem prognostizierten Tmin von 2 °C für den 22.12. überein.; Frost wird für die heutige Nacht angekündigt, obwohl der prognostizierte Tmin von 2 °C über dem Gefrierpunkt liegt.",
@@ -469,7 +479,7 @@
 },
 {
 "z": "2026-12-23T07:42+01:00",
-"s": "ok"
+"s": "hinweis"
 }
 ],
 "texte": {},
@@ -488,5 +498,5 @@
 "Odenwald-Orte": 2
 },
 "offen": [],
-"stand": "2026-12-23T07:42+01:00"
+"stand": "2026-12-23T07:46+01:00"
 }
