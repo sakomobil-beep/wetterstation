@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23T05:08+01:00",
+ "stand": "2026-12-23T06:08+01:00",
  "datum": "2026-12-23",
  "stationen": 9,
  "waermster": {
@@ -11,8 +11,8 @@
   "wert": 1.6
  },
  "nassester": {
-  "ort": "Höchst",
-  "wert": 1.0
+  "ort": "Oberzent",
+  "wert": 1.2
  },
  "windigster": {
   "ort": "Oberzent",
@@ -33,10 +33,10 @@
    "tmax": 4.1,
    "tmin": 3.6,
    "regen": 1.0,
-   "boe": 1.8
+   "boe": 3.5
   },
   "Michelstadt": {
-   "tmax": 3.8,
+   "tmax": 4.0,
    "tmin": 3.5,
    "regen": 0.8,
    "boe": 0
@@ -44,17 +44,17 @@
   "Mossautal": {
    "tmax": 3.1,
    "tmin": 2.6,
-   "regen": 0.5,
-   "boe": 3.5
+   "regen": 1.0,
+   "boe": 6.1
   },
   "Oberzent": {
    "tmax": 2.1,
    "tmin": 1.6,
-   "regen": 0.7,
+   "regen": 1.2,
    "boe": 9.3
   },
   "Reichelsheim": {
-   "tmax": 3.7,
+   "tmax": 3.9,
    "tmin": 3.1,
    "regen": 0.8,
    "boe": 0
@@ -69,7 +69,7 @@
    "tmax": 3.5,
    "tmin": 3.1,
    "regen": 0.9,
-   "boe": 2.2
+   "boe": 2.5
   },
   "Bad König": {
    "tmax": 4.1,
