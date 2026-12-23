@@ -1,6 +1,17 @@
 [
  {
   "datum": "2026-12-23",
+  "datei": "2026-12-23-abend.mp4",
+  "art": "abend",
+  "erstellt": "2026-12-23T18:07+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Windböen"
+  ],
+  "dauer": 102.2
+ },
+ {
+  "datum": "2026-12-23",
   "datei": "2026-12-23.mp4",
   "art": "morgen",
   "erstellt": "2026-12-23T06:11+00:00",

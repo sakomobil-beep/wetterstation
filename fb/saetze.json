@@ -1,66 +1,6 @@
 [
 {
 "d": "2026-12-17",
-"g": "mw_wechsel",
-"k": "Kleiner Vorgeschmack: Morgen wird’s nass"
-},
-{
-"d": "2026-12-17",
-"g": "frage",
-"k": "Wie sieht es bei euch heute früh aus – N"
-},
-{
-"d": "2026-12-17",
-"g": "folgen",
-"k": "Folgt ihr uns eigentlich schon? Dann ver"
-},
-{
-"d": "2026-12-17",
-"g": "ueberg_heute2",
-"k": "Und nun zum Tag. "
-},
-{
-"d": "2026-12-17",
-"g": "tag",
-"k": "Heute wird es ziemlich grau, bei rund 10"
-},
-{
-"d": "2026-12-17",
-"g": "kaltluft",
-"k": "Typisch Odenwald: In der klaren Nacht sa"
-},
-{
-"d": "2026-12-17",
-"g": "verlauf",
-"k": "Zum Anziehen: morgens %s Grad, mittags %"
-},
-{
-"d": "2026-12-17",
-"g": "wind_leicht",
-"k": "Dazu weht ein spürbarer Wind, mit Böen u"
-},
-{
-"d": "2026-12-17",
-"g": "klima_mild",
-"k": "Ganz schön mild für Mitte Dezember, dies"
-},
-{
-"d": "2026-12-17",
-"g": "ueberg_tipp",
-"k": "Ihr sucht noch was für heute? "
-},
-{
-"d": "2026-12-17",
-"g": "tag",
-"k": "Am Freitag lässt sich die Sonne kaum bli"
-},
-{
-"d": "2026-12-17",
-"g": "schauerzeit",
-"k": "Schauer gibt es am ehesten am Abend – ni"
-},
-{
-"d": "2026-12-17",
 "g": "alltag",
 "k": "Den Regenschirm also besser griffbereit "
 },
@@ -1998,5 +1938,65 @@
 "d": "2026-12-23",
 "g": "wissen_thema",
 "k": "Heute klären wir: %s"
+},
+{
+"d": "2026-12-23",
+"g": "abend_gruss",
+"k": "Hallo zusammen und guten Abend! Hier ist"
+},
+{
+"d": "2026-12-23",
+"g": "dwd",
+"k": "Kurz vorweg: Vom Deutschen Wetterdienst "
+},
+{
+"d": "2026-12-23",
+"g": "nacht_nass",
+"k": "In der Nacht regnet es immer wieder."
+},
+{
+"d": "2026-12-23",
+"g": "nacht_temp",
+"k": "In den Tälern kühlt es ab auf 4 bis 6 Gr"
+},
+{
+"d": "2026-12-23",
+"g": "abend_ueberg_nacht",
+"k": "Werfen wir einen Blick auf die Nacht. "
+},
+{
+"d": "2026-12-23",
+"g": "abend_ueberg_morgen",
+"k": "Schauen wir auf morgen. "
+},
+{
+"d": "2026-12-23",
+"g": "tag",
+"k": "Was bringt der Tag morgen? Regen, und da"
+},
+{
+"d": "2026-12-23",
+"g": "folgen_abend",
+"k": "Folgt ihr uns eigentlich schon? Dann ver"
+},
+{
+"d": "2026-12-23",
+"g": "bdkng_abend",
+"k": "Und was es Neues aus Bad König gibt, fin"
+},
+{
+"d": "2026-12-23",
+"g": "abend_ende",
+"k": "Das war es für heute von mir."
+},
+{
+"d": "2026-12-23",
+"g": "abend_gute_nacht",
+"k": "Gute Nacht, Odenwald – bis morgen früh!"
+},
+{
+"d": "2026-12-23",
+"g": "abend_live",
+"k": "Live dabei seid ihr auf wetter-badkoenig"
 }
 ]
