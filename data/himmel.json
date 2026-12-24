@@ -1,6 +1,6 @@
 {
-"stand": "2026-12-24T00:08+01:00",
-"datum": "2026-12-24",
+"stand": "2026-12-25T00:08+01:00",
+"datum": "2026-12-25",
 "planeten": [
 {
 "name": "Venus",
@@ -33,12 +33,6 @@
 ],
 "ereignisse": [
 {
-"datum": "2026-12-24",
-"ic": "🌕",
-"name": "Vollmond",
-"info": "sehr hell, wenig Sterne"
-},
-{
 "datum": "2027-01-03",
 "ic": "✨",
 "name": "Quadrantiden-Sternschnuppen",
@@ -49,6 +43,12 @@
 "ic": "🌑",
 "name": "Neumond",
 "info": "dunkelste Nächte, beste Sicht auf Sterne"
+},
+{
+"datum": "2027-01-22",
+"ic": "🌕",
+"name": "Vollmond",
+"info": "sehr hell, wenig Sterne"
 }
 ]
 }
