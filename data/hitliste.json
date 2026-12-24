@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24T18:08+01:00",
+ "stand": "2026-12-24T20:08+01:00",
  "datum": "2026-12-24",
  "stationen": 9,
  "waermster": {
@@ -60,7 +60,7 @@
    "boe": 22.0
   },
   "Brombachtal": {
-   "tmax": 8.6,
+   "tmax": 8.8,
    "tmin": 6.4,
    "regen": 7.1,
    "boe": 36.4
