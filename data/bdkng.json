@@ -1,7 +1,38 @@
 {
- "stand": "2026-12-24T08:21",
+ "stand": "2026-12-24T08:51",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "Rathaus und Odenwald-Therme: Öffnungszeiten über Weihnachten",
+   "url": "https://bdkng.de/aktuell.html#service-2026-12-24-rathaus-therme",
+   "zeit": "2026-12-24T00:00",
+   "rubrik": "aktuell"
+  },
+  {
+   "titel": "Weihnachten: Ärztlicher Bereitschaftsdienst und Notapotheken",
+   "url": "https://bdkng.de/wichtig.html#service-2026-12-24-notdienst",
+   "zeit": "2026-12-24T00:00",
+   "rubrik": "wichtig",
+   "heikel": true
+  },
+  {
+   "titel": "Bus und Bahn über Weihnachten: Fahrten vorher prüfen",
+   "url": "https://bdkng.de/verkehr.html#service-2026-12-24-mobilitaet",
+   "zeit": "2026-12-24T00:00",
+   "rubrik": "verkehr"
+  },
+  {
+   "titel": "Weihnachtsgottesdienste in Bad König und den Ortsteilen",
+   "url": "https://bdkng.de/termine.html#service-2026-12-24-gottesdienste",
+   "zeit": "2026-12-24T00:00",
+   "rubrik": "termine"
+  },
+  {
+   "titel": "Heiligabend: So lange könnt ihr in Bad König noch einkaufen",
+   "url": "https://bdkng.de/aktuell.html#service-2026-12-24-einkauf",
+   "zeit": "2026-12-24T00:00",
+   "rubrik": "aktuell"
+  },
   {
    "titel": "Abschließende Worte zum Jahresende 2026",
    "url": "https://bdkng.de/aktuell.html#q-2026-12-22-867297729",
@@ -61,36 +92,6 @@
    "url": "https://bdkng.de/termine.html#2026-12-21-termine",
    "zeit": "2026-12-21T09:20",
    "rubrik": "termine"
-  },
-  {
-   "titel": "MÜLL · Diese Woche in Bad König",
-   "url": "https://bdkng.de/muell.html#2026-12-20-muell",
-   "zeit": "2026-12-20T19:04",
-   "rubrik": "muell"
-  },
-  {
-   "titel": "Handball: Frauen der HSG Odenwald bleiben im Bezirksoberliga-Titelkampf dabei",
-   "url": "https://bdkng.de/sport.html#medien-2026-12-20-138317796",
-   "zeit": "2026-12-20T14:00",
-   "rubrik": "sport"
-  },
-  {
-   "titel": "SG Bad König/Zell: Marco und Sven bleiben Trainer bis 2027/28",
-   "url": "https://bdkng.de/sport.html#hand-2026-12-19-545277313",
-   "zeit": "2026-12-19T18:10",
-   "rubrik": "sport"
-  },
-  {
-   "titel": "Backecke Straßner: Öffnungszeiten über Weihnachten und Neujahr",
-   "url": "https://bdkng.de/aktuell.html#strassner-weihnachten-2026",
-   "zeit": "2026-12-19T00:00",
-   "rubrik": "aktuell"
-  },
-  {
-   "titel": "Hey Sushi stellt das Nigiri Special Bento Nr. 16 vor",
-   "url": "https://bdkng.de/aktuell.html#hey-sushi-bento-16-2026-12-19",
-   "zeit": "2026-12-19T00:00",
-   "rubrik": "aktuell"
   }
  ]
 }
