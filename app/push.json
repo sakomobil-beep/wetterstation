@@ -1,16 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "wissen-2026-12-17",
-   "themen": [
-    "video"
-   ],
-   "titel": "💡 Neue Folge Wetterwissen",
-   "text": "Max erklärt das Wetter – jetzt ansehen!",
-   "url": "./#heute",
-   "zeit": "2026-12-17T15:03:51+01:00"
-  },
-  {
    "id": "abend-2026-12-17",
    "themen": [
     "video"
@@ -299,6 +289,16 @@
    "text": "Max erklärt das Wetter – jetzt ansehen!",
    "url": "./#heute",
    "zeit": "2026-12-24T15:04:39+01:00"
+  },
+  {
+   "id": "abend-2026-12-24",
+   "themen": [
+    "video"
+   ],
+   "titel": "🌙 Abendvideo: So wird morgen",
+   "text": "Max mit dem Wetter für morgen im Odenwald.",
+   "url": "./#heute",
+   "zeit": "2026-12-24T19:13:19+01:00"
   }
  ]
 }
