@@ -1,5 +1,16 @@
 [
  {
+  "datum": "2026-12-24",
+  "datei": "2026-12-24.mp4",
+  "art": "morgen",
+  "erstellt": "2026-12-24T06:10+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Windböen"
+  ],
+  "dauer": 161.2
+ },
+ {
   "datum": "2026-12-23",
   "datei": "2026-12-23-abend.mp4",
   "art": "abend",
@@ -114,23 +125,5 @@
   "special": false,
   "warn": [],
   "dauer": 141.3
- },
- {
-  "datum": "2026-12-17",
-  "datei": "2026-12-17-abend.mp4",
-  "art": "abend",
-  "erstellt": "2026-12-17T18:07+00:00",
-  "special": false,
-  "warn": [],
-  "dauer": 78.4
- },
- {
-  "datum": "2026-12-17",
-  "datei": "2026-12-17.mp4",
-  "art": "morgen",
-  "erstellt": "2026-12-17T06:08+00:00",
-  "special": false,
-  "warn": [],
-  "dauer": 131.0
  }
 ]

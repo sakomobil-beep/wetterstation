@@ -1,61 +1,6 @@
 [
 {
 "d": "2026-12-17",
-"g": "alltag",
-"k": "Den Regenschirm also besser griffbereit "
-},
-{
-"d": "2026-12-17",
-"g": "mw_wechsel",
-"k": "Kleiner Vorgeschmack: Morgen wird’s nass"
-},
-{
-"d": "2026-12-17",
-"g": "frage",
-"k": "Aus welchem Ort im Odenwald schaut ihr z"
-},
-{
-"d": "2026-12-17",
-"g": "folgen",
-"k": "Folgt ihr uns eigentlich schon? Dann ver"
-},
-{
-"d": "2026-12-17",
-"g": "ueberg_heute2",
-"k": "Und nun zum Tag. "
-},
-{
-"d": "2026-12-17",
-"g": "tag",
-"k": "Heute wird es ziemlich grau, bei rund 10"
-},
-{
-"d": "2026-12-17",
-"g": "kaltluft",
-"k": "Typisch Odenwald: In der klaren Nacht sa"
-},
-{
-"d": "2026-12-17",
-"g": "verlauf",
-"k": "Zum Anziehen: morgens %s Grad, mittags %"
-},
-{
-"d": "2026-12-17",
-"g": "wind_leicht",
-"k": "Dazu weht ein spürbarer Wind, mit Böen u"
-},
-{
-"d": "2026-12-17",
-"g": "klima_mild",
-"k": "Ganz schön mild für Mitte Dezember, dies"
-},
-{
-"d": "2026-12-17",
-"g": "ueberg_tipp",
-"k": "Ihr sucht noch was für heute? "
-},
-{
-"d": "2026-12-17",
 "g": "tag",
 "k": "Am Freitag lässt sich die Sonne kaum bli"
 },
@@ -1998,5 +1943,60 @@
 "d": "2026-12-23",
 "g": "abend_live",
 "k": "Live dabei seid ihr auf wetter-badkoenig"
+},
+{
+"d": "2026-12-24",
+"g": "dwd",
+"k": "Bevor es losgeht – vom Deutschen Wetterd"
+},
+{
+"d": "2026-12-24",
+"g": "ueberg_heute2",
+"k": "So, jetzt zum Wetter. "
+},
+{
+"d": "2026-12-24",
+"g": "tag",
+"k": "Heute zeigt sich das Wetter nass, die Hö"
+},
+{
+"d": "2026-12-24",
+"g": "verlauf_gleich",
+"k": "Die Temperatur ändert sich über den Tag "
+},
+{
+"d": "2026-12-24",
+"g": "klima_mild",
+"k": "Normal wären jetzt eher 3 Grad – 8 Grad "
+},
+{
+"d": "2026-12-24",
+"g": "ueberg_tipp",
+"k": "Übrigens, mein Tipp für heute: "
+},
+{
+"d": "2026-12-24",
+"g": "tag",
+"k": "Am Freitag wird es ziemlich grau, bei ru"
+},
+{
+"d": "2026-12-24",
+"g": "vereinzelt",
+"k": "Meist bleibt es trocken, nur vereinzelt "
+},
+{
+"d": "2026-12-24",
+"g": "mw_wechsel",
+"k": "Morgen wird’s wieder trockener – mehr da"
+},
+{
+"d": "2026-12-24",
+"g": "frage",
+"k": "Regnet es bei euch schon? Schreibt mir e"
+},
+{
+"d": "2026-12-24",
+"g": "folgen",
+"k": "Helft mir, den ganzen Odenwald zu erreic"
 }
 ]
