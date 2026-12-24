@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24T15:59+01:00",
+ "stand": "2026-12-24T16:08+01:00",
  "datum": "2026-12-24",
  "stationen": 9,
  "waermster": {
@@ -12,7 +12,7 @@
  },
  "nassester": {
   "ort": "Oberzent",
-  "wert": 13.5
+  "wert": 13.8
  },
  "windigster": {
   "ort": "Oberzent",
@@ -50,7 +50,7 @@
   "Oberzent": {
    "tmax": 6.8,
    "tmin": 3.9,
-   "regen": 13.5,
+   "regen": 13.8,
    "boe": 42.2
   },
   "Reichelsheim": {
