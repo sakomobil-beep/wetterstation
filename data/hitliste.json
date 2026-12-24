@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24T05:08+01:00",
+ "stand": "2026-12-24T06:08+01:00",
  "datum": "2026-12-24",
  "stationen": 9,
  "waermster": {
@@ -11,8 +11,8 @@
   "wert": 3.9
  },
  "nassester": {
-  "ort": "Breuberg",
-  "wert": 1.0
+  "ort": "Mossautal",
+  "wert": 1.3
  },
  "windigster": {
   "ort": "Mossautal",
@@ -33,7 +33,7 @@
    "tmax": 7.9,
    "tmin": 7.3,
    "regen": 0,
-   "boe": 11.1
+   "boe": 13.0
   },
   "Michelstadt": {
    "tmax": 7.3,
@@ -44,7 +44,7 @@
   "Mossautal": {
    "tmax": 6.2,
    "tmin": 5.5,
-   "regen": 0.5,
+   "regen": 1.3,
    "boe": 40.4
   },
   "Oberzent": {
@@ -62,11 +62,11 @@
   "Brombachtal": {
    "tmax": 7.1,
    "tmin": 6.4,
-   "regen": 0,
+   "regen": 0.2,
    "boe": 36.4
   },
   "Lützelbach": {
-   "tmax": 7.2,
+   "tmax": 7.3,
    "tmin": 6.6,
    "regen": 0,
    "boe": 19.8
@@ -75,7 +75,7 @@
    "tmax": 7.6,
    "tmin": 7.0,
    "regen": 0,
-   "boe": 6.8
+   "boe": 10.0
   }
  }
 }
