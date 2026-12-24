@@ -17,8 +17,8 @@
  "fb_mittagstory_zeit": "2026-12-24T12:09+01:00",
  "fb_abendstory": "2026-12-23",
  "fb_abendstory_zeit": "2026-12-23T19:10+01:00",
- "wissen": "2026-12-23",
- "wissen_zeit": "2026-12-23T15:04+01:00",
+ "wissen": "2026-12-24",
+ "wissen_zeit": "2026-12-24T15:04+01:00",
  "warn2_story": "2026-12-07T13:20+01:00",
  "warn2_story_zeit": "2026-12-07T13:22+01:00",
  "fb_warn2_story": "2026-12-07T13:20+01:00",
@@ -85,6 +85,14 @@
  "th_wochenprognose": "2026-12-13",
  "th_wochenprognose_zeit": "2026-12-13T20:31+01:00",
  "youtube": [
+  {
+   "art": "wissen",
+   "zeit": "2026-12-24T15:04+01:00",
+   "titel": "Wetterwissen mit Max – Folge 30: Wie entsteht ein Regenbogen?",
+   "id": "WoU1dIUVwpU",
+   "ok": true,
+   "fehler": null
+  },
   {
    "art": "weihnachtsgruss",
    "zeit": "2026-12-24T10:02+01:00",
