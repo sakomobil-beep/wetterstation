@@ -1,16 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "morgen-2026-12-17",
-   "themen": [
-    "morgen"
-   ],
-   "titel": "☀️ Guten Morgen, Odenwald!",
-   "text": "Heute -1 bis 10 Grad, meist trocken.",
-   "url": "./",
-   "zeit": "2026-12-17T07:13:30+01:00"
-  },
-  {
    "id": "wissen-2026-12-17",
    "themen": [
     "video"
@@ -299,6 +289,16 @@
    "text": "Gültig heute 00:00 Uhr bis heute 18:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
    "url": "./",
    "zeit": "2026-12-24T10:08:19+01:00"
+  },
+  {
+   "id": "wissen-2026-12-24",
+   "themen": [
+    "video"
+   ],
+   "titel": "💡 Neue Folge Wetterwissen",
+   "text": "Max erklärt das Wetter – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-24T15:04:39+01:00"
   }
  ]
 }
