@@ -1,16 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "video-2026-12-17",
-   "themen": [
-    "video"
-   ],
-   "titel": "🎬 Max ist da: Das Wetter für heute",
-   "text": "Das neue Morgenvideo für den ganzen Odenwald – jetzt ansehen!",
-   "url": "./#heute",
-   "zeit": "2026-12-17T07:13:30+01:00"
-  },
-  {
    "id": "morgen-2026-12-17",
    "themen": [
     "morgen"
@@ -299,6 +289,16 @@
    "text": "Heute 6 bis 8 Grad. Regen vormittags und nachmittags und abends.",
    "url": "./",
    "zeit": "2026-12-24T07:17:21+01:00"
+  },
+  {
+   "id": "dwd-000.14888a6b-6b39-4f8b-b7c4-08067a5e09c9",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Wetterwarnung: Windböen",
+   "text": "Gültig heute 00:00 Uhr bis heute 18:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-12-24T10:08:19+01:00"
   }
  ]
 }
