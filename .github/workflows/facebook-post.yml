@@ -27,6 +27,9 @@ concurrency:
   group: ${{ github.event.schedule == '5,20,35,50 * * * *' && 'fb-check' || 'fb-posten' }}
   cancel-in-progress: false
 
+env:
+  OM_KEY: ${{ secrets.OM_KEY }}   # 24.12.2026: Kennwort für Open-Meteo über Cloudflare (om_weg.py)
+
 jobs:
   post:
     runs-on: ubuntu-latest

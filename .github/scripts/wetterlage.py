@@ -5,6 +5,7 @@
 3) Namen von Hoch/Tief nur, wenn der DWD-Text sie selbst nennt UND sie in der Namensliste der FU Berlin stehen.
 Alles mit Zeitlimit; bei jedem Fehler kommt einfach kein Wetterlage-Satz."""
 import json, re, urllib.request
+import om_weg   # 24.12.2026: Open-Meteo zuerst über Cloudflare
 
 def _hole(url, t=20):
     with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'wetter-badkoenig.de'}), timeout=t) as r: return r.read()

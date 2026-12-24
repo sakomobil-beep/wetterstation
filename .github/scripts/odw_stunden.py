@@ -8,6 +8,7 @@ ist die Datei jünger als 50 Minuten, passiert nichts. Bei einem Fehler bleibt d
 """
 import datetime as dt, json, math, os, sys, urllib.request
 from zoneinfo import ZoneInfo
+import om_weg   # 24.12.2026: Open-Meteo zuerst über Cloudflare
 LIVE_ABGLEICH_AN = False   # 18.12.2026, 21:42 Kingman: Live-Abgleich aus (Website-Stundenwerte wieder reine Modellmischung)
 
 TZ = ZoneInfo('Europe/Berlin')

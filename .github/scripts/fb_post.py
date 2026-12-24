@@ -5,6 +5,7 @@ Quellen: Präzisions-Vorhersage wie auf der Website (0–48 h DWD ICON-D2 + MOSM
 amtliche Warnungen des DWD (Bright Sky)."""
 import json, os, re, sys, math, statistics, time, textwrap, urllib.request, datetime as dt
 import subprocess
+import om_weg   # 24.12.2026: Open-Meteo zuerst über Cloudflare
 from zoneinfo import ZoneInfo
 from PIL import Image, ImageDraw, ImageFont
 

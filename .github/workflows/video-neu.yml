@@ -23,6 +23,9 @@ concurrency:
   group: videobau
   cancel-in-progress: false
 
+env:
+  OM_KEY: ${{ secrets.OM_KEY }}   # 24.12.2026: Kennwort für Open-Meteo über Cloudflare (om_weg.py)
+
 jobs:
   video:
     runs-on: ubuntu-latest

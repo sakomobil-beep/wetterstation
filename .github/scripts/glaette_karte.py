@@ -15,6 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hitliste
+import om_weg   # 24.12.2026: Open-Meteo zuerst über Cloudflare
 
 TZ = ZoneInfo('Europe/Berlin')
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))

@@ -8,6 +8,7 @@ und daraus die Trefferquote je Modell (Temperatur-Fehler, Regen ja/nein) berechn
 Die Website gewichtet die Modelle danach."""
 import json, os, math, urllib.request, datetime as dt
 from zoneinfo import ZoneInfo
+import om_weg   # 24.12.2026: Open-Meteo zuerst über Cloudflare
 
 LAT, LON = 49.750, 9.017
 STATION, WU_KEY = 'IBADKN33', '43a8f308d89b471ba8f308d89b671b69'

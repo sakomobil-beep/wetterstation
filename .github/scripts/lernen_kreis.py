@@ -5,6 +5,7 @@ Je Ort: stündlich die vier Modelle (ICON-D2, AROME, ECMWF, ICON-EU, für die H�
 -> data/lernen-kreis.json. Website, Facebook und Max korrigieren damit jedes Modell und gewichten die Modelle nach Trefferquote."""
 import json, os, urllib.request, datetime as dt
 from zoneinfo import ZoneInfo
+import om_weg   # 24.12.2026: Open-Meteo zuerst über Cloudflare
 
 TZ = ZoneInfo('Europe/Berlin')
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))

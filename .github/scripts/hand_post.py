@@ -12,6 +12,7 @@ Schreibt fb/hand.json (was gepostet werden soll) und die Bilder fb/frost.jpg, fb
 fb_senden.py hand postet danach."""
 import json, os, sys, math, time, urllib.request, datetime as dt
 from zoneinfo import ZoneInfo
+import om_weg   # 24.12.2026: Open-Meteo zuerst über Cloudflare
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 TZ = ZoneInfo('Europe/Berlin')

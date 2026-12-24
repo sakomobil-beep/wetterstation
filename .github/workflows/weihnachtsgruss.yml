@@ -13,6 +13,9 @@ permissions:
 concurrency:
   group: weihnachtsgruss
   cancel-in-progress: false
+env:
+  OM_KEY: ${{ secrets.OM_KEY }}   # 24.12.2026: Kennwort für Open-Meteo über Cloudflare (om_weg.py)
+
 jobs:
   gruss:
     runs-on: ubuntu-latest
