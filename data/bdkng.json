@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25T02:51",
+ "stand": "2026-12-25T03:21",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
   {
@@ -32,12 +32,6 @@
    "url": "https://bdkng.de/termine.html#service-2026-12-24-gottesdienste",
    "zeit": "2026-12-24T00:00",
    "rubrik": "termine"
-  },
-  {
-   "titel": "Heiligabend: So lange könnt ihr in Bad König noch einkaufen",
-   "url": "https://bdkng.de/aktuell.html#service-2026-12-24-einkauf",
-   "zeit": "2026-12-24T00:00",
-   "rubrik": "aktuell"
   },
   {
    "titel": "Abschließende Worte zum Jahresende 2026",
@@ -92,6 +86,12 @@
    "url": "https://bdkng.de/aktuell.html#medien-2026-12-21-166080125",
    "zeit": "2026-12-21T12:00",
    "rubrik": "aktuell"
+  },
+  {
+   "titel": "TERMINE & VERANSTALTUNGEN · Diese Woche",
+   "url": "https://bdkng.de/termine.html#2026-12-21-termine",
+   "zeit": "2026-12-21T09:20",
+   "rubrik": "termine"
   }
  ]
 }
