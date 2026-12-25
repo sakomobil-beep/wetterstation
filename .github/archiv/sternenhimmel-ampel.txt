@@ -1,0 +1,38 @@
+Sternenhimmel-Ampel der Startseite (18.–25.12.2026), ersetzt durch den Tageslicht-Zähler. Zum Wiedereinbau: CSS, Kachel, JS; dazu himmel.py wieder in dwd-warnung.yml aufrufen (pip install ephem).
+
+== CSS
+.him-b{display:flex;gap:3px;margin:10px 0 3px}.him-b>div{flex:1;text-align:center;font-size:10.5px;color:var(--muted)}.him-b span{display:block;height:20px;border-radius:4px;margin-bottom:3px}
+.him-l{font-size:11px;color:var(--muted)}
+.him-r svg{width:15px;height:15px;vertical-align:-2px;margin-right:3px}
+.him-r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.him-r>div{background:var(--bg,#f6f1ea);border-radius:10px;padding:6px 9px;font-size:12px;color:var(--muted)}.him-r b{display:block;color:var(--ink);font-size:13px}
+.him-e{margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--ink)}.him-e li{margin:2px 0}
+
+== KACHEL
+      <div class="tvk him" id="himBox"><div class="label">Sternenhimmel heute Nacht · Bad König</div><div class="kls-t" id="himT">Wird geladen …</div><div class="kls-s" id="himS"></div><div class="him-b" id="himB"></div><div class="him-l">grün klar · gelb Lücken · rot bedeckt</div><div class="him-r" id="himR"></div><ul class="him-e" id="himE"></ul></div>
+
+== JS
+ /* 18.12.2026 (Kingman): Sternenhimmel-Ampel – Wolken aus data/odenwald-stunden.json (Bad König), Mond wie „Sonne und Mond“, Planeten/Ereignisse aus data/himmel.json */
+ function him(){Promise.all([fetch('data/odenwald-stunden.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}),fetch('data/himmel.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).catch(function(){return {}})]).then(function(a){
+  var S=a[0],H=a[1]||{},o=(S.orte||{})['Bad König'];if(!o)throw 0;
+  var jetzt=new Date(),basis=new Date(jetzt.getFullYear(),jetzt.getMonth(),jetzt.getDate()-(jetzt.getHours()<7?1:0),21);
+  var std=[],klar=0,luck=0;
+  for(var h=0;h<10;h++){var t=new Date(basis.getTime()+h*36e5);var iso=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)+'T'+('0'+t.getHours()).slice(-2)+':00';
+   var i=(S.zeiten||[]).indexOf(iso);if(i<0)continue;var w=o.wx[i];var k=w==='klar'?'g':w==='wolkig'?'y':'r';if(k==='g')klar++;if(k==='y')luck++;std.push([t.getHours(),k])}
+  if(!std.length)throw 0;
+  var mi=moonIllum(new Date(basis.getTime()+2*36e5)),mf=mi.fraction;
+  var mtA=moonTimes(new Date(basis.getFullYear(),basis.getMonth(),basis.getDate()),CONFIG.lat,CONFIG.lon),mtB=moonTimes(new Date(basis.getFullYear(),basis.getMonth(),basis.getDate()+1),CONFIG.lat,CONFIG.lon);
+  var unter=[mtA.set,mtB.set].filter(function(d){return d&&d>basis})[0],auf=[mtA.rise,mtB.rise].filter(function(d){return d&&d>basis})[0];
+  var hell=mf>=0.5;var farbe,T,Ssatz;
+  if(klar>=4&&!(hell&&!unter)){farbe='#1f9d55';T='Gute Sicht heute Nacht'}else if(klar>=2||luck+klar>=4){farbe='#d39b22';T='Zeitweise Lücken'}else{farbe='#d94a5c';T='Eher nichts zu sehen'}
+  var erst=std.findIndex(function(x){return x[1]!=='r'});
+  Ssatz=(klar+luck===0?'Die ganze Nacht dicht bewölkt.':erst>0?'Bis etwa '+std[erst][0]+' Uhr bedeckt, danach '+(klar>=2?'teils klar.':'nur einzelne Lücken.'):klar>=4?'Über weite Strecken klar.':'Wechselnd bewölkt mit Lücken.');
+  if(hell)Ssatz+=' Der helle Mond ('+Math.round(mf*100)+' %) stört'+(unter?' bis zum Untergang um '+hhmm(unter)+' Uhr.':' die ganze Nacht.');else if(mf<0.15)Ssatz+=' Kaum Mondlicht – gut für schwache Sterne.';
+  $('himT').innerHTML='<span class="hdot" style="background:'+farbe+'"></span>'+T;$('himS').textContent=Ssatz;
+  var F={g:'#1f9d55',y:'#d39b22',r:'#a3324a'};$('himB').innerHTML=std.map(function(x){return '<div><span style="background:'+F[x[1]]+'"></span>'+x[0]+'</div>'}).join('');
+  var P=(H.planeten||[]),pa=P.filter(function(p){return p.abends}),pm=P.filter(function(p){return !p.abends});
+  var pt=pa.length?pa.map(function(p){return p.name+' im '+p.richtung}).join(', '):'abends keine hellen';
+  $('himR').innerHTML='<div>'+moonPhaseIcon(mi.phase)+' Mond<b>'+Math.round(mf*100)+' %, '+moonPhaseName(mi.phase)+'</b>'+(unter?'Untergang '+hhmm(unter):auf?'Aufgang '+hhmm(auf):'')+'</div><div>🪐 Planeten am Abend<b>'+pt+'</b>'+(pm.length?'morgens: '+pm.map(function(p){return p.name}).join(', '):'')+'</div>';
+  $('himE').innerHTML=(H.ereignisse||[]).map(function(e){var d=e.datum.split('-');return '<li>'+e.ic+' <b>'+d[2]+'.'+d[1]+'.:</b> '+e.name+' – '+e.info+'</li>'}).join('');
+ }).catch(function(){$('himT').textContent='Himmelsdaten gerade nicht abrufbar'})}
+
+Aufruf in los(): if($('himBox')){him();setInterval(him,1800000)}
