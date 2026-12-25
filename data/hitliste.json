@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25T20:08+01:00",
+ "stand": "2026-12-25T21:08+01:00",
  "datum": "2026-12-25",
  "stationen": 9,
  "waermster": {
@@ -12,7 +12,7 @@
  },
  "nassester": {
   "ort": "Oberzent",
-  "wert": 5.6
+  "wert": 5.9
  },
  "windigster": {
   "ort": "Mossautal",
@@ -50,7 +50,7 @@
   "Oberzent": {
    "tmax": 7.8,
    "tmin": 5.4,
-   "regen": 5.6,
+   "regen": 5.9,
    "boe": 23.8
   },
   "Reichelsheim": {
@@ -68,7 +68,7 @@
   "Lützelbach": {
    "tmax": 9.4,
    "tmin": 6.9,
-   "regen": 3.4,
+   "regen": 3.5,
    "boe": 8.6
   },
   "Bad König": {
