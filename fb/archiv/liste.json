@@ -1,5 +1,14 @@
 [
  {
+  "datum": "2026-12-25",
+  "datei": "2026-12-25.mp4",
+  "art": "morgen",
+  "erstellt": "2026-12-25T06:10+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 144.1
+ },
+ {
   "datum": "2026-12-24",
   "datei": "2026-12-24-abend.mp4",
   "art": "abend",
@@ -114,25 +123,5 @@
    "Amtliche Warnung vor Windböen für Fränkisch-Crumbach, Reichelsheim"
   ],
   "dauer": 159.8
- },
- {
-  "datum": "2026-12-18",
-  "datei": "2026-12-18-abend.mp4",
-  "art": "abend",
-  "erstellt": "2026-12-18T18:10+00:00",
-  "special": false,
-  "warn": [
-   "Amtliche Warnung vor Windböen für Fränkisch-Crumbach, Reichelsheim"
-  ],
-  "dauer": 86.3
- },
- {
-  "datum": "2026-12-18",
-  "datei": "2026-12-18.mp4",
-  "art": "morgen",
-  "erstellt": "2026-12-18T06:12+00:00",
-  "special": false,
-  "warn": [],
-  "dauer": 141.3
  }
 ]

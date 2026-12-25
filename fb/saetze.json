@@ -1,86 +1,6 @@
 [
 {
 "d": "2026-12-17",
-"g": "frage",
-"k": "Aus welchem Ort im Odenwald schaut ihr z"
-},
-{
-"d": "2026-12-17",
-"g": "folgen",
-"k": "Folgt ihr uns eigentlich schon? Dann ver"
-},
-{
-"d": "2026-12-17",
-"g": "ueberg_heute2",
-"k": "Und nun zum Tag. "
-},
-{
-"d": "2026-12-17",
-"g": "tag",
-"k": "Heute wird es ziemlich grau, bei rund 10"
-},
-{
-"d": "2026-12-17",
-"g": "kaltluft",
-"k": "Typisch Odenwald: In der klaren Nacht sa"
-},
-{
-"d": "2026-12-17",
-"g": "verlauf",
-"k": "Der Verlauf: am Morgen %s Grad, mittags "
-},
-{
-"d": "2026-12-17",
-"g": "wind_leicht",
-"k": "Dazu weht ein spürbarer Wind, mit Böen u"
-},
-{
-"d": "2026-12-17",
-"g": "klima_mild",
-"k": "Ganz schön mild für Mitte Dezember, dies"
-},
-{
-"d": "2026-12-17",
-"g": "ueberg_tipp",
-"k": "Ihr sucht noch was für heute? "
-},
-{
-"d": "2026-12-17",
-"g": "tag",
-"k": "Am Freitag bleibt die Sonne hinter den W"
-},
-{
-"d": "2026-12-17",
-"g": "mw_ruhig",
-"k": "Den Blick auf morgen gibt’s heute Abend "
-},
-{
-"d": "2026-12-17",
-"g": "frage",
-"k": "Aus welchem Ort im Odenwald schaut ihr z"
-},
-{
-"d": "2026-12-17",
-"g": "folgen",
-"k": "Folgt ihr uns eigentlich schon? Dann ver"
-},
-{
-"d": "2026-12-17",
-"g": "wissen_intro",
-"k": "Willkommen zu Wetterwissen mit Max!"
-},
-{
-"d": "2026-12-17",
-"g": "wissen_ende",
-"k": "Welches Wetter-Rätsel soll ich als Nächs"
-},
-{
-"d": "2026-12-17",
-"g": "wissen_thema",
-"k": "Heute geht es um die Frage: %s"
-},
-{
-"d": "2026-12-17",
 "g": "ueberg_heute2",
 "k": "Und nun zum Tag. "
 },
@@ -1998,5 +1918,85 @@
 "d": "2026-12-24",
 "g": "abend_live",
 "k": "Wer nachts mal nachschauen will: wetter-"
+},
+{
+"d": "2026-12-25",
+"g": "ueberg_heute2",
+"k": "So, jetzt zum Wetter. "
+},
+{
+"d": "2026-12-25",
+"g": "tag",
+"k": "Heute lässt sich die Sonne kaum blicken "
+},
+{
+"d": "2026-12-25",
+"g": "vereinzelt",
+"k": "Ganz ausschließen lässt sich ein einzeln"
+},
+{
+"d": "2026-12-25",
+"g": "verlauf",
+"k": "Zum Anziehen: morgens %s, mittags %s und"
+},
+{
+"d": "2026-12-25",
+"g": "wind_leicht",
+"k": "Der Wind ist heute zu spüren, in Böen um"
+},
+{
+"d": "2026-12-25",
+"g": "gestern_meist_trocken",
+"k": "Damit wird es heute weniger nass als ges"
+},
+{
+"d": "2026-12-25",
+"g": "klima_mild",
+"k": "Ganz schön mild für Ende Dezember, diese"
+},
+{
+"d": "2026-12-25",
+"g": "ueberg_tipp",
+"k": "Und jetzt mein Tipp: "
+},
+{
+"d": "2026-12-25",
+"g": "tag",
+"k": "Am Samstag heißt es: viele Wolken, bei e"
+},
+{
+"d": "2026-12-25",
+"g": "nebel_m",
+"k": "Samstagfrüh ist in den Tälern stellenwei"
+},
+{
+"d": "2026-12-25",
+"g": "mw_nacht",
+"k": "Ein Blick auf die Nacht: "
+},
+{
+"d": "2026-12-25",
+"g": "mw_ruhig",
+"k": "Wie’s morgen wird, verrate ich euch heut"
+},
+{
+"d": "2026-12-25",
+"g": "nebel_m",
+"k": "Samstagfrüh ist in den Tälern stellenwei"
+},
+{
+"d": "2026-12-25",
+"g": "frage",
+"k": "Was habt ihr am Wochenende vor? Schreibt"
+},
+{
+"d": "2026-12-25",
+"g": "folgen",
+"k": "Damit ihr die nächste Unwetterwarnung ni"
+},
+{
+"d": "2026-12-25",
+"g": "bdkng_morgen",
+"k": "Was heute sonst in Bad König los ist, le"
 }
 ]
