@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25T01:45+01:00",
+ "stand": "2026-12-25T02:08+01:00",
  "nacht": {
   "von": "2026-12-24T18:00",
   "bis": "2026-12-25T10:00",
@@ -25,7 +25,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 7.4,
+   "tmin": 7.3,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -67,7 +67,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 7.5,
+   "tmin": 7.4,
    "arten": {
     "keine": 100,
     "reif": 0,
