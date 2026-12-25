@@ -1,7 +1,13 @@
 {
- "stand": "2026-12-25T17:51",
+ "stand": "2026-12-25T18:21",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "Jahresabschluss in der KULTurGARAGE33",
+   "url": "https://bdkng.de/termine.html#hk-2026-12-25-858186721",
+   "zeit": "2026-12-25T18:17",
+   "rubrik": "termine"
+  },
   {
    "titel": "Restaurant Poseidon: Öffnungszeiten an Weihnachten und Silvester",
    "url": "https://bdkng.de/termine.html#hk-2026-12-25-poseidon-feiertage",
@@ -85,12 +91,6 @@
    "titel": "Weihnachtsmenü im Ristorante Wandelhalle am 25.12.",
    "url": "https://bdkng.de/termine.html#hand-2026-12-21-787855149",
    "zeit": "2026-12-21T15:27",
-   "rubrik": "termine"
-  },
-  {
-   "titel": "Weihnachtsumtrunk im Ristorante Wandelhalle am 24.12.",
-   "url": "https://bdkng.de/termine.html#hand-2026-12-21-218507913",
-   "zeit": "2026-12-21T15:26",
    "rubrik": "termine"
   }
  ]
