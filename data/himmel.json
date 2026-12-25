@@ -1,0 +1,54 @@
+{
+"stand": "2026-12-25T22:29+01:00",
+"datum": "2026-12-25",
+"planeten": [
+{
+"name": "Venus",
+"ab": "06 Uhr",
+"richtung": "Südosten",
+"hell": -4.3,
+"abends": false
+},
+{
+"name": "Mars",
+"ab": "00 Uhr",
+"richtung": "Osten",
+"hell": 0.0,
+"abends": false
+},
+{
+"name": "Jupiter",
+"ab": "23 Uhr",
+"richtung": "Osten",
+"hell": -2.2,
+"abends": true
+},
+{
+"name": "Saturn",
+"ab": "18 Uhr",
+"richtung": "Süden",
+"hell": 0.8,
+"abends": true
+}
+],
+"ereignisse": [
+{
+"datum": "2027-01-03",
+"ic": "✨",
+"name": "Quadrantiden-Sternschnuppen",
+"info": "bis 80 pro Stunde, Nacht 3./4."
+},
+{
+"datum": "2027-01-07",
+"ic": "🌑",
+"name": "Neumond",
+"info": "dunkelste Nächte, beste Sicht auf Sterne"
+},
+{
+"datum": "2027-01-22",
+"ic": "🌕",
+"name": "Vollmond",
+"info": "sehr hell, wenig Sterne"
+}
+]
+}
