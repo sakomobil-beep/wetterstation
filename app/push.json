@@ -1,16 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "morgen-2026-12-18",
-   "themen": [
-    "morgen"
-   ],
-   "titel": "☀️ Guten Morgen, Odenwald!",
-   "text": "Heute 3 bis 7 Grad. Schauer nachmittags.",
-   "url": "./",
-   "zeit": "2026-12-18T07:16:53+01:00"
-  },
-  {
    "id": "wissen-2026-12-18",
    "themen": [
     "video"
@@ -299,6 +289,16 @@
    "text": "Heute 7 bis 10 Grad, meist trocken.",
    "url": "./",
    "zeit": "2026-12-25T07:16:13+01:00"
+  },
+  {
+   "id": "wissen-2026-12-25",
+   "themen": [
+    "video"
+   ],
+   "titel": "💡 Neue Folge Wetterwissen",
+   "text": "Max erklärt das Wetter – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-25T15:03:47+01:00"
   }
  ]
 }
