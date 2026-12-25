@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25T03:08+01:00",
+ "stand": "2026-12-25T04:08+01:00",
  "datum": "2026-12-25",
  "stationen": 8,
  "waermster": {
@@ -12,11 +12,11 @@
  },
  "nassester": {
   "ort": "Oberzent",
-  "wert": 4.1
+  "wert": 4.3
  },
  "windigster": {
-  "ort": "Oberzent",
-  "wert": 23.8
+  "ort": "Mossautal",
+  "wert": 29.9
  },
  "nacht": {
   "ort": "Oberzent",
@@ -32,19 +32,19 @@
   "Michelstadt": {
    "tmax": 7.8,
    "tmin": 7.1,
-   "regen": 3.6,
-   "boe": 2.1
+   "regen": 3.8,
+   "boe": 3.9
   },
   "Mossautal": {
-   "tmax": 6.7,
+   "tmax": 6.8,
    "tmin": 6.4,
-   "regen": 3.6,
-   "boe": 21.2
+   "regen": 3.8,
+   "boe": 29.9
   },
   "Oberzent": {
    "tmax": 5.8,
    "tmin": 5.4,
-   "regen": 4.1,
+   "regen": 4.3,
    "boe": 23.8
   },
   "Reichelsheim": {
@@ -69,7 +69,7 @@
    "tmax": 7.9,
    "tmin": 7.4,
    "regen": 2.8,
-   "boe": 3.2
+   "boe": 3.5
   }
  }
 }
