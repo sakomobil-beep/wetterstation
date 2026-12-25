@@ -1,7 +1,13 @@
 {
- "stand": "2026-12-25T10:51",
+ "stand": "2026-12-25T11:21",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "Restaurant Poseidon: Öffnungszeiten an Weihnachten und Silvester",
+   "url": "https://bdkng.de/termine.html#hk-2026-12-25-poseidon-feiertage",
+   "zeit": "2026-12-25T10:52",
+   "rubrik": "termine"
+  },
   {
    "titel": "TERMINE & VERANSTALTUNGEN · Das Wochenende",
    "url": "https://bdkng.de/termine.html#2026-12-25-termine",
@@ -86,12 +92,6 @@
    "url": "https://bdkng.de/termine.html#hand-2026-12-21-218507913",
    "zeit": "2026-12-21T15:26",
    "rubrik": "termine"
-  },
-  {
-   "titel": "Weihnachtskugel-Wettbewerb der CWS",
-   "url": "https://bdkng.de/aktuell.html#medien-2026-12-21-166080125",
-   "zeit": "2026-12-21T12:00",
-   "rubrik": "aktuell"
   }
  ]
 }
