@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T11:08+01:00",
+ "stand": "2026-12-26T13:08+01:00",
  "datum": "2026-12-26",
  "stationen": 9,
  "waermster": {
@@ -16,7 +16,7 @@
  },
  "windigster": {
   "ort": "Oberzent",
-  "wert": 16.6
+  "wert": 20.1
  },
  "nacht": {
   "ort": "Oberzent",
@@ -24,10 +24,10 @@
  },
  "orte": {
   "Breuberg": {
-   "tmax": 8.9,
+   "tmax": 9.2,
    "tmin": 8.2,
    "regen": 1.0,
-   "boe": 7.9
+   "boe": 8.5
   },
   "Höchst": {
    "tmax": 9.4,
@@ -51,7 +51,7 @@
    "tmax": 7.3,
    "tmin": 5.4,
    "regen": 0.8,
-   "boe": 16.6
+   "boe": 20.1
   },
   "Reichelsheim": {
    "tmax": 8.7,
@@ -66,7 +66,7 @@
    "boe": 12.2
   },
   "Lützelbach": {
-   "tmax": 7.9,
+   "tmax": 8.2,
    "tmin": 7.2,
    "regen": 0.1,
    "boe": 5.8
