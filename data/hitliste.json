@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T15:22+01:00",
+ "stand": "2026-12-26T16:08+01:00",
  "datum": "2026-12-26",
  "stationen": 9,
  "waermster": {
@@ -33,7 +33,7 @@
    "tmax": 9.4,
    "tmin": 8.0,
    "regen": 0,
-   "boe": 5.5
+   "boe": 7.2
   },
   "Michelstadt": {
    "tmax": 8.9,
