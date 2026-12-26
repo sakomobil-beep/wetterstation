@@ -1,7 +1,13 @@
 {
- "stand": "2026-12-26T17:20",
+ "stand": "2026-12-26T17:51",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "Silvester in Bad König – wann schließen die Geschäfte am 31. Dezember?",
+   "url": "https://bdkng.de/aktuell.html#silvester-oeffnungszeiten-2026",
+   "zeit": "2026-12-26T17:18",
+   "rubrik": "aktuell"
+  },
   {
    "titel": "Sechs Jugendturniere in drei Tagen – das TSG-Silvesterturnier in Bad König",
    "url": "https://bdkng.de/sport.html#tsg-silvesterturnier-2026",
@@ -24,12 +30,6 @@
    "titel": "Rathaus zwischen den Jahren geschlossen – Notdienst vom 28. bis 30. Dezember",
    "url": "https://bdkng.de/aktuell.html#service-2026-12-24-rathaus-therme",
    "zeit": "2026-12-26T16:46",
-   "rubrik": "aktuell"
-  },
-  {
-   "titel": "Silvester in Bad König – wann schließen die Geschäfte am 31. Dezember?",
-   "url": "https://bdkng.de/aktuell.html#silvester-oeffnungszeiten-2026",
-   "zeit": "2026-12-26T16:45",
    "rubrik": "aktuell"
   },
   {
