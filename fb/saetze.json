@@ -1,66 +1,6 @@
 [
 {
 "d": "2026-12-17",
-"g": "abend_ueberg_nacht",
-"k": "Dann zur kommenden Nacht. "
-},
-{
-"d": "2026-12-17",
-"g": "abend_ueberg_morgen",
-"k": "Und wie geht’s morgen weiter? "
-},
-{
-"d": "2026-12-17",
-"g": "tag",
-"k": "Morgen zeigt sich das Wetter ziemlich gr"
-},
-{
-"d": "2026-12-17",
-"g": "folgen_abend",
-"k": "Wenn euch der Abendausblick gefällt: Fol"
-},
-{
-"d": "2026-12-17",
-"g": "abend_ende",
-"k": "Das war der Tag in Zahlen."
-},
-{
-"d": "2026-12-17",
-"g": "abend_gute_nacht",
-"k": "Habt einen schönen Abend – morgen früh g"
-},
-{
-"d": "2026-12-17",
-"g": "abend_live",
-"k": "Alle Live-Werte gibt es auf wetter-badko"
-},
-{
-"d": "2026-12-17",
-"g": "ueberg_heute2",
-"k": "Kommen wir zum Wetter für heute. "
-},
-{
-"d": "2026-12-17",
-"g": "tag",
-"k": "Heute wird es ziemlich grau, bei rund 10"
-},
-{
-"d": "2026-12-17",
-"g": "kaltluft",
-"k": "Typisch Odenwald: In der klaren Nacht sa"
-},
-{
-"d": "2026-12-17",
-"g": "verlauf",
-"k": "Zum Anziehen: morgens %s Grad, mittags %"
-},
-{
-"d": "2026-12-17",
-"g": "wind_leicht",
-"k": "Dazu weht ein spürbarer Wind, mit Böen u"
-},
-{
-"d": "2026-12-17",
 "g": "klima_mild",
 "k": "Ganz schön mild für Mitte Dezember, dies"
 },
@@ -1998,5 +1938,65 @@
 "d": "2026-12-25",
 "g": "abend_live",
 "k": "Alle Live-Werte gibt es auf wetter-badko"
+},
+{
+"d": "2026-12-26",
+"g": "r_neutral",
+"k": "So, "
+},
+{
+"d": "2026-12-26",
+"g": "ueberg_heute2",
+"k": "Und nun zum Tag. "
+},
+{
+"d": "2026-12-26",
+"g": "tag",
+"k": "Was bringt der Tag heute? Viele Wolken, "
+},
+{
+"d": "2026-12-26",
+"g": "verlauf",
+"k": "Am Morgen sind es %s Grad, mittags %s un"
+},
+{
+"d": "2026-12-26",
+"g": "wind_leicht",
+"k": "Dazu weht ein spürbarer Wind, mit Böen u"
+},
+{
+"d": "2026-12-26",
+"g": "gestern_trocken",
+"k": "Gestern nass, heute trocken – so mag ich"
+},
+{
+"d": "2026-12-26",
+"g": "klima_mild",
+"k": "10 Grad sind einige Grad mehr, als um di"
+},
+{
+"d": "2026-12-26",
+"g": "ueberg_tipp",
+"k": "Ihr sucht noch was für heute? "
+},
+{
+"d": "2026-12-26",
+"g": "tag",
+"k": "Am Sonntag wird es nass. Die Temperatur:"
+},
+{
+"d": "2026-12-26",
+"g": "mw_wechsel",
+"k": "Und morgen? Da wird’s nass und ungemütli"
+},
+{
+"d": "2026-12-26",
+"g": "frage",
+"k": "Wie sieht’s gerade bei euch draußen aus?"
+},
+{
+"d": "2026-12-26",
+"g": "folgen",
+"k": "Ein Daumen hoch und ein Follow – damit h"
 }
 ]
