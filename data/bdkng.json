@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T16:21",
+ "stand": "2026-12-26T16:50",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
   {
@@ -16,9 +16,9 @@
   },
   {
    "titel": "Restaurant Poseidon: Öffnungszeiten an Weihnachten und Silvester",
-   "url": "https://bdkng.de/termine.html#hk-2026-12-25-poseidon-feiertage",
+   "url": "https://bdkng.de/genuss.html#hk-2026-12-25-poseidon-feiertage",
    "zeit": "2026-12-25T10:52",
-   "rubrik": "termine"
+   "rubrik": "genuss"
   },
   {
    "titel": "TERMINE & VERANSTALTUNGEN · Das Wochenende",
@@ -65,15 +65,15 @@
   },
   {
    "titel": "La Calabrisella: Öffnungszeiten in der Weihnachtswoche",
-   "url": "https://bdkng.de/aktuell.html#hand-2026-12-22-881191038",
+   "url": "https://bdkng.de/genuss.html#hand-2026-12-22-881191038",
    "zeit": "2026-12-22T13:00",
-   "rubrik": "aktuell"
+   "rubrik": "genuss"
   },
   {
    "titel": "Fafnirkeller: Winterpause und Öffnung am 28.12.",
-   "url": "https://bdkng.de/termine.html#hand-2026-12-22-965273209",
+   "url": "https://bdkng.de/genuss.html#hand-2026-12-22-965273209",
    "zeit": "2026-12-22T11:39",
-   "rubrik": "termine"
+   "rubrik": "genuss"
   },
   {
    "titel": "Kinnicher Budenzauber 2026: Die fünf Teams stehen!",
@@ -89,9 +89,9 @@
   },
   {
    "titel": "Pizzeria Odenwald: Weihnachtspause bis 31. Dezember",
-   "url": "https://bdkng.de/aktuell.html#hk-2026-12-22-308343336",
+   "url": "https://bdkng.de/genuss.html#hk-2026-12-22-308343336",
    "zeit": "2026-12-22T05:13",
-   "rubrik": "aktuell"
+   "rubrik": "genuss"
   }
  ]
 }
