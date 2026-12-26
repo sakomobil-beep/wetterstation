@@ -1,7 +1,13 @@
 {
- "stand": "2026-12-26T08:51",
+ "stand": "2026-12-26T09:20",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "Müllkalender 2027 und 2026 für Bad König",
+   "url": "https://bdkng.de/aktuell.html#abfallkalender-2027",
+   "zeit": "2026-12-26T08:59",
+   "rubrik": "aktuell"
+  },
   {
    "titel": "Jahresabschluss in der KULTurGARAGE33",
    "url": "https://bdkng.de/termine.html#hk-2026-12-25-858186721",
@@ -86,12 +92,6 @@
    "url": "https://bdkng.de/aktuell.html#hk-2026-12-22-308343336",
    "zeit": "2026-12-22T05:13",
    "rubrik": "aktuell"
-  },
-  {
-   "titel": "Weihnachtsmenü im Ristorante Wandelhalle am 25.12.",
-   "url": "https://bdkng.de/termine.html#hand-2026-12-21-787855149",
-   "zeit": "2026-12-21T15:27",
-   "rubrik": "termine"
   }
  ]
 }
