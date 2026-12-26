@@ -1,7 +1,37 @@
 {
- "stand": "2026-12-26T16:50",
+ "stand": "2026-12-26T17:20",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "Sechs Jugendturniere in drei Tagen – das TSG-Silvesterturnier in Bad König",
+   "url": "https://bdkng.de/sport.html#tsg-silvesterturnier-2026",
+   "zeit": "2026-12-26T16:49",
+   "rubrik": "sport"
+  },
+  {
+   "titel": "Hüttenzauber der TSG-Handballer auf der Piazza",
+   "url": "https://bdkng.de/termine.html#tsg-handball-huettenzauber-2026",
+   "zeit": "2026-12-26T16:47",
+   "rubrik": "termine"
+  },
+  {
+   "titel": "Hallenfußball in Beerfelden – feuert die SG Bad König/Zell an!",
+   "url": "https://bdkng.de/sport.html#sg-hallenturnier-2027",
+   "zeit": "2026-12-26T16:46",
+   "rubrik": "sport"
+  },
+  {
+   "titel": "Rathaus zwischen den Jahren geschlossen – Notdienst vom 28. bis 30. Dezember",
+   "url": "https://bdkng.de/aktuell.html#service-2026-12-24-rathaus-therme",
+   "zeit": "2026-12-26T16:46",
+   "rubrik": "aktuell"
+  },
+  {
+   "titel": "Silvester in Bad König – wann schließen die Geschäfte am 31. Dezember?",
+   "url": "https://bdkng.de/aktuell.html#silvester-oeffnungszeiten-2026",
+   "zeit": "2026-12-26T16:45",
+   "rubrik": "aktuell"
+  },
   {
    "titel": "Müllkalender 2027 und 2026 für Bad König",
    "url": "https://bdkng.de/aktuell.html#abfallkalender-2027",
@@ -33,12 +63,6 @@
    "rubrik": "aktuell"
   },
   {
-   "titel": "Rathaus und Odenwald-Therme: Öffnungszeiten über Weihnachten",
-   "url": "https://bdkng.de/aktuell.html#service-2026-12-24-rathaus-therme",
-   "zeit": "2026-12-24T00:00",
-   "rubrik": "aktuell"
-  },
-  {
    "titel": "Weihnachten: Ärztlicher Bereitschaftsdienst und Notapotheken",
    "url": "https://bdkng.de/wichtig.html#service-2026-12-24-notdienst",
    "zeit": "2026-12-24T00:00",
@@ -67,30 +91,6 @@
    "titel": "La Calabrisella: Öffnungszeiten in der Weihnachtswoche",
    "url": "https://bdkng.de/genuss.html#hand-2026-12-22-881191038",
    "zeit": "2026-12-22T13:00",
-   "rubrik": "genuss"
-  },
-  {
-   "titel": "Fafnirkeller: Winterpause und Öffnung am 28.12.",
-   "url": "https://bdkng.de/genuss.html#hand-2026-12-22-965273209",
-   "zeit": "2026-12-22T11:39",
-   "rubrik": "genuss"
-  },
-  {
-   "titel": "Kinnicher Budenzauber 2026: Die fünf Teams stehen!",
-   "url": "https://bdkng.de/sport.html#hand-2026-12-22-690274492",
-   "zeit": "2026-12-22T08:22",
-   "rubrik": "sport"
-  },
-  {
-   "titel": "Hüttenzauber im Sportlerheim des SV Heubach",
-   "url": "https://bdkng.de/termine.html#hk-2026-12-22-923690636",
-   "zeit": "2026-12-22T05:14",
-   "rubrik": "termine"
-  },
-  {
-   "titel": "Pizzeria Odenwald: Weihnachtspause bis 31. Dezember",
-   "url": "https://bdkng.de/genuss.html#hk-2026-12-22-308343336",
-   "zeit": "2026-12-22T05:13",
    "rubrik": "genuss"
   }
  ]
