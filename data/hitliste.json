@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T09:08+01:00",
+ "stand": "2026-12-26T10:08+01:00",
  "datum": "2026-12-26",
  "stationen": 9,
  "waermster": {
@@ -15,8 +15,8 @@
   "wert": 1.0
  },
  "windigster": {
-  "ort": "Mossautal",
-  "wert": 15.4
+  "ort": "Oberzent",
+  "wert": 16.6
  },
  "nacht": {
   "ort": "Oberzent",
@@ -51,7 +51,7 @@
    "tmax": 7.3,
    "tmin": 5.4,
    "regen": 0.8,
-   "boe": 14.8
+   "boe": 16.6
   },
   "Reichelsheim": {
    "tmax": 8.7,
