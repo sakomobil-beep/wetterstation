@@ -2587,13 +2587,14 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
 
   <!-- Winterprognose -->
   <div id="panel-winter" class="panel" hidden>
+    <style>#panel-winter .sw-two>.chart,#panel-winter .wi-m{align-content:start}</style>
     <section class="chart wi-hero" aria-label="Winterprognose 2026/27">
       <div class="wi-flakes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="label">Stand: Anfang November 2026</div>
+      <div class="label">Stand: 26. Dezember 2026</div>
       <h2 class="wi-title">Winterprognose 2026/27</h2>
-      <p class="wi-sub">Die großen Saisonmodelle sind sich ungewöhnlich einig: Der Winter dürfte in Deutschland <b>deutlich zu mild und eher nass</b> werden. Der große Unsicherheitsfaktor heißt Polarwirbel.</p>
+      <p class="wi-sub">Auch der Deutsche Wetterdienst rechnet mit einem Winter, der in Deutschland <b>eher zu mild</b> ausfällt. Beim Niederschlag gibt es eine leichte Tendenz zu nass. Der große Unsicherheitsfaktor bleibt der Polarwirbel: Für <b>Mitte Januar</b> deuten Modelle eine neue Störung an.</p>
       <div class="wi-verdict">
-        <div><span>Temperatur</span><b>zu mild</b></div>
+        <div><span>Temperatur</span><b>eher zu mild</b></div>
         <div><span>Niederschlag</span><b>eher nass</b></div>
         <div><span>Sturm</span><b>erhöht</b></div>
         <div><span>Schnee im Flachland</span><b>selten</b></div>
@@ -2601,34 +2602,36 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
     </section>
 
     <section class="chart" aria-label="Was die Modelle sagen">
-      <div><div class="label">Langfristmodelle</div><h2>Was die Modelle für Dez. bis Feb. rechnen</h2></div>
+      <div><div class="label">Langfristmodelle</div><h2>Was die Modelle für den Winter rechnen</h2></div>
       <div class="wi-models">
-        <div class="wi-model"><h4>ECMWF <small>(Europa)</small></h4><div class="wi-bar"><i style="width:85%"></i></div><p>Fast ganz Deutschland kräftig rot, also deutlich über dem langjährigen Mittel. Milde, nasse West- bis Südwestlagen. Die Stratosphäre ist im Modell mitgerechnet.</p></div>
-        <div class="wi-model"><h4>CFS <small>(NOAA, USA)</small></h4><div class="wi-bar"><i style="width:92%"></i></div><p>Von den Alpen bis zur Ostsee „alles rot“, im Süden und Osten sogar dunkelrot. Medien sprechen von einem möglichen Top-5- oder gar Rekord-Mildwinter.</p></div>
-        <div class="wi-model"><h4>Tendenz Januar</h4><div class="wi-bar wet"><i style="width:75%"></i></div><p>Tief auf Tief vom Atlantik: viel Regen, Wind und Sturmgefahr. Ein Meteorologe sprach sogar von einem „hochwasseranfälligen Januar“.</p></div>
+        <div class="wi-model"><h4>DWD <small>(Deutschland)</small></h4><div class="wi-bar"><i style="width:61%"></i></div><p>Ausblick von Ende November: <b>61 %</b> Wahrscheinlichkeit für einen zu warmen Winter, im Mittel mindestens 2 °C. Update vom 18. Dezember: <b>65 %</b> für einen zu warmen Spätwinter (Januar bis März). Kaltlufteinbrüche hält der DWD vor allem im Spätwinter für möglich.</p></div>
+        <div class="wi-model"><h4>ECMWF <small>(Europa)</small></h4><div class="wi-bar"><i style="width:75%"></i></div><p>Alle Wintermonate zu mild, teils auch zu nass. Der Januar liegt in der Rechnung 1 bis 2 Grad über dem Mittel.</p></div>
+        <div class="wi-model"><h4>NOAA <small>(USA)</small></h4><div class="wi-bar"><i style="width:85%"></i></div><p>Der ganze Winter zu mild. Im Januar sind im Süden Deutschlands sogar 2 bis 3 Grad über dem Mittel berechnet, Januar und Februar in einigen Regionen zu nass.</p></div>
+        <div class="wi-model"><h4>Niederschlag</h4><div class="wi-bar wet"><i style="width:52%"></i></div><p>Leichte Tendenz zu nass: wetter.com nennt mit Berufung auf den DWD 52 % für zu nass, 22 % für normal und 26 % für zu trocken. Das Signal ist deutlich schwächer als bei der Temperatur.</p></div>
       </div>
-      <p class="wi-note">Balken = grobe Stärke des Signals „zu warm“ bzw. „zu nass“, keine Messwerte.</p>
+      <p class="wi-note">Balken: beim DWD und beim Niederschlag die genannte Wahrscheinlichkeit, sonst grobe Stärke des Signals „zu warm“. Keine Messwerte.</p>
     </section>
 
     <div class="sw-two">
       <section class="chart" aria-label="El Niño">
         <div><div class="label">Treiber Nr. 1</div><h2>Ein Super-El-Niño</h2></div>
-        <p>Im Pazifik läuft eines der stärksten El-Niño-Ereignisse seit Beginn der Messungen. Die Weltwetterorganisation WMO erwartet den Höhepunkt um November/Dezember mit rund <b>+4 °C</b> im Niño-3.4-Gebiet, zum Vergleich: der bisherige Rekord 1997/98 lag bei +2,4 °C. Selbst im Februar sollen es noch etwa +3 °C sein.</p>
+        <p>Im Pazifik läuft eines der stärksten El-Niño-Ereignisse seit Beginn der Messungen. Im Niño-3.4-Gebiet lag das Meer zuletzt in einer Woche <b>3,6 °C</b> über dem Mittel, im Dreimonatsmittel September bis November waren es 2,7 °C.</p>
         <p>Für Europa heißt das meist: ein milder, westwindgeprägter Frühwinter. <a href="elnino.html">Mehr auf der El-Niño-Seite →</a></p>
       </section>
       <section class="chart" aria-label="Polarwirbel">
         <div><div class="label">Der Joker</div><h2>Kippt der Polarwirbel?</h2></div>
         <p>Ein starker El Niño macht eine Störung des Polarwirbels im Spätwinter wahrscheinlicher, erzwingt sie aber nicht. Bricht der Wirbel ein oder spaltet sich, kann ab Januar/Februar Kaltluft nach Mitteleuropa durchbrechen, dann auch mit Frost und Schnee.</p>
-        <p>Aktuell ist der Wirbel früh und kräftig unterwegs. Genannt wird eine Chance von rund <b>15 %</b> für einen echten Eiswinter. <a href="polarwirbel.html">Mehr auf der Polarwirbel-Seite →</a></p>
+        <p><b>Bisher:</b> Um den 11. November drehte der Wind in rund 30 km Höhe auf Ost, so früh wie nie seit Beginn der Messungen. Danach hat sich der Wirbel erholt und ist jetzt etwa normal stark. Bis Anfang Januar ist keine neue Umkehr in Sicht.</p>
+        <p><b>Ausblick:</b> Für Mitte bis Ende Januar zeigt laut Severe Weather Europe mehr als die Hälfte der Szenarien (60 bis 75 %) eine neue Windumkehr, ein weiteres Modell derselben Seite nur rund 26 %. Kälte bei uns wäre dann ab Ende Januar oder im Februar möglich, aber nicht garantiert. <a href="polarwirbel.html">Mehr auf der Polarwirbel-Seite →</a></p>
       </section>
     </div>
 
     <section class="chart" aria-label="Möglicher Ablauf">
       <div><div class="label">Wahrscheinlichster Ablauf</div><h2>So könnte der Winter laufen</h2></div>
       <div class="wi-months">
-        <div class="wi-m mild"><b>Dezember</b><span>mild, wechselhaft</span><p>Atlantische Tiefs, Regen statt Schnee. Weiße Weihnachten eher unwahrscheinlich, aber nicht ausgeschlossen.</p></div>
-        <div class="wi-m wet"><b>Januar</b><span>nass, stürmisch</span><p>Höchstes Sturm- und Hochwasserrisiko. Erste Wochen zeigen, ob der Polarwirbel schwächelt.</p></div>
-        <div class="wi-m open"><b>Februar</b><span>offen</span><p>Hier liegt die Chance auf einen Kälte-„Boomerang“, falls der Polarwirbel kippt.</p></div>
+        <div class="wi-m mild"><b>Dezember</b><span>erst kühl, dann mild</span><p>Unsere Station vom 1. bis 25.: im Mittel 3,9 °C, 9 Frostnächte, 47,6 l/m² Regen, tiefster Wert −5,4 °C am 6. Heiligabend und der 1. Weihnachtstag waren mit 7 bis 10 °C mild und nass.</p></div>
+        <div class="wi-m wet"><b>Januar</b><span>eher mild, zeitweise nass</span><p>Die Modelle bleiben über dem Mittel. Ab Mitte des Monats lohnt der Blick auf den Polarwirbel.</p></div>
+        <div class="wi-m open"><b>Februar</b><span>offen</span><p>Hier liegt die größte Chance auf Kälte, falls der Polarwirbel im Januar wirklich kippt.</p></div>
       </div>
     </section>
 
@@ -2641,14 +2644,14 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
       <div><div class="label">Einordnung</div><h2>Was ist von Winterprognosen zu halten?</h2></div>
       <ul>
         <li><b>Trends ja, Wetter nein.</b> Saisonmodelle sagen, ob ein Winter im Mittel wärmer oder kälter wird als üblich, nicht ob es am 24. Dezember in Bad König schneit.</li>
-        <li><b>Diesmal ist das Signal ungewöhnlich stark.</b> Rekord-El-Niño, warme Meere und fast alle Modelle in dieselbe Richtung: Ein milder Winter ist klar die beste Wette.</li>
+        <li><b>Mild ist wahrscheinlicher, aber nicht sicher.</b> 61 % für „zu warm“ heißt auch: In rund vier von zehn Fällen kommt es anders.</li>
         <li><b>Mild heißt nicht frostfrei.</b> Auch in sehr milden Wintern gibt es Kältephasen von einigen Tagen. Der Frostwarner auf der Startseite bleibt wichtig.</li>
         <li><b>Vorsicht bei Schlagzeilen.</b> „Jahrhundertwinter“ oder „Schneechaos“ Monate im Voraus sind Klickfänger. Verlässlich wird es erst etwa 10 bis 14 Tage vorher.</li>
       </ul>
       <p class="wi-note">Für den Odenwald auf 184,5 m bedeutet das: eher Regen als Schnee, Schnee am ehesten in den Höhenlagen und am ehesten im Februar.</p>
     </section>
 
-    <p class="src">Quellen: <a href="https://www.news.de/panorama/859822881/wetter-prognose-fuer-den-winter-2026-27-meteorologen-wagen-ersten-blick-auf-langzeitprognose-emcwf/1/" target="_blank" rel="noopener">news.de (ECMWF)</a>, <a href="https://www.daswetter.com/nachrichten/vorhersage/winter-kracher-voraus-us-modell-sagt-rekord-mildwinter-2026-2027-schnee-fans-mussen-jetzt-stark-sein.html" target="_blank" rel="noopener">daswetter.com (CFS)</a>, <a href="https://www.wetter.net/wetter-news/starker-el-nio-milder-winter-in-deutschland-wahrscheinlicher" target="_blank" rel="noopener">wetter.net</a>, <a href="https://www.cleanthinking.de/el-nino-2027-wmo-update/" target="_blank" rel="noopener">WMO-Update via cleanthinking.de</a>, <a href="https://www.daswetter.com/nachrichten/vorhersage/jetzt-ist-es-raus-so-hoch-ist-die-eiswinter-chance-2026-2027-super-el-nino-mischt-deutschland-neu.html" target="_blank" rel="noopener">daswetter.com (Eiswinter-Chance)</a>, <a href="https://www.echo24.de/service/wetter/100-jaehriger-kalender-schnee-prognose-winter-2026-2027-schneefallgrenze-94491653.html" target="_blank" rel="noopener">echo24 (100-jähriger Kalender)</a>.</p>
+    <p class="src">Quellen: <a href="https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/DE/2026/20261123_DWD.html" target="_blank" rel="noopener">DWD-Winterausblick (Bundesnetzagentur)</a>, <a href="https://www.heidelberg24.de/wetter/dwd-vorhersage-im-winter-milde-temperaturen-erwartet-94614582.html" target="_blank" rel="noopener">heidelberg24 (DWD, 61 %)</a>, <a href="https://dkkv.org/" target="_blank" rel="noopener">DWD-Saisonvorhersage vom 18.12. (DKKV)</a>, <a href="https://www.wetter.com/news/wetterprognose-und-vorhersage-winter_aid_5b4475ed38f788105713beb4.html" target="_blank" rel="noopener">wetter.com (ECMWF, NOAA, Niederschlag)</a>, <a href="https://www.severe-weather.eu/polar-vortex-forecast/" target="_blank" rel="noopener">Severe Weather Europe (Polarwirbel)</a>, <a href="https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for" target="_blank" rel="noopener">NOAA (El Niño)</a>, <a href="https://www.echo24.de/service/wetter/100-jaehriger-kalender-schnee-prognose-winter-2026-2027-schneefallgrenze-94491653.html" target="_blank" rel="noopener">echo24 (100-jähriger Kalender)</a>. Dezemberwerte: eigene Station.</p>
   </div>
 
     <!-- Webcams -->
@@ -2710,7 +2713,7 @@ html[data-theme="dark"] .luftnb{background:#4a3500;color:#ffd98a}
 
   <p class="foot" id="ortLinks">Wetter im Odenwald, live gemessen: <a href="michelstadt.html">Michelstadt</a> · <a href="hoechst.html">Höchst</a> · <a href="breuberg.html">Breuberg</a> · <a href="mossautal.html">Mossautal</a> · <a href="oberzent.html">Oberzent</a> · <a href="reichelsheim.html">Reichelsheim</a> · <a href="brombachtal.html">Brombachtal</a> · <a href="luetzelbach.html">Lützelbach</a></p>
   <!-- SEO-JETZT ANFANG --><p class="foot" id="seoJetzt" data-std="26.12.2026 09">Aktuell in Bad König (eigene Station, 09:00 Uhr): 8,0 °C, 90 % Luftfeuchte, windstill, Luftdruck 1032 hPa, Regen heute 0,0 l/m².</p><!-- SEO-JETZT ENDE -->
-  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 25.12.2026, 22:32 Uhr</span></p>
+  <p class="foot">Bresser 8-in-1-Wetterstation in Bad König. Werte werden <span id="refreshTxt">regelmäßig</span> neu geladen. Vorhersage und Warnungen: Deutscher Wetterdienst.<br><a href="impressum.html">Impressum</a> · <a href="impressum.html#datenschutz">Datenschutz</a> · <a href="widget.html">🧩 Wetter-Widget für Ihre Website</a> · <a href="https://www.facebook.com/profile.php?id=61596151114564" target="_blank" rel="noopener">📘 Facebook</a> · <a href="https://www.instagram.com/wetterstation_badkoenig/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.paypal.com/paypalme/wettermax" target="_blank" rel="noopener">☕ Max einen Kaffee ausgeben</a><br><span id="visits" class="visits" hidden></span><br><span id="webStand" class="visits">Website-Stand: 26.12.2026, 09:27 Uhr</span></p>
 
 </div>
 
