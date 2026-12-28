@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28T13:51",
+ "stand": "2026-12-28T14:21",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
   {
@@ -25,6 +25,12 @@
    "url": "https://bdkng.de/muell.html#2026-12-27-muell",
    "zeit": "2026-12-27T19:04",
    "rubrik": "muell"
+  },
+  {
+   "titel": "„Die Odenwaldautobahn kommt“: Warum das große Versprechen von 1962 nie eingelöst wurde",
+   "url": "https://bdkng.de/verkehr.html#medien-2026-12-27-122189058",
+   "zeit": "2026-12-27T14:00",
+   "rubrik": "verkehr"
   },
   {
    "titel": "Ärzte in Bad König zwischen den Jahren – Sprechzeiten",
@@ -85,12 +91,6 @@
    "url": "https://bdkng.de/aktuell.html#q-2026-12-22-867297729",
    "zeit": "2026-12-22T14:00",
    "rubrik": "aktuell"
-  },
-  {
-   "titel": "La Calabrisella: Öffnungszeiten in der Weihnachtswoche",
-   "url": "https://bdkng.de/genuss.html#hand-2026-12-22-881191038",
-   "zeit": "2026-12-22T13:00",
-   "rubrik": "genuss"
   }
  ]
 }
