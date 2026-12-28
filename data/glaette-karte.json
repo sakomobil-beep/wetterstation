@@ -1,9 +1,9 @@
 {
- "stand": "2026-12-28T09:08+01:00",
+ "stand": "2026-12-28T10:08+01:00",
  "nacht": {
-  "von": "2026-12-27T18:00",
-  "bis": "2026-12-28T10:00",
-  "titel": "Nacht auf Montag, 28. Dezember"
+  "von": "2026-12-28T18:00",
+  "bis": "2026-12-29T10:00",
+  "titel": "Nacht auf Dienstag, 29. Dezember"
  },
  "regel": "Gemeinsame Einstufung: 4 Modelle, 18–10 Uhr, Stufe ab 30 % (Glatteis ab 20 %)",
  "gemeinden": {
@@ -11,7 +11,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 5.3,
+   "tmin": 5.4,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -95,7 +95,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 4.0,
+   "tmin": 4.1,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -137,7 +137,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 5.1,
+   "tmin": 5.2,
    "arten": {
     "keine": 100,
     "reif": 0,
