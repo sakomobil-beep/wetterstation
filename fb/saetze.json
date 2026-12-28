@@ -2,56 +2,6 @@
 {
 "d": "2026-12-18",
 "g": "tag",
-"k": "Samstag erwarten wir Regen – die Tempera"
-},
-{
-"d": "2026-12-18",
-"g": "alltag",
-"k": "Den Regenschirm also besser griffbereit "
-},
-{
-"d": "2026-12-18",
-"g": "tag",
-"k": "Sonntag bekommen wir viele Wolken – und "
-},
-{
-"d": "2026-12-18",
-"g": "alltag",
-"k": "Wer kann, nutzt die Sonne für eine Runde"
-},
-{
-"d": "2026-12-18",
-"g": "folgen_abend",
-"k": "Noch kein Follower? Ein Klick auf Folgen"
-},
-{
-"d": "2026-12-18",
-"g": "abend_ende",
-"k": "Das war es für heute von mir."
-},
-{
-"d": "2026-12-18",
-"g": "abend_gute_nacht",
-"k": "Gute Nacht, Odenwald – bis morgen früh!"
-},
-{
-"d": "2026-12-18",
-"g": "abend_live",
-"k": "Die aktuellen Messwerte findet ihr jeder"
-},
-{
-"d": "2026-12-18",
-"g": "dwd",
-"k": "Bevor es losgeht – vom Deutschen Wetterd"
-},
-{
-"d": "2026-12-18",
-"g": "ueberg_heute2",
-"k": "Was erwartet uns heute? "
-},
-{
-"d": "2026-12-18",
-"g": "tag",
 "k": "Heute bleibt es kühl: einzelne Schauer, "
 },
 {
@@ -1998,5 +1948,55 @@
 "d": "2026-12-28",
 "g": "wissen_thema",
 "k": "Die Frage des Tages: %s"
+},
+{
+"d": "2026-12-28",
+"g": "abend_gruss",
+"k": "Feierabend im Odenwald – und Zeit für eu"
+},
+{
+"d": "2026-12-28",
+"g": "nacht_temp",
+"k": "In den Tälern geht es runter auf 4 bis 5"
+},
+{
+"d": "2026-12-28",
+"g": "abend_ueberg_nacht",
+"k": "Werfen wir einen Blick auf die Nacht. "
+},
+{
+"d": "2026-12-28",
+"g": "abend_ueberg_morgen",
+"k": "Schauen wir auf morgen. "
+},
+{
+"d": "2026-12-28",
+"g": "tag",
+"k": "Morgen wird es ziemlich grau, bei rund 7"
+},
+{
+"d": "2026-12-28",
+"g": "vereinzelt",
+"k": "Meist bleibt es trocken, nur vereinzelt "
+},
+{
+"d": "2026-12-28",
+"g": "folgen_abend",
+"k": "Folgt ihr uns eigentlich schon? Dann ver"
+},
+{
+"d": "2026-12-28",
+"g": "abend_ende",
+"k": "Das war es für heute von mir."
+},
+{
+"d": "2026-12-28",
+"g": "abend_gute_nacht",
+"k": "Gute Nacht, Odenwald – bis morgen früh!"
+},
+{
+"d": "2026-12-28",
+"g": "abend_live",
+"k": "Wer nachts mal nachschauen will: wetter-"
 }
 ]
