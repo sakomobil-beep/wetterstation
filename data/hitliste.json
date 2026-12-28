@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28T14:08+01:00",
+ "stand": "2026-12-28T16:08+01:00",
  "datum": "2026-12-28",
  "stationen": 9,
  "waermster": {
@@ -12,7 +12,7 @@
  },
  "nassester": {
   "ort": "Mossautal",
-  "wert": 13.5
+  "wert": 14.5
  },
  "windigster": {
   "ort": "Mossautal",
@@ -32,25 +32,25 @@
   "Höchst": {
    "tmax": 9.3,
    "tmin": 5.7,
-   "regen": 8.2,
+   "regen": 8.4,
    "boe": 13.0
   },
   "Michelstadt": {
    "tmax": 10.1,
    "tmin": 4.9,
-   "regen": 6.1,
+   "regen": 6.6,
    "boe": 11.7
   },
   "Mossautal": {
    "tmax": 8.9,
    "tmin": 4.5,
-   "regen": 13.5,
+   "regen": 14.5,
    "boe": 38.1
   },
   "Oberzent": {
    "tmax": 8.2,
    "tmin": 3.4,
-   "regen": 8.1,
+   "regen": 8.6,
    "boe": 31.4
   },
   "Reichelsheim": {
@@ -62,7 +62,7 @@
   "Brombachtal": {
    "tmax": 9.2,
    "tmin": 4.4,
-   "regen": 6.6,
+   "regen": 6.9,
    "boe": 36.4
   },
   "Lützelbach": {
@@ -75,7 +75,7 @@
    "tmax": 10.0,
    "tmin": 5.8,
    "regen": 6.0,
-   "boe": 7.4
+   "boe": 7.9
   }
  }
 }
