@@ -1,7 +1,13 @@
 {
- "stand": "2026-12-28T20:21",
+ "stand": "2026-12-28T20:51",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "Kinder-Workshop: Flammenfärbungen, Feuer und Kerzen",
+   "url": "https://bdkng.de/termine.html#hk-2026-12-28-144570614",
+   "zeit": "2026-12-28T20:31",
+   "rubrik": "termine"
+  },
   {
    "titel": "Was Bad Königer Lesesereihe 2027 bietet",
    "url": "https://bdkng.de/aktuell.html#medien-2026-12-28-167034648",
@@ -85,12 +91,6 @@
    "url": "https://bdkng.de/genuss.html#hk-2026-12-25-poseidon-feiertage",
    "zeit": "2026-12-25T10:52",
    "rubrik": "genuss"
-  },
-  {
-   "titel": "Abschließende Worte zum Jahresende 2026",
-   "url": "https://bdkng.de/aktuell.html#q-2026-12-22-867297729",
-   "zeit": "2026-12-22T14:00",
-   "rubrik": "aktuell"
   }
  ]
 }
