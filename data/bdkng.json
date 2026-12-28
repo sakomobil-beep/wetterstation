@@ -1,7 +1,13 @@
 {
- "stand": "2026-12-28T11:51",
+ "stand": "2026-12-28T12:21",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "Odenwaldbahn: Zugausfall ab Bad König",
+   "url": "https://bdkng.de/verkehr.html#bahn-2026-12-28",
+   "zeit": "2026-12-28T12:20",
+   "rubrik": "verkehr"
+  },
   {
    "titel": "TERMINE & VERANSTALTUNGEN · Diese Woche",
    "url": "https://bdkng.de/termine.html#2026-12-28-termine",
@@ -84,12 +90,6 @@
    "titel": "Fafnirkeller: Winterpause und Öffnung am 28.12.",
    "url": "https://bdkng.de/genuss.html#hand-2026-12-22-965273209",
    "zeit": "2026-12-22T11:39",
-   "rubrik": "genuss"
-  },
-  {
-   "titel": "Pizzeria Odenwald: Weihnachtspause bis 31. Dezember",
-   "url": "https://bdkng.de/genuss.html#hk-2026-12-22-308343336",
-   "zeit": "2026-12-22T05:13",
    "rubrik": "genuss"
   }
  ]
