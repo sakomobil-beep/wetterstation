@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28T18:08+01:00",
+ "stand": "2026-12-28T20:08+01:00",
  "datum": "2026-12-28",
  "stationen": 9,
  "waermster": {
@@ -32,7 +32,7 @@
   "Höchst": {
    "tmax": 9.3,
    "tmin": 5.7,
-   "regen": 8.4,
+   "regen": 8.7,
    "boe": 13.0
   },
   "Michelstadt": {
@@ -56,7 +56,7 @@
   "Reichelsheim": {
    "tmax": 8.8,
    "tmin": 5.0,
-   "regen": 2.8,
+   "regen": 3.0,
    "boe": 11.2
   },
   "Brombachtal": {
@@ -68,7 +68,7 @@
   "Lützelbach": {
    "tmax": 9.4,
    "tmin": 4.0,
-   "regen": 1.8,
+   "regen": 2.0,
    "boe": 18.4
   },
   "Bad König": {
