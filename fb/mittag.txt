@@ -1,11 +1,12 @@
 🗺️ Mittagsausblick: Nachmittag im Odenwaldkreis – so geht der Tag weiter:
 
-🌡️ Jetzt an unserer Station in Bad König: 6,4 °C (12:00 Uhr)
+🌡️ Jetzt an unserer Station in Bad König: 9,6 °C (12:00 Uhr)
 
-📍 Höchstwerte bis zum Abend: Breuberg 7° · Höchst 7° · Bad König 7° · Mossautal 5° · Michelstadt 7° · Oberzent 5°
+📍 Höchstwerte bis zum Abend: Breuberg 10° · Höchst 10° · Bad König 10° · Mossautal 8° · Michelstadt 10° · Oberzent 8°
 
-🌧️ Regen, Regenrisiko 93 %.
-⛰️ Auf den Höhen (Oberzent, Mossautal) bis 5 °C.
+🌧️ Regen, Regenrisiko 100 %.
+⛰️ Auf den Höhen (Oberzent, Mossautal) bis 8 °C.
+🚨 DWD: Amtliche Warnung vor Windböen
 
 Gemessen wird in Bad König, die übrigen Orte kommen aus unserer Modellmischung (u. a. ICON-D2, ICON-EU, ECMWF) – je Ort mit seiner Höhe.
 Live-Werte, Radar & Vorhersage 👉 https://wetter-badkoenig.de
