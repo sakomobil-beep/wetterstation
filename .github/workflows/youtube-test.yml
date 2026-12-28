@@ -1,0 +1,22 @@
+name: YouTube-Test
+# 13.12.2026: Testupload (standardmäßig privat) auf den Kanal @wetterstation_badkoenig
+on:
+  workflow_dispatch:
+    inputs:
+      datei:
+        description: 'Video in fb/'
+        default: 'wissen.mp4'
+      sichtbar:
+        description: 'private | unlisted | public'
+        default: 'private'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hochladen
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python .github/scripts/youtube_upload.py "${{ inputs.datei }}" "Test – bitte ignorieren" "${{ inputs.sichtbar }}"

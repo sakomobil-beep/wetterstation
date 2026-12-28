@@ -1,0 +1,31 @@
+name: YouTube nachreichen
+# 13.12.2026: ein vorhandenes Video nur auf YouTube hochladen (öffentlich, normaler Titel) und im Merkzettel vermerken
+on:
+  workflow_dispatch:
+    inputs:
+      art:
+        description: 'video = Morgenvideo, abend = Abendvideo, wissen = Wetterwissen'
+        type: choice
+        options: [abend, video, wissen]
+        default: abend
+concurrency: fb-posten
+permissions:
+  contents: write
+jobs:
+  yt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hochladen
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python .github/scripts/fb_senden.py youtube "${{ inputs.art }}"
+      - name: Merkzettel speichern
+        run: |
+          git config user.name "wetter-bot"; git config user.email "actions@users.noreply.github.com"
+          git add fb/gepostet.json; git diff --cached --quiet && exit 0
+          git commit -m "YouTube nachgereicht $(TZ=Europe/Berlin date +'%d.%m. %H:%M')"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q && git push && break; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done

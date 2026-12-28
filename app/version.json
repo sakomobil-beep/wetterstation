@@ -1,0 +1,61 @@
+{
+ "version": "0.5",
+ "datum": "2026-12-01",
+ "apk": "app/odenwetter-106.apk",
+ "apk_version": "1.0.6",
+ "neu": [
+  {
+   "version": "0.1",
+   "datum": "29.11.2026",
+   "punkte": [
+    "Erste Vorschau: Jetzt, Heute, Videos, Odenwald und Mehr",
+    "DWD-Warnungen für den ganzen Odenwaldkreis",
+    "Storys im Vollbild wie bei Instagram"
+   ]
+  },
+  {
+   "version": "0.2",
+   "datum": "29.11.2026",
+   "punkte": [
+    "Push-Benachrichtigungen: Unwetter, alle DWD-Warnungen, neue Videos, Wetter am Morgen",
+    "Schalter reagieren sofort und zuverlässig"
+   ]
+  },
+  {
+   "version": "0.3",
+   "datum": "29.11.2026",
+   "punkte": [
+    "Live-Werte der eigenen Station kommen jetzt direkt – jede Minute neu"
+   ]
+  },
+  {
+   "version": "0.3.1",
+   "datum": "29.11.2026",
+   "punkte": [
+    "Die rote Zahl bei „Heute“ zeigt nur noch neue Beiträge seit deinem letzten Blick"
+   ]
+  },
+  {
+   "version": "0.3.2",
+   "datum": "29.11.2026",
+   "punkte": [
+    "Oben steht jetzt „Family and Friends Version“"
+   ]
+  },
+  {
+   "version": "0.4",
+   "datum": "30.11.2026",
+   "punkte": [
+    "Android-App 1.0.6: Widgets für den Startbildschirm – klein, mittel und zwei breite (mit 24-Stunden-Kurve oder mit Infos)",
+    "Widgets zeigen die Live-Werte der eigenen Station, 3 Tage Vorhersage und DWD-Warnungen; Aktualisierung etwa alle 15 Minuten"
+   ]
+  },
+  {
+   "version": "0.5",
+   "datum": "01.12.2026",
+   "punkte": [
+    "Neue Versionen der App werden automatisch geladen, wenn du in die App zurückkommst – kein Neustart mehr nötig"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "2026-12-09": {
+  "bk": {
+   "tmax": 4.2,
+   "tmin": 0.6,
+   "regen": 6.2,
+   "boe": 35
+  },
+  "kreis": {
+   "tal_max": 4.2,
+   "tal_min": 0.6,
+   "hoch_max": 3.0,
+   "hoch_min": -1.6,
+   "regen": 6.2,
+   "boe": 44
+  }
+ }
+}

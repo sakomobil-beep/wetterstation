@@ -1,0 +1,511 @@
+1
+00:00:00,400 --> 00:00:01,590
+Minus 7,9 Grad.
+
+2
+00:00:01,640 --> 00:00:07,790
+Das hat unsere Wetterstation in Bad König an einem Novembermorgen gemessen.
+
+3
+00:00:08,290 --> 00:00:12,398
+Und jetzt passt auf: Oben in Beerfelden, 250 Meter
+
+4
+00:00:12,448 --> 00:00:16,640
+höher, waren es zur selben Zeit nur minus 3,6 Grad.
+
+5
+00:00:17,140 --> 00:00:18,932
+Oben wärmer als unten?
+
+6
+00:00:18,982 --> 00:00:20,691
+Eigentlich unmöglich.
+
+7
+00:00:20,741 --> 00:00:26,133
+Und trotzdem passiert genau das bei uns im Odenwald jeden Winter.
+
+8
+00:00:26,183 --> 00:00:28,394
+Heute lösen wir das Rätsel.
+
+9
+00:00:31,894 --> 00:00:36,253
+Hallo und herzlich willkommen zu einer neuen Folge von „Max erklärt“.
+
+10
+00:00:36,303 --> 00:00:39,065
+Ihr kennt das bestimmt: Morgens steht ihr in
+
+11
+00:00:39,115 --> 00:00:42,068
+Bad König am Auto und kratzt die Scheiben frei.
+
+12
+00:00:42,568 --> 00:00:47,780
+Und wer oben in Beerfelden oder Vielbrunn wohnt, fährt ganz entspannt los.
+
+13
+00:00:47,830 --> 00:00:52,046
+Dabei lernt man schon in der Schule: Je höher, desto kälter.
+
+14
+00:00:52,546 --> 00:00:56,407
+Warum ist es bei uns im Tal nachts trotzdem oft am kältesten?
+
+15
+00:00:56,457 --> 00:00:59,291
+Das schauen wir uns jetzt Schritt für Schritt
+
+16
+00:00:59,341 --> 00:01:02,048
+an, mit echten Messwerten aus dem Odenwald.
+
+17
+00:01:02,548 --> 00:01:07,812
+Schauen wir uns eine ganz konkrete Nacht an: die Nacht zum 24.
+
+18
+00:01:07,862 --> 00:01:09,012
+November 2026.
+
+19
+00:01:09,062 --> 00:01:13,298
+Der Himmel war sternenklar, es war fast windstill.
+
+20
+00:01:13,798 --> 00:01:17,760
+Morgens um 6 Uhr zeigte unsere Station in Bad
+
+21
+00:01:17,810 --> 00:01:21,594
+König, auf 184 Metern Höhe, minus 7,9 Grad.
+
+22
+00:01:21,644 --> 00:01:27,836
+In Michelstadt, ebenfalls unten im Tal, waren es sogar minus 8,4 Grad.
+
+23
+00:01:28,336 --> 00:01:32,150
+Und jetzt kommt es: Oben in Oberzent-Beerfelden,
+
+24
+00:01:32,200 --> 00:01:36,094
+auf rund 430 Metern, waren es nur minus 3,6 Grad.
+
+25
+00:01:36,144 --> 00:01:40,118
+Das ist mehr als 4 Grad wärmer als bei uns im Tal.
+
+26
+00:01:40,618 --> 00:01:46,606
+Normalerweise müsste es dort oben rund anderthalb Grad kälter sein als in Bad König.
+
+27
+00:01:46,656 --> 00:01:51,277
+Denn pro 100 Meter Höhe wird es im Schnitt etwa 0,65 Grad kühler.
+
+28
+00:01:51,327 --> 00:01:54,440
+In dieser Nacht war es aber genau umgekehrt.
+
+29
+00:01:54,940 --> 00:01:58,960
+Um das zu verstehen, fangen wir ganz unten an: beim Boden.
+
+30
+00:01:59,010 --> 00:02:01,697
+Tagsüber wärmt die Sonne den Boden auf.
+
+31
+00:02:01,747 --> 00:02:04,293
+Nachts gibt er diese Wärme wieder ab,
+
+32
+00:02:04,343 --> 00:02:07,802
+und zwar als unsichtbare Wärmestrahlung nach oben.
+
+33
+00:02:08,302 --> 00:02:12,486
+Bei einer klaren Nacht geht diese Wärme fast ungebremst ins Weltall.
+
+34
+00:02:12,536 --> 00:02:17,156
+Der Boden kühlt dann sehr schnell aus, und mit ihm die Luft direkt darüber.
+
+35
+00:02:17,656 --> 00:02:20,874
+Ganz anders ist es, wenn Wolken am Himmel sind.
+
+36
+00:02:20,924 --> 00:02:23,446
+Die Wolken wirken wie eine Bettdecke.
+
+37
+00:02:23,496 --> 00:02:27,479
+Sie schicken einen Teil der Wärme wieder zurück zum Boden.
+
+38
+00:02:27,529 --> 00:02:31,094
+Deshalb sind bewölkte Nächte im Winter meist milder.
+
+39
+00:02:31,594 --> 00:02:32,946
+Dazu kommt der Wind.
+
+40
+00:02:32,996 --> 00:02:35,962
+Weht er, wird die Luft ständig durchmischt,
+
+41
+00:02:36,012 --> 00:02:39,608
+und die kalte Luft am Boden kann sich nicht sammeln.
+
+42
+00:02:39,658 --> 00:02:43,184
+Bleibt es windstill, bleibt die Kälte unten liegen.
+
+43
+00:02:43,684 --> 00:02:47,454
+Und jetzt kommt das Besondere an unserem Mümlingtal.
+
+44
+00:02:47,504 --> 00:02:50,318
+Kalte Luft ist schwerer als warme Luft.
+
+45
+00:02:50,368 --> 00:02:53,330
+Sie verhält sich ein bisschen wie Wasser.
+
+46
+00:02:53,830 --> 00:02:59,235
+Auf den Wiesen und Feldern an den Hängen kühlt die Luft in klaren Nächten stark ab.
+
+47
+00:02:59,285 --> 00:03:02,850
+Dann fängt sie an, langsam die Hänge hinunterzufließen,
+
+48
+00:03:02,900 --> 00:03:05,348
+ganz leise, wie ein unsichtbarer Bach.
+
+49
+00:03:05,848 --> 00:03:08,881
+Unten im Tal sammelt sich diese kalte Luft.
+
+50
+00:03:08,931 --> 00:03:13,612
+Sie kann nicht weg, denn das Tal ist rundherum von Bergen umgeben.
+
+51
+00:03:13,662 --> 00:03:16,910
+Stunde für Stunde wird der Kaltluftsee tiefer.
+
+52
+00:03:17,410 --> 00:03:21,288
+Bei uns kommt noch dazu: Auch aus den vielen Seitentälern,
+
+53
+00:03:21,338 --> 00:03:25,893
+aus Richtung Kimbach, Zell oder Etzen-Gesäß, fließt kalte Luft nach.
+
+54
+00:03:25,943 --> 00:03:29,144
+Bad König liegt mitten in so einem Sammelbecken.
+
+55
+00:03:29,644 --> 00:03:34,298
+Was dabei entsteht, nennen die Meteorologen eine Inversion.
+
+56
+00:03:34,348 --> 00:03:36,770
+Das heißt übersetzt: Umkehrung.
+
+57
+00:03:37,270 --> 00:03:40,935
+Normalerweise nimmt die Temperatur mit der Höhe ab.
+
+58
+00:03:40,985 --> 00:03:46,325
+Das seht ihr links: Oben auf 430 Metern wären es dann etwa minus 9,5 Grad.
+
+59
+00:03:46,375 --> 00:03:50,404
+Rechts seht ihr unsere Nacht: Unten ist es am kältesten,
+
+60
+00:03:50,454 --> 00:03:53,900
+und oben auf der Höhe war es fast 4 Grad wärmer.
+
+61
+00:03:54,400 --> 00:03:57,396
+An den Hängen liegt dann oft eine wärmere Zone.
+
+62
+00:03:57,446 --> 00:04:00,248
+Die Fachleute nennen das die warme Hangzone.
+
+63
+00:04:00,298 --> 00:04:03,813
+Nicht ohne Grund stehen viele Obstbäume und früher auch
+
+64
+00:04:03,863 --> 00:04:07,118
+die Weinberge an den Hängen und nicht unten im Tal.
+
+65
+00:04:07,618 --> 00:04:12,587
+Morgens, wenn die Sonne den Boden wieder erwärmt, löst sich die Inversion auf.
+
+66
+00:04:12,637 --> 00:04:15,161
+Die Luft wird durchmischt, und plötzlich
+
+67
+00:04:15,211 --> 00:04:18,056
+steigt die Temperatur im Tal ganz schnell an.
+
+68
+00:04:18,556 --> 00:04:22,444
+Schauen wir uns das jetzt an echten Messwerten an.
+
+69
+00:04:22,494 --> 00:04:25,515
+Zuerst im Zeitraffer: die Nacht zum 24.
+
+70
+00:04:25,565 --> 00:04:29,138
+November, von 18 Uhr abends bis 6 Uhr morgens.
+
+71
+00:04:29,638 --> 00:04:31,197
+Achtet auf die Farben.
+
+72
+00:04:31,247 --> 00:04:34,489
+Die Orte unten im Tal, Bad König, Michelstadt
+
+73
+00:04:34,539 --> 00:04:37,926
+und Mossautal, werden Stunde für Stunde blauer.
+
+74
+00:04:37,976 --> 00:04:41,876
+Nur Oberzent oben auf der Höhe bleibt deutlich wärmer.
+
+75
+00:04:42,376 --> 00:04:45,461
+Und so sieht das als Kurve aus, für die ganze
+
+76
+00:04:45,511 --> 00:04:48,806
+Nacht von 16 Uhr nachmittags bis 12 Uhr mittags.
+
+77
+00:04:49,306 --> 00:04:52,617
+Am Nachmittag liegen alle Orte noch eng beieinander.
+
+78
+00:04:52,667 --> 00:04:56,689
+Doch sobald die Sonne weg ist, rutschen die Talorte nach unten:
+
+79
+00:04:56,739 --> 00:05:01,472
+Bad König, Michelstadt und auch Mossautal fallen Stunde für Stunde weiter.
+
+80
+00:05:01,972 --> 00:05:05,306
+Oberzent oben auf der Höhe bleibt dagegen die ganze
+
+81
+00:05:05,356 --> 00:05:08,425
+Nacht bei etwa minus 3 bis minus 4 Grad stehen.
+
+82
+00:05:08,475 --> 00:05:12,074
+Dort oben liegt die Station schon über dem Kaltluftsee.
+
+83
+00:05:12,574 --> 00:05:16,079
+Und dann der Morgen: Zwischen 8 und 12 Uhr steigt
+
+84
+00:05:16,129 --> 00:05:19,198
+die Temperatur in Bad König um fast 8 Grad.
+
+85
+00:05:19,248 --> 00:05:22,100
+Die Sonne hat den Kaltluftsee aufgelöst.
+
+86
+00:05:22,600 --> 00:05:26,397
+Was bedeutet das alles für uns im Alltag?
+
+87
+00:05:26,447 --> 00:05:27,710
+Ziemlich viel.
+
+88
+00:05:28,210 --> 00:05:30,137
+Erstens: Frost und Glätte.
+
+89
+00:05:30,187 --> 00:05:35,689
+Im Tal friert es oft, wenn es auf den Höhen noch gerade so über null ist.
+
+90
+00:05:35,739 --> 00:05:40,784
+Unsere Station in Bad König hatte dieses Jahr schon 77 Frostnächte.
+
+91
+00:05:41,284 --> 00:05:42,319
+Zweitens: Nebel.
+
+92
+00:05:42,369 --> 00:05:47,131
+Wenn die feuchte Luft im Kaltluftsee weiter abkühlt, entsteht Talnebel.
+
+93
+00:05:47,181 --> 00:05:50,656
+Dann liegt das Mümlingtal morgens unter einer weißen
+
+94
+00:05:50,706 --> 00:05:53,978
+Decke, und auf den Höhen scheint schon die Sonne.
+
+95
+00:05:54,478 --> 00:05:56,619
+Drittens: Spätfrost im Frühling.
+
+96
+00:05:56,669 --> 00:06:00,042
+Wenn die Obstbäume schon blühen, kann eine einzige
+
+97
+00:06:00,092 --> 00:06:03,260
+klare Nacht im Tal die Blüten erfrieren lassen.
+
+98
+00:06:03,760 --> 00:06:07,218
+Und es gibt auch eine gute Seite: Im Sommer
+
+99
+00:06:07,268 --> 00:06:10,971
+bringt uns die Kaltluft angenehm kühle Nächte.
+
+100
+00:06:11,021 --> 00:06:16,926
+Im Hitzesommer 2026 hatten wir in Bad König nur eine einzige Tropennacht.
+
+101
+00:06:16,976 --> 00:06:17,742
+Und am 14.
+
+102
+00:06:17,792 --> 00:06:24,350
+August lagen zwischen Nacht und Nachmittag sogar 25 Grad: von 11,2 auf 36,7 Grad.
+
+103
+00:06:24,850 --> 00:06:28,467
+Wann wird es im Tal also besonders kalt?
+
+104
+00:06:28,517 --> 00:06:30,392
+Es gibt fünf Zutaten.
+
+105
+00:06:30,892 --> 00:06:34,989
+Ein klarer Himmel, damit die Wärme ins All entweichen kann.
+
+106
+00:06:35,039 --> 00:06:38,222
+Kaum Wind, damit die kalte Luft liegen bleibt.
+
+107
+00:06:38,272 --> 00:06:43,634
+Und eine lange Nacht, deshalb passiert das im Herbst und Winter am stärksten.
+
+108
+00:06:44,134 --> 00:06:48,068
+Dazu trockene Luft, denn feuchte Luft bremst die Abkühlung.
+
+109
+00:06:48,118 --> 00:06:51,106
+Und wenn Schnee liegt, wird es noch extremer,
+
+110
+00:06:51,156 --> 00:06:54,212
+weil Schnee die Wärme besonders gut abstrahlt.
+
+111
+00:06:54,712 --> 00:06:58,065
+Genau darauf achtet übrigens auch unsere Vorhersage.
+
+112
+00:06:58,115 --> 00:07:02,908
+Bei klaren, windstillen Nächten rechnet sie für die Talorte tiefere Werte.
+
+113
+00:07:02,958 --> 00:07:05,918
+Das seht ihr auch auf unserer Glätte-Karte für
+
+114
+00:07:05,968 --> 00:07:08,798
+die Gemeinden auf wetter badkoenig punkt de.
+
+115
+00:07:09,298 --> 00:07:11,991
+Fassen wir zusammen: In klaren, windstillen
+
+116
+00:07:12,041 --> 00:07:15,117
+Nächten strahlt der Boden seine Wärme ins All ab.
+
+117
+00:07:15,167 --> 00:07:18,243
+Die kalte, schwere Luft fließt die Hänge hinunter
+
+118
+00:07:18,293 --> 00:07:21,560
+und sammelt sich im Mümlingtal zu einem Kaltluftsee.
+
+119
+00:07:22,060 --> 00:07:28,155
+So entsteht eine Inversion: Unten in Bad König ist es kälter als oben auf den Höhen.
+
+120
+00:07:28,205 --> 00:07:29,618
+In der Nacht zum 24.
+
+121
+00:07:29,668 --> 00:07:32,690
+November waren es über 4 Grad Unterschied.
+
+122
+00:07:33,190 --> 00:07:36,020
+Das bringt uns Frost, Glätte und Talnebel,
+
+123
+00:07:36,070 --> 00:07:38,900
+aber im Sommer auch angenehm kühle Nächte.
+
+124
+00:07:39,400 --> 00:07:43,082
+Wenn euch das Video gefallen hat, lasst gern ein Like da
+
+125
+00:07:43,132 --> 00:07:46,813
+und abonniert den Kanal, damit ihr keine Folge verpasst.
+
+126
+00:07:46,863 --> 00:07:49,879
+Und schreibt in die Kommentare: Wo im Odenwald
+
+127
+00:07:49,929 --> 00:07:52,611
+wohnt ihr, eher im Tal oder auf der Höhe?
+
+128
+00:07:52,661 --> 00:07:56,942
+Danke fürs Zuschauen, und bis zum nächsten Mal bei „Max erklärt“!

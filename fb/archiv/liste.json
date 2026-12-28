@@ -1,0 +1,127 @@
+[
+ {
+  "datum": "2026-12-28",
+  "datei": "2026-12-28.mp4",
+  "art": "morgen",
+  "erstellt": "2026-12-28T06:10+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Windböen"
+  ],
+  "dauer": 161.9
+ },
+ {
+  "datum": "2026-12-27",
+  "datei": "2026-12-27-abend.mp4",
+  "art": "abend",
+  "erstellt": "2026-12-27T18:06+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Windböen"
+  ],
+  "dauer": 91.4
+ },
+ {
+  "datum": "2026-12-27",
+  "datei": "2026-12-27.mp4",
+  "art": "morgen",
+  "erstellt": "2026-12-27T06:09+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 146.8
+ },
+ {
+  "datum": "2026-12-26",
+  "datei": "2026-12-26-abend.mp4",
+  "art": "abend",
+  "erstellt": "2026-12-26T18:07+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 80.8
+ },
+ {
+  "datum": "2026-12-26",
+  "datei": "2026-12-26.mp4",
+  "art": "morgen",
+  "erstellt": "2026-12-26T06:09+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 140.1
+ },
+ {
+  "datum": "2026-12-25",
+  "datei": "2026-12-25-abend.mp4",
+  "art": "abend",
+  "erstellt": "2026-12-25T18:06+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 77.4
+ },
+ {
+  "datum": "2026-12-25",
+  "datei": "2026-12-25.mp4",
+  "art": "morgen",
+  "erstellt": "2026-12-25T06:10+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 144.1
+ },
+ {
+  "datum": "2026-12-24",
+  "datei": "2026-12-24-abend.mp4",
+  "art": "abend",
+  "erstellt": "2026-12-24T18:07+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 90.0
+ },
+ {
+  "datum": "2026-12-24",
+  "datei": "2026-12-24.mp4",
+  "art": "morgen",
+  "erstellt": "2026-12-24T06:10+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Windböen"
+  ],
+  "dauer": 161.2
+ },
+ {
+  "datum": "2026-12-23",
+  "datei": "2026-12-23-abend.mp4",
+  "art": "abend",
+  "erstellt": "2026-12-23T18:07+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Windböen"
+  ],
+  "dauer": 102.2
+ },
+ {
+  "datum": "2026-12-23",
+  "datei": "2026-12-23.mp4",
+  "art": "morgen",
+  "erstellt": "2026-12-23T06:11+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 150.0
+ },
+ {
+  "datum": "2026-12-22",
+  "datei": "2026-12-22-abend.mp4",
+  "art": "abend",
+  "erstellt": "2026-12-22T18:10+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 100.8
+ },
+ {
+  "datum": "2026-12-22",
+  "datei": "2026-12-22.mp4",
+  "art": "morgen",
+  "erstellt": "2026-12-22T06:08+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 133.9
+ }
+]

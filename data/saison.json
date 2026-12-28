@@ -1,0 +1,12 @@
+{
+  "zeilen": [
+    {"k": "halloween", "von": "10-24", "bis": "10-31"},
+    {"k": "herbst", "von": "11-01", "bis": "11-22"},
+    {"k": "markt", "von": "11-23", "bis": "12-23"},
+    {"k": "heiligabend", "von": "12-24", "bis": "12-24"},
+    {"k": "markt", "von": "12-25", "bis": "12-28"},
+    {"k": "silvester", "von": "12-31", "bis": "12-31"},
+    {"k": "neujahr", "von": "01-01", "bis": "01-01"}
+  ],
+  "geaendert": "2026-12-26T20:52"
+}

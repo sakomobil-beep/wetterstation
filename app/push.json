@@ -1,0 +1,304 @@
+{
+ "nachrichten": [
+  {
+   "id": "wissen-2026-12-21",
+   "themen": [
+    "video"
+   ],
+   "titel": "💡 Neue Folge Wetterwissen",
+   "text": "Max erklärt das Wetter – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-21T15:05:01+01:00"
+  },
+  {
+   "id": "abend-2026-12-21",
+   "themen": [
+    "video"
+   ],
+   "titel": "🌙 Abendvideo: So wird morgen",
+   "text": "Max mit dem Wetter für morgen im Odenwald.",
+   "url": "./#heute",
+   "zeit": "2026-12-21T19:12:33+01:00"
+  },
+  {
+   "id": "video-2026-12-22",
+   "themen": [
+    "video"
+   ],
+   "titel": "🎬 Max ist da: Das Wetter für heute",
+   "text": "Das neue Morgenvideo für den ganzen Odenwald – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-22T07:13:42+01:00"
+  },
+  {
+   "id": "morgen-2026-12-22",
+   "themen": [
+    "morgen"
+   ],
+   "titel": "☀️ Guten Morgen, Odenwald!",
+   "text": "Heute 2 bis 6 Grad, meist trocken.",
+   "url": "./",
+   "zeit": "2026-12-22T07:13:42+01:00"
+  },
+  {
+   "id": "wissen-2026-12-22",
+   "themen": [
+    "video"
+   ],
+   "titel": "💡 Neue Folge Wetterwissen",
+   "text": "Max erklärt das Wetter – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-22T15:04:57+01:00"
+  },
+  {
+   "id": "abend-2026-12-22",
+   "themen": [
+    "video"
+   ],
+   "titel": "🌙 Abendvideo: So wird morgen",
+   "text": "Max mit dem Wetter für morgen im Odenwald.",
+   "url": "./#heute",
+   "zeit": "2026-12-22T19:16:48+01:00"
+  },
+  {
+   "id": "dwd-000.4d1c54eb-1872-43a4-b88e-bf196f5ae8d3",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Wetterwarnung: Nebel",
+   "text": "Gültig heute 19:51 Uhr bis morgen 10:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-12-22T20:08:42+01:00"
+  },
+  {
+   "id": "video-2026-12-23",
+   "themen": [
+    "video"
+   ],
+   "titel": "🎬 Max ist da: Das Wetter für heute",
+   "text": "Das neue Morgenvideo für den ganzen Odenwald – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-23T07:17:41+01:00"
+  },
+  {
+   "id": "morgen-2026-12-23",
+   "themen": [
+    "morgen"
+   ],
+   "titel": "☀️ Guten Morgen, Odenwald!",
+   "text": "Heute 2 bis 7 Grad. Schauer vormittags und nachmittags und abends.",
+   "url": "./",
+   "zeit": "2026-12-23T07:17:41+01:00"
+  },
+  {
+   "id": "dwd-000.23f21d5c-be0d-479e-80a0-21e01e2a2551",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Wetterwarnung: Windböen",
+   "text": "Gültig morgen 00:00 Uhr bis morgen 18:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-12-23T12:08:16+01:00"
+  },
+  {
+   "id": "wissen-2026-12-23",
+   "themen": [
+    "video"
+   ],
+   "titel": "💡 Neue Folge Wetterwissen",
+   "text": "Max erklärt das Wetter – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-23T15:04:53+01:00"
+  },
+  {
+   "id": "abend-2026-12-23",
+   "themen": [
+    "video"
+   ],
+   "titel": "🌙 Abendvideo: So wird morgen",
+   "text": "Max mit dem Wetter für morgen im Odenwald.",
+   "url": "./#heute",
+   "zeit": "2026-12-23T19:12:27+01:00"
+  },
+  {
+   "id": "video-2026-12-24",
+   "themen": [
+    "video"
+   ],
+   "titel": "🎬 Max ist da: Das Wetter für heute",
+   "text": "Das neue Morgenvideo für den ganzen Odenwald – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-24T07:17:21+01:00"
+  },
+  {
+   "id": "morgen-2026-12-24",
+   "themen": [
+    "morgen"
+   ],
+   "titel": "☀️ Guten Morgen, Odenwald!",
+   "text": "Heute 6 bis 8 Grad. Regen vormittags und nachmittags und abends.",
+   "url": "./",
+   "zeit": "2026-12-24T07:17:21+01:00"
+  },
+  {
+   "id": "dwd-000.14888a6b-6b39-4f8b-b7c4-08067a5e09c9",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Wetterwarnung: Windböen",
+   "text": "Gültig heute 00:00 Uhr bis heute 18:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-12-24T10:08:19+01:00"
+  },
+  {
+   "id": "wissen-2026-12-24",
+   "themen": [
+    "video"
+   ],
+   "titel": "💡 Neue Folge Wetterwissen",
+   "text": "Max erklärt das Wetter – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-24T15:04:39+01:00"
+  },
+  {
+   "id": "abend-2026-12-24",
+   "themen": [
+    "video"
+   ],
+   "titel": "🌙 Abendvideo: So wird morgen",
+   "text": "Max mit dem Wetter für morgen im Odenwald.",
+   "url": "./#heute",
+   "zeit": "2026-12-24T19:13:19+01:00"
+  },
+  {
+   "id": "video-2026-12-25",
+   "themen": [
+    "video"
+   ],
+   "titel": "🎬 Max ist da: Das Wetter für heute",
+   "text": "Das neue Morgenvideo für den ganzen Odenwald – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-25T07:16:13+01:00"
+  },
+  {
+   "id": "morgen-2026-12-25",
+   "themen": [
+    "morgen"
+   ],
+   "titel": "☀️ Guten Morgen, Odenwald!",
+   "text": "Heute 7 bis 10 Grad, meist trocken.",
+   "url": "./",
+   "zeit": "2026-12-25T07:16:13+01:00"
+  },
+  {
+   "id": "wissen-2026-12-25",
+   "themen": [
+    "video"
+   ],
+   "titel": "💡 Neue Folge Wetterwissen",
+   "text": "Max erklärt das Wetter – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-25T15:03:47+01:00"
+  },
+  {
+   "id": "abend-2026-12-25",
+   "themen": [
+    "video"
+   ],
+   "titel": "🌙 Abendvideo: So wird morgen",
+   "text": "Max mit dem Wetter für morgen im Odenwald.",
+   "url": "./#heute",
+   "zeit": "2026-12-25T19:11:13+01:00"
+  },
+  {
+   "id": "video-2026-12-26",
+   "themen": [
+    "video"
+   ],
+   "titel": "🎬 Max ist da: Das Wetter für heute",
+   "text": "Das neue Morgenvideo für den ganzen Odenwald – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-26T07:14:09+01:00"
+  },
+  {
+   "id": "morgen-2026-12-26",
+   "themen": [
+    "morgen"
+   ],
+   "titel": "☀️ Guten Morgen, Odenwald!",
+   "text": "Heute 7 bis 10 Grad, meist trocken.",
+   "url": "./",
+   "zeit": "2026-12-26T07:14:09+01:00"
+  },
+  {
+   "id": "abend-2026-12-26",
+   "themen": [
+    "video"
+   ],
+   "titel": "🌙 Abendvideo: So wird morgen",
+   "text": "Max mit dem Wetter für morgen im Odenwald.",
+   "url": "./#heute",
+   "zeit": "2026-12-26T19:11:52+01:00"
+  },
+  {
+   "id": "video-2026-12-27",
+   "themen": [
+    "video"
+   ],
+   "titel": "🎬 Max ist da: Das Wetter für heute",
+   "text": "Das neue Morgenvideo für den ganzen Odenwald – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-27T07:16:42+01:00"
+  },
+  {
+   "id": "morgen-2026-12-27",
+   "themen": [
+    "morgen"
+   ],
+   "titel": "☀️ Guten Morgen, Odenwald!",
+   "text": "Heute 5 bis 7 Grad. Regen vormittags und nachmittags.",
+   "url": "./",
+   "zeit": "2026-12-27T07:16:42+01:00"
+  },
+  {
+   "id": "dwd-000.8ebd4ec8-e316-4bec-9bf8-edcf733e74c3",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Wetterwarnung: Windböen",
+   "text": "Gültig morgen 03:00 Uhr bis morgen 15:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2026-12-27T16:45:03+01:00"
+  },
+  {
+   "id": "abend-2026-12-27",
+   "themen": [
+    "video"
+   ],
+   "titel": "🌙 Abendvideo: So wird morgen",
+   "text": "Max mit dem Wetter für morgen im Odenwald.",
+   "url": "./#heute",
+   "zeit": "2026-12-27T19:11:45+01:00"
+  },
+  {
+   "id": "video-2026-12-28",
+   "themen": [
+    "video"
+   ],
+   "titel": "🎬 Max ist da: Das Wetter für heute",
+   "text": "Das neue Morgenvideo für den ganzen Odenwald – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-28T07:16:09+01:00"
+  },
+  {
+   "id": "morgen-2026-12-28",
+   "themen": [
+    "morgen"
+   ],
+   "titel": "☀️ Guten Morgen, Odenwald!",
+   "text": "Heute 4 bis 10 Grad. Regen vormittags und nachmittags und abends.",
+   "url": "./",
+   "zeit": "2026-12-28T07:16:09+01:00"
+  }
+ ]
+}

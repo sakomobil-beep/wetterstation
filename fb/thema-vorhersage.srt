@@ -1,0 +1,399 @@
+1
+00:00:00,400 --> 00:00:04,397
+Morgen in Bad König: 7 Grad, ab 14 Uhr Regen.
+
+2
+00:00:04,447 --> 00:00:07,814
+So eine Vorhersage lest ihr jeden Tag.
+
+3
+00:00:08,314 --> 00:00:13,340
+Aber hinter dieser einen Zeile steckt eine unglaubliche Reise: Wetterballons in 30
+
+4
+00:00:13,390 --> 00:00:18,416
+Kilometern Höhe, Satelliten im All und Supercomputer, die rund um die Uhr rechnen.
+
+5
+00:00:18,916 --> 00:00:22,803
+Und am Ende spielt sogar ein Schmetterling eine Rolle.
+
+6
+00:00:22,853 --> 00:00:26,230
+Wie kann man eigentlich in die Zukunft schauen?
+
+7
+00:00:26,280 --> 00:00:28,490
+Genau das zeige ich euch heute.
+
+8
+00:00:31,990 --> 00:00:36,378
+Hallo und herzlich willkommen zu einer neuen Folge von „Max erklärt“.
+
+9
+00:00:36,428 --> 00:00:40,172
+Heute schauen wir hinter die Kulissen der Wettervorhersage.
+
+10
+00:00:40,672 --> 00:00:44,504
+Eine Vorhersage entsteht in drei großen Schritten: Erst wird
+
+11
+00:00:44,554 --> 00:00:48,385
+gemessen, dann wird gerechnet, und am Ende wird ausgewertet.
+
+12
+00:00:48,435 --> 00:00:52,526
+Und bei uns kommt noch ein vierter Schritt dazu: Max lernt dazu.
+
+13
+00:00:53,026 --> 00:00:55,844
+Wer wissen will, wie das Wetter morgen wird,
+
+14
+00:00:55,894 --> 00:00:58,973
+muss zuerst ganz genau wissen, wie es jetzt ist.
+
+15
+00:00:59,023 --> 00:01:02,624
+Und zwar nicht nur bei uns, sondern auf der ganzen Welt.
+
+16
+00:01:03,124 --> 00:01:08,906
+Tausende Wetterstationen messen am Boden Temperatur, Luftdruck, Feuchte und Wind.
+
+17
+00:01:08,956 --> 00:01:12,578
+Auch unsere Station in Bad König misst laufend mit.
+
+18
+00:01:13,078 --> 00:01:15,908
+Aber Wetter passiert nicht nur am Boden.
+
+19
+00:01:15,958 --> 00:01:20,732
+Deshalb steigen an rund 1000 Orten weltweit jeden Tag Wetterballons
+
+20
+00:01:20,782 --> 00:01:24,908
+auf, in Deutschland an rund 20 Standorten, zweimal am Tag.
+
+21
+00:01:24,958 --> 00:01:29,660
+Sie messen bis in 20 bis 30 Kilometer Höhe, bis der Ballon platzt.
+
+22
+00:01:30,160 --> 00:01:35,600
+Dazu kommen Satelliten aus dem All, Messungen von Flugzeugen und Schiffen, und 18
+
+23
+00:01:35,650 --> 00:01:41,294
+Wetterradare in Deutschland, die Regen in einem Umkreis von 150 Kilometern erkennen.
+
+24
+00:01:41,794 --> 00:01:45,596
+Jetzt kommt der Trick: Die Atmosphäre wird in lauter kleine
+
+25
+00:01:45,646 --> 00:01:49,839
+Kästchen zerlegt, wie ein riesiges dreidimensionales Schachbrett.
+
+26
+00:01:49,889 --> 00:01:54,800
+Für jedes Kästchen rechnet der Computer Temperatur, Wind, Druck und Feuchte.
+
+27
+00:01:55,300 --> 00:01:58,156
+Je kleiner die Kästchen, desto genauer.
+
+28
+00:01:58,206 --> 00:02:03,819
+Das europäische Modell ECMWF rechnet weltweit mit Kästchen von 9 Kilometern.
+
+29
+00:02:03,869 --> 00:02:07,469
+Seht ihr, wie grob unser Odenwald damit aussieht?
+
+30
+00:02:07,519 --> 00:02:11,642
+Das ganze Mümlingtal verschwindet in ein, zwei Kästchen.
+
+31
+00:02:12,142 --> 00:02:15,646
+Das deutsche Modell ICON-D2 vom Deutschen Wetterdienst
+
+32
+00:02:15,696 --> 00:02:18,410
+rechnet dagegen mit nur rund 2 Kilometern.
+
+33
+00:02:18,460 --> 00:02:22,820
+Jetzt erkennt man das Tal, die Höhen und sogar einzelne Bergrücken.
+
+34
+00:02:23,320 --> 00:02:27,617
+Und dann geht es los: Mit den Gesetzen der Physik rechnet der Computer
+
+35
+00:02:27,667 --> 00:02:31,529
+aus, wie sich jedes Kästchen in den nächsten Minuten verändert.
+
+36
+00:02:31,579 --> 00:02:34,261
+Dann den nächsten Schritt, und den nächsten,
+
+37
+00:02:34,311 --> 00:02:37,118
+Stunde für Stunde, Tag für Tag in die Zukunft.
+
+38
+00:02:37,618 --> 00:02:40,064
+Das sind unvorstellbar viele Rechnungen.
+
+39
+00:02:40,114 --> 00:02:44,245
+Deshalb laufen die Wettermodelle auf Supercomputern, beim Deutschen
+
+40
+00:02:44,295 --> 00:02:48,800
+Wetterdienst in Offenbach und beim Europäischen Wetterzentrum in Bologna.
+
+41
+00:02:49,300 --> 00:02:52,289
+Das Modell ICON-D2 wird alle 3 Stunden neu
+
+42
+00:02:52,339 --> 00:02:55,689
+berechnet und schaut 48 Stunden in die Zukunft.
+
+43
+00:02:55,739 --> 00:02:59,090
+Jeder neue Lauf bekommt die neuesten Messwerte.
+
+44
+00:02:59,590 --> 00:03:02,658
+Ganz neu dabei ist die künstliche Intelligenz.
+
+45
+00:03:02,708 --> 00:03:07,471
+Das europäische KI-Modell AIFS hat aus Jahrzehnten Wetterdaten gelernt.
+
+46
+00:03:07,521 --> 00:03:11,063
+Es braucht laut ECMWF rund tausendmal weniger Energie
+
+47
+00:03:11,113 --> 00:03:14,588
+für eine Vorhersage, ist aber noch gröber aufgelöst.
+
+48
+00:03:15,088 --> 00:03:16,646
+Jetzt zum Schmetterling.
+
+49
+00:03:16,696 --> 00:03:19,193
+Das Wetter ist ein chaotisches System.
+
+50
+00:03:19,243 --> 00:03:23,012
+Schon winzige Messfehler wachsen mit jedem Rechenschritt,
+
+51
+00:03:23,062 --> 00:03:26,966
+bis nach einigen Tagen ganz andere Ergebnisse herauskommen.
+
+52
+00:03:27,466 --> 00:03:30,440
+Man sagt: Ein Flügelschlag eines Schmetterlings
+
+53
+00:03:30,490 --> 00:03:33,336
+kann irgendwann über einen Sturm entscheiden.
+
+54
+00:03:33,386 --> 00:03:37,904
+Das ist natürlich bildlich gemeint, aber es zeigt das Problem sehr gut.
+
+55
+00:03:38,404 --> 00:03:42,636
+Deshalb rechnen die Wetterdienste nicht nur eine Vorhersage,
+
+56
+00:03:42,686 --> 00:03:47,133
+sondern ganz viele, jeweils mit leicht veränderten Startwerten.
+
+57
+00:03:47,183 --> 00:03:50,131
+Beim europäischen Modell sind es 51 Läufe.
+
+58
+00:03:50,181 --> 00:03:52,058
+Das nennt man ein Ensemble.
+
+59
+00:03:52,558 --> 00:03:55,052
+Seht ihr, wie die Linien am Anfang eng
+
+60
+00:03:55,102 --> 00:03:58,132
+beieinander liegen und dann auseinanderlaufen?
+
+61
+00:03:58,182 --> 00:04:02,684
+Je weiter sie auseinandergehen, desto unsicherer ist die Vorhersage.
+
+62
+00:04:02,734 --> 00:04:05,764
+Genau deshalb konnte zehn Tage vor Heiligabend
+
+63
+00:04:05,814 --> 00:04:09,044
+noch niemand sagen, ob es weiße Weihnachten gibt.
+
+64
+00:04:09,544 --> 00:04:13,376
+Und wie kommt die Vorhersage jetzt zu uns nach Bad König?
+
+65
+00:04:13,426 --> 00:04:17,054
+Wir nehmen nicht nur ein Modell, sondern mischen vier.
+
+66
+00:04:17,554 --> 00:04:21,410
+ICON-D2 vom Deutschen Wetterdienst zählt am meisten, dann das
+
+67
+00:04:21,460 --> 00:04:25,701
+französische Modell AROME, dazu das europäische Modell und ICON-EU.
+
+68
+00:04:25,751 --> 00:04:28,582
+Wie stark jedes Modell zählt, hängt davon ab,
+
+69
+00:04:28,632 --> 00:04:31,592
+wie gut es in den letzten Wochen getroffen hat.
+
+70
+00:04:32,092 --> 00:04:37,176
+Daraus entstehen Stunde für Stunde die Werte für Bad König und die Odenwald-Orte.
+
+71
+00:04:37,226 --> 00:04:39,649
+Und daraus mache ich dann meine Videos,
+
+72
+00:04:39,699 --> 00:04:42,818
+die Website und die Push-Nachrichten bei Unwetter.
+
+73
+00:04:43,318 --> 00:04:47,348
+Jetzt kommt das Besondere: Jede Stunde vergleicht das System die
+
+74
+00:04:47,398 --> 00:04:51,620
+Vorhersage mit dem, was unsere Station in Bad König wirklich misst.
+
+75
+00:04:52,120 --> 00:04:56,947
+Und dabei ist etwas Spannendes herausgekommen: In klaren Nächten sind die
+
+76
+00:04:56,997 --> 00:05:02,092
+Modelle bei uns im Tal oft deutlich zu warm, im Schnitt um mehr als ein Grad.
+
+77
+00:05:02,142 --> 00:05:03,428
+Kennt ihr den Grund?
+
+78
+00:05:03,478 --> 00:05:06,902
+Genau, der Kaltluftsee aus unserem Mümlingtal-Video.
+
+79
+00:05:07,402 --> 00:05:10,306
+Das System hat das gelernt und korrigiert die
+
+80
+00:05:10,356 --> 00:05:13,655
+Werte je nach Wetterlage: klar, wolkig oder windig.
+
+81
+00:05:13,705 --> 00:05:18,776
+So wird die Vorhersage für Bad König genauer als jedes einzelne Modell allein.
+
+82
+00:05:19,276 --> 00:05:22,481
+Wie weit kann man also in die Zukunft schauen?
+
+83
+00:05:22,531 --> 00:05:27,434
+Für morgen und übermorgen sind die Vorhersagen heute sehr zuverlässig.
+
+84
+00:05:27,934 --> 00:05:31,828
+Für Tag 3 bis 5 stimmt meist die große Richtung, bei Details wie
+
+85
+00:05:31,878 --> 00:05:35,588
+der genauen Regenzeit kann es aber noch Überraschungen geben.
+
+86
+00:05:36,088 --> 00:05:39,362
+Ab etwa einer Woche sieht man nur noch einen Trend, also
+
+87
+00:05:39,412 --> 00:05:42,805
+ob es eher wärmer oder kälter, nasser oder trockener wird.
+
+88
+00:05:42,855 --> 00:05:45,358
+Und wer euch heute schon das Wetter in drei
+
+89
+00:05:45,408 --> 00:05:48,326
+Wochen genau verspricht, der kann es nicht wissen.
+
+90
+00:05:48,826 --> 00:05:52,132
+Fassen wir zusammen: Eine Wettervorhersage beginnt mit
+
+91
+00:05:52,182 --> 00:05:55,736
+Millionen Messungen am Boden, in der Luft und aus dem All.
+
+92
+00:05:56,236 --> 00:05:59,291
+Supercomputer zerlegen die Atmosphäre in Kästchen
+
+93
+00:05:59,341 --> 00:06:02,522
+und rechnen sie Schritt für Schritt in die Zukunft.
+
+94
+00:06:02,572 --> 00:06:06,261
+Weil das Wetter chaotisch ist, rechnet man viele Varianten,
+
+95
+00:06:06,311 --> 00:06:09,746
+und daraus erkennt man, wie sicher eine Vorhersage ist.
+
+96
+00:06:10,246 --> 00:06:14,768
+Und bei uns kommt noch dazu: Unsere Station in Bad König prüft jede Stunde
+
+97
+00:06:14,818 --> 00:06:19,340
+nach und hilft so, die Vorhersage für den Odenwald immer besser zu machen.
+
+98
+00:06:19,840 --> 00:06:25,216
+Wenn euch das Video gefallen hat, lasst gern ein Like da und abonniert den Kanal.
+
+99
+00:06:25,266 --> 00:06:30,844
+Und schreibt in die Kommentare: Welches Wetter-Thema soll ich als Nächstes erklären?
+
+100
+00:06:30,894 --> 00:06:35,198
+Danke fürs Zuschauen, und bis zum nächsten Mal bei „Max erklärt“!

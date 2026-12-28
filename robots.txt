@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /facebook.html
+Disallow: /fb/
+Disallow: /vorschau/
+Disallow: /test-
+
+Sitemap: https://wetter-badkoenig.de/sitemap.xml

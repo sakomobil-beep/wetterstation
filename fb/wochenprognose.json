@@ -1,0 +1,105 @@
+{
+ "erstellt": "2026-12-27T20:06+01:00",
+ "datum": "2026-12-27",
+ "probe": false,
+ "woche": [
+  "2026-12-28",
+  "2027-01-03"
+ ],
+ "satz": "Mild für Dezember! Zum Wochenstart wechselhaft, zur Wochenmitte nass. Am Wochenende wird es wohl nass und windig.",
+ "tage": [
+  {
+   "tag": "Montag",
+   "datum": "28.12.",
+   "stufe": 3,
+   "extra": [
+    "💧 2 l/m²",
+    "☀️ 1 Std.",
+    "💨 Böen bis 53"
+   ],
+   "ic": "🌧️",
+   "w": "Regen",
+   "hi": 10,
+   "lo": 3,
+   "nass": true
+  },
+  {
+   "tag": "Dienstag",
+   "datum": "29.12.",
+   "stufe": 3,
+   "extra": [
+    "☀️ 1 Std."
+   ],
+   "ic": "🌦️",
+   "w": "meist trocken",
+   "hi": 8,
+   "lo": 4,
+   "nass": false
+  },
+  {
+   "tag": "Mittwoch",
+   "datum": "30.12.",
+   "stufe": 2,
+   "extra": [
+    "💧 ca. 2 l/m²"
+   ],
+   "ic": "🌧️",
+   "w": "Regen",
+   "hi": 8,
+   "lo": 5,
+   "nass": true
+  },
+  {
+   "tag": "Donnerstag",
+   "datum": "31.12.",
+   "stufe": 2,
+   "extra": [
+    "💧 ca. 3 l/m²",
+    "☀️ 1 Std."
+   ],
+   "ic": "🌧️",
+   "w": "Regen",
+   "hi": 7,
+   "lo": 5,
+   "nass": true
+  },
+  {
+   "tag": "Freitag",
+   "datum": "1.1.",
+   "stufe": 1,
+   "extra": [],
+   "ic": "🌧️",
+   "w": "wechselhaft &amp; nass",
+   "spanne": "4–5°",
+   "nass": true,
+   "sturm": false
+  },
+  {
+   "tag": "Samstag",
+   "datum": "2.1.",
+   "stufe": 1,
+   "extra": [
+    "💨 stürmisch möglich"
+   ],
+   "ic": "🌧️",
+   "w": "wechselhaft &amp; nass",
+   "spanne": "4–9°",
+   "nass": true,
+   "sturm": true
+  },
+  {
+   "tag": "Sonntag",
+   "datum": "3.1.",
+   "stufe": 1,
+   "extra": [
+    "💨 stürmisch möglich"
+   ],
+   "ic": "🌧️",
+   "w": "wechselhaft &amp; nass",
+   "spanne": "3–8°",
+   "nass": true,
+   "sturm": true
+  }
+ ],
+ "text": "📅 Wetter-Prognose der Woche für den Odenwald (28.12.–3.1.)\n\n🧑‍💼 Max: „Mild für Dezember! Zum Wochenstart wechselhaft, zur Wochenmitte nass. Am Wochenende wird es wohl nass und windig.“\n\n🌧️ Montag: Regen, 10° / 3° · 💧 2 l/m² · ☀️ 1 Std. · 💨 Böen bis 53\n🌦️ Dienstag: meist trocken, 8° / 4° · ☀️ 1 Std.\n🌧️ Mittwoch: Regen, 8° / 5° · 💧 ca. 2 l/m²\n🌧️ Donnerstag: Regen, 7° / 5° · 💧 ca. 3 l/m² · ☀️ 1 Std.\n\n🔭 Tendenz (kann sich noch ändern):\n🌧️ Freitag: wechselhaft & nass, 4–5°\n🌧️ Samstag: wechselhaft & nass, 4–9° · 💨 stürmisch möglich\n🌧️ Sonntag: wechselhaft & nass, 3–8° · 💨 stürmisch möglich\n\nSicherheit: Montag/Dienstag gut, Mittwoch/Donnerstag mittel, ab Freitag nur eine grobe Tendenz.\nJeden Tag neu: Morgen- und Abendvideo mit Max 👉 https://wetter-badkoenig.de\n\n#Odenwald #BadKönig #Odenwaldkreis #Wetter #Wetterprognose #Wochenwetter"
+}
