@@ -1,21 +1,6 @@
 [
 {
 "d": "2026-12-18",
-"g": "dwd",
-"k": "Bevor es losgeht – vom Deutschen Wetterd"
-},
-{
-"d": "2026-12-18",
-"g": "ueberg_heute2",
-"k": "Was erwartet uns heute? "
-},
-{
-"d": "2026-12-18",
-"g": "tag",
-"k": "Heute bleibt es kühl: einzelne Schauer, "
-},
-{
-"d": "2026-12-18",
 "g": "schauerzeit",
 "k": "Schauer gibt es am ehesten am Nachmittag"
 },
@@ -1998,5 +1983,20 @@
 "d": "2026-12-29",
 "g": "folgen",
 "k": "Noch kein Follower? Ein Klick auf Folgen"
+},
+{
+"d": "2026-12-29",
+"g": "wissen_intro",
+"k": "Hallo zusammen, hier ist Max – Zeit für "
+},
+{
+"d": "2026-12-29",
+"g": "wissen_ende",
+"k": "Wieder was gelernt? Dann folgt uns für m"
+},
+{
+"d": "2026-12-29",
+"g": "wissen_thema",
+"k": "Heute klären wir: %s"
 }
 ]
