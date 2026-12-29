@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-29T09:13+01:00",
+ "stand": "2026-12-29T10:08+01:00",
  "datum": "2026-12-29",
  "stationen": 9,
  "waermster": {
@@ -30,10 +30,10 @@
    "boe": 8.5
   },
   "Höchst": {
-   "tmax": 7.8,
+   "tmax": 7.9,
    "tmin": 6.7,
    "regen": 0,
-   "boe": 3.5
+   "boe": 7.2
   },
   "Michelstadt": {
    "tmax": 7.7,
@@ -57,7 +57,7 @@
    "tmax": 7.1,
    "tmin": 6.6,
    "regen": 0,
-   "boe": 3.6
+   "boe": 5.4
   },
   "Brombachtal": {
    "tmax": 7.4,
