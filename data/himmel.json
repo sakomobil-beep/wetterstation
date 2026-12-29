@@ -1,6 +1,6 @@
 {
-"stand": "2026-12-29T00:08+01:00",
-"datum": "2026-12-29",
+"stand": "2026-12-30T00:08+01:00",
+"datum": "2026-12-30",
 "planeten": [
 {
 "name": "Venus",
@@ -11,10 +11,10 @@
 },
 {
 "name": "Mars",
-"ab": "00 Uhr",
+"ab": "23 Uhr",
 "richtung": "Osten",
 "hell": -0.1,
-"abends": false
+"abends": true
 },
 {
 "name": "Jupiter",
