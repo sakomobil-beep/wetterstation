@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-29T06:08+01:00",
+ "stand": "2026-12-29T08:08+01:00",
  "datum": "2026-12-29",
  "stationen": 9,
  "waermster": {
@@ -37,13 +37,13 @@
   },
   "Michelstadt": {
    "tmax": 7.7,
-   "tmin": 7.2,
+   "tmin": 6.9,
    "regen": 0,
    "boe": 12.9
   },
   "Mossautal": {
    "tmax": 6.6,
-   "tmin": 6.2,
+   "tmin": 5.9,
    "regen": 0,
    "boe": 21.2
   },
@@ -61,7 +61,7 @@
   },
   "Brombachtal": {
    "tmax": 7.4,
-   "tmin": 6.6,
+   "tmin": 6.3,
    "regen": 0,
    "boe": 20.2
   },
