@@ -1,56 +1,6 @@
 [
 {
 "d": "2026-12-18",
-"g": "schauerzeit",
-"k": "Schauer gibt es am ehesten am Nachmittag"
-},
-{
-"d": "2026-12-18",
-"g": "alltag",
-"k": "Für den Fall der Fälle: Schirm mitnehmen"
-},
-{
-"d": "2026-12-18",
-"g": "verlauf",
-"k": "Am Morgen sind es %s Grad, mittags %s, a"
-},
-{
-"d": "2026-12-18",
-"g": "gestern_kaelter",
-"k": "Im Vergleich zu gestern wird es heute ru"
-},
-{
-"d": "2026-12-18",
-"g": "ueberg_tipp",
-"k": "Noch was für eure Freizeit: "
-},
-{
-"d": "2026-12-18",
-"g": "tag",
-"k": "Am Samstag bekommen wir Regen – und um d"
-},
-{
-"d": "2026-12-18",
-"g": "alltag",
-"k": "Den Regenschirm also besser griffbereit "
-},
-{
-"d": "2026-12-18",
-"g": "mw_ruhig",
-"k": "Den Blick auf morgen gibt’s heute Abend "
-},
-{
-"d": "2026-12-18",
-"g": "frage",
-"k": "Was habt ihr am Wochenende vor? Schreibt"
-},
-{
-"d": "2026-12-18",
-"g": "folgen",
-"k": "Bevor’s ins Wochenende geht: Folgt uns, "
-},
-{
-"d": "2026-12-18",
 "g": "bdkng_morgen",
 "k": "Was heute sonst in Bad König los ist, le"
 },
@@ -1998,5 +1948,55 @@
 "d": "2026-12-29",
 "g": "wissen_thema",
 "k": "Heute klären wir: %s"
+},
+{
+"d": "2026-12-29",
+"g": "abend_gruss",
+"k": "Guten Abend aus dem Studio in Bad König!"
+},
+{
+"d": "2026-12-29",
+"g": "nacht_temp",
+"k": "In den Tälern kühlt es ab auf 5 bis 6 Gr"
+},
+{
+"d": "2026-12-29",
+"g": "abend_ueberg_nacht",
+"k": "Und was bringt die Nacht? "
+},
+{
+"d": "2026-12-29",
+"g": "abend_ueberg_morgen",
+"k": "Was bringt der nächste Tag? "
+},
+{
+"d": "2026-12-29",
+"g": "tag",
+"k": "Morgen: Regen, und das Thermometer klett"
+},
+{
+"d": "2026-12-29",
+"g": "tendenz_gleich",
+"k": "Und am Donnerstag? Da bleibt es ähnlich."
+},
+{
+"d": "2026-12-29",
+"g": "folgen_abend",
+"k": "Noch kein Follower? Ein Klick auf Folgen"
+},
+{
+"d": "2026-12-29",
+"g": "abend_ende",
+"k": "Und damit Feierabend hier im Studio."
+},
+{
+"d": "2026-12-29",
+"g": "abend_gute_nacht",
+"k": "Macht’s gut und gute Nacht – wir sehen u"
+},
+{
+"d": "2026-12-29",
+"g": "abend_live",
+"k": "Alle Live-Werte gibt es auf wetter-badko"
 }
 ]
