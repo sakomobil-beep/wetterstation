@@ -1,107 +1,117 @@
 {
 "nachtbilanz": {
-"datum": "2026-12-28",
+"datum": "2026-12-29",
 "orte": [
 {
 "ort": "Breuberg",
-"gesagt": 3,
-"gemessen": 1.7,
-"abw": -1.3,
-"live": 1.6,
-"check": 0.5,
-"kls": 2.7
+"gesagt": 4,
+"gemessen": 7.6,
+"abw": 3.6,
+"live": 5.6,
+"check": 5.6,
+"kls": 3.7
 },
 {
 "ort": "Höchst",
-"gesagt": 4,
-"gemessen": 2.0,
-"abw": -2.0,
-"live": 2.2,
-"check": 0.9,
-"kls": 3.7
+"gesagt": 5,
+"gemessen": 6.7,
+"abw": 1.7,
+"live": 5.0,
+"check": 5.0,
+"kls": 4.7
 },
 {
 "ort": "Bad König",
-"gesagt": 3,
-"gemessen": 2.6,
-"abw": -0.4,
-"live": 3.0,
-"check": 3.0,
-"kls": 2.7
+"gesagt": 5,
+"gemessen": 7.3,
+"abw": 2.3,
+"live": 5.0,
+"check": 5.0,
+"kls": 4.7
 },
 {
 "ort": "Michelstadt",
-"gesagt": 4,
-"gemessen": 2.7,
-"abw": -1.3,
-"live": 2.3,
-"check": -0.2,
-"kls": 3.7
+"gesagt": 5,
+"gemessen": 6.9,
+"abw": 1.9,
+"live": 5.0,
+"check": 5.0,
+"kls": 4.7
 },
 {
 "ort": "Brombachtal",
-"gesagt": 3,
-"gemessen": 1.0,
-"abw": -2.0,
-"live": 0.5,
-"check": -1.0,
-"kls": 2.7
+"gesagt": 4,
+"gemessen": 6.3,
+"abw": 2.3,
+"live": 5.2,
+"check": 5.2,
+"kls": 3.7
 },
 {
 "ort": "Reichelsheim",
-"gesagt": 3,
-"gemessen": 3.3,
-"abw": 0.3,
-"live": 3.0,
-"check": 3.0,
-"kls": 2.7
+"gesagt": 4,
+"gemessen": 6.6,
+"abw": 2.6,
+"live": 4.0,
+"check": 4.0,
+"kls": 3.7
 },
 {
 "ort": "Oberzent",
-"gesagt": 3,
-"gemessen": 2.3,
-"abw": -0.7,
-"live": 1.6,
-"check": 1.6
+"gesagt": 4,
+"gemessen": 5.1,
+"abw": 1.1,
+"live": 4.0,
+"check": 4.0
 },
 {
 "ort": "Mossautal",
-"gesagt": 3,
-"gemessen": 1.9,
-"abw": -1.1,
-"live": 2.0,
-"check": 2.0
+"gesagt": 4,
+"gemessen": 5.9,
+"abw": 1.9,
+"live": 4.0,
+"check": 4.0
 },
 {
 "ort": "Lützelbach",
-"gesagt": 4,
-"gemessen": 0.3,
-"abw": -3.7,
-"live": 0.6,
-"check": -0.5,
-"kls": 3.7
+"gesagt": 5,
+"gemessen": 6.3,
+"abw": 1.3,
+"live": 5.0,
+"check": 5.0,
+"kls": 4.7
 }
 ],
 "varianten": [
 {
 "name": "Gepostet (nur Modelle)",
-"fehler": 1.42
+"fehler": 2.08
 },
 {
 "name": "+ Live-Abgleich",
-"fehler": 0.33
+"fehler": 1.77
 },
 {
 "name": "+ Live + Nacht-Check",
-"fehler": 1.06
+"fehler": 1.77
 },
 {
 "name": "+ Kaltluftsee-Anteil",
-"fehler": 1.26
+"fehler": 2.31
 }
 ]
 },
 "meldungen": [
+{
+"z": "2026-12-29T07:45+01:00",
+"text": "Nachtbilanz: beste Variante „+ Live-Abgleich“ (1.8 Grad)",
+"status": "hinweis"
+},
+{
+"z": "2026-12-29T07:45+01:00",
+"text": "Nachtbilanz: 4 Orte 2 Grad oder mehr daneben",
+"status": "hinweis"
+},
 {
 "z": "2026-12-28T07:46+01:00",
 "text": "Nachtbilanz: beste Variante „+ Live-Abgleich“ (0.3 Grad)",
@@ -290,16 +300,6 @@
 {
 "z": "2026-12-18T19:42+01:00",
 "text": "KI-Textprüfung Abendvideo: Der Text sagt, in den Tälern sinken die Werte auf 0 bis 1 °C, aber die Daten zeigen einen Tmin von 3 °C (Tmax 7 °C).; Der Text behauptet, stellenweise geht es bis an den Gefrierpunkt, jedoch liegen alle gemessenen Tmin‑Werte über 0 °C.",
-"status": "hinweis"
-},
-{
-"z": "2026-12-18T08:12+01:00",
-"text": "KI-Textprüfung Morgenvideo: Der Text nennt ein Regenrisiko von bis zu 49 % am Nachmittag, die Daten zeigen jedoch maximal 20 % (rp_nm = 20) – das ist ein Widerspruch.; Der Text sagt, es gebe nachmittags Schauer bei 7 °C, aber die Messwerte für den Nachmittag (16 Uhr) zeigen 5,1 °C und kein Regenrisiko (rp = 0).",
-"status": "hinweis"
-},
-{
-"z": "2026-12-17T20:42+01:00",
-"text": "KI-Textprüfung Abendpost: Der Text behauptet, der Nachmittag sei trocken, aber das Regenrisiko am Nachmittag beträgt 30 % (rp_ab = 30), was nicht als trocken gilt (<30 %).; Der Text spricht von \"stellenweise leichtem Frost\" in der heutigen Nacht, doch das Feld frost_min ist 0, was keinen Frost anzeigt.",
 "status": "hinweis"
 }
 ],
@@ -494,7 +494,7 @@
 },
 {
 "z": "2026-12-29T07:42+01:00",
-"s": "ok"
+"s": "hinweis"
 }
 ],
 "texte": {},
@@ -513,5 +513,5 @@
 "Odenwald-Orte": 2
 },
 "offen": [],
-"stand": "2026-12-29T07:42+01:00"
+"stand": "2026-12-29T07:45+01:00"
 }
