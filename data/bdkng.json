@@ -1,7 +1,13 @@
 {
- "stand": "2026-12-29T11:01",
+ "stand": "2026-12-29T11:31",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "Power Aqua-Fitness in der Odenwald Therme ab 14. Januar",
+   "url": "https://bdkng.de/termine.html#hand-2026-12-29-296873358",
+   "zeit": "2026-12-29T11:08",
+   "rubrik": "termine"
+  },
   {
    "titel": "B45: Höchst im Odenwald Michelstadt bei Bad König - Zell",
    "url": "https://bdkng.de/verkehr.html#verkehr-live-522293476",
@@ -85,12 +91,6 @@
    "url": "https://bdkng.de/termine.html#hk-2026-12-25-858186721",
    "zeit": "2026-12-25T18:17",
    "rubrik": "termine"
-  },
-  {
-   "titel": "Restaurant Poseidon: Öffnungszeiten an Weihnachten und Silvester",
-   "url": "https://bdkng.de/genuss.html#hk-2026-12-25-poseidon-feiertage",
-   "zeit": "2026-12-25T10:52",
-   "rubrik": "genuss"
   }
  ]
 }
