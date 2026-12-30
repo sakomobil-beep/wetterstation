@@ -1,6 +1,6 @@
 {
-"stand": "2026-12-30T00:08+01:00",
-"datum": "2026-12-30",
+"stand": "2026-12-31T00:08+01:00",
+"datum": "2026-12-31",
 "planeten": [
 {
 "name": "Venus",
@@ -20,7 +20,7 @@
 "name": "Jupiter",
 "ab": "22 Uhr",
 "richtung": "Osten",
-"hell": -2.2,
+"hell": -2.3,
 "abends": true
 },
 {
