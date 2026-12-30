@@ -1,16 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "morgen-2026-12-23",
-   "themen": [
-    "morgen"
-   ],
-   "titel": "☀️ Guten Morgen, Odenwald!",
-   "text": "Heute 2 bis 7 Grad. Schauer vormittags und nachmittags und abends.",
-   "url": "./",
-   "zeit": "2026-12-23T07:17:41+01:00"
-  },
-  {
    "id": "dwd-000.23f21d5c-be0d-479e-80a0-21e01e2a2551",
    "themen": [
     "warn"
@@ -299,6 +289,16 @@
    "text": "Heute 6 bis 8 Grad. Schauer vormittags und nachmittags und abends.",
    "url": "./",
    "zeit": "2026-12-30T07:13:18+01:00"
+  },
+  {
+   "id": "wissen-2026-12-30",
+   "themen": [
+    "video"
+   ],
+   "titel": "💡 Neue Folge Wetterwissen",
+   "text": "Max erklärt das Wetter – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-30T15:04:40+01:00"
   }
  ]
 }
