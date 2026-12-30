@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-30T06:08+01:00",
+ "stand": "2026-12-30T08:08+01:00",
  "datum": "2026-12-30",
  "stationen": 9,
  "waermster": {
@@ -33,13 +33,13 @@
    "tmax": 7.6,
    "tmin": 6.8,
    "regen": 0,
-   "boe": 11.1
+   "boe": 16.6
   },
   "Michelstadt": {
    "tmax": 6.8,
    "tmin": 6.1,
    "regen": 0,
-   "boe": 8.9
+   "boe": 10.8
   },
   "Mossautal": {
    "tmax": 5.9,
@@ -75,7 +75,7 @@
    "tmax": 7.4,
    "tmin": 6.7,
    "regen": 0,
-   "boe": 6.1
+   "boe": 6.8
   }
  }
 }
