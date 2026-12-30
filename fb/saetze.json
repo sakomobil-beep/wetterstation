@@ -1,20 +1,5 @@
 [
 {
-"d": "2026-12-18",
-"g": "bdkng_morgen",
-"k": "Was heute sonst in Bad König los ist, le"
-},
-{
-"d": "2026-12-19",
-"g": "dwd",
-"k": "Wichtig zuerst: Der Deutsche Wetterdiens"
-},
-{
-"d": "2026-12-19",
-"g": "ueberg_heute2",
-"k": "Kommen wir zum Wetter für heute. "
-},
-{
 "d": "2026-12-19",
 "g": "tag",
 "k": "Heute wird es nass. Die Temperatur: rund"
@@ -1998,5 +1983,20 @@
 "d": "2026-12-30",
 "g": "folgen",
 "k": "Kennt ihr jemanden im Odenwald, der imme"
+},
+{
+"d": "2026-12-30",
+"g": "wissen_intro",
+"k": "Hallo Odenwald! Hier ist euer Max mit ei"
+},
+{
+"d": "2026-12-30",
+"g": "wissen_ende",
+"k": "Wieder was gelernt? Dann folgt uns für m"
+},
+{
+"d": "2026-12-30",
+"g": "wissen_thema",
+"k": "Heute klären wir: %s"
 }
 ]
