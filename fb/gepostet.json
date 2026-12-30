@@ -17,8 +17,8 @@
  "fb_mittagstory_zeit": "2026-12-30T12:05+01:00",
  "fb_abendstory": "2026-12-29",
  "fb_abendstory_zeit": "2026-12-29T19:11+01:00",
- "wissen": "2026-12-29",
- "wissen_zeit": "2026-12-29T15:03+01:00",
+ "wissen": "2026-12-30",
+ "wissen_zeit": "2026-12-30T15:04+01:00",
  "warn2_story": "2026-12-07T13:20+01:00",
  "warn2_story_zeit": "2026-12-07T13:22+01:00",
  "fb_warn2_story": "2026-12-07T13:20+01:00",
@@ -85,6 +85,14 @@
  "th_wochenprognose": "2026-12-13",
  "th_wochenprognose_zeit": "2026-12-13T20:31+01:00",
  "youtube": [
+  {
+   "art": "wissen",
+   "zeit": "2026-12-30T15:04+01:00",
+   "titel": "Wetterwissen mit Max – Folge 34: Schauer oder Regen?",
+   "id": "UtM3gJSeYRw",
+   "ok": true,
+   "fehler": null
+  },
   {
    "art": "video",
    "zeit": "2026-12-30T07:11+01:00",
@@ -394,14 +402,6 @@
    "zeit": "2026-12-16T20:02+01:00",
    "titel": "Wetter für morgen (Donnerstag, 17.12.) – Bad König & Odenwald | Max am Abend",
    "id": "rNqHqhPRljM",
-   "ok": true,
-   "fehler": null
-  },
-  {
-   "art": "abend",
-   "zeit": "2026-12-16T19:11+01:00",
-   "titel": "Wetter für morgen (Donnerstag, 17.12.) – Bad König & Odenwald | Max am Abend",
-   "id": "sgk6X3mVfZI",
    "ok": true,
    "fehler": null
   }
