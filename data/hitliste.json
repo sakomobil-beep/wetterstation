@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-31T12:51+01:00",
+ "stand": "2026-12-31T13:08+01:00",
  "datum": "2026-12-31",
  "stationen": 9,
  "waermster": {
@@ -43,7 +43,7 @@
   },
   "Mossautal": {
    "tmax": 7.3,
-   "tmin": 5.3,
+   "tmin": 5.1,
    "regen": 3.8,
    "boe": 35.6
   },
@@ -63,7 +63,7 @@
    "tmax": 7.9,
    "tmin": 4.8,
    "regen": 3.0,
-   "boe": 24.1
+   "boe": 28.1
   },
   "Lützelbach": {
    "tmax": 7.5,
