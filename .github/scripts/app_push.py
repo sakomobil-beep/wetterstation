@@ -64,7 +64,7 @@ def hochladen():
     if subprocess.run(['git', 'diff', '--cached', '--quiet'], cwd=ROOT).returncode == 0: return
     subprocess.run(['git', 'commit', '-q', '-m', 'App-Push ' + dt.datetime.now(TZ).strftime('%d.%m. %H:%M')], cwd=ROOT)
     for i in range(6):
-        if subprocess.run('git pull --rebase -X theirs -q && git push -q', shell=True, cwd=ROOT).returncode == 0: return
+        if subprocess.run('git pull --rebase --autostash -X theirs -q && git push -q', shell=True, cwd=ROOT).returncode == 0: return
         subprocess.run(['git', 'rebase', '--abort'], cwd=ROOT); time.sleep(5 * (i + 1))
 
 

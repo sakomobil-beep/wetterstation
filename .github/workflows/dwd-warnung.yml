@@ -53,13 +53,14 @@ jobs:
       - name: Speichern (Bilder)
         run: |
           git config user.name "wetter-bot"; git config user.email "actions@users.noreply.github.com"
-          git add -A fb; git diff --cached --quiet && exit 0
+          git add -A fb app;   # 31.12.2026: app/push.json mitspeichern (blockierte sonst das Speichern → Doppelpost)
+          git diff --cached --quiet && exit 0
           git commit -q -m "DWD-Warnung $(TZ=Europe/Berlin date +'%d.%m.%Y %H:%M')"
-          for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null || true; sleep $((i*4)); done
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase --autostash -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null || true; sleep $((i*4)); done
       - name: Story posten (zuerst)
         run: |
           if [ -z "$FB_PAGE_TOKEN" ]; then echo "Kein Auto-Posting eingerichtet."; exit 0; fi
-          git pull --rebase -X theirs -q || true
+          git pull --rebase --autostash -X theirs -q || true
           python .github/scripts/fb_senden.py uw3story || echo "Unwetter-Story nicht gepostet"
           python .github/scripts/fb_senden.py warnstory || echo "Warn-Story nicht gepostet"
           python .github/scripts/fb_senden.py pegelstory || echo "Hochwasser-Info nicht gepostet"
@@ -85,12 +86,12 @@ jobs:
           fi
           git add -A fb; git diff --cached --quiet && exit 0
           git commit -q -m "Unwetter-Special $(TZ=Europe/Berlin date +'%d.%m.%Y %H:%M')"
-          for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null || true; sleep $((i*4)); done
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase --autostash -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null || true; sleep $((i*4)); done
       - name: Special-Video posten
         if: steps.uw.outputs.neu == '1'
         run: |
           if [ -z "$FB_PAGE_TOKEN" ]; then exit 0; fi
-          git pull --rebase -X theirs -q || true
+          git pull --rebase --autostash -X theirs -q || true
           python .github/scripts/fb_senden.py special || echo "Unwetter-Special nicht gepostet"
           bash .github/scripts/merk_speichern.sh
       - name: Glätte-Karte + Hitliste berechnen (stündlich rund um die Uhr; gepostet wird nur von Hand im Control Center)
@@ -104,7 +105,7 @@ jobs:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
           if python .github/scripts/sperrzeit.py; then echo "Postzeit – Glätte-Karte rechnet im nächsten Lauf."; exit 0; fi
-          git pull --rebase -X theirs -q || true
+          git pull --rebase --autostash -X theirs -q || true
           python .github/scripts/dwd_schnee.py || echo "DWD-Schneehöhen nicht abrufbar."   # 04.12.2026: Schneehöhen der DWD-Stationen im Odenwald
           python .github/scripts/glaette_karte.py || { echo "Glätte-Karte: Daten nicht abrufbar – nächster Lauf versucht es erneut."; exit 0; }
           python .github/scripts/selbstpost_hinweis.py || echo "Selbst-Post-Hinweis nicht möglich."
@@ -116,7 +117,7 @@ jobs:
           git add data/glaette-karte.json data/hitliste.json fb/glaette.jpg fb/glaette-story.jpg fb/glaette.json $(ls data/selbstpost-push.json 2>/dev/null) $(ls data/odenwald-ist.json 2>/dev/null) $(ls data/odenwald-stunden.json 2>/dev/null) $(ls data/schnee.json 2>/dev/null) $(ls data/pollen.json 2>/dev/null) $(ls data/himmel.json 2>/dev/null) 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -q -m "Glätte-Karte $(TZ=Europe/Berlin date +'%d.%m.%Y %H:%M')"
-            for i in 1 2 3 4 5 6; do git pull --rebase -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null || true; sleep $((i*4)); done
+            for i in 1 2 3 4 5 6; do git pull --rebase --autostash -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null || true; sleep $((i*4)); done
           fi
       - name: App-Push (Odenwald-Wetter mit Max)
         if: always()
