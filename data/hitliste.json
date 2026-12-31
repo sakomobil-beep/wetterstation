@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-31T08:08+01:00",
+ "stand": "2026-12-31T09:08+01:00",
  "datum": "2026-12-31",
  "stationen": 9,
  "waermster": {
@@ -43,13 +43,13 @@
   },
   "Mossautal": {
    "tmax": 7.3,
-   "tmin": 5.4,
+   "tmin": 5.3,
    "regen": 3.6,
    "boe": 30.9
   },
   "Oberzent": {
    "tmax": 5.5,
-   "tmin": 4.6,
+   "tmin": 4.3,
    "regen": 2.8,
    "boe": 36.7
   },
