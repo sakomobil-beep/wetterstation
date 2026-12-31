@@ -1,5 +1,16 @@
 [
  {
+  "datum": "2026-12-31",
+  "datei": "2026-12-31.mp4",
+  "art": "morgen",
+  "erstellt": "2026-12-31T06:09+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Windböen für Bad König, Brombachtal, Erbach, Fränkisch-Crumbach, Lützelbach, Michelstadt, Mossautal, Oberzent, Reichelsheim"
+  ],
+  "dauer": 170.5
+ },
+ {
   "datum": "2026-12-30",
   "datei": "2026-12-30-abend.mp4",
   "art": "abend",
@@ -112,25 +123,5 @@
   "special": false,
   "warn": [],
   "dauer": 144.1
- },
- {
-  "datum": "2026-12-24",
-  "datei": "2026-12-24-abend.mp4",
-  "art": "abend",
-  "erstellt": "2026-12-24T18:07+00:00",
-  "special": false,
-  "warn": [],
-  "dauer": 90.0
- },
- {
-  "datum": "2026-12-24",
-  "datei": "2026-12-24.mp4",
-  "art": "morgen",
-  "erstellt": "2026-12-24T06:10+00:00",
-  "special": false,
-  "warn": [
-   "Amtliche Warnung vor Windböen"
-  ],
-  "dauer": 161.2
  }
 ]
