@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-01T00:11+01:00",
+ "stand": "2027-01-01T00:21+01:00",
  "nacht": {
   "von": "2026-12-31T18:00",
   "bis": "2027-01-01T10:00",
@@ -25,7 +25,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.5,
+   "tmin": 2.6,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -81,7 +81,7 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 55,
-   "tmin": 1.1,
+   "tmin": 1.2,
    "arten": {
     "keine": 45,
     "reif": 0,
