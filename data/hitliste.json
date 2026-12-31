@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-31T18:08+01:00",
+ "stand": "2026-12-31T19:45+01:00",
  "datum": "2026-12-31",
  "stationen": 9,
  "waermster": {
@@ -12,7 +12,7 @@
  },
  "nassester": {
   "ort": "Mossautal",
-  "wert": 3.8
+  "wert": 4.3
  },
  "windigster": {
   "ort": "Mossautal",
@@ -25,7 +25,7 @@
  "orte": {
   "Breuberg": {
    "tmax": 8.7,
-   "tmin": 5.5,
+   "tmin": 5.4,
    "regen": 1.0,
    "boe": 14.3
   },
@@ -44,7 +44,7 @@
   "Mossautal": {
    "tmax": 7.3,
    "tmin": 3.9,
-   "regen": 3.8,
+   "regen": 4.3,
    "boe": 39.3
   },
   "Oberzent": {
@@ -55,7 +55,7 @@
   },
   "Reichelsheim": {
    "tmax": 7.3,
-   "tmin": 4.8,
+   "tmin": 4.7,
    "regen": 2.0,
    "boe": 35
   },
@@ -67,7 +67,7 @@
   },
   "Lützelbach": {
    "tmax": 7.5,
-   "tmin": 4.9,
+   "tmin": 4.7,
    "regen": 1.7,
    "boe": 17.3
   },
