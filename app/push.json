@@ -1,16 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "morgen-2026-12-24",
-   "themen": [
-    "morgen"
-   ],
-   "titel": "☀️ Guten Morgen, Odenwald!",
-   "text": "Heute 6 bis 8 Grad. Regen vormittags und nachmittags und abends.",
-   "url": "./",
-   "zeit": "2026-12-24T07:17:21+01:00"
-  },
-  {
    "id": "dwd-000.14888a6b-6b39-4f8b-b7c4-08067a5e09c9",
    "themen": [
     "warn"
@@ -299,6 +289,16 @@
    "text": "Heute 6 bis 7 Grad. Regen vormittags und nachmittags und abends.",
    "url": "./",
    "zeit": "2026-12-31T07:14:54+01:00"
+  },
+  {
+   "id": "wissen-2026-12-31",
+   "themen": [
+    "video"
+   ],
+   "titel": "💡 Neue Folge Wetterwissen",
+   "text": "Max erklärt das Wetter – jetzt ansehen!",
+   "url": "./#heute",
+   "zeit": "2026-12-31T15:04:45+01:00"
   }
  ]
 }
