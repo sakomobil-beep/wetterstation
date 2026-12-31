@@ -1,39 +1,39 @@
 {
 "nachtbilanz": {
-"datum": "2026-12-30",
+"datum": "2026-12-31",
 "orte": [
 {
 "ort": "Breuberg",
 "gesagt": 5,
-"gemessen": 7.0,
-"abw": 2.0,
-"live": 6.8,
-"check": 6.8,
+"gemessen": 6.0,
+"abw": 1.0,
+"live": 6.7,
+"check": 6.7,
 "kls": 4.7
 },
 {
 "ort": "Höchst",
 "gesagt": 5,
-"gemessen": 6.8,
-"abw": 1.8,
-"live": 6.5,
-"check": 6.5,
+"gemessen": 4.2,
+"abw": -0.8,
+"live": 5.0,
+"check": 5.0,
 "kls": 4.7
 },
 {
 "ort": "Bad König",
-"gesagt": 6,
-"gemessen": 6.7,
-"abw": 0.7,
-"live": 7.3,
-"check": 7.3,
-"kls": 5.7
+"gesagt": 5,
+"gemessen": 4.9,
+"abw": -0.1,
+"live": 5.0,
+"check": 5.0,
+"kls": 4.7
 },
 {
 "ort": "Michelstadt",
 "gesagt": 6,
-"gemessen": 6.1,
-"abw": 0.1,
+"gemessen": 5.7,
+"abw": -0.3,
 "live": 6.0,
 "check": 6.0,
 "kls": 5.7
@@ -41,42 +41,42 @@
 {
 "ort": "Brombachtal",
 "gesagt": 5,
-"gemessen": 6.0,
-"abw": 1.0,
-"live": 6.4,
-"check": 6.4,
+"gemessen": 4.8,
+"abw": -0.2,
+"live": 5.0,
+"check": 5.0,
 "kls": 4.7
 },
 {
 "ort": "Reichelsheim",
 "gesagt": 5,
-"gemessen": 6.1,
-"abw": 1.1,
-"live": 6.2,
-"check": 6.2,
+"gemessen": 5.3,
+"abw": 0.3,
+"live": 5.0,
+"check": 5.0,
 "kls": 4.7
 },
 {
 "ort": "Oberzent",
-"gesagt": 4,
-"gemessen": 4.0,
-"abw": 0.0,
-"live": 4.0,
-"check": 4.0
+"gesagt": 5,
+"gemessen": 4.6,
+"abw": -0.4,
+"live": 5.0,
+"check": 5.0
 },
 {
 "ort": "Mossautal",
 "gesagt": 4,
-"gemessen": 5.2,
-"abw": 1.2,
-"live": 5.3,
-"check": 5.3
+"gemessen": 5.4,
+"abw": 1.4,
+"live": 4.0,
+"check": 4.0
 },
 {
 "ort": "Lützelbach",
 "gesagt": 6,
-"gemessen": 6.3,
-"abw": 0.3,
+"gemessen": 5.2,
+"abw": -0.8,
 "live": 6.0,
 "check": 6.0,
 "kls": 5.7
@@ -85,23 +85,28 @@
 "varianten": [
 {
 "name": "Gepostet (nur Modelle)",
-"fehler": 0.91
+"fehler": 0.59
 },
 {
 "name": "+ Live-Abgleich",
-"fehler": 0.23
+"fehler": 0.56
 },
 {
 "name": "+ Live + Nacht-Check",
-"fehler": 0.23
+"fehler": 0.56
 },
 {
 "name": "+ Kaltluftsee-Anteil",
-"fehler": 1.14
+"fehler": 0.56
 }
 ]
 },
 "meldungen": [
+{
+"z": "2026-12-31T07:45+01:00",
+"text": "Nachtbilanz: beste Variante „+ Live-Abgleich“ (0.6 Grad)",
+"status": "hinweis"
+},
 {
 "z": "2026-12-30T07:45+01:00",
 "text": "Nachtbilanz: beste Variante „+ Live-Abgleich“ (0.2 Grad)",
@@ -295,11 +300,6 @@
 {
 "z": "2026-12-18T21:12+01:00",
 "text": "Ablauf „Vorhersage lernen“ (20:59 Uhr) ist fehlgeschlagen.",
-"status": "offen"
-},
-{
-"z": "2026-12-18T21:12+01:00",
-"text": "Ablauf „Widget-Daten“ (21:00 Uhr) ist fehlgeschlagen.",
 "status": "offen"
 }
 ],
@@ -513,5 +513,5 @@
 "Odenwald-Orte": 3
 },
 "offen": [],
-"stand": "2026-12-31T07:42+01:00"
+"stand": "2026-12-31T07:45+01:00"
 }
