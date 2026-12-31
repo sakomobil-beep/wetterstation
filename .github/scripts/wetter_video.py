@@ -2062,7 +2062,17 @@ def bg_studio(seed):
         try:
             import studio_weihnacht; im = studio_weihnacht.hintergrund(im)
         except Exception as e: print('Studio-Weihnachtsdeko nicht gezeichnet:', e)
+    elif studio_gemuetlich_an():   # 31.12.2026 (Kingman): Lampe, Pflanze, Schlossplatz-Bild
+        try:
+            import studio_gemuetlich; im = studio_gemuetlich.hintergrund(im)
+        except Exception as e: print('Gemütliches Studio nicht gezeichnet:', e)
     return im
+
+
+def studio_gemuetlich_an():
+    """Gemütliches Abendstudio außerhalb der Weihnachtsdeko – ab 1.1.2027 (Probevideos schon vorher)."""
+    import datetime as _d
+    return not WEIHNACHT[0] and (_d.date.today() >= _d.date(2027, 1, 1) or os.environ.get('PROBE') == '1')
 
 
 GETRAENK = ['kaffee']
@@ -2135,6 +2145,10 @@ def studio_desk_overlay():
         try:
             import studio_weihnacht; studio_weihnacht.tisch(im, top, ADVENT_KERZEN[0], flamme=not FLACKERN.get('studio')); dr = ImageDraw.Draw(im); deko = True
         except Exception as e: print('Adventskranz nicht gezeichnet:', e)
+    if not deko and studio_gemuetlich_an():   # 31.12.2026: Laptop und Kerze im Glas statt Notizzettel
+        try:
+            import studio_gemuetlich; studio_gemuetlich.tisch(im, top); dr = ImageDraw.Draw(im); deko = True
+        except Exception as e: print('Gemütlicher Tisch nicht gezeichnet:', e)
     if not deko: dr.rounded_rectangle([560, top + 4, 690, top + 24], radius=4, fill=(235, 235, 240, 255), outline=(25, 30, 40, 255), width=3)    # Notizen
     dr.text((W / 2, top + 150), 'ODENWALD-WETTER', font=F(34), fill=(215, 180, 130, 255), anchor='mm')
     return im
