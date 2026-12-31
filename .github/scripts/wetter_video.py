@@ -1164,6 +1164,31 @@ def tendenz_satz(b, c, rnd):
     return 'Die Tendenz für %s: %s.' % (tg, satz[0].upper() + satz[1:])
 
 
+def silvester_check(a, b, rnd):
+    """31.12.2026 (Kingman, nur dieses eine Mal): Feuerwerks-Check für Mitternacht im Abendvideo.
+    Stundenwerte aus derselben Basis wie die gemeinsame Einstufung (stunden: rp, boe, t)."""
+    def h(tag, std): return next((x for x in tag.get('stunden') or [] if x['h'] == std), None)
+    x23, x0, x1, x2 = h(a, 23), h(b, 0), h(b, 1), h(b, 2)
+    if not (x23 and x0): return None
+    rp = max(x23.get('rp') or 0, x0.get('rp') or 0); spaeter = max((x or {}).get('rp') or 0 for x in (x1, x2))
+    boe = round(max(x23.get('boe') or 0, x0.get('boe') or 0)); t = x0.get('t', x23.get('t'))
+    s = ['Und jetzt noch ein ganz besonderer Blick, denn heute ist Silvester: der Feuerwerks-Check für Mitternacht!']
+    if rp < 30: s.append('Um 0 Uhr bleibt es nach jetzigem Stand trocken.' + (' Der Regen kommt erst später in der Nacht.' if spaeter >= 50 else ''))
+    elif rp < 60: s.append('Um Mitternacht kann ein Schauer durchziehen – den Schirm also in Reichweite lassen.')
+    else: s.append('Um Mitternacht ist Regen wahrscheinlich – die Raketen also möglichst trocken lagern, bis es losgeht.')
+    if boe < 35: s.append('Der Wind ist schwach, die Raketen steigen also schön gerade nach oben.')
+    elif boe < 55: s.append('Es weht ein böiger Wind mit Böen um %s Kilometer pro Stunde – Raketen nur senkrecht aus einer festen Halterung starten und genug Abstand halten.' % zahl(boe))
+    else: s.append('Es ist stürmisch mit Böen um %s Kilometer pro Stunde – lieber auf Raketen verzichten und Abstand halten.' % zahl(boe))
+    if t is not None: s.append('Dazu um die %s Grad – also warm anziehen!' % zahl(round(t)))
+    s.append('Kurz gesagt: gutes Raketenwetter!' if rp < 30 and boe < 35 else 'Kurz gesagt: Feuerwerk geht, aber mit etwas Vorsicht.' if rp < 60 and boe < 55 else 'Kurz gesagt: kein ideales Raketenwetter.')
+    s.append('Kommt gut und sicher ins neue Jahr!')
+    regen = 'trocken' if rp < 30 else 'Schauer möglich' if rp < 60 else 'Regen wahrscheinlich'
+    wind = 'schwach' if boe < 35 else 'böig, um %d km/h' % boe if boe < 55 else 'stürmisch, um %d km/h' % boe
+    return dict(art='tag', bg='studio', titel='FEUERWERKS-CHECK',
+                tafel_img=tafel_text('FEUERWERKS-CHECK', ['Mitternacht, 0 Uhr', '• Regen: ' + regen, '• Wind: ' + wind] + (['• um %d Grad' % round(t)] if t is not None else []), (90, 40, 110)),
+                text=' '.join(s))
+
+
 def skript_abend(days, warn, heute, orte=None):
     """Abendvideo (Studio): Rückblick auf heute, Ausblick auf morgen/übermorgen (freitags aufs Wochenende)."""
     rnd = random.Random('abend' + heute.isoformat())
@@ -1227,6 +1252,9 @@ def skript_abend(days, warn, heute, orte=None):
     if neu_nacht:   # Tafel: dieselben Tiefstwerte je Ort wie die Abend-Story
         on = {o: [None, dict(tmin=v['tmin'], tmin_kalt=v['tmin'])] for o, v in b['nacht']['orte'].items()}
         seg.append(dict(art='tag', bg='studio', titel='HEUTE NACHT', tafel_seq=karten_folge(on, 1, nacht=True), text=nacht_text(a, b, rnd)))
+    if heute.isoformat() == '2026-12-31' and len(days) > 1:   # 31.12.2026 (Kingman): nur dieses eine Mal
+        _sc = silvester_check(a, days[1], rnd)
+        if _sc: seg.append(_sc)
     if wochenende:
         seg.append(dict(art='wochenende', bg='studio', tage=paar, tafel_img=tafel_wochenende(paar),
                         text='Und jetzt der Blick aufs Wochenende: ' + tagtext(paar[0], 'Samstag', nachtfrost=False, winter=not neu_nacht) + ' ' + tagtext(paar[1], 'Sonntag')))
