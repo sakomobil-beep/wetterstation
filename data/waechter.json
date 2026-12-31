@@ -103,6 +103,11 @@
 },
 "meldungen": [
 {
+"z": "2026-12-31T21:42+01:00",
+"text": "Für 19 Uhr finde ich keinen erfolgreichen Post-Lauf – bitte in Wetter Control nachsehen.",
+"status": "offen"
+},
+{
 "z": "2026-12-31T07:45+01:00",
 "text": "Nachtbilanz: beste Variante „+ Live-Abgleich“ (0.6 Grad)",
 "status": "hinweis"
@@ -296,18 +301,9 @@
 "z": "2026-12-19T07:42+01:00",
 "text": "KI-Textprüfung Morgenvideo: Im Text wird einerseits ein morgendlicher Temperaturwert von minus 2 °C angegeben, später wird von Regen bei 8 °C am Morgen gesprochen – das widerspricht den Messwerten (7 Uhr –1,6 °C).",
 "status": "hinweis"
-},
-{
-"z": "2026-12-18T21:12+01:00",
-"text": "Ablauf „Vorhersage lernen“ (20:59 Uhr) ist fehlgeschlagen.",
-"status": "offen"
 }
 ],
 "verlauf": [
-{
-"z": "2026-12-30T20:50+01:00",
-"s": "ok"
-},
 {
 "z": "2026-12-30T21:12+01:00",
 "s": "ok"
@@ -495,23 +491,29 @@
 {
 "z": "2026-12-31T21:12+01:00",
 "s": "ok"
+},
+{
+"z": "2026-12-31T21:42+01:00",
+"s": "problem"
 }
 ],
 "texte": {},
 "posts": {
 "7": "ok",
 "12": "ok",
-"19": "ok"
+"19": "fehlt"
 },
 "posts_tag": "2026-12-31",
 "ablaeufe": {
-"n": 556,
+"n": 562,
 "fehler": 0
 },
 "live": {
 "Eigene Station": 2,
-"Odenwald-Orte": 2
+"Odenwald-Orte": 3
 },
-"offen": [],
-"stand": "2026-12-31T21:12+01:00"
+"offen": [
+"Für 19 Uhr finde ich keinen erfolgreichen Post-Lauf – bitte in Wetter Control nachsehen."
+],
+"stand": "2026-12-31T21:42+01:00"
 }
