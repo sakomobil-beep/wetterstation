@@ -1,6 +1,18 @@
 [
  {
   "datum": "2026-12-31",
+  "datei": "2026-12-31-abend.mp4",
+  "art": "abend",
+  "erstellt": "2026-12-31T18:08+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Frost für Fränkisch-Crumbach, Oberzent, Reichelsheim",
+   "Amtliche Warnung vor Glätte für Fränkisch-Crumbach, Oberzent, Reichelsheim"
+  ],
+  "dauer": 143.5
+ },
+ {
+  "datum": "2026-12-31",
   "datei": "2026-12-31.mp4",
   "art": "morgen",
   "erstellt": "2026-12-31T06:09+00:00",

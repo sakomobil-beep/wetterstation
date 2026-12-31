@@ -1,71 +1,6 @@
 [
 {
 "d": "2026-12-20",
-"g": "nebel_w",
-"k": "Im Mümlingtal hängt heute früh der Nebel"
-},
-{
-"d": "2026-12-20",
-"g": "verlauf",
-"k": "Zum Anziehen: morgens %s Grad, mittags %"
-},
-{
-"d": "2026-12-20",
-"g": "klima_mild",
-"k": "9 Grad sind einige Grad mehr, als um die"
-},
-{
-"d": "2026-12-20",
-"g": "ueberg_tipp",
-"k": "Mein Tipp für heute: "
-},
-{
-"d": "2026-12-20",
-"g": "tag",
-"k": "Am Montag bekommen wir einzelne Schauer "
-},
-{
-"d": "2026-12-20",
-"g": "schauerzeit",
-"k": "Ein Schirm schadet nicht, am Nachmittag "
-},
-{
-"d": "2026-12-20",
-"g": "null2",
-"k": "In der Nacht zum Montag kühlt es in den "
-},
-{
-"d": "2026-12-20",
-"g": "nebel_m",
-"k": "Hier und da kann sich Montagfrüh in den "
-},
-{
-"d": "2026-12-20",
-"g": "alltag",
-"k": "Für den Fall der Fälle: Schirm mitnehmen"
-},
-{
-"d": "2026-12-20",
-"g": "mw_nacht",
-"k": "Und für heute Nacht: "
-},
-{
-"d": "2026-12-20",
-"g": "mw_ruhig",
-"k": "Wie’s morgen wird, verrate ich euch heut"
-},
-{
-"d": "2026-12-20",
-"g": "frage",
-"k": "Wie sieht es bei euch heute früh aus – N"
-},
-{
-"d": "2026-12-20",
-"g": "folgen",
-"k": "Damit ihr die nächste Unwetterwarnung ni"
-},
-{
-"d": "2026-12-20",
 "g": "ueberg_heute2",
 "k": "Kommen wir zum Wetter für heute. "
 },
@@ -1998,5 +1933,70 @@
 "d": "2026-12-31",
 "g": "wissen_thema",
 "k": "Heute klären wir: %s"
+},
+{
+"d": "2026-12-31",
+"g": "abend_gruss",
+"k": "Hallo zusammen und guten Abend! Hier ist"
+},
+{
+"d": "2026-12-31",
+"g": "dwd",
+"k": "Ein Hinweis vorab: Für unsere Gegend gel"
+},
+{
+"d": "2026-12-31",
+"g": "nacht_nass",
+"k": "In der Nacht regnet es immer wieder."
+},
+{
+"d": "2026-12-31",
+"g": "nacht_temp",
+"k": "In den Tälern kühlt es ab auf 1 bis 2 Gr"
+},
+{
+"d": "2026-12-31",
+"g": "glaette_h",
+"k": "Oben auf den Höhen, Richtung Beerfelden,"
+},
+{
+"d": "2026-12-31",
+"g": "flocken_h",
+"k": "Oben auf den Höhen kann es örtlich auch "
+},
+{
+"d": "2026-12-31",
+"g": "abend_ueberg_nacht",
+"k": "Dann zur kommenden Nacht. "
+},
+{
+"d": "2026-12-31",
+"g": "abend_ueberg_morgen",
+"k": "Jetzt der Blick nach vorn. "
+},
+{
+"d": "2026-12-31",
+"g": "tag",
+"k": "Morgen heißt es: Regen, bei etwa 5 Grad."
+},
+{
+"d": "2026-12-31",
+"g": "folgen_abend",
+"k": "Das Wetter kommt direkt von unserer eige"
+},
+{
+"d": "2026-12-31",
+"g": "abend_ende",
+"k": "So viel für heute aus dem Studio."
+},
+{
+"d": "2026-12-31",
+"g": "abend_gute_nacht",
+"k": "Schlaft gut – morgen früh bin ich mit de"
+},
+{
+"d": "2026-12-31",
+"g": "abend_live",
+"k": "Live dabei seid ihr auf wetter-badkoenig"
 }
 ]
