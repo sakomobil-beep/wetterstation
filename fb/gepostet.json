@@ -19,19 +19,19 @@
  "fb_abendstory_zeit": "2026-12-31T19:11+01:00",
  "wissen": "2026-12-31",
  "wissen_zeit": "2026-12-31T15:04+01:00",
- "warn2_story": "2026-12-07T13:20+01:00",
- "warn2_story_zeit": "2026-12-07T13:22+01:00",
- "fb_warn2_story": "2026-12-07T13:20+01:00",
- "fb_warn2_story_zeit": "2026-12-07T13:22+01:00",
- "warn2_post": "2026-12-07T13:20+01:00",
- "warn2_post_zeit": "2026-12-07T13:22+01:00",
- "warn2_erstellt": "2026-12-07T13:20+01:00",
- "warn2_zeit": "2026-12-07T13:22+01:00",
- "warn2_titel": "Amtliche WARNUNG vor MARKANTER GLÄTTE",
+ "warn2_story": "2026-12-31T19:40+01:00",
+ "warn2_story_zeit": "2026-12-31T19:42+01:00",
+ "fb_warn2_story": "2026-12-31T19:40+01:00",
+ "fb_warn2_story_zeit": "2026-12-31T19:42+01:00",
+ "warn2_post": "2026-12-31T19:40+01:00",
+ "warn2_post_zeit": "2026-12-31T19:42+01:00",
+ "warn2_erstellt": "2026-12-31T19:40+01:00",
+ "warn2_zeit": "2026-12-31T19:42+01:00",
+ "warn2_titel": "Amtliche WARNUNG vor SCHWEREN STURMBÖEN für Bad König, Brombachtal, Erbach, Fränkisch-Crumbach, Michelstadt, Mossautal, Oberzent, Reichelsheim; Amtliche WARNUNG vor SCHWEREN STURMBÖEN für Breuberg, Brensbach, Höchst, Lützelbach",
  "uw_merk": {
-  "glaette": {
-   "stufe": 3,
-   "bis": "2026-12-09T14:00:00+01:00"
+  "wind": {
+   "stufe": 2,
+   "bis": "2027-01-02T03:00:00+01:00"
   }
  },
  "th_abendvideo": "2026-12-14",
