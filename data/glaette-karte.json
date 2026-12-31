@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-31T16:08+01:00",
+ "stand": "2026-12-31T17:08+01:00",
  "nacht": {
   "von": "2026-12-31T18:00",
   "bis": "2027-01-01T10:00",
@@ -11,7 +11,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.8,
+   "tmin": 2.7,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -67,7 +67,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.6,
+   "tmin": 2.5,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -80,13 +80,13 @@
   "Mossautal": {
    "stufe": "schnee",
    "farbe": "rot",
-   "anteil": 30,
-   "tmin": 0.9,
+   "anteil": 85,
+   "tmin": 1.0,
    "arten": {
-    "keine": 70,
+    "keine": 15,
     "reif": 0,
     "naesse": 0,
-    "schnee": 30,
+    "schnee": 85,
     "glatteis": 0
    },
    "name": "Mossautal"
@@ -95,7 +95,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.1,
+   "tmin": 1.2,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -109,7 +109,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.9,
+   "tmin": 1.8,
    "arten": {
     "keine": 100,
     "reif": 0,
