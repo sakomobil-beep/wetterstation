@@ -305,10 +305,6 @@
 ],
 "verlauf": [
 {
-"z": "2026-12-30T21:12+01:00",
-"s": "ok"
-},
-{
 "z": "2026-12-30T21:42+01:00",
 "s": "ok"
 },
@@ -495,25 +491,27 @@
 {
 "z": "2026-12-31T21:42+01:00",
 "s": "problem"
+},
+{
+"z": "2026-12-31T22:12+01:00",
+"s": "ok"
 }
 ],
 "texte": {},
 "posts": {
 "7": "ok",
 "12": "ok",
-"19": "fehlt"
+"19": "ok"
 },
 "posts_tag": "2026-12-31",
 "ablaeufe": {
-"n": 562,
+"n": 569,
 "fehler": 0
 },
 "live": {
 "Eigene Station": 2,
 "Odenwald-Orte": 3
 },
-"offen": [
-"Für 19 Uhr finde ich keinen erfolgreichen Post-Lauf – bitte in Wetter Control nachsehen."
-],
-"stand": "2026-12-31T21:42+01:00"
+"offen": [],
+"stand": "2026-12-31T22:12+01:00"
 }
