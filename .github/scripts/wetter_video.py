@@ -2147,7 +2147,7 @@ def studio_desk_overlay():
         except Exception as e: print('Adventskranz nicht gezeichnet:', e)
     if not deko and studio_gemuetlich_an():   # 31.12.2026: Laptop und Kerze im Glas statt Notizzettel
         try:
-            import studio_gemuetlich; studio_gemuetlich.tisch(im, top); dr = ImageDraw.Draw(im); deko = True
+            import studio_gemuetlich; studio_gemuetlich.tisch(im, top, flamme=not FLACKERN.get('studio')); dr = ImageDraw.Draw(im); deko = True
         except Exception as e: print('Gemütlicher Tisch nicht gezeichnet:', e)
     if not deko: dr.rounded_rectangle([560, top + 4, 690, top + 24], radius=4, fill=(235, 235, 240, 255), outline=(25, 30, 40, 255), width=3)    # Notizen
     dr.text((W / 2, top + 150), 'ODENWALD-WETTER', font=F(34), fill=(215, 180, 130, 255), anchor='mm')
@@ -3900,6 +3900,10 @@ def baue(segmente, heute, ziel, special, titel=None):
         try:
             import studio_weihnacht; FLACKERN['studio'] = studio_weihnacht.flackern(STUDIO_TISCH, ADVENT_KERZEN[0])
         except Exception as e: print('Kerzen-Flackern nicht vorbereitet:', e)
+    elif studio_gemuetlich_an():   # 31.12.2026: Kerze im Glas flackert
+        try:
+            import studio_gemuetlich; FLACKERN['studio'] = studio_gemuetlich.flackern(STUDIO_TISCH)
+        except Exception as e: print('Kerzen-Flackern (gemütliches Studio) nicht vorbereitet:', e)
     STUDIO_DESK = studio_desk_overlay()
     MS = None
     if MORGEN_STUDIO[0]:   # Morgenmagazin-Studio: Wetterbild läuft auf der LED-Wand, Max steht am Stehtisch

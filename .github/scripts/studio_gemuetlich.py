@@ -78,20 +78,41 @@ def hintergrund(bg):
     return out.convert('RGB')
 
 
-def tisch(im, top):
+KX = 684   # Kerze im Glas (x im fertigen Bild)
+
+
+def _flamme(L, x, yb, hs=1.0, ws=1.0, lean=0.0, ga=125, gr=26):
+    """Flamme mit Schein; x, yb = Docht-Spitze in L-Koordinaten (schon mal S)."""
+    _glow(L, x, yb - 6 * S, gr * S, (255, 200, 110), ga)
+    d = ImageDraw.Draw(L); h = 15 * hs * S; w = 4.2 * ws * S
+    d.polygon([(x + lean * S, yb - h), (x + w, yb - h * 0.38), (x, yb + S), (x - w, yb - h * 0.38)], fill=(255, 190, 60, 255))
+    d.polygon([(x + lean * .6 * S, yb - h * 0.72), (x + w * 0.55, yb - h * 0.3), (x, yb), (x - w * 0.55, yb - h * 0.3)], fill=(255, 246, 200, 255))
+
+
+def flackern(top, n=16):
+    """31.12.2026 (Kingman): die Kerze flackert wie echtes Licht – n kleine Ebenen (Bild, (x, y)), im Video im Wechsel."""
+    X0, Y0, BW, BH = KX - 90, top - 130, 180, 170
+    out = []
+    for v in range(n):
+        r = random.Random(v * 17 + 5)
+        L = Image.new('RGBA', (BW * S, BH * S), (0, 0, 0, 0))
+        _flamme(L, (KX - X0) * S, (top - 31 - Y0) * S, hs=r.uniform(0.8, 1.22), ws=r.uniform(0.85, 1.15),
+                lean=r.uniform(-2.0, 2.0), ga=int(r.uniform(90, 160)), gr=int(r.uniform(22, 30)))
+        out.append((L.convert('RGBa').resize((BW, BH), Image.LANCZOS).convert('RGBA'), (X0, Y0)))   # vormultipliziert: kein dunkler Rand
+    return out
+
+
+def tisch(im, top, flamme=True):
     """Laptop (Rückseite, Max schaut darauf) und Kerze im Glas auf der Tisch-Ebene (720 x 1280)."""
     L = Image.new('RGBA', (W * S, H * S), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
     lx0, lx1, lh = 556, 652, 66
     d.rounded_rectangle([lx0 * S, (top - lh) * S, lx1 * S, (top + 2) * S], radius=6 * S, fill=(176, 182, 192, 255), outline=O, width=3 * S)
     cx = (lx0 + lx1) // 2; d.ellipse([(cx - 9) * S, (top - lh / 2 - 9) * S, (cx + 9) * S, (top - lh / 2 + 9) * S], fill=(210, 215, 224, 255))
     d.rectangle([(lx0 - 8) * S, top * S, (lx1 + 8) * S, (top + 8) * S], fill=(150, 156, 166, 255), outline=O, width=2 * S)
-    kx = 684
-    _glow(L, kx * S, (top - 40) * S, 36 * S, (255, 200, 110), 130)
-    d = ImageDraw.Draw(L)
+    kx = KX
     d.rounded_rectangle([(kx - 15) * S, (top - 40) * S, (kx + 15) * S, (top + 4) * S], radius=4 * S, fill=(220, 236, 244, 120), outline=O, width=2 * S)
     d.rectangle([(kx - 10) * S, (top - 26) * S, (kx + 10) * S, (top + 1) * S], fill=(248, 240, 222, 255))
     d.line([(kx * S, (top - 26) * S), (kx * S, (top - 31) * S)], fill=O, width=S)
-    d.ellipse([(kx - 4) * S, (top - 44) * S, (kx + 4) * S, (top - 30) * S], fill=(255, 196, 70, 255))
-    d.ellipse([(kx - 2) * S, (top - 40) * S, (kx + 2) * S, (top - 33) * S], fill=(255, 246, 200, 255))
+    if flamme: _flamme(L, kx * S, (top - 31) * S)   # ruhende Flamme nur, wenn nicht geflackert wird
     im.alpha_composite(L.resize((W, H), Image.LANCZOS))
     return im
