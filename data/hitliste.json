@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-01T03:11+01:00",
+ "stand": "2027-01-01T03:21+01:00",
  "datum": "2027-01-01",
  "stationen": 9,
  "waermster": {
@@ -27,24 +27,24 @@
    "tmax": 5.5,
    "tmin": 5.2,
    "regen": 1.0,
-   "boe": 10.3
+   "boe": 11.1
   },
   "Höchst": {
    "tmax": 5.5,
-   "tmin": 4.7,
+   "tmin": 4.3,
    "regen": 0,
    "boe": 11.1
   },
   "Michelstadt": {
    "tmax": 4.9,
-   "tmin": 4.2,
+   "tmin": 3.8,
    "regen": 0,
    "boe": 12.2
   },
   "Mossautal": {
    "tmax": 3.9,
    "tmin": 2.8,
-   "regen": 0,
+   "regen": 0.2,
    "boe": 27.4
   },
   "Oberzent": {
@@ -55,13 +55,13 @@
   },
   "Reichelsheim": {
    "tmax": 4.7,
-   "tmin": 4.1,
+   "tmin": 3.9,
    "regen": 0,
    "boe": 7.2
   },
   "Brombachtal": {
    "tmax": 5.0,
-   "tmin": 4.2,
+   "tmin": 4.0,
    "regen": 0,
    "boe": 32.4
   },
@@ -73,7 +73,7 @@
   },
   "Bad König": {
    "tmax": 5.5,
-   "tmin": 4.8,
+   "tmin": 4.5,
    "regen": 0,
    "boe": 4.2
   }
