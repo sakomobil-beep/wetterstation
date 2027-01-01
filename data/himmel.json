@@ -1,6 +1,6 @@
 {
-"stand": "2027-01-01T00:01+01:00",
-"datum": "2027-01-01",
+"stand": "2027-01-02T00:01+01:00",
+"datum": "2027-01-02",
 "planeten": [
 {
 "name": "Venus",
@@ -13,7 +13,7 @@
 "name": "Mars",
 "ab": "23 Uhr",
 "richtung": "Osten",
-"hell": -0.1,
+"hell": -0.2,
 "abends": true
 },
 {
