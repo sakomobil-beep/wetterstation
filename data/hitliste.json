@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-01T22:21+01:00",
+ "stand": "2027-01-01T22:32+01:00",
  "datum": "2027-01-01",
  "stationen": 9,
  "waermster": {
@@ -26,13 +26,13 @@
   "Breuberg": {
    "tmax": 6.3,
    "tmin": 3.3,
-   "regen": 14.7,
+   "regen": 15.0,
    "boe": 19.0
   },
   "Höchst": {
    "tmax": 6.1,
    "tmin": 2.8,
-   "regen": 16.0,
+   "regen": 16.3,
    "boe": 20.1
   },
   "Michelstadt": {
@@ -56,7 +56,7 @@
   "Reichelsheim": {
    "tmax": 5.4,
    "tmin": 2.5,
-   "regen": 12.2,
+   "regen": 12.5,
    "boe": 31
   },
   "Brombachtal": {
@@ -68,7 +68,7 @@
   "Lützelbach": {
    "tmax": 5.8,
    "tmin": 2.7,
-   "regen": 12.5,
+   "regen": 13.1,
    "boe": 21.2
   },
   "Bad König": {
