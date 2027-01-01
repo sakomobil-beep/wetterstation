@@ -1,5 +1,5 @@
 {
- "erstellt": "2027-01-01T01:15+01:00",
+ "erstellt": "2027-01-01T08:06+01:00",
  "meldungen": [
   {
    "typ": "glaette",
@@ -18,6 +18,15 @@
    "stufe": "Stufe 2 – Markantes Wetter",
    "bild": "sonder-sturm.jpg",
    "text": "🌪️ WETTER-SONDERMELDUNG für den Odenwald: Sturm 🌪️\n\n⚠️ Stufe 2 – Markantes Wetter\n📍 Gilt für: ganzer Odenwaldkreis\n• DWD: Amtliche WARNUNG vor SCHWEREN STURMBÖEN\n• DWD: Amtliche WARNUNG vor WINDBÖEN\n• DWD: Amtliche WARNUNG vor STURMBÖEN\n🕒 Gültig von heute 18:00 Uhr bis morgen 06:00 Uhr\n\n👉 Gefahr durch: vereinzelt umstürzende Bäume; herabstürzende Gegenstände. \n\nLive-Werte, Radar & Warnungen 👉 https://wetter-badkoenig.de\n#Odenwald #Odenwaldkreis #BadKönig #Wetter #Sturm #Unwetter"
+  },
+  {
+   "typ": "starkregen",
+   "titel": "Starkregen",
+   "emoji": "🌧️",
+   "amtlich": false,
+   "stufe": null,
+   "bild": "sonder-starkregen.jpg",
+   "text": "🌧️ WETTER-SONDERMELDUNG für den Odenwald: Starkregen 🌧️\n\n• Bis zu 25 l/m² in 24 Stunden\n\n(Hinweis nach Vorhersagemodell – noch keine amtliche Warnung)\n\nLive-Werte, Radar & Warnungen 👉 https://wetter-badkoenig.de\n#Odenwald #Odenwaldkreis #BadKönig #Wetter #Starkregen #Unwetter"
   }
  ]
 }
