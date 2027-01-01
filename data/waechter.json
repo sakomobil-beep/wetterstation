@@ -1,107 +1,112 @@
 {
 "nachtbilanz": {
-"datum": "2026-12-31",
+"datum": "2027-01-01",
 "orte": [
 {
 "ort": "Breuberg",
-"gesagt": 5,
-"gemessen": 6.0,
-"abw": 1.0,
-"live": 6.7,
-"check": 6.7,
-"kls": 4.7
+"gesagt": 2,
+"gemessen": 3.3,
+"abw": 1.3,
+"live": 4.1,
+"check": 4.1,
+"kls": 1.7
 },
 {
 "ort": "Höchst",
-"gesagt": 5,
-"gemessen": 4.2,
-"abw": -0.8,
-"live": 5.0,
-"check": 5.0,
-"kls": 4.7
+"gesagt": 2,
+"gemessen": 2.9,
+"abw": 0.9,
+"live": 3.5,
+"check": 3.5,
+"kls": 1.7
 },
 {
 "ort": "Bad König",
-"gesagt": 5,
-"gemessen": 4.9,
-"abw": -0.1,
-"live": 5.0,
-"check": 5.0,
-"kls": 4.7
+"gesagt": 2,
+"gemessen": 3.2,
+"abw": 1.2,
+"live": 3.4,
+"check": 3.4,
+"kls": 1.7
 },
 {
 "ort": "Michelstadt",
-"gesagt": 6,
-"gemessen": 5.7,
-"abw": -0.3,
-"live": 6.0,
-"check": 6.0,
-"kls": 5.7
+"gesagt": 2,
+"gemessen": 2.8,
+"abw": 0.8,
+"live": 2.0,
+"check": 2.0,
+"kls": 1.7
 },
 {
 "ort": "Brombachtal",
-"gesagt": 5,
-"gemessen": 4.8,
-"abw": -0.2,
-"live": 5.0,
-"check": 5.0,
-"kls": 4.7
+"gesagt": 1,
+"gemessen": 2.5,
+"abw": 1.5,
+"live": 2.9,
+"check": 2.9,
+"kls": 0.7
 },
 {
 "ort": "Reichelsheim",
-"gesagt": 5,
-"gemessen": 5.3,
-"abw": 0.3,
-"live": 5.0,
-"check": 5.0,
-"kls": 4.7
+"gesagt": 2,
+"gemessen": 2.5,
+"abw": 0.5,
+"live": 3.5,
+"check": 3.5,
+"kls": 1.7
 },
 {
 "ort": "Oberzent",
-"gesagt": 5,
-"gemessen": 4.6,
-"abw": -0.4,
-"live": 5.0,
-"check": 5.0
+"gesagt": 1,
+"gemessen": 0.5,
+"abw": -0.5,
+"live": 1.0,
+"check": 1.0
 },
 {
 "ort": "Mossautal",
-"gesagt": 4,
-"gemessen": 5.4,
-"abw": 1.4,
-"live": 4.0,
-"check": 4.0
+"gesagt": 1,
+"gemessen": 1.9,
+"abw": 0.9,
+"live": 2.4,
+"check": 2.4
 },
 {
 "ort": "Lützelbach",
-"gesagt": 6,
-"gemessen": 5.2,
-"abw": -0.8,
-"live": 6.0,
-"check": 6.0,
-"kls": 5.7
+"gesagt": 2,
+"gemessen": 2.7,
+"abw": 0.7,
+"live": 2.0,
+"check": 2.0,
+"kls": 1.7
 }
 ],
 "varianten": [
 {
 "name": "Gepostet (nur Modelle)",
-"fehler": 0.59
+"fehler": 0.92
 },
 {
 "name": "+ Live-Abgleich",
-"fehler": 0.56
+"fehler": 0.61
 },
 {
 "name": "+ Live + Nacht-Check",
-"fehler": 0.56
+"fehler": 0.61
 },
 {
 "name": "+ Kaltluftsee-Anteil",
-"fehler": 0.56
+"fehler": 1.16
 }
 ]
 },
 "meldungen": [
+{
+"z": "2027-01-01T07:45+01:00",
+"text": "Nachtbilanz: beste Variante „+ Live-Abgleich“ (0.6 Grad)",
+"status": "hinweis"
+},
 {
 "z": "2026-12-31T21:42+01:00",
 "text": "Für 19 Uhr finde ich keinen erfolgreichen Post-Lauf – bitte in Wetter Control nachsehen.",
@@ -295,11 +300,6 @@
 {
 "z": "2026-12-19T07:45+01:00",
 "text": "Nachtbilanz: 2 Orte 2 Grad oder mehr daneben",
-"status": "hinweis"
-},
-{
-"z": "2026-12-19T07:42+01:00",
-"text": "KI-Textprüfung Morgenvideo: Im Text wird einerseits ein morgendlicher Temperaturwert von minus 2 °C angegeben, später wird von Regen bei 8 °C am Morgen gesprochen – das widerspricht den Messwerten (7 Uhr –1,6 °C).",
 "status": "hinweis"
 }
 ],
@@ -513,5 +513,5 @@
 "Odenwald-Orte": 3
 },
 "offen": [],
-"stand": "2027-01-01T07:42+01:00"
+"stand": "2027-01-01T07:45+01:00"
 }
