@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-01T12:51+01:00",
+ "stand": "2027-01-01T13:01+01:00",
  "nacht": {
   "von": "2027-01-01T18:00",
   "bis": "2027-01-02T10:00",
@@ -67,7 +67,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.2,
+   "tmin": 1.3,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -106,15 +106,15 @@
    "name": "Oberzent"
   },
   "Brombachtal": {
-   "stufe": "naesse",
+   "stufe": "schnee",
    "farbe": "rot",
-   "anteil": 65,
+   "anteil": 95,
    "tmin": 0.5,
    "arten": {
-    "keine": 35,
+    "keine": 5,
     "reif": 0,
     "naesse": 55,
-    "schnee": 10,
+    "schnee": 40,
     "glatteis": 0
    },
    "name": "Brombachtal"
