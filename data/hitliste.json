@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-01T06:21+01:00",
+ "stand": "2027-01-01T06:31+01:00",
  "datum": "2027-01-01",
  "stationen": 9,
  "waermster": {
@@ -38,7 +38,7 @@
   "Michelstadt": {
    "tmax": 4.9,
    "tmin": 3.1,
-   "regen": 0.8,
+   "regen": 1.0,
    "boe": 12.2
   },
   "Mossautal": {
