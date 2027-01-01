@@ -1,9 +1,9 @@
 {
- "stand": "2027-01-01T09:51+01:00",
+ "stand": "2027-01-01T10:01+01:00",
  "nacht": {
-  "von": "2026-12-31T18:00",
-  "bis": "2027-01-01T10:00",
-  "titel": "Nacht auf Freitag, 1. Januar"
+  "von": "2027-01-01T18:00",
+  "bis": "2027-01-02T10:00",
+  "titel": "Nacht auf Samstag, 2. Januar"
  },
  "regel": "Gemeinsame Einstufung: 4 Modelle, 18–10 Uhr, Stufe ab 30 % (Glatteis ab 20 %)",
  "gemeinden": {
@@ -11,7 +11,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 3.5,
+   "tmin": 1.5,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -25,7 +25,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 3.1,
+   "tmin": 1.4,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -39,7 +39,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 3.4,
+   "tmin": 1.7,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -53,7 +53,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 3.4,
+   "tmin": 1.5,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -67,7 +67,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 3.2,
+   "tmin": 1.3,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -78,43 +78,43 @@
    "name": "Erbach"
   },
   "Mossautal": {
-   "stufe": "keine",
-   "farbe": "gruen",
-   "anteil": 0,
-   "tmin": 1.6,
+   "stufe": "schnee",
+   "farbe": "rot",
+   "anteil": 100,
+   "tmin": -0.1,
    "arten": {
-    "keine": 100,
+    "keine": 0,
     "reif": 0,
-    "naesse": 0,
-    "schnee": 0,
+    "naesse": 15,
+    "schnee": 85,
     "glatteis": 0
    },
    "name": "Mossautal"
   },
   "Oberzent": {
-   "stufe": "keine",
-   "farbe": "gruen",
-   "anteil": 10,
-   "tmin": 1.6,
+   "stufe": "schnee",
+   "farbe": "rot",
+   "anteil": 100,
+   "tmin": -0.2,
    "arten": {
-    "keine": 90,
+    "keine": 0,
     "reif": 0,
-    "naesse": 0,
-    "schnee": 10,
+    "naesse": 5,
+    "schnee": 95,
     "glatteis": 0
    },
    "name": "Oberzent"
   },
   "Brombachtal": {
-   "stufe": "keine",
-   "farbe": "gruen",
-   "anteil": 0,
-   "tmin": 2.5,
+   "stufe": "naesse",
+   "farbe": "rot",
+   "anteil": 65,
+   "tmin": 0.6,
    "arten": {
-    "keine": 100,
+    "keine": 35,
     "reif": 0,
-    "naesse": 0,
-    "schnee": 0,
+    "naesse": 55,
+    "schnee": 10,
     "glatteis": 0
    },
    "name": "Brombachtal"
@@ -122,13 +122,13 @@
   "Reichelsheim (Odenwald)": {
    "stufe": "keine",
    "farbe": "gruen",
-   "anteil": 0,
-   "tmin": 3.1,
+   "anteil": 10,
+   "tmin": 1.2,
    "arten": {
-    "keine": 100,
+    "keine": 90,
     "reif": 0,
     "naesse": 0,
-    "schnee": 0,
+    "schnee": 10,
     "glatteis": 0
    },
    "name": "Reichelsheim"
@@ -137,7 +137,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 3.3,
+   "tmin": 1.4,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -151,7 +151,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 3.3,
+   "tmin": 1.4,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -165,7 +165,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 3.0,
+   "tmin": 1.1,
    "arten": {
     "keine": 100,
     "reif": 0,
