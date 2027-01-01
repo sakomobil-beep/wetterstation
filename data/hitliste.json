@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-01T07:31+01:00",
+ "stand": "2027-01-01T07:41+01:00",
  "datum": "2027-01-01",
  "stationen": 9,
  "waermster": {
@@ -25,7 +25,7 @@
  "orte": {
   "Breuberg": {
    "tmax": 5.5,
-   "tmin": 3.6,
+   "tmin": 3.3,
    "regen": 1.0,
    "boe": 12.6
   },
@@ -37,14 +37,14 @@
   },
   "Michelstadt": {
    "tmax": 4.9,
-   "tmin": 2.9,
+   "tmin": 2.8,
    "regen": 1.8,
    "boe": 12.2
   },
   "Mossautal": {
    "tmax": 3.9,
    "tmin": 1.9,
-   "regen": 2.8,
+   "regen": 3.0,
    "boe": 27.4
   },
   "Oberzent": {
@@ -61,7 +61,7 @@
   },
   "Brombachtal": {
    "tmax": 5.0,
-   "tmin": 2.6,
+   "tmin": 2.5,
    "regen": 2.3,
    "boe": 32.4
   },
