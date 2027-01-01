@@ -1,7 +1,13 @@
 {
- "stand": "2027-01-01T10:01",
+ "stand": "2027-01-01T10:31",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "TERMINE & VERANSTALTUNGEN · Das Wochenende",
+   "url": "https://bdkng.de/termine.html#2027-01-01-termine",
+   "zeit": "2027-01-01T10:00",
+   "rubrik": "termine"
+  },
   {
    "titel": "Power Aqua-Fitness in der Odenwald Therme ab 14. Januar",
    "url": "https://bdkng.de/termine.html#hand-2026-12-29-296873358",
@@ -25,12 +31,6 @@
    "url": "https://bdkng.de/aktuell.html#medien-2026-12-28-167034648",
    "zeit": "2026-12-28T13:00",
    "rubrik": "aktuell"
-  },
-  {
-   "titel": "TERMINE & VERANSTALTUNGEN · Diese Woche",
-   "url": "https://bdkng.de/termine.html#2026-12-28-termine",
-   "zeit": "2026-12-28T09:20",
-   "rubrik": "termine"
   },
   {
    "titel": "MÜLL · Diese Woche in Bad König",
