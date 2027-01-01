@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-01T04:11+01:00",
+ "stand": "2027-01-01T04:21+01:00",
  "datum": "2027-01-01",
  "stationen": 9,
  "waermster": {
@@ -8,11 +8,11 @@
  },
  "kaeltester": {
   "ort": "Oberzent",
-  "wert": 1.4
+  "wert": 1.0
  },
  "nassester": {
-  "ort": "Breuberg",
-  "wert": 1.0
+  "ort": "Oberzent",
+  "wert": 1.3
  },
  "windigster": {
   "ort": "Oberzent",
@@ -20,37 +20,37 @@
  },
  "nacht": {
   "ort": "Oberzent",
-  "wert": 1.4
+  "wert": 1.0
  },
  "orte": {
   "Breuberg": {
    "tmax": 5.5,
-   "tmin": 4.5,
+   "tmin": 4.3,
    "regen": 1.0,
    "boe": 11.1
   },
   "Höchst": {
    "tmax": 5.5,
-   "tmin": 4.2,
+   "tmin": 4.1,
    "regen": 0.3,
    "boe": 11.1
   },
   "Michelstadt": {
    "tmax": 4.9,
-   "tmin": 3.6,
+   "tmin": 3.3,
    "regen": 0.2,
    "boe": 12.2
   },
   "Mossautal": {
    "tmax": 3.9,
-   "tmin": 2.7,
+   "tmin": 2.4,
    "regen": 0.5,
    "boe": 27.4
   },
   "Oberzent": {
    "tmax": 2.6,
-   "tmin": 1.4,
-   "regen": 1.0,
+   "tmin": 1.0,
+   "regen": 1.3,
    "boe": 33.2
   },
   "Reichelsheim": {
@@ -61,13 +61,13 @@
   },
   "Brombachtal": {
    "tmax": 5.0,
-   "tmin": 3.5,
+   "tmin": 3.4,
    "regen": 0.2,
    "boe": 32.4
   },
   "Lützelbach": {
    "tmax": 5.0,
-   "tmin": 3.7,
+   "tmin": 3.6,
    "regen": 0.1,
    "boe": 12.6
   },
