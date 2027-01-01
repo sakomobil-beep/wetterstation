@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-01T14:01+01:00",
+ "stand": "2027-01-01T14:08+01:00",
  "datum": "2027-01-01",
  "stationen": 9,
  "waermster": {
@@ -33,7 +33,7 @@
    "tmax": 5.6,
    "tmin": 2.9,
    "regen": 2.3,
-   "boe": 13.0
+   "boe": 18.3
   },
   "Michelstadt": {
    "tmax": 5.1,
