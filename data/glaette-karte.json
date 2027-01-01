@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-01T09:21+01:00",
+ "stand": "2027-01-01T09:31+01:00",
  "nacht": {
   "von": "2026-12-31T18:00",
   "bis": "2027-01-01T10:00",
@@ -94,13 +94,13 @@
   "Oberzent": {
    "stufe": "keine",
    "farbe": "gruen",
-   "anteil": 0,
+   "anteil": 10,
    "tmin": 1.6,
    "arten": {
-    "keine": 100,
+    "keine": 90,
     "reif": 0,
     "naesse": 0,
-    "schnee": 0,
+    "schnee": 10,
     "glatteis": 0
    },
    "name": "Oberzent"
