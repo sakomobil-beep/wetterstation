@@ -1,18 +1,24 @@
 {
- "stand": "2027-01-01T11:31",
+ "stand": "2027-01-01T12:01",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
   {
-   "titel": "Wohin mit dem Weihnachtsbaum? Brombachtal öffnet wieder am 4. Januar",
+   "titel": "Weihnachtsbäume: Abholung am 9. Januar in Zell und Fürstengrund",
    "url": "https://bdkng.de/muell.html#2027-01-01-weihnachtsbaum",
-   "zeit": "2027-01-01T10:47",
+   "zeit": "2027-01-01T11:55",
    "rubrik": "muell"
   },
   {
-   "titel": "Termine vom 1. bis 14. Januar – Bad König und Umgebung",
+   "titel": "Termine vom 1. bis 14. Januar – Bad König, Ortsteile und Umgebung",
    "url": "https://bdkng.de/termine.html#2027-01-01-kinderlabor-hoechst",
-   "zeit": "2027-01-01T10:47",
+   "zeit": "2027-01-01T11:55",
    "rubrik": "termine"
+  },
+  {
+   "titel": "Zum Jahresstart: Odenwaldbahn, Therme, Rathaus und Straßen",
+   "url": "https://bdkng.de/aktuell.html#2027-01-01-aktuelles",
+   "zeit": "2027-01-01T11:55",
+   "rubrik": "aktuell"
   },
   {
    "titel": "Müllabfuhr vom 1. bis 14. Januar in Bad König und den Ortsteilen",
@@ -85,12 +91,6 @@
    "url": "https://bdkng.de/aktuell.html#abfallkalender-2027",
    "zeit": "2026-12-26T08:59",
    "rubrik": "aktuell"
-  },
-  {
-   "titel": "Jahresabschluss in der KULTurGARAGE33",
-   "url": "https://bdkng.de/termine.html#hk-2026-12-25-858186721",
-   "zeit": "2026-12-25T18:17",
-   "rubrik": "termine"
   }
  ]
 }
