@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-01T03:01",
+ "stand": "2027-01-01T03:31",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
   {
@@ -57,12 +57,6 @@
    "rubrik": "verkehr"
   },
   {
-   "titel": "Silvester in Bad König – wann schließen die Geschäfte am 31. Dezember?",
-   "url": "https://bdkng.de/aktuell.html#silvester-oeffnungszeiten-2026",
-   "zeit": "2026-12-26T17:18",
-   "rubrik": "aktuell"
-  },
-  {
    "titel": "Hallenfußball in Beerfelden – feuert die SG Bad König/Zell an!",
    "url": "https://bdkng.de/sport.html#sg-hallenturnier-2027",
    "zeit": "2026-12-26T16:46",
@@ -91,6 +85,12 @@
    "url": "https://bdkng.de/genuss.html#hk-2026-12-25-poseidon-feiertage",
    "zeit": "2026-12-25T10:52",
    "rubrik": "genuss"
+  },
+  {
+   "titel": "Abschließende Worte zum Jahresende 2026",
+   "url": "https://bdkng.de/aktuell.html#q-2026-12-22-867297729",
+   "zeit": "2026-12-22T14:00",
+   "rubrik": "aktuell"
   }
  ]
 }
