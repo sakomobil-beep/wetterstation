@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-01T03:01+01:00",
+ "stand": "2027-01-01T03:08+01:00",
  "datum": "2027-01-01",
  "stationen": 9,
  "waermster": {
@@ -8,7 +8,7 @@
  },
  "kaeltester": {
   "ort": "Oberzent",
-  "wert": 2.0
+  "wert": 1.5
  },
  "nassester": {
   "ort": "Breuberg",
@@ -20,12 +20,12 @@
  },
  "nacht": {
   "ort": "Oberzent",
-  "wert": 2.0
+  "wert": 1.5
  },
  "orte": {
   "Breuberg": {
    "tmax": 5.5,
-   "tmin": 5.3,
+   "tmin": 5.2,
    "regen": 1.0,
    "boe": 10.3
   },
@@ -37,20 +37,20 @@
   },
   "Michelstadt": {
    "tmax": 4.9,
-   "tmin": 4.6,
+   "tmin": 4.2,
    "regen": 0,
    "boe": 12.2
   },
   "Mossautal": {
    "tmax": 3.9,
-   "tmin": 3.2,
+   "tmin": 2.8,
    "regen": 0,
    "boe": 27.4
   },
   "Oberzent": {
    "tmax": 2.6,
-   "tmin": 2.0,
-   "regen": 0,
+   "tmin": 1.5,
+   "regen": 0.5,
    "boe": 33.2
   },
   "Reichelsheim": {
