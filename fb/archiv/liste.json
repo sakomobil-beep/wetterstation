@@ -1,6 +1,15 @@
 [
  {
   "datum": "2027-01-01",
+  "datei": "2027-01-01-monat.mp4",
+  "art": "monat",
+  "erstellt": "2027-01-01T21:29+00:00",
+  "special": false,
+  "warn": [],
+  "dauer": 119.9
+ },
+ {
+  "datum": "2027-01-01",
   "datei": "2027-01-01-abend.mp4",
   "art": "abend",
   "erstellt": "2027-01-01T18:08+00:00",
