@@ -1,15 +1,6 @@
 {
- "erstellt": "2027-01-01T16:53+01:00",
+ "erstellt": "2027-01-01T23:05+01:00",
  "meldungen": [
-  {
-   "typ": "schnee",
-   "titel": "Schneefall",
-   "emoji": "❄️",
-   "amtlich": true,
-   "stufe": "Stufe 1 – Wetterwarnung",
-   "bild": "sonder-schnee.jpg",
-   "text": "❄️ WETTER-SONDERMELDUNG für den Odenwald: Schneefall ❄️\n\n⚠️ Stufe 1 – Wetterwarnung\n📍 Gilt für: Bad König, Brombachtal, Erbach, Fränkisch-Crumbach, Lützelbach, Michelstadt, Mossautal, Oberzent, Reichelsheim\n• DWD: Amtliche WARNUNG vor LEICHTEM SCHNEEFALL\n🕒 Gültig von heute 14:00 Uhr bis heute 20:00 Uhr\n\n👉 Hinweis auf: Rutschgefahr. \n\nLive-Werte, Radar & Warnungen 👉 https://wetter-badkoenig.de\n#Odenwald #Odenwaldkreis #BadKönig #Wetter #Schnee #Unwetter"
-  },
   {
    "typ": "glaette",
    "titel": "Glätte",
@@ -26,7 +17,7 @@
    "amtlich": true,
    "stufe": "Stufe 2 – Markantes Wetter",
    "bild": "sonder-sturm.jpg",
-   "text": "🌪️ WETTER-SONDERMELDUNG für den Odenwald: Sturm 🌪️\n\n⚠️ Stufe 2 – Markantes Wetter\n📍 Gilt für: ganzer Odenwaldkreis\n• DWD: Amtliche WARNUNG vor SCHWEREN STURMBÖEN\n• DWD: Amtliche WARNUNG vor WINDBÖEN\n• DWD: Amtliche WARNUNG vor STURMBÖEN\n🕒 Gültig von heute 18:00 Uhr bis morgen 06:00 Uhr\n\n👉 Gefahr durch: vereinzelt umstürzende Bäume; herabstürzende Gegenstände. \n\nLive-Werte, Radar & Warnungen 👉 https://wetter-badkoenig.de\n#Odenwald #Odenwaldkreis #BadKönig #Wetter #Sturm #Unwetter"
+   "text": "🌪️ WETTER-SONDERMELDUNG für den Odenwald: Sturm 🌪️\n\n⚠️ Stufe 2 – Markantes Wetter\n📍 Gilt für: ganzer Odenwaldkreis\n• DWD: Amtliche WARNUNG vor SCHWEREN STURMBÖEN\n• DWD: Amtliche WARNUNG vor STURMBÖEN\n🕒 Gültig von heute 18:00 Uhr bis morgen 06:00 Uhr\n\n👉 Gefahr durch: vereinzelt umstürzende Bäume; herabstürzende Gegenstände. \n\nLive-Werte, Radar & Warnungen 👉 https://wetter-badkoenig.de\n#Odenwald #Odenwaldkreis #BadKönig #Wetter #Sturm #Unwetter"
   }
  ]
 }
