@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-01T04:41+01:00",
+ "stand": "2027-01-01T04:51+01:00",
  "datum": "2027-01-01",
  "stationen": 9,
  "waermster": {
@@ -25,13 +25,13 @@
  "orte": {
   "Breuberg": {
    "tmax": 5.5,
-   "tmin": 4.3,
+   "tmin": 4.2,
    "regen": 1.0,
    "boe": 11.1
   },
   "Höchst": {
    "tmax": 5.5,
-   "tmin": 4.1,
+   "tmin": 3.8,
    "regen": 0.3,
    "boe": 11.1
   },
@@ -44,7 +44,7 @@
   "Mossautal": {
    "tmax": 3.9,
    "tmin": 2.4,
-   "regen": 0.5,
+   "regen": 1.0,
    "boe": 27.4
   },
   "Oberzent": {
@@ -55,25 +55,25 @@
   },
   "Reichelsheim": {
    "tmax": 4.7,
-   "tmin": 3.4,
+   "tmin": 3.2,
    "regen": 0.3,
    "boe": 7.2
   },
   "Brombachtal": {
    "tmax": 5.0,
-   "tmin": 3.4,
-   "regen": 0.2,
+   "tmin": 3.2,
+   "regen": 0.5,
    "boe": 32.4
   },
   "Lützelbach": {
    "tmax": 5.0,
-   "tmin": 3.6,
+   "tmin": 3.5,
    "regen": 0.1,
    "boe": 12.6
   },
   "Bad König": {
    "tmax": 5.5,
-   "tmin": 4.1,
+   "tmin": 4.0,
    "regen": 0,
    "boe": 4.2
   }
