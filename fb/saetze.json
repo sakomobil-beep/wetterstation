@@ -1,91 +1,6 @@
 [
 {
 "d": "2026-12-20",
-"g": "tag",
-"k": "Am Montag bekommen wir einzelne Schauer "
-},
-{
-"d": "2026-12-20",
-"g": "bodenfrost",
-"k": "In der Nacht zum Montag kann es in Boden"
-},
-{
-"d": "2026-12-20",
-"g": "nebel_m",
-"k": "Hier und da kann sich Montagfrüh in den "
-},
-{
-"d": "2026-12-20",
-"g": "alltag",
-"k": "Für den Fall der Fälle: Schirm mitnehmen"
-},
-{
-"d": "2026-12-20",
-"g": "mw_nacht",
-"k": "Kurz noch zur kommenden Nacht: "
-},
-{
-"d": "2026-12-20",
-"g": "mw_ruhig",
-"k": "Wie’s morgen wird, verrate ich euch heut"
-},
-{
-"d": "2026-12-20",
-"g": "frage",
-"k": "Wie sieht’s gerade bei euch draußen aus?"
-},
-{
-"d": "2026-12-20",
-"g": "folgen",
-"k": "Wer uns folgt, weiß morgens als Erster B"
-},
-{
-"d": "2026-12-20",
-"g": "abend_gruss",
-"k": "Ei gude wie, Odenwald – hier ist euer Ab"
-},
-{
-"d": "2026-12-20",
-"g": "nacht_temp",
-"k": "In den Tälern kühlt es ab auf 0 bis 2 Gr"
-},
-{
-"d": "2026-12-20",
-"g": "frost_mgl",
-"k": "Frost ist möglich."
-},
-{
-"d": "2026-12-20",
-"g": "nebel_m",
-"k": "Morgen früh ist in den Tälern stellenwei"
-},
-{
-"d": "2026-12-20",
-"g": "abend_ueberg_nacht",
-"k": "Und was bringt die Nacht? "
-},
-{
-"d": "2026-12-20",
-"g": "abend_ueberg_morgen",
-"k": "Schauen wir auf morgen. "
-},
-{
-"d": "2026-12-20",
-"g": "tag",
-"k": "Morgen bleibt die Sonne hinter den Wolke"
-},
-{
-"d": "2026-12-20",
-"g": "tendenz_gleich",
-"k": "Danach, am Dienstag, bleibt es ähnlich."
-},
-{
-"d": "2026-12-20",
-"g": "folgen_abend",
-"k": "Das Wetter kommt direkt von unserer eige"
-},
-{
-"d": "2026-12-20",
 "g": "abend_ende",
 "k": "Das war euer Odenwald-Wetter am Abend."
 },
@@ -1998,5 +1913,90 @@
 "d": "2027-01-01",
 "g": "wissen_thema",
 "k": "Unser Thema heute: %s"
+},
+{
+"d": "2027-01-01",
+"g": "abend_gruss",
+"k": "Schön, dass ihr einschaltet: Max hier mi"
+},
+{
+"d": "2027-01-01",
+"g": "dwd",
+"k": "Wichtig zuerst: Der Deutsche Wetterdiens"
+},
+{
+"d": "2027-01-01",
+"g": "seit_regen",
+"k": "Das war der meiste Regen an einem Tag se"
+},
+{
+"d": "2027-01-01",
+"g": "nacht_nass",
+"k": "In der Nacht regnet es immer wieder."
+},
+{
+"d": "2027-01-01",
+"g": "nacht_temp",
+"k": "In den Tälern geht es runter auf 0 bis 2"
+},
+{
+"d": "2027-01-01",
+"g": "frost_mgl",
+"k": "Leichter Frost ist dabei möglich."
+},
+{
+"d": "2027-01-01",
+"g": "matsch_h",
+"k": "Nur auf den Höhen, Richtung Beerfelden, "
+},
+{
+"d": "2027-01-01",
+"g": "abend_ueberg_nacht",
+"k": "Und was bringt die Nacht? "
+},
+{
+"d": "2027-01-01",
+"g": "tag",
+"k": "Samstag zeigt sich das Wetter nass, die "
+},
+{
+"d": "2027-01-01",
+"g": "tag",
+"k": "Sonntag kommen die Temperaturen kaum aus"
+},
+{
+"d": "2027-01-01",
+"g": "null1",
+"k": "In der Nacht zum Sonntag geht es bis an "
+},
+{
+"d": "2027-01-01",
+"g": "matsch_h",
+"k": "Schnee gibt es Sonntagfrüh nur oben auf "
+},
+{
+"d": "2027-01-01",
+"g": "alltag",
+"k": "Für den Fall der Fälle: Schirm mitnehmen"
+},
+{
+"d": "2027-01-01",
+"g": "folgen_abend",
+"k": "Kennt ihr jemanden im Odenwald, der wiss"
+},
+{
+"d": "2027-01-01",
+"g": "abend_ende",
+"k": "Das war der Tag in Zahlen."
+},
+{
+"d": "2027-01-01",
+"g": "abend_gute_nacht",
+"k": "Habt einen schönen Abend – morgen früh g"
+},
+{
+"d": "2027-01-01",
+"g": "abend_live",
+"k": "Wer nachts mal nachschauen will: wetter-"
 }
 ]
