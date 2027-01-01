@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-01T12:01",
+ "stand": "2027-01-01T12:31",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
   {
@@ -10,7 +10,7 @@
   },
   {
    "titel": "Termine vom 1. bis 14. Januar – Bad König, Ortsteile und Umgebung",
-   "url": "https://bdkng.de/termine.html#2027-01-01-kinderlabor-hoechst",
+   "url": "https://bdkng.de/termine.html#2027-01-01-termine-bis-14-januar",
    "zeit": "2027-01-01T11:55",
    "rubrik": "termine"
   },
