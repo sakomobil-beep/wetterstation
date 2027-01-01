@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-01T08:41+01:00",
+ "stand": "2027-01-01T08:45+01:00",
  "datum": "2027-01-01",
  "stationen": 9,
  "waermster": {
@@ -32,7 +32,7 @@
   "Höchst": {
    "tmax": 5.5,
    "tmin": 2.9,
-   "regen": 2.1,
+   "regen": 2.3,
    "boe": 13.0
   },
   "Michelstadt": {
@@ -56,7 +56,7 @@
   "Reichelsheim": {
    "tmax": 4.7,
    "tmin": 2.5,
-   "regen": 1.6,
+   "regen": 1.8,
    "boe": 7.2
   },
   "Brombachtal": {
