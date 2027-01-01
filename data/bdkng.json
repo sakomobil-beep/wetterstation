@@ -1,7 +1,13 @@
 {
- "stand": "2027-01-01T15:01",
+ "stand": "2027-01-01T15:31",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "Wegen Brückenbau: Odenwaldbahn zwischen Bad König und Michelstadt gesperrt",
+   "url": "https://bdkng.de/verkehr.html#medien-2027-01-01-187292281",
+   "zeit": "2027-01-01T15:00",
+   "rubrik": "verkehr"
+  },
   {
    "titel": "Weihnachtsbäume: Abholung am 9. Januar in Zell und Fürstengrund",
    "url": "https://bdkng.de/muell.html#2027-01-01-weihnachtsbaum",
@@ -84,12 +90,6 @@
    "titel": "Rathaus zwischen den Jahren geschlossen – Notdienst vom 28. bis 30. Dezember",
    "url": "https://bdkng.de/aktuell.html#service-2026-12-24-rathaus-therme",
    "zeit": "2026-12-26T16:46",
-   "rubrik": "aktuell"
-  },
-  {
-   "titel": "Müllkalender 2027 und 2026 für Bad König",
-   "url": "https://bdkng.de/aktuell.html#abfallkalender-2027",
-   "zeit": "2026-12-26T08:59",
    "rubrik": "aktuell"
   }
  ]
