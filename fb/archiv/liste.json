@@ -1,5 +1,22 @@
 [
  {
+  "datum": "2027-01-01",
+  "datei": "2027-01-01.mp4",
+  "art": "morgen",
+  "erstellt": "2027-01-01T06:10+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Schweren Sturmböen für Bad König, Brombachtal, Erbach, Fränkisch-Crumbach, Michelstadt, Mossautal, Oberzent, Reichelsheim",
+   "Amtliche Warnung vor Windböen für Bad König, Brombachtal, Erbach, Fränkisch-Crumbach, Michelstadt, Mossautal, Oberzent, Reichelsheim",
+   "Amtliche Warnung vor Schweren Sturmböen für Breuberg, Brensbach, Höchst, Lützelbach",
+   "Amtliche Warnung vor Sturmböen für Breuberg, Brensbach, Höchst, Lützelbach",
+   "Amtliche Warnung vor Windböen für Breuberg, Brensbach, Höchst, Lützelbach",
+   "Amtliche Warnung vor Frost für Fränkisch-Crumbach, Oberzent, Reichelsheim",
+   "Amtliche Warnung vor Glätte für Fränkisch-Crumbach, Oberzent, Reichelsheim"
+  ],
+  "dauer": 183.2
+ },
+ {
   "datum": "2026-12-31",
   "datei": "2026-12-31-abend.mp4",
   "art": "abend",
@@ -117,23 +134,5 @@
   "special": false,
   "warn": [],
   "dauer": 140.1
- },
- {
-  "datum": "2026-12-25",
-  "datei": "2026-12-25-abend.mp4",
-  "art": "abend",
-  "erstellt": "2026-12-25T18:06+00:00",
-  "special": false,
-  "warn": [],
-  "dauer": 77.4
- },
- {
-  "datum": "2026-12-25",
-  "datei": "2026-12-25.mp4",
-  "art": "morgen",
-  "erstellt": "2026-12-25T06:10+00:00",
-  "special": false,
-  "warn": [],
-  "dauer": 144.1
  }
 ]
