@@ -1,7 +1,25 @@
 {
- "stand": "2027-01-01T10:31",
+ "stand": "2027-01-01T11:01",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "Wohin mit dem Weihnachtsbaum? Brombachtal öffnet wieder am 4. Januar",
+   "url": "https://bdkng.de/muell.html#2027-01-01-weihnachtsbaum",
+   "zeit": "2027-01-01T10:47",
+   "rubrik": "muell"
+  },
+  {
+   "titel": "Termine vom 1. bis 14. Januar – Bad König und Umgebung",
+   "url": "https://bdkng.de/termine.html#2027-01-01-kinderlabor-hoechst",
+   "zeit": "2027-01-01T10:47",
+   "rubrik": "termine"
+  },
+  {
+   "titel": "Müllabfuhr vom 1. bis 14. Januar in Bad König und den Ortsteilen",
+   "url": "https://bdkng.de/muell.html#2027-01-01-abfuhr",
+   "zeit": "2027-01-01T10:47",
+   "rubrik": "muell"
+  },
   {
    "titel": "TERMINE & VERANSTALTUNGEN · Das Wochenende",
    "url": "https://bdkng.de/termine.html#2027-01-01-termine",
@@ -51,12 +69,6 @@
    "rubrik": "aktuell"
   },
   {
-   "titel": "Odenwaldbahn: Sperrung zwischen Bad König und Michelstadt",
-   "url": "https://bdkng.de/verkehr.html#hk-2026-12-27-891206715",
-   "zeit": "2026-12-27T08:50",
-   "rubrik": "verkehr"
-  },
-  {
    "titel": "Hallenfußball in Beerfelden – feuert die SG Bad König/Zell an!",
    "url": "https://bdkng.de/sport.html#sg-hallenturnier-2027",
    "zeit": "2026-12-26T16:46",
@@ -79,18 +91,6 @@
    "url": "https://bdkng.de/termine.html#hk-2026-12-25-858186721",
    "zeit": "2026-12-25T18:17",
    "rubrik": "termine"
-  },
-  {
-   "titel": "Restaurant Poseidon: Öffnungszeiten an Weihnachten und Silvester",
-   "url": "https://bdkng.de/genuss.html#hk-2026-12-25-poseidon-feiertage",
-   "zeit": "2026-12-25T10:52",
-   "rubrik": "genuss"
-  },
-  {
-   "titel": "Abschließende Worte zum Jahresende 2026",
-   "url": "https://bdkng.de/aktuell.html#q-2026-12-22-867297729",
-   "zeit": "2026-12-22T14:00",
-   "rubrik": "aktuell"
   }
  ]
 }
