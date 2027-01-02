@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-02T06:11+01:00",
+ "stand": "2027-01-02T06:21+01:00",
  "datum": "2027-01-02",
  "stationen": 9,
  "waermster": {
@@ -44,7 +44,7 @@
   "Mossautal": {
    "tmax": 3.2,
    "tmin": 1.5,
-   "regen": 7.6,
+   "regen": 7.9,
    "boe": 38.1
   },
   "Oberzent": {
