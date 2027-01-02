@@ -1,5 +1,17 @@
 [
  {
+  "datum": "2027-01-02",
+  "datei": "2027-01-02.mp4",
+  "art": "morgen",
+  "erstellt": "2027-01-02T06:11+00:00",
+  "special": false,
+  "warn": [
+   "Amtliche Warnung vor Frost für Fränkisch-Crumbach, Reichelsheim",
+   "Amtliche Warnung vor Glätte für Fränkisch-Crumbach, Reichelsheim"
+  ],
+  "dauer": 184.3
+ },
+ {
   "datum": "2027-01-01",
   "datei": "2027-01-01-monat.mp4",
   "art": "monat",
@@ -141,23 +153,5 @@
   "special": false,
   "warn": [],
   "dauer": 146.8
- },
- {
-  "datum": "2026-12-26",
-  "datei": "2026-12-26-abend.mp4",
-  "art": "abend",
-  "erstellt": "2026-12-26T18:07+00:00",
-  "special": false,
-  "warn": [],
-  "dauer": 80.8
- },
- {
-  "datum": "2026-12-26",
-  "datei": "2026-12-26.mp4",
-  "art": "morgen",
-  "erstellt": "2026-12-26T06:09+00:00",
-  "special": false,
-  "warn": [],
-  "dauer": 140.1
  }
 ]

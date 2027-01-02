@@ -1,80 +1,5 @@
 [
 {
-"d": "2026-12-20",
-"g": "abend_ende",
-"k": "Das war euer Odenwald-Wetter am Abend."
-},
-{
-"d": "2026-12-20",
-"g": "abend_gute_nacht",
-"k": "Kommt gut durch die Nacht – bis morgen f"
-},
-{
-"d": "2026-12-20",
-"g": "abend_live",
-"k": "Wer nachts mal nachschauen will: wetter-"
-},
-{
-"d": "2026-12-21",
-"g": "r_nass",
-"k": "Tja, "
-},
-{
-"d": "2026-12-21",
-"g": "ueberg_heute2",
-"k": "So, jetzt zum Wetter. "
-},
-{
-"d": "2026-12-21",
-"g": "tag",
-"k": "Heute: Einzelne Schauer, und das Thermom"
-},
-{
-"d": "2026-12-21",
-"g": "nebel_w",
-"k": "Heute früh liegt in den Tälern Nebel bis"
-},
-{
-"d": "2026-12-21",
-"g": "verlauf",
-"k": "Der Verlauf: am Morgen %s, mittags %s un"
-},
-{
-"d": "2026-12-21",
-"g": "ueberg_tipp",
-"k": "Max-Tipp des Tages: "
-},
-{
-"d": "2026-12-21",
-"g": "tag",
-"k": "Am Dienstag wird es freundlich mit ein p"
-},
-{
-"d": "2026-12-21",
-"g": "auflockern",
-"k": "Im Laufe des Nachmittags zeigen sich Wol"
-},
-{
-"d": "2026-12-21",
-"g": "frost_mgl1",
-"k": "In der Nacht zum Dienstag kühlt es stell"
-},
-{
-"d": "2026-12-21",
-"g": "nebel_m",
-"k": "Hier und da kann sich Dienstagfrüh in de"
-},
-{
-"d": "2026-12-21",
-"g": "mw_nacht",
-"k": "Ein Blick auf die Nacht: "
-},
-{
-"d": "2026-12-21",
-"g": "mw_wechsel",
-"k": "Kleiner Vorgeschmack: Morgen wird’s wied"
-},
-{
 "d": "2026-12-21",
 "g": "frage",
 "k": "Wie dicht ist der Nebel bei euch? Schrei"
@@ -1998,5 +1923,80 @@
 "d": "2027-01-01",
 "g": "abend_live",
 "k": "Wer nachts mal nachschauen will: wetter-"
+},
+{
+"d": "2027-01-02",
+"g": "dwd",
+"k": "Kurz vorweg: Vom Deutschen Wetterdienst "
+},
+{
+"d": "2027-01-02",
+"g": "ueberg_heute2",
+"k": "Was erwartet uns heute? "
+},
+{
+"d": "2027-01-02",
+"g": "tag",
+"k": "Heute haben wir Regen, bei bis zu 5 Grad"
+},
+{
+"d": "2027-01-02",
+"g": "matsch_h",
+"k": "Schnee gibt es heute nur oben auf den Hö"
+},
+{
+"d": "2027-01-02",
+"g": "verlauf_gleich",
+"k": "Viel tut sich bei der Temperatur heute n"
+},
+{
+"d": "2027-01-02",
+"g": "seit_kalt",
+"k": "Damit wird das der kälteste Tag seit gut"
+},
+{
+"d": "2027-01-02",
+"g": "ueberg_tipp",
+"k": "Kleiner Tipp am Rande: "
+},
+{
+"d": "2027-01-02",
+"g": "tag",
+"k": "Am Sonntag erwarten wir einzelne Schauer"
+},
+{
+"d": "2027-01-02",
+"g": "null2",
+"k": "In der Nacht zum Sonntag geht es in den "
+},
+{
+"d": "2027-01-02",
+"g": "glaette_n",
+"k": "Vorsicht Sonntagfrüh: Die nassen Straßen"
+},
+{
+"d": "2027-01-02",
+"g": "matsch_h",
+"k": "Nur auf den Höhen, Richtung Beerfelden, "
+},
+{
+"d": "2027-01-02",
+"g": "mw_nacht",
+"k": "Kurz noch zur kommenden Nacht: "
+},
+{
+"d": "2027-01-02",
+"g": "mw_ruhig",
+"k": "Den Blick auf morgen gibt’s heute Abend "
+},
+{
+"d": "2027-01-02",
+"g": "frage",
+"k": "Wie kalt war es heute Morgen bei euch? S"
+},
+{
+"d": "2027-01-02",
+"g": "folgen",
+"k": "Bei Warnungen melden wir uns sofort – fo"
 }
 ]
