@@ -1,7 +1,19 @@
 {
- "stand": "2027-01-02T08:01",
+ "stand": "2027-01-02T08:31",
  "quelle": "https://bdkng.de/rss.xml",
  "meldungen": [
+  {
+   "titel": "Feuerwehr im Kinzigtal: Bäume abholen, Baumfeuer und Glühwein-Kerb",
+   "url": "https://bdkng.de/termine.html#2027-01-02-feuerwehr-kinzigtal",
+   "zeit": "2027-01-02T08:35",
+   "rubrik": "termine"
+  },
+  {
+   "titel": "Weihnachtsbäume: Abholung am 9. Januar in Zell, Fürstengrund und im Kinzigtal",
+   "url": "https://bdkng.de/muell.html#2027-01-01-weihnachtsbaum",
+   "zeit": "2027-01-02T08:35",
+   "rubrik": "muell"
+  },
   {
    "titel": "Odenwaldbahn: Keine Züge Bad König–Michelstadt vom 4. bis 9.1.",
    "url": "https://bdkng.de/verkehr.html#hand-2027-01-01-411493675",
@@ -13,12 +25,6 @@
    "url": "https://bdkng.de/verkehr.html#medien-2027-01-01-187292281",
    "zeit": "2027-01-01T15:00",
    "rubrik": "verkehr"
-  },
-  {
-   "titel": "Weihnachtsbäume: Abholung am 9. Januar in Zell und Fürstengrund",
-   "url": "https://bdkng.de/muell.html#2027-01-01-weihnachtsbaum",
-   "zeit": "2027-01-01T11:55",
-   "rubrik": "muell"
   },
   {
    "titel": "Termine vom 1. bis 14. Januar – Bad König, Ortsteile und Umgebung",
@@ -85,12 +91,6 @@
    "url": "https://bdkng.de/aktuell.html#hand-2026-12-27-aerzte-feiertage",
    "zeit": "2026-12-27T12:00",
    "rubrik": "aktuell"
-  },
-  {
-   "titel": "Hallenfußball in Beerfelden – feuert die SG Bad König/Zell an!",
-   "url": "https://bdkng.de/sport.html#sg-hallenturnier-2027",
-   "zeit": "2026-12-26T16:46",
-   "rubrik": "sport"
   }
  ]
 }
