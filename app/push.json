@@ -1,26 +1,6 @@
 {
  "nachrichten": [
   {
-   "id": "morgen-2026-12-27",
-   "themen": [
-    "morgen"
-   ],
-   "titel": "☀️ Guten Morgen, Odenwald!",
-   "text": "Heute 5 bis 7 Grad. Regen vormittags und nachmittags.",
-   "url": "./",
-   "zeit": "2026-12-27T07:16:42+01:00"
-  },
-  {
-   "id": "dwd-000.8ebd4ec8-e316-4bec-9bf8-edcf733e74c3",
-   "themen": [
-    "warn"
-   ],
-   "titel": "⚠️ Wetterwarnung: Windböen",
-   "text": "Gültig morgen 03:00 Uhr bis morgen 15:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
-   "url": "./",
-   "zeit": "2026-12-27T16:45:03+01:00"
-  },
-  {
    "id": "abend-2026-12-27",
    "themen": [
     "video"
@@ -299,6 +279,26 @@
    "text": "Heute 1 bis 5 Grad. Regen vormittags und nachmittags und abends.",
    "url": "./",
    "zeit": "2027-01-02T07:15:34+01:00"
+  },
+  {
+   "id": "dwd-000.b34a9455-cfde-4564-93d7-61c52a00a79e",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Wetterwarnung: Frost",
+   "text": "Gültig heute 17:00 Uhr bis morgen 10:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2027-01-02T13:08:18+01:00"
+  },
+  {
+   "id": "dwd-000.c5286c5b-dff4-45d0-b7a6-ae2c508249b0",
+   "themen": [
+    "warn"
+   ],
+   "titel": "⚠️ Wetterwarnung: Glätte",
+   "text": "Gültig heute 17:00 Uhr bis morgen 10:00 Uhr. Amtliche Warnung des DWD für den Odenwald.",
+   "url": "./",
+   "zeit": "2027-01-02T13:08:18+01:00"
   }
  ]
 }
