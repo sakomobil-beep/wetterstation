@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-02T14:08+01:00",
+ "stand": "2027-01-02T15:08+01:00",
  "datum": "2027-01-02",
  "stationen": 9,
  "waermster": {
@@ -56,7 +56,7 @@
   "Reichelsheim": {
    "tmax": 3.7,
    "tmin": 1.2,
-   "regen": 4.3,
+   "regen": 4.6,
    "boe": 38
   },
   "Brombachtal": {
