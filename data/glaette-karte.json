@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-02T16:08+01:00",
+ "stand": "2027-01-02T17:08+01:00",
  "nacht": {
   "von": "2027-01-02T18:00",
   "bis": "2027-01-03T10:00",
@@ -8,29 +8,29 @@
  "regel": "Gemeinsame Einstufung: 4 Modelle, 18–10 Uhr, Stufe ab 30 % (Glatteis ab 20 %)",
  "gemeinden": {
   "Bad König": {
-   "stufe": "schnee",
-   "farbe": "rot",
-   "anteil": 55,
-   "tmin": 1.1,
+   "stufe": "keine",
+   "farbe": "gruen",
+   "anteil": 0,
+   "tmin": 1.3,
    "arten": {
-    "keine": 45,
+    "keine": 100,
     "reif": 0,
     "naesse": 0,
-    "schnee": 55,
+    "schnee": 0,
     "glatteis": 0
    },
    "name": "Bad König"
   },
   "Breuberg": {
-   "stufe": "schnee",
-   "farbe": "rot",
-   "anteil": 70,
-   "tmin": 0.9,
+   "stufe": "keine",
+   "farbe": "gruen",
+   "anteil": 10,
+   "tmin": 1.0,
    "arten": {
-    "keine": 30,
+    "keine": 90,
     "reif": 0,
-    "naesse": 5,
-    "schnee": 65,
+    "naesse": 0,
+    "schnee": 10,
     "glatteis": 0
    },
    "name": "Breuberg"
@@ -39,7 +39,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.2,
+   "tmin": 1.5,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -53,7 +53,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 10,
-   "tmin": 1.1,
+   "tmin": 1.3,
    "arten": {
     "keine": 90,
     "reif": 0,
@@ -64,15 +64,15 @@
    "name": "Michelstadt"
   },
   "Erbach": {
-   "stufe": "schnee",
-   "farbe": "rot",
-   "anteil": 65,
-   "tmin": 0.9,
+   "stufe": "keine",
+   "farbe": "gruen",
+   "anteil": 10,
+   "tmin": 1.1,
    "arten": {
-    "keine": 35,
+    "keine": 90,
     "reif": 0,
     "naesse": 0,
-    "schnee": 65,
+    "schnee": 10,
     "glatteis": 0
    },
    "name": "Erbach"
@@ -109,7 +109,7 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 100,
-   "tmin": 0.4,
+   "tmin": 0.5,
    "arten": {
     "keine": 0,
     "reif": 0,
@@ -120,43 +120,43 @@
    "name": "Brombachtal"
   },
   "Reichelsheim (Odenwald)": {
-   "stufe": "schnee",
-   "farbe": "rot",
-   "anteil": 70,
-   "tmin": 0.7,
+   "stufe": "keine",
+   "farbe": "gruen",
+   "anteil": 15,
+   "tmin": 0.9,
    "arten": {
-    "keine": 30,
+    "keine": 85,
     "reif": 0,
     "naesse": 5,
-    "schnee": 65,
+    "schnee": 10,
     "glatteis": 0
    },
    "name": "Reichelsheim"
   },
   "Fränkisch-Crumbach": {
-   "stufe": "schnee",
-   "farbe": "rot",
-   "anteil": 65,
-   "tmin": 0.8,
+   "stufe": "keine",
+   "farbe": "gruen",
+   "anteil": 10,
+   "tmin": 1.2,
    "arten": {
-    "keine": 35,
+    "keine": 90,
     "reif": 0,
     "naesse": 0,
-    "schnee": 65,
+    "schnee": 10,
     "glatteis": 0
    },
    "name": "Fränkisch-Crumbach"
   },
   "Brensbach": {
-   "stufe": "schnee",
-   "farbe": "rot",
-   "anteil": 60,
-   "tmin": 0.8,
+   "stufe": "keine",
+   "farbe": "gruen",
+   "anteil": 0,
+   "tmin": 1.3,
    "arten": {
-    "keine": 40,
+    "keine": 100,
     "reif": 0,
-    "naesse": 5,
-    "schnee": 55,
+    "naesse": 0,
+    "schnee": 0,
     "glatteis": 0
    },
    "name": "Brensbach"
@@ -164,13 +164,13 @@
   "Lützelbach": {
    "stufe": "schnee",
    "farbe": "rot",
-   "anteil": 100,
-   "tmin": 0.6,
+   "anteil": 45,
+   "tmin": 0.9,
    "arten": {
-    "keine": 0,
+    "keine": 55,
     "reif": 0,
     "naesse": 5,
-    "schnee": 95,
+    "schnee": 40,
     "glatteis": 0
    },
    "name": "Lützelbach"
