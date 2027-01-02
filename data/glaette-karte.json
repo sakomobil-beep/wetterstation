@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-02T06:21+01:00",
+ "stand": "2027-01-02T08:08+01:00",
  "nacht": {
   "von": "2027-01-01T18:00",
   "bis": "2027-01-02T10:00",
@@ -11,7 +11,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.8,
+   "tmin": 1.9,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -25,7 +25,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.4,
+   "tmin": 1.8,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -39,7 +39,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.1,
+   "tmin": 2.2,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -67,7 +67,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.6,
+   "tmin": 1.7,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -81,7 +81,7 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 100,
-   "tmin": -0.0,
+   "tmin": 0.1,
    "arten": {
     "keine": 0,
     "reif": 0,
@@ -94,12 +94,12 @@
   "Oberzent": {
    "stufe": "schnee",
    "farbe": "rot",
-   "anteil": 100,
-   "tmin": 0.1,
+   "anteil": 95,
+   "tmin": 0.2,
    "arten": {
-    "keine": 0,
+    "keine": 5,
     "reif": 0,
-    "naesse": 5,
+    "naesse": 0,
     "schnee": 95,
     "glatteis": 0
    },
@@ -108,13 +108,13 @@
   "Brombachtal": {
    "stufe": "schnee",
    "farbe": "rot",
-   "anteil": 85,
+   "anteil": 55,
    "tmin": 0.9,
    "arten": {
-    "keine": 15,
+    "keine": 45,
     "reif": 0,
     "naesse": 0,
-    "schnee": 85,
+    "schnee": 55,
     "glatteis": 0
    },
    "name": "Brombachtal"
@@ -123,7 +123,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.6,
+   "tmin": 1.7,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -137,7 +137,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.8,
+   "tmin": 1.9,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -151,7 +151,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.9,
+   "tmin": 2.0,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -165,7 +165,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.2,
+   "tmin": 1.6,
    "arten": {
     "keine": 100,
     "reif": 0,
