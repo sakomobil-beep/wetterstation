@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-02T15:08+01:00",
+ "stand": "2027-01-02T16:08+01:00",
  "datum": "2027-01-02",
  "stationen": 9,
  "waermster": {
@@ -50,7 +50,7 @@
   "Oberzent": {
    "tmax": 2.4,
    "tmin": -0.6,
-   "regen": 3.3,
+   "regen": 3.5,
    "boe": 46.0
   },
   "Reichelsheim": {
