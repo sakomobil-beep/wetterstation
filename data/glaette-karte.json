@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-02T13:08+01:00",
+ "stand": "2027-01-02T14:08+01:00",
  "nacht": {
   "von": "2027-01-02T18:00",
   "bis": "2027-01-03T10:00",
@@ -11,7 +11,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 1.2,
+   "tmin": 1.1,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -22,15 +22,15 @@
    "name": "Bad König"
   },
   "Breuberg": {
-   "stufe": "keine",
-   "farbe": "gruen",
-   "anteil": 15,
+   "stufe": "schnee",
+   "farbe": "rot",
+   "anteil": 70,
    "tmin": 0.9,
    "arten": {
-    "keine": 85,
+    "keine": 30,
     "reif": 0,
     "naesse": 5,
-    "schnee": 10,
+    "schnee": 65,
     "glatteis": 0
    },
    "name": "Breuberg"
@@ -53,7 +53,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 15,
-   "tmin": 1.3,
+   "tmin": 1.1,
    "arten": {
     "keine": 85,
     "reif": 0,
@@ -64,15 +64,15 @@
    "name": "Michelstadt"
   },
   "Erbach": {
-   "stufe": "keine",
-   "farbe": "gruen",
-   "anteil": 10,
-   "tmin": 1.2,
+   "stufe": "schnee",
+   "farbe": "rot",
+   "anteil": 65,
+   "tmin": 1.0,
    "arten": {
-    "keine": 90,
+    "keine": 35,
     "reif": 0,
     "naesse": 0,
-    "schnee": 10,
+    "schnee": 65,
     "glatteis": 0
    },
    "name": "Erbach"
@@ -95,7 +95,7 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 100,
-   "tmin": -0.1,
+   "tmin": -0.0,
    "arten": {
     "keine": 0,
     "reif": 0,
@@ -109,7 +109,7 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 100,
-   "tmin": 0.5,
+   "tmin": 0.4,
    "arten": {
     "keine": 0,
     "reif": 0,
@@ -123,7 +123,7 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 70,
-   "tmin": 0.8,
+   "tmin": 0.7,
    "arten": {
     "keine": 30,
     "reif": 0,
@@ -164,13 +164,13 @@
   "Lützelbach": {
    "stufe": "schnee",
    "farbe": "rot",
-   "anteil": 45,
-   "tmin": 0.8,
+   "anteil": 100,
+   "tmin": 0.6,
    "arten": {
-    "keine": 55,
+    "keine": 0,
     "reif": 0,
     "naesse": 5,
-    "schnee": 40,
+    "schnee": 95,
     "glatteis": 0
    },
    "name": "Lützelbach"
