@@ -1,9 +1,9 @@
 {
- "stand": "2027-01-02T09:08+01:00",
+ "stand": "2027-01-02T10:08+01:00",
  "nacht": {
-  "von": "2027-01-01T18:00",
-  "bis": "2027-01-02T10:00",
-  "titel": "Nacht auf Samstag, 2. Januar"
+  "von": "2027-01-02T18:00",
+  "bis": "2027-01-03T10:00",
+  "titel": "Nacht auf Sonntag, 3. Januar"
  },
  "regel": "Gemeinsame Einstufung: 4 Modelle, 18–10 Uhr, Stufe ab 30 % (Glatteis ab 20 %)",
  "gemeinden": {
@@ -11,7 +11,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.0,
+   "tmin": 1.4,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -22,15 +22,15 @@
    "name": "Bad König"
   },
   "Breuberg": {
-   "stufe": "keine",
-   "farbe": "gruen",
-   "anteil": 0,
-   "tmin": 2.0,
+   "stufe": "schnee",
+   "farbe": "rot",
+   "anteil": 45,
+   "tmin": 1.1,
    "arten": {
-    "keine": 100,
+    "keine": 55,
     "reif": 0,
-    "naesse": 0,
-    "schnee": 0,
+    "naesse": 5,
+    "schnee": 40,
     "glatteis": 0
    },
    "name": "Breuberg"
@@ -39,7 +39,7 @@
    "stufe": "keine",
    "farbe": "gruen",
    "anteil": 0,
-   "tmin": 2.2,
+   "tmin": 1.3,
    "arten": {
     "keine": 100,
     "reif": 0,
@@ -52,13 +52,13 @@
   "Michelstadt": {
    "stufe": "keine",
    "farbe": "gruen",
-   "anteil": 0,
-   "tmin": 1.5,
+   "anteil": 15,
+   "tmin": 1.4,
    "arten": {
-    "keine": 100,
+    "keine": 85,
     "reif": 0,
-    "naesse": 0,
-    "schnee": 0,
+    "naesse": 5,
+    "schnee": 10,
     "glatteis": 0
    },
    "name": "Michelstadt"
@@ -66,13 +66,13 @@
   "Erbach": {
    "stufe": "keine",
    "farbe": "gruen",
-   "anteil": 0,
-   "tmin": 1.4,
+   "anteil": 10,
+   "tmin": 1.3,
    "arten": {
-    "keine": 100,
+    "keine": 90,
     "reif": 0,
     "naesse": 0,
-    "schnee": 0,
+    "schnee": 10,
     "glatteis": 0
    },
    "name": "Erbach"
@@ -81,12 +81,12 @@
    "stufe": "schnee",
    "farbe": "rot",
    "anteil": 100,
-   "tmin": 0.2,
+   "tmin": -0.3,
    "arten": {
     "keine": 0,
     "reif": 0,
-    "naesse": 15,
-    "schnee": 85,
+    "naesse": 5,
+    "schnee": 95,
     "glatteis": 0
    },
    "name": "Mossautal"
@@ -94,12 +94,12 @@
   "Oberzent": {
    "stufe": "schnee",
    "farbe": "rot",
-   "anteil": 95,
-   "tmin": 0.3,
+   "anteil": 100,
+   "tmin": -0.0,
    "arten": {
-    "keine": 5,
+    "keine": 0,
     "reif": 0,
-    "naesse": 0,
+    "naesse": 5,
     "schnee": 95,
     "glatteis": 0
    },
@@ -108,13 +108,13 @@
   "Brombachtal": {
    "stufe": "schnee",
    "farbe": "rot",
-   "anteil": 55,
-   "tmin": 0.9,
+   "anteil": 100,
+   "tmin": 0.6,
    "arten": {
-    "keine": 45,
+    "keine": 0,
     "reif": 0,
-    "naesse": 0,
-    "schnee": 55,
+    "naesse": 5,
+    "schnee": 95,
     "glatteis": 0
    },
    "name": "Brombachtal"
@@ -122,13 +122,13 @@
   "Reichelsheim (Odenwald)": {
    "stufe": "keine",
    "farbe": "gruen",
-   "anteil": 0,
-   "tmin": 1.7,
+   "anteil": 15,
+   "tmin": 1.1,
    "arten": {
-    "keine": 100,
+    "keine": 85,
     "reif": 0,
-    "naesse": 0,
-    "schnee": 0,
+    "naesse": 5,
+    "schnee": 10,
     "glatteis": 0
    },
    "name": "Reichelsheim"
@@ -136,13 +136,13 @@
   "Fränkisch-Crumbach": {
    "stufe": "keine",
    "farbe": "gruen",
-   "anteil": 0,
-   "tmin": 1.9,
+   "anteil": 15,
+   "tmin": 1.3,
    "arten": {
-    "keine": 100,
+    "keine": 85,
     "reif": 0,
-    "naesse": 0,
-    "schnee": 0,
+    "naesse": 5,
+    "schnee": 10,
     "glatteis": 0
    },
    "name": "Fränkisch-Crumbach"
@@ -150,12 +150,12 @@
   "Brensbach": {
    "stufe": "keine",
    "farbe": "gruen",
-   "anteil": 0,
-   "tmin": 2.0,
+   "anteil": 5,
+   "tmin": 1.2,
    "arten": {
-    "keine": 100,
+    "keine": 95,
     "reif": 0,
-    "naesse": 0,
+    "naesse": 5,
     "schnee": 0,
     "glatteis": 0
    },
@@ -164,13 +164,13 @@
   "Lützelbach": {
    "stufe": "keine",
    "farbe": "gruen",
-   "anteil": 0,
-   "tmin": 1.8,
+   "anteil": 15,
+   "tmin": 0.9,
    "arten": {
-    "keine": 100,
+    "keine": 85,
     "reif": 0,
-    "naesse": 0,
-    "schnee": 0,
+    "naesse": 5,
+    "schnee": 10,
     "glatteis": 0
    },
    "name": "Lützelbach"
